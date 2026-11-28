@@ -30,6 +30,7 @@ const BY_CODE: Record<string, AuthErrorCode> = {
   refresh_token_already_used: "session_expired",
   session_not_found: "session_expired",
   session_expired: "session_expired",
+  same_password: "weak_password",
 };
 
 function asErrorLike(error: unknown): ErrorLike | null {
