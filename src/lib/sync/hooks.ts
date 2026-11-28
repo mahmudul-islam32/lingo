@@ -26,6 +26,8 @@ export interface SyncStatusView {
   rejected: number;
   lastPushAt: string | null;
   paused: SyncSnapshot["paused"];
+  /** False until the stored queue and bookkeeping were read (PLT-016 skeleton). */
+  metaLoaded: boolean;
   /** Push and pull now (PLT-016 "Try now"). Never throws. */
   syncNow: () => Promise<void>;
 }
@@ -47,6 +49,7 @@ export function useSyncStatus(engine: LocalSyncEngine | null = getSyncEngine()):
     rejected: snapshot.rejected,
     lastPushAt: snapshot.lastPushAt,
     paused: snapshot.paused,
+    metaLoaded: snapshot.metaLoaded,
     syncNow: async () => {
       await engine?.syncNow();
     },

@@ -19,6 +19,7 @@ import {
 import { useCourse } from "@/lib/content";
 import { languageName } from "../../onboarding/course-labels";
 import { learnCourseId } from "../_learn/course-caption";
+import { AccountCard } from "./AccountCard";
 import { AccountRows } from "./AccountRows";
 import { CourseRow } from "./CourseRow";
 import { DailyGoalRow } from "./DailyGoalRow";
@@ -76,6 +77,7 @@ export function ProfileScreen() {
             : null
         }
       />
+      <AccountCard />
       {inputs.status === "success" && days ? (
         <WeeklyXpChart status="success" days={days} goalXp={inputs.goalXp} />
       ) : (
