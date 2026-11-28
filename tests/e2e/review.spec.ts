@@ -120,6 +120,27 @@ test("finish Lesson 1 with a mistake → review it from Practice (AC 6, 7, 12, 1
   await expect(page.getByRole("link", { name: new RegExp(LESSON.title) })).toHaveCount(1);
 });
 
+/** Lesson results stored on the device (IndexedDB `lessonResults`). */
+function storedResultCount(page: Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve, reject) => {
+        const open = indexedDB.open("polyglow");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const count = open.result
+            .transaction("lessonResults")
+            .objectStore("lessonResults")
+            .count();
+          count.onsuccess = () => {
+            resolve(count.result);
+            open.result.close();
+          };
+        };
+      }),
+  );
+}
+
 test("offline: an opened review plays and saves on the device (AC 11)", async ({
   page,
   context,
@@ -135,6 +156,8 @@ test("offline: an opened review plays and saves on the device (AC 11)", async ({
   for (const exercise of rest) await answerCorrectly(page, exercise, KEYBOARD);
   await answerCorrectly(page, first!, KEYBOARD);
   await expect(page.getByRole("heading", { level: 1, name: "Lesson complete!" })).toBeVisible();
+  // The results screen saves on mount; leaving before the write commits loses it.
+  await expect.poll(() => storedResultCount(page)).toBe(1);
 
   await page.goto("/review");
   const exerciseHeading = page.getByTestId("exercise-area").getByRole("heading", { level: 2 });
