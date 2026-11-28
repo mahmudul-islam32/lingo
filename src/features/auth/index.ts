@@ -39,6 +39,7 @@ export {
   onDeviceDataReplaced,
   planAccountSwitch,
   readPendingSwitch,
+  refreshDeviceData,
   runAccountSwitch,
   useAccountSwitchPhase,
   PENDING_SWITCH_KEY,

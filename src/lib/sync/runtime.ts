@@ -3,7 +3,7 @@
  * event, 2 s after the last enqueue (debounced), every 60 s while the page is visible, and
  * when the page becomes visible again. Browser only, and only with the accounts flag on.
  */
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { getLocalSession, newUuidForSync, onSyncQueueChanged } from "@/lib/offline";
 import { accountsEnabled, getSupabaseClient } from "@/lib/supabase";
 import { SYNC_CHANNEL_NAME, SYNC_TIMINGS } from "./config";
@@ -14,6 +14,7 @@ import {
   type SyncSnapshot,
 } from "./engine";
 import { deviceLock } from "./lock";
+import { pullOnce } from "./pull";
 import { createSupabaseTransport } from "./transport";
 
 let shared: LocalSyncEngine | null = null;
@@ -34,7 +35,7 @@ export function getSyncEngine(): LocalSyncEngine | null {
       transport: createSupabaseTransport(getSupabaseClient),
       lock: (local) => deviceLock(local.store, owner, () => new Date()),
       onSessionExpired: () => extraDeps.onSessionExpired?.(),
-      pull: (ctx) => (extraDeps.pull ? extraDeps.pull(ctx) : Promise.resolve("ok")),
+      pull: (ctx) => (extraDeps.pull ?? pullOnce)(ctx),
       onSynced: (changed) => {
         channel()?.postMessage({ type: "synced", ...changed });
         extraDeps.onSynced?.(changed);
@@ -125,6 +126,8 @@ const IDLE: SyncSnapshot = {
   pendingTotal: 0,
   rejected: 0,
   lastPushAt: null,
+  lastPullAt: null,
+  metaLoaded: true,
   paused: null,
 };
 
@@ -163,6 +166,32 @@ export function useSyncStatus(engine: LocalSyncEngine | null = getSyncEngine()):
       await engine?.syncNow();
     },
   };
+}
+
+/**
+ * True while this account device runs its very first pull (nothing pulled yet), for at most
+ * `maxMs` after the caller mounted (PLT-015 UX notes: then Learn shows local data).
+ */
+export function useFirstPullPending(
+  engine: LocalSyncEngine | null = getSyncEngine(),
+  maxMs = 10_000,
+): boolean {
+  const snapshot = useSyncExternalStore(
+    engine ? engine.subscribeSnapshot : noop,
+    () => (engine ? engine.snapshot() : IDLE),
+    () => IDLE,
+  );
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setTimedOut(true), maxMs);
+    return () => clearTimeout(timer);
+  }, [maxMs]);
+  return (
+    !timedOut &&
+    snapshot.metaLoaded &&
+    snapshot.lastPullAt === null &&
+    snapshot.status === "syncing"
+  );
 }
 
 /** Tests only. */

@@ -14,6 +14,16 @@ export type FailureKind = "network" | "timeout" | "server" | "unauthorized" | "r
 export type TransportResult =
   { ok: true } | { ok: false; kind: FailureKind; status: number; code: string | null };
 
+export type PullAnswer =
+  | { ok: true; rows: Record<string, unknown>[] }
+  | { ok: false; kind: FailureKind; status: number; code: string | null };
+
+/** Lesson-result cursor as sent to the server (`(created_at, id)`, ADR-020 §6). */
+export interface ResultCursor {
+  createdAt: string;
+  id: string;
+}
+
 export interface SyncTransport {
   /** The signed-in user's id from the stored session (may refresh it), or `null`. */
   sessionUserId(): Promise<string | null>;
@@ -21,6 +31,10 @@ export interface SyncTransport {
   refreshSession(): Promise<boolean>;
   insertLessonResults(rows: LessonResultRow[]): Promise<TransportResult>;
   upsertRow(table: OneRowTable, row: Record<string, unknown>): Promise<TransportResult>;
+  /** Up to `limit` results after `cursor`, ordered by `(created_at, id)`. */
+  pullLessonResults(cursor: ResultCursor | null, limit: number): Promise<PullAnswer>;
+  /** The user's row of a one-row table when `server_updated_at` is after `cursor`. */
+  pullOneRow(table: OneRowTable, cursor: string | null): Promise<PullAnswer>;
 }
 
 /** HTTP status → what the engine does with the record (ADR-020 §5 table). */
@@ -45,23 +59,33 @@ async function withTimeout(
   run: (signal: AbortSignal) => PromiseLike<PostgrestLike>,
   timeoutMs: number,
 ): Promise<TransportResult> {
+  return (await withTimeoutData(run, timeoutMs)).result;
+}
+
+async function withTimeoutData(
+  run: (signal: AbortSignal) => PromiseLike<PostgrestLike & { data?: unknown }>,
+  timeoutMs: number,
+): Promise<{ result: TransportResult; data: unknown }> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<TransportResult>((resolve) => {
+  type Answer = { result: TransportResult; data: unknown };
+  const timeout = new Promise<Answer>((resolve) => {
     timer = setTimeout(() => {
       controller.abort();
-      resolve({ ok: false, kind: "timeout", status: 0, code: null });
+      resolve({ result: { ok: false, kind: "timeout", status: 0, code: null }, data: null });
     }, timeoutMs);
   });
   try {
     const answer = Promise.resolve(run(controller.signal)).then(
-      ({ error, status }): TransportResult =>
-        controller.signal.aborted
+      ({ error, status, data }): Answer => ({
+        result: controller.signal.aborted
           ? { ok: false, kind: "timeout", status: 0, code: null }
           : error
             ? classify(status, error.code ?? null)
             : classify(status || 200, null),
-      (): TransportResult => ({ ok: false, kind: "network", status: 0, code: null }),
+        data,
+      }),
+      (): Answer => ({ result: { ok: false, kind: "network", status: 0, code: null }, data: null }),
     );
     return await Promise.race([answer, timeout]);
   } finally {
@@ -106,5 +130,39 @@ export function createSupabaseTransport(
         timeoutMs,
       );
     },
+    async pullLessonResults(cursor, limit) {
+      const client = await load();
+      if (!client) return { ok: false, kind: "unauthorized", status: 401, code: null };
+      const { result, data } = await withTimeoutData((signal) => {
+        let query = client.from("lesson_results").select("*");
+        if (cursor) {
+          // Reserved characters in values are quoted (PostgREST logic trees).
+          query = query.or(
+            `created_at.gt."${cursor.createdAt}",and(created_at.eq."${cursor.createdAt}",id.gt."${cursor.id}")`,
+          );
+        }
+        return query
+          .order("created_at", { ascending: true })
+          .order("id", { ascending: true })
+          .limit(limit)
+          .abortSignal(signal);
+      }, timeoutMs);
+      return toPullAnswer(result, data);
+    },
+    async pullOneRow(table, cursor) {
+      const client = await load();
+      if (!client) return { ok: false, kind: "unauthorized", status: 401, code: null };
+      const { result, data } = await withTimeoutData((signal) => {
+        let query = client.from(table).select("*");
+        if (cursor) query = query.gt("server_updated_at", cursor);
+        return query.limit(1).abortSignal(signal);
+      }, timeoutMs);
+      return toPullAnswer(result, data);
+    },
   };
+}
+
+function toPullAnswer(result: TransportResult, data: unknown): PullAnswer {
+  if (!result.ok) return result;
+  return { ok: true, rows: Array.isArray(data) ? (data as Record<string, unknown>[]) : [] };
 }

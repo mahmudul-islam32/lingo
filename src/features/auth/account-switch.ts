@@ -41,7 +41,8 @@ export type AccountSwitchOutcome =
   | { kind: "other-account" }
   | { kind: "failed"; reason: MigrationFailure };
 
-export type AccountSwitchPhase = "idle" | "saving" | "saved" | "failed";
+/** `loading`: the first pull after an adopting log-in (PLT-015 "Loading your progress…"). */
+export type AccountSwitchPhase = "idle" | "saving" | "loading" | "saved" | "failed";
 
 export interface AccountSwitchState {
   phase: AccountSwitchPhase;
@@ -127,6 +128,11 @@ export const defaultAccountSwitchDeps: AccountSwitchDeps = {
   store: accountSwitchStore,
 };
 
+/** Re-reads the device data shown everywhere (profile store, cached queries). */
+export function refreshDeviceData(): Promise<void> {
+  return defaultAccountSwitchDeps.refresh();
+}
+
 let inFlight: Promise<AccountSwitchOutcome> | null = null;
 
 /**
@@ -179,7 +185,11 @@ async function switchOnce(
     }
     writePendingSwitch(null);
     await deps.refresh();
+    // The account's data arrives with the first pull (PLT-015); at most 10 s, then local.
+    deps.store.setState({ phase: "loading" });
     await deps.afterSwitch().catch(() => undefined);
+    await deps.refresh();
+    deps.store.setState({ phase: "idle" });
     return { kind: "adopted" };
   }
 
@@ -207,6 +217,7 @@ async function switchOnce(
   writePendingSwitch(null);
   await deps.refresh();
   await deps.afterSwitch().catch(() => undefined);
+  await deps.refresh();
   deps.store.setState({ phase: "saved" });
   return { kind: "saved" };
 }

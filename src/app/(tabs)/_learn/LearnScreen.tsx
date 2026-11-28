@@ -16,6 +16,7 @@ import { useContentRepository, useCourse } from "@/lib/content";
 import { useFlashToast } from "../../_shell/flash-toast";
 import { InstallCard } from "../../_shell/InstallCard";
 import { CourseCaption } from "./CourseCaption";
+import { FirstPullStatus } from "./FirstPullStatus";
 import { learnCourseId } from "./course-caption";
 import { useGoalPlanActions } from "./use-goal-plan-actions";
 import { usePreloadCourseLessons } from "./use-preload-course-lessons";
@@ -57,6 +58,7 @@ export function LearnScreen() {
   return (
     <div className="flex flex-col gap-4" data-testid="learn">
       <VisuallyHidden as="h1">Learn</VisuallyHidden>
+      <FirstPullStatus />
       <InstallCard />
       <GamificationTopBar courseId={courseId} className="sticky top-0 z-10" />
       <div className="flex items-center justify-between gap-3" data-testid="learn-header">
