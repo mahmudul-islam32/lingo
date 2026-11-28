@@ -29,7 +29,7 @@ features, follow-up PR
 ### CR-004: Sync trigger timings in `SYNC_CONFIG`
 
 - **Requested by:** dev-platform · **Date:** 2026-11-28 · **Ticket:** PLT-014 (also PLT-017)
-- **Status:** open
+- **Status:** rejected (timings), decided (rejection rule)
 - **Contract(s):** `src/contracts/config.ts` → `SYNC_CONFIG`
 - **Problem:** PLT-014 criterion 2 says the triggers use "the values from `SYNC_CONFIG`": a push
   2 s after the last enqueue (debounced) and every 60 s while the page is visible. ADR-020 §7
@@ -47,6 +47,20 @@ features, follow-up PR
   timeouts and 5xx keep the record and only a 4xx validation / RLS error rejects it. The
   engine follows the ticket (a server outage never turns a lesson result into a record that
   is never sent again); `attemptCount` only drives the backoff. Please confirm or decide.
+
+**CTO decision (2026-11-28):**
+
+- **Timings: rejected as a contract change; keep `SYNC_TIMINGS` in `src/lib/sync/config.ts`.**
+  These values tune one engine inside dev-platform's lane: no other feature reads them, and
+  nothing persisted or synced depends on them. `SYNC_CONFIG` stays for what other code shares
+  (backoff and `maxAttempts`). PLT-014 criterion 2 is met by `SYNC_TIMINGS`.
+- **Rejection rule: the ticket wins.** Network errors, timeouts, 408, 429 and 5xx never reject a
+  record. They only drive the backoff, so a server outage can't strand a lesson result.
+  `rejected` is only for non-retryable 4xx responses (validation, RLS) after the batch is split
+  to isolate the record, which matches `SYNC_CONFIG.maxAttempts`' own doc ("with a
+  non-retryable error"). ADR-020 §5 is amended; its `attemptCount ≥ maxAttempts → rejected`
+  row is removed.
+- **Affected features:** none beyond PLT-014 / PLT-017, which already follow both points.
 
 ### CTO-017: Goal date (cto-initiated change notice)
 
