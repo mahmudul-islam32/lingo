@@ -24,11 +24,9 @@ export {
   getSyncEngine,
   resetSyncEngineForTests,
   startSyncTriggers,
-  useFirstPullPending,
-  useSyncStatus,
-  type SyncStatusView,
   type TriggerOptions,
 } from "./runtime";
+export { useFirstPullPending, useSyncStatus, type SyncStatusView } from "./hooks";
 export {
   classify,
   createSupabaseTransport,

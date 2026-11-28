@@ -19,6 +19,7 @@ import {
 import { useCourse } from "@/lib/content";
 import { languageName } from "../../onboarding/course-labels";
 import { learnCourseId } from "../_learn/course-caption";
+import { AccountRows } from "./AccountRows";
 import { CourseRow } from "./CourseRow";
 import { DailyGoalRow } from "./DailyGoalRow";
 import { GoalDateRow } from "./GoalDateRow";
@@ -97,6 +98,7 @@ export function ProfileScreen() {
         <GoalDateRow />
         <StartLevelRow />
         <SoundEffectsRow />
+        <AccountRows />
       </section>
     </div>
   );

@@ -18,6 +18,7 @@ export type {
   SettingsPatch,
 } from "./repositories";
 export {
+  deleteLocalData,
   getLocalSession,
   openLocalSession,
   resetLocalSession,

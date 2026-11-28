@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SyncStatus } from "@/contracts";
 import { onSyncQueueChanged } from "@/lib/offline";
 import type { LocalSyncEngine, SyncSnapshot } from "../engine";
-import { startSyncTriggers, useSyncStatus } from "../runtime";
+import { startSyncTriggers } from "../runtime";
+import { useSyncStatus } from "../hooks";
 
 vi.mock("@/lib/offline", async (orig) => {
   const actual = await orig<typeof import("@/lib/offline")>();

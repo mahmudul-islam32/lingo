@@ -46,7 +46,16 @@ export async function progressView(page: Page): Promise<ProgressView> {
   await expect(page.getByTestId("profile-stats")).toBeVisible();
   await expect(page.getByRole("status", { name: "Loading stats" })).toHaveCount(0);
   const stats = (await page.getByTestId("profile-stats").innerText()).replace(/\s+/g, " ");
-  const settings = (await page.locator("#settings").innerText()).replace(/\s+/g, " ");
+  // The Account rows (PLT-017) exist only when signed in; they are not progress.
+  const settings = (
+    await page.locator("#settings").evaluate((el) => {
+      const copy = el.cloneNode(true) as HTMLElement;
+      copy.querySelector('[data-testid="account-rows"]')?.remove();
+      return copy.textContent ?? "";
+    })
+  )
+    .replace(/\s+/g, " ")
+    .trim();
   return { header, dailyGoal, completedNodes, upNext, review, stats, settings };
 }
 
