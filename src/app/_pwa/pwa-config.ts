@@ -57,6 +57,8 @@ const accountsBuild = Boolean(
 export const PRECACHED_ROUTES = [
   "/",
   "/practice",
+  // GAM-016 AC 15: the topics screen opens offline like Learn (bundled data).
+  "/topics",
   "/leagues",
   "/profile",
   "/onboarding",
