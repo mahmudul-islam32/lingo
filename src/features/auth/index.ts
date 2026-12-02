@@ -1,5 +1,5 @@
 /** Public API of the auth feature (PLT-010 …). Import from `@/features/auth` only. */
-export { AUTH_COPY, AUTH_ERROR_MESSAGES, checkInboxText } from "./messages";
+export { AUTH_COPY, AUTH_ERROR_MESSAGES, checkInboxText, resetSentText } from "./messages";
 export { isNetworkError, mapAuthError } from "./errors";
 export {
   isValidEmail,
@@ -12,7 +12,10 @@ export {
   callbackUrl,
   exchangeCode,
   logInWithEmail,
+  recoveryRedirectUrl,
+  requestPasswordReset,
   signUpWithEmail,
+  updatePassword,
   type ClientLoader,
   type LogInOutcome,
   type SignUpOutcome,
@@ -83,3 +86,5 @@ export {
 } from "./log-out";
 export { DeviceResetWatcher } from "./DeviceResetWatcher";
 export { EmailText, middleTruncate } from "./components/EmailText";
+export { ResetPasswordScreen } from "./components/ResetPasswordScreen";
+export { NewPasswordScreen } from "./components/NewPasswordScreen";

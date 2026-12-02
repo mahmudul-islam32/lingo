@@ -83,6 +83,8 @@ export interface PasswordFieldProps {
   inputRef?: Ref<HTMLInputElement>;
   disabled?: boolean;
   name: string;
+  /** Name of the toggle; distinct per field when a form has two (PLT-012). */
+  toggleLabel?: string;
 }
 
 /** Password input with a "Show password" toggle (`aria-pressed`, PLT-010 AC 9). */
@@ -96,6 +98,7 @@ export function PasswordField({
   inputRef,
   disabled,
   name,
+  toggleLabel = AUTH_COPY.showPassword,
 }: PasswordFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -151,7 +154,7 @@ export function PasswordField({
         >
           {visible ? "✓" : ""}
         </span>
-        {AUTH_COPY.showPassword}
+        {toggleLabel}
       </button>
     </div>
   );

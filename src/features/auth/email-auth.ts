@@ -102,3 +102,59 @@ export async function exchangeCode(
     return { kind: "error", code: mapAuthError(error) };
   }
 }
+
+/** Where a recovery link lands (ADR-020 §3): the callback, marked as recovery. */
+export function recoveryRedirectUrl(origin: string): string {
+  return `${origin}${AUTH_CALLBACK_PATH}?type=recovery`;
+}
+
+export type ResetRequestOutcome =
+  { kind: "sent" } | { kind: "error"; code: Extract<AuthErrorCode, "rate_limited" | "network"> };
+
+/**
+ * Sends the recovery mail (PLT-012 criterion 2). Only a rate limit or no connection is
+ * reported; every other answer (unknown email included) looks like success.
+ */
+export async function requestPasswordReset(
+  email: string,
+  options: { load?: ClientLoader } = {},
+): Promise<ResetRequestOutcome> {
+  try {
+    const client = await requireClient(options.load ?? getSupabaseClient);
+    const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: recoveryRedirectUrl(currentOrigin()),
+    });
+    if (error) {
+      const code = mapAuthError(error);
+      if (code === "rate_limited" || code === "network") return { kind: "error", code };
+    }
+    return { kind: "sent" };
+  } catch (error) {
+    const code = mapAuthError(error);
+    return code === "rate_limited" ? { kind: "error", code } : { kind: "error", code: "network" };
+  }
+}
+
+export type UpdatePasswordOutcome =
+  | { kind: "updated"; session: Session }
+  | { kind: "error"; code: AuthErrorCode; sameAsOld: boolean };
+
+/** Sets the new password of the recovery session (PLT-012 criteria 3–4). */
+export async function updatePassword(
+  password: string,
+  options: { load?: ClientLoader } = {},
+): Promise<UpdatePasswordOutcome> {
+  try {
+    const client = await requireClient(options.load ?? getSupabaseClient);
+    const { error } = await client.auth.updateUser({ password });
+    if (error) {
+      const raw = (error as { code?: unknown }).code;
+      return { kind: "error", code: mapAuthError(error), sameAsOld: raw === "same_password" };
+    }
+    const { data } = await client.auth.getSession();
+    if (!data.session) return { kind: "error", code: "session_expired", sameAsOld: false };
+    return { kind: "updated", session: data.session };
+  } catch (error) {
+    return { kind: "error", code: mapAuthError(error), sameAsOld: false };
+  }
+}
