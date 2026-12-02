@@ -50,6 +50,17 @@ const tailwindPreRule = {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  /**
+   * Accounts flags (ADR-020 §1–2): always defined, "" when unset. An unset NEXT_PUBLIC_*
+   * variable is left as `process.env.X` in client code, so the bundler can't drop the
+   * accounts branch and emits (and precaches) the supabase-js chunk in a guest-only build.
+   * As "" the condition is a constant false and the chunk is never emitted.
+   */
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+    NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED ?? "",
+  },
   turbopack: {
     rules: {
       "*.css": {
