@@ -28,6 +28,8 @@ function fakeEngine() {
     pendingTotal: 0,
     rejected: 0,
     lastPushAt: null,
+    lastPullAt: null,
+    metaLoaded: true,
     paused: null,
   };
   const engine: LocalSyncEngine & { set(p: Partial<SyncSnapshot>): void } = {

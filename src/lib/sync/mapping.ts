@@ -109,3 +109,92 @@ export function toHeartsRow(input: HeartsState, userId: string) {
 }
 
 export type OneRowTable = "settings" | "profiles" | "hearts_state";
+
+// ---------------------------------------------------------------------------
+// Pull: table → contract (ADR-020 §6, §5 in reverse). Every result is parsed with the
+// contract schema by the caller; a row that fails is skipped.
+// ---------------------------------------------------------------------------
+
+/**
+ * A Postgres `timestamptz` as returned by PostgREST (`…+00:00`, microseconds) as an ISO
+ * instant with `Z`, keeping every digit: cursors must be exact, because one migration
+ * inserts many rows with the same `created_at`.
+ */
+export function serverInstant(value: unknown): string | null {
+  if (typeof value !== "string" || value.length === 0) return null;
+  const utc = value.replace(" ", "T").replace(/(?:\+00(?::?00)?|Z)$/, "Z");
+  if (utc.endsWith("Z")) return utc;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString();
+}
+
+/** A client instant (millisecond precision, as written by `toISOString`). */
+function clientInstant(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) ? value : new Date(ms).toISOString();
+}
+
+type Row = Record<string, unknown>;
+
+export function fromLessonResultRow(row: Row): unknown {
+  return {
+    id: row.id,
+    courseId: row.course_id,
+    unitId: row.unit_id,
+    lessonId: row.lesson_id,
+    startedAt: clientInstant(row.started_at),
+    completedAt: clientInstant(row.completed_at),
+    durationMs: typeof row.duration_ms === "string" ? Number(row.duration_ms) : row.duration_ms,
+    exerciseCount: row.exercise_count,
+    firstTryCorrectCount: row.first_try_correct_count,
+    mistakeCount: row.mistake_count,
+    skippedCount: row.skipped_count,
+    accuracy: row.accuracy,
+    perfect: row.perfect,
+    xp: { base: row.xp_base, perfectBonus: row.xp_perfect_bonus },
+    xpEarned: row.xp_earned,
+    heartsLost: row.hearts_lost,
+    localDate: row.local_date,
+    timeZone: row.time_zone,
+    ...(row.kind ? { kind: row.kind } : {}),
+    ...(row.exercise_outcomes != null ? { exerciseOutcomes: row.exercise_outcomes } : {}),
+  };
+}
+
+export function fromSettingsRow(row: Row): unknown {
+  const settings: Row = {
+    courseId: row.course_id,
+    dailyGoalXp: row.daily_goal_xp,
+    soundEffectsEnabled: row.sound_effects_enabled,
+    speakingExercisesEnabled: row.speaking_exercises_enabled,
+    updatedAt: clientInstant(row.updated_at),
+  };
+  if (row.start_level != null) settings.startLevel = row.start_level;
+  if (row.goal_plans != null) settings.goalPlans = row.goal_plans;
+  // A row written before CTO-021 may still hold the legacy plan; normalized by the caller.
+  if (row.goal_plan != null) settings.goalPlan = row.goal_plan;
+  return settings;
+}
+
+export function fromProfileRow(row: Row, userId: string): unknown {
+  return {
+    id: userId,
+    displayName: row.display_name,
+    avatar:
+      row.avatar_kind === "preset"
+        ? { kind: "preset", presetId: row.avatar_preset_id }
+        : { kind: "initials" },
+    joinedAt: clientInstant(row.joined_at),
+    onboardedAt: row.onboarded_at == null ? null : clientInstant(row.onboarded_at),
+    updatedAt: clientInstant(row.updated_at),
+  };
+}
+
+export function fromHeartsRow(row: Row): unknown {
+  return {
+    current: row.current,
+    refillStartedAt: row.refill_started_at == null ? null : clientInstant(row.refill_started_at),
+    updatedAt: clientInstant(row.updated_at),
+  };
+}

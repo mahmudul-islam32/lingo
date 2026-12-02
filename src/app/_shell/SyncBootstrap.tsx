@@ -1,21 +1,34 @@
 "use client";
 
 import { useEffect } from "react";
-import { onAccountSwitched, sessionStore } from "@/features/auth";
+import { onAccountSwitched, refreshDeviceData, sessionStore } from "@/features/auth";
 import { configureSyncEngine, getSyncEngine, startSyncTriggers } from "@/lib/sync";
 
+/** The first pull after a switch waits at most this long (PLT-015 UX notes). */
+export const FIRST_PULL_WAIT_MS = 10_000;
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 /**
- * Starts the sync engine once per tab (PLT-014). A no-op without the accounts flag: no
- * engine, no request. Wires it to the session: a refused session marks it `expired`
- * (criterion 5) and a new log-in resumes the engine; after a guest → account switch
- * (PLT-013) it syncs at once.
+ * Starts the sync engine once per tab (PLT-014, PLT-015). A no-op without the accounts
+ * flag: no engine, no request. Wires it to the session: a refused session marks it
+ * `expired` and a new log-in resumes the engine; after a guest → account switch it syncs
+ * at once (push and pull, at most 10 s before the screen moves on). Merged data, here or
+ * in another tab, refreshes what the app shows without a reload.
  */
 export function SyncBootstrap() {
   useEffect(() => {
-    configureSyncEngine({ onSessionExpired: () => sessionStore.getState().markExpired() });
+    configureSyncEngine({
+      onSessionExpired: () => sessionStore.getState().markExpired(),
+      onSynced: ({ pulled }) => {
+        if (pulled) void refreshDeviceData();
+      },
+    });
     const engine = getSyncEngine();
     if (!engine) return;
-    const stop = startSyncTriggers(engine);
+    const stop = startSyncTriggers(engine, {
+      onRemoteSynced: () => void refreshDeviceData(),
+    });
     let last = sessionStore.getState().status;
     const offSession = sessionStore.subscribe((state) => {
       if (state.status === "signed-in" && last !== "signed-in") {
@@ -24,10 +37,9 @@ export function SyncBootstrap() {
       }
       last = state.status;
     });
-    // Not awaited: the switch's success screen never waits for the network.
-    const offSwitch = onAccountSwitched(() => {
+    const offSwitch = onAccountSwitched(async () => {
       engine.resume();
-      void engine.syncNow();
+      await Promise.race([engine.syncNow(), wait(FIRST_PULL_WAIT_MS)]);
     });
     return () => {
       stop();

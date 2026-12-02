@@ -24,6 +24,7 @@ export const AUTH_COPY = {
   backToLearn: "Back to Learn",
   signingIn: "Signing you in…",
   savingProgress: "Saving your progress…",
+  loadingProgress: "Loading your progress…",
   progressSaved: "Your progress is saved.",
   saveFailed: "We couldn't save your progress yet. It's safe on this device.",
   tryAgain: "Try again",

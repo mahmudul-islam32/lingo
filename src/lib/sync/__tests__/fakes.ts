@@ -5,8 +5,8 @@ import { createDevice, lessonResult, NOW } from "@/lib/offline/__tests__/helpers
 import type { LocalSession } from "@/lib/offline";
 import { leaseLock } from "../lock";
 import { createSyncEngine, type SyncEngineDeps } from "../engine";
-import type { LessonResultRow, OneRowTable } from "../mapping";
-import type { SyncTransport, TransportResult } from "../transport";
+import { serverInstant, type LessonResultRow, type OneRowTable } from "../mapping";
+import type { PullAnswer, ResultCursor, SyncTransport, TransportResult } from "../transport";
 
 export const USER = "7f3c2a9e-1b4d-4c6e-8f0a-2d5b7e9c1a3f";
 
@@ -14,13 +14,51 @@ export type Call =
   | { kind: "insert"; ids: string[] }
   | { kind: "upsert"; table: OneRowTable; row: Record<string, unknown> };
 
+/** What the fake server holds for pulls: result rows and the one-row tables. */
+export interface FakeServer {
+  results: Record<string, unknown>[];
+  one: Partial<Record<OneRowTable, Record<string, unknown>>>;
+  /** Fail a pull call (by kind) with this answer. */
+  failPull?: (what: "results" | OneRowTable) => PullAnswer | null;
+}
+
 export function fakeTransport(
   respond: (call: Call) => TransportResult | Promise<TransportResult> = () => ({ ok: true }),
+  server: FakeServer = { results: [], one: {} },
 ) {
   const calls: Call[] = [];
-  const transport: SyncTransport & { calls: Call[]; user: string | null } = {
+  const pulls: { what: string; cursor: unknown }[] = [];
+  const transport: SyncTransport & {
+    calls: Call[];
+    pulls: typeof pulls;
+    user: string | null;
+    server: FakeServer;
+  } = {
     calls,
+    pulls,
+    server,
     user: USER,
+    pullLessonResults: vi.fn(async (cursor: ResultCursor | null, limit: number) => {
+      pulls.push({ what: "results", cursor });
+      const failed = server.failPull?.("results");
+      if (failed) return failed;
+      const key = (r: Record<string, unknown>) =>
+        `${serverInstant(r.created_at)}|${r.id as string}`;
+      const after = cursor ? `${cursor.createdAt}|${cursor.id}` : "";
+      const rows = [...server.results]
+        .sort((a, b) => (key(a) < key(b) ? -1 : 1))
+        .filter((r) => key(r) > after)
+        .slice(0, limit);
+      return { ok: true as const, rows };
+    }),
+    pullOneRow: vi.fn(async (table: OneRowTable, cursor: string | null) => {
+      pulls.push({ what: table, cursor });
+      const failed = server.failPull?.(table);
+      if (failed) return failed;
+      const row = server.one[table];
+      const fresh = row && (!cursor || (row.server_updated_at as string) > cursor);
+      return { ok: true as const, rows: fresh ? [row] : [] };
+    }),
     sessionUserId: vi.fn(async () => transport.user),
     refreshSession: vi.fn(async () => false),
     insertLessonResults: vi.fn(async (rows: LessonResultRow[]) => {

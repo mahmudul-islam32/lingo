@@ -40,6 +40,10 @@ export interface SyncSnapshot {
   rejected: number;
   /** Last round in which every due record was accepted (ISO), or `null`. */
   lastPushAt: string | null;
+  /** Last pull that finished (ISO), or `null` before the first (PLT-015 first-pull state). */
+  lastPullAt: string | null;
+  /** False until the stored bookkeeping has been read. */
+  metaLoaded: boolean;
   paused: PauseReason;
 }
 
@@ -48,7 +52,7 @@ export interface PullRunner {
     local: LocalSession;
     userId: string;
     transport: SyncTransport;
-  }): Promise<"ok" | "failed" | "unauthorized">;
+  }): Promise<"ok" | "changed" | "failed" | "unauthorized">;
 }
 
 export interface SyncEngineDeps {
@@ -104,12 +108,13 @@ export function createSyncEngine(deps: SyncEngineDeps): LocalSyncEngine {
     pendingTotal: 0,
     rejected: 0,
     lastPushAt: null,
+    lastPullAt: null,
+    metaLoaded: false,
     paused: null,
   };
   const statusListeners = new Set<(status: SyncStatus) => void>();
   const snapshotListeners = new Set<(snapshot: SyncSnapshot) => void>();
   let inFlight: Promise<SyncPushResult> | null = null;
-  let metaLoaded = false;
 
   function update(patch: Partial<SyncSnapshot>) {
     const prev = state;
@@ -121,6 +126,8 @@ export function createSyncEngine(deps: SyncEngineDeps): LocalSyncEngine {
       prev.pendingTotal !== state.pendingTotal ||
       prev.rejected !== state.rejected ||
       prev.lastPushAt !== state.lastPushAt ||
+      prev.lastPullAt !== state.lastPullAt ||
+      prev.metaLoaded !== state.metaLoaded ||
       prev.paused !== state.paused
     ) {
       snapshotListeners.forEach((l) => l(state));
@@ -130,11 +137,12 @@ export function createSyncEngine(deps: SyncEngineDeps): LocalSyncEngine {
   async function counts(local: LocalSession) {
     const all = await local.syncQueue.list();
     const pending = all.filter((r) => r.status === "pending");
-    if (!metaLoaded) {
-      metaLoaded = true;
-      const meta = await local.store.transaction("r", (tx) => readSyncMeta(tx));
-      if (meta.lastPushAt && !state.lastPushAt) update({ lastPushAt: meta.lastPushAt });
-    }
+    const meta = await local.store.transaction("r", (tx) => readSyncMeta(tx));
+    update({
+      lastPushAt: meta.lastPushAt ?? state.lastPushAt,
+      lastPullAt: meta.lastPullAt,
+      metaLoaded: true,
+    });
     update({
       pendingTotal: pending.length,
       pendingResults: pending.filter((r) => r.kind === "lesson_result").length,
@@ -311,7 +319,7 @@ export function createSyncEngine(deps: SyncEngineDeps): LocalSyncEngine {
       let pulled = false;
       if (outcome !== "unauthorized" && deps.pull) {
         const pull = await deps.pull({ local, userId: identity.userId, transport: deps.transport });
-        pulled = pull === "ok";
+        pulled = pull === "changed";
         if (pull === "unauthorized") outcome = "unauthorized";
         else if (pull === "failed" && outcome === "done") outcome = "transient";
       }
