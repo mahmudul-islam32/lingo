@@ -5,7 +5,7 @@
  * "can't save" notice.
  */
 import { createLocalAccountStore, type LocalAccountStore } from "./account";
-import { openDexieStore, type OpenDexieOptions } from "./db";
+import { DB_NAME, openDexieStore, type OpenDexieOptions } from "./db";
 import { newUuid, systemClock } from "./ids";
 import { MemoryLocalStore } from "./memory-store";
 import { withQueueEvents } from "./queue-events";
@@ -102,6 +102,35 @@ let shared: Promise<LocalSession> | null = null;
 export function getLocalSession(): Promise<LocalSession> {
   shared ??= openLocalSession();
   return shared;
+}
+
+/**
+ * Log-out (PLT-017, ADR-020 §8 step 4): closes the shared session and deletes the whole
+ * IndexedDB database of this device. Other tabs close their connection on the version
+ * change (Dexie default). The next `getLocalSession()` creates a fresh guest.
+ */
+export async function deleteLocalData(
+  options: { name?: string; indexedDB?: IDBFactory } = {},
+): Promise<void> {
+  const name = options.name ?? DB_NAME;
+  const factory = options.indexedDB ?? (typeof indexedDB === "undefined" ? null : indexedDB);
+  const open = shared;
+  shared = null;
+  if (open) {
+    try {
+      (await open).close();
+    } catch {
+      // Never opened: nothing to close.
+    }
+  }
+  if (!factory) return;
+  await new Promise<void>((resolve) => {
+    const request = factory.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => resolve();
+    // Another tab still holds it: it closes on `versionchange`; resolve on success.
+    request.onblocked = () => undefined;
+  });
 }
 
 /** Test helper: forget the shared session so the next call opens a new one. */

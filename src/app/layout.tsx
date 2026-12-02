@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BRAND_HEX } from "@/components/ui";
-import { AccountSwitchOverlay, AccountSwitchRetry, SessionBootstrap } from "@/features/auth";
+import {
+  AccountSwitchOverlay,
+  AccountSwitchRetry,
+  DeviceResetWatcher,
+  SessionBootstrap,
+} from "@/features/auth";
 import { GuestProfileBootstrap } from "@/features/profile";
 import { ICONS } from "./_pwa/pwa-config";
 import { DeviceDataBridge } from "./_shell/DeviceDataBridge";
@@ -62,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <DeviceDataBridge />
           <SyncBootstrap />
           <AccountSwitchOverlay />
+          <DeviceResetWatcher />
           {children}
         </Providers>
       </body>

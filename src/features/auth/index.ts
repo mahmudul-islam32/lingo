@@ -71,3 +71,15 @@ export {
   type OfferDeps,
 } from "./save-progress-prompt";
 export { SaveProgressDialog } from "./components/SaveProgressDialog";
+export {
+  countUnsynced,
+  DEVICE_GENERATION_KEY,
+  logOut,
+  LOGOUT_CHANNEL,
+  prepareLogOut,
+  readDeviceGeneration,
+  type LogOutDeps,
+  type Unsynced,
+} from "./log-out";
+export { DeviceResetWatcher } from "./DeviceResetWatcher";
+export { EmailText, middleTruncate } from "./components/EmailText";
