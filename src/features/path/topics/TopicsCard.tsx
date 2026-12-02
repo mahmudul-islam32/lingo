@@ -30,13 +30,17 @@ export function TopicsCardView({ count, className }: TopicsCardViewProps) {
         className,
       )}
     >
+      {/* The sr-only commas sit inside the text spans, so browsers don't add a space
+          before them: "Life in Germany, Lessons for everyday situations, 7 topics". */}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-display text-xl leading-tight font-bold break-words text-fg">
           {TOPICS_TITLE}
+          <VisuallyHidden>,</VisuallyHidden>
         </span>
-        <VisuallyHidden>,</VisuallyHidden>{" "}
-        <span className="break-words text-fg-muted">{TOPICS_CARD_LINE}</span>
-        <VisuallyHidden>,</VisuallyHidden>{" "}
+        <span className="break-words text-fg-muted">
+          {TOPICS_CARD_LINE}
+          <VisuallyHidden>,</VisuallyHidden>
+        </span>
         <span className="text-sm font-bold text-primary-fg">{topicCountText(count)}</span>
       </span>
       <ChevronIcon className="shrink-0 -rotate-90 text-primary" />

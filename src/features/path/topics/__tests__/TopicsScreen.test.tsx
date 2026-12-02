@@ -80,6 +80,12 @@ function setup(repository: BundledContentRepository = createGermanTopicsFixtureR
   return { ...view, user, client };
 }
 
+/** Accessible name from visible parts joined by sr-only commas (browsers vary the spaces). */
+function nameOf(...parts: string[]): RegExp {
+  const escape = (part: string) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${parts.map(escape).join("\\s*,\\s*")}$`);
+}
+
 const topicButton = (name: RegExp) => screen.findByRole("button", { name });
 
 describe("TopicsScreen (GAM-016)", () => {
@@ -136,7 +142,7 @@ describe("TopicsScreen (GAM-016)", () => {
     await user.click(await topicButton(/^Meeting people/));
     await user.click(screen.getByRole("button", { name: /^Food and shopping/ }));
 
-    const upNext = screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, Up next" });
+    const upNext = screen.getByRole("link", { name: nameOf("Hallo!", "A1 · Unit 1", "Up next") });
     expect(upNext).toHaveAttribute("href", "/lesson/de-a1-u01-l1-hallo");
     expect(upNext).toHaveTextContent("Up next");
     expect(upNext).toHaveTextContent("A1 · Unit 1");
@@ -149,13 +155,13 @@ describe("TopicsScreen (GAM-016)", () => {
     expect(within(locked).queryByRole("button")).toBeNull();
     expect(locked.querySelector("[tabindex]")).toBeNull();
     // Read by screen readers as one phrase from its visible text (sr-only commas).
-    expect(locked).toHaveTextContent(/^At the Supermarket, A2 · Unit 1, Locked$/);
+    expect(locked).toHaveTextContent(nameOf("At the Supermarket", "A2 · Unit 1", "Locked"));
     expect(locked.querySelector("[data-icon='locked']")).not.toBeNull();
     // Visible label next to the icon: never colour alone (AC18).
     expect(locked).toHaveTextContent("Locked");
 
     // Only one playable lesson with nothing done.
-    expect(screen.getAllByRole("link", { name: /, (Up next|Open|Done)$/ })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /,\s*(Up next|Open|Done)$/ })).toHaveLength(1);
     await user.click(upNext);
     expect(followed).toEqual(["/lesson/de-a1-u01-l1-hallo"]);
   });
@@ -186,15 +192,14 @@ describe("TopicsScreen (GAM-016)", () => {
       ["de-a2-u01-l1-im-supermarkt", "up_next"],
       ["de-a2-u01-l2-was-kostet-das", "locked"],
     ]);
-    expect(screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, Done" })).toHaveAttribute(
-      "href",
-      "/lesson/de-a1-u01-l2-wie-geht-s",
-    );
-    expect(screen.getByRole("link", { name: "Bread, A1 · Unit 2, Open" })).toHaveTextContent(
-      "Open",
-    );
     expect(
-      screen.getByRole("link", { name: "At the Supermarket, A2 · Unit 1, Up next" }),
+      screen.getByRole("link", { name: nameOf("How Are You?", "A1 · Unit 1", "Done") }),
+    ).toHaveAttribute("href", "/lesson/de-a1-u01-l2-wie-geht-s");
+    expect(
+      screen.getByRole("link", { name: nameOf("Bread", "A1 · Unit 2", "Open") }),
+    ).toHaveTextContent("Open");
+    expect(
+      screen.getByRole("link", { name: nameOf("At the Supermarket", "A2 · Unit 1", "Up next") }),
     ).toBeInTheDocument();
   });
 
@@ -210,7 +215,7 @@ describe("TopicsScreen (GAM-016)", () => {
     for (let i = 0; i < 5; i++) {
       await user.tab();
       const el = document.activeElement as HTMLElement;
-      order.push(el.getAttribute("aria-label") ?? el.textContent ?? "");
+      order.push((el.textContent ?? "").replace(/\s*,\s*/g, ", "));
     }
     expect(order).toEqual([
       "Back",
@@ -231,7 +236,7 @@ describe("TopicsScreen (GAM-016)", () => {
     await client.invalidateQueries({ queryKey: ["progress", "en-de"] });
     expect(await topicButton(/^Meeting people.*1 of 3 done$/)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, Up next" }),
+      screen.getByRole("link", { name: nameOf("How Are You?", "A1 · Unit 1", "Up next") }),
     ).toBeInTheDocument();
   });
 
@@ -283,7 +288,9 @@ describe("TopicsScreen (GAM-016)", () => {
     session.progress.listLessonResults.mockRejectedValue(new Error("quota"));
     const { user } = setup();
     await user.click(await topicButton(/^Meeting people.*0 of 3 done$/));
-    expect(screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, Up next" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: nameOf("Hallo!", "A1 · Unit 1", "Up next") }),
+    ).toBeInTheDocument();
   });
 
   describe("AC18: no serious or critical axe violations (jsdom; contrast is checked in e2e)", () => {

@@ -99,6 +99,8 @@ async function seedCompletedLessons(page: Page, lessons: { unitId: string; lesso
   await page.reload();
 }
 
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const topicButton = (page: Page, title: string) =>
   page.getByRole("button", {
     name: new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
@@ -129,7 +131,9 @@ test.describe("Life in Germany topics (GAM-016)", () => {
     // Practice → Life in Germany (AC1), keyboard only.
     await page.goto("/practice");
     const card = page.getByRole("link", {
-      name: `Life in Germany, Lessons for everyday situations, ${TOPICS.length} topics`,
+      name: new RegExp(
+        `^Life in Germany\\s*,\\s*Lessons for everyday situations\\s*,\\s*${TOPICS.length} topics$`,
+      ),
     });
     await expect(card).toBeVisible();
     await tabTo(page, card);
@@ -159,7 +163,11 @@ test.describe("Life in Germany topics (GAM-016)", () => {
     await expect(lockedRow).toContainText("Locked");
     await expect(lockedRow.getByRole("link")).toHaveCount(0);
     await expect(lockedRow.locator("a, button, [tabindex]")).toHaveCount(0);
-    await expect(lockedRow).toContainText(`${locked.title}, ${locked.unit.level} · Unit`);
+    await expect(lockedRow).toContainText(
+      new RegExp(
+        `${escapeRegExp(locked.title)}\\s*,\\s*${locked.unit.level} · Unit \\d+\\s*,\\s*Locked`,
+      ),
+    );
 
     // AC17: with the last topic open too, scrolled to the very end, the bottom nav doesn't
     // cover its last lesson row.
@@ -181,7 +189,7 @@ test.describe("Life in Germany topics (GAM-016)", () => {
     await expectNoHorizontalScroll(page);
 
     // AC7: the Up next row opens the same /lesson/<id> URL as the path.
-    const upNextLink = panel.getByRole("link", { name: /, Up next$/ });
+    const upNextLink = panel.getByRole("link", { name: /,\s*Up next$/ });
     await expect(upNextLink).toHaveAttribute("href", `/lesson/${upNextId}`);
     await expect(upNextLink).toContainText(upNext.title);
     const linkBox = await upNextLink.boundingBox();

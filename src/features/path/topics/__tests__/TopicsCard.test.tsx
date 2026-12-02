@@ -38,11 +38,17 @@ function renderPractice(repository: BundledContentRepository) {
   );
 }
 
+/** Accessible name from visible parts joined by sr-only commas (browsers vary the spaces). */
+function nameOf(...parts: string[]): RegExp {
+  const escape = (part: string) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${parts.map(escape).join("\\s*,\\s*")}$`);
+}
+
 describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
   it("one link to /topics named by its visible text: title, line and count", () => {
     render(<TopicsCardView count={7} />);
     const link = screen.getByRole("link", {
-      name: "Life in Germany, Lessons for everyday situations, 7 topics",
+      name: nameOf("Life in Germany", "Lessons for everyday situations", "7 topics"),
     });
     expect(link).toHaveAttribute("href", "/topics");
     expect(link).toHaveTextContent("Life in Germany");
@@ -64,7 +70,7 @@ describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
     render(<TopicsCardView count={1} />);
     expect(
       screen.getByRole("link", {
-        name: "Life in Germany, Lessons for everyday situations, 1 topic",
+        name: nameOf("Life in Germany", "Lessons for everyday situations", "1 topic"),
       }),
     ).toBeInTheDocument();
   });
@@ -79,7 +85,7 @@ describe("Practice with topics (GAM-016 AC1, AC2)", () => {
   it("shows the card below the Review card and above the finished lessons", async () => {
     renderPractice(createGermanTopicsFixtureRepository());
     const card = await screen.findByRole("link", {
-      name: "Life in Germany, Lessons for everyday situations, 2 topics",
+      name: nameOf("Life in Germany", "Lessons for everyday situations", "2 topics"),
     });
     const review = await screen.findByTestId("review-card");
     expect(review.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

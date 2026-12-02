@@ -104,12 +104,8 @@ function EmptyState() {
   );
 }
 
-/** Screen-reader pause between the visible parts, so the name reads as one phrase. */
-const SEPARATOR = (
-  <>
-    <VisuallyHidden>,</VisuallyHidden>{" "}
-  </>
-);
+/** Screen-reader pause after a visible part, inside its span (no extra space before it). */
+const COMMA = <VisuallyHidden>,</VisuallyHidden>;
 
 /**
  * The visible text of a row is its accessible name (WCAG 2.5.3, axe
@@ -121,13 +117,15 @@ function LessonRowContent({ entry }: { entry: TopicLessonView }) {
     <>
       <TopicStateIcon state={state} />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="line-clamp-2 font-bold break-words">{entry.lesson.title}</span>
-        {SEPARATOR}
+        <span className="line-clamp-2 font-bold break-words">
+          {entry.lesson.title}
+          {COMMA}
+        </span>
         <span className="text-sm text-fg-muted">
           {topicLessonMeta(entry.level, entry.unitNumber)}
+          {COMMA}
         </span>
       </span>
-      {SEPARATOR}
       <span
         className={cn(
           "shrink-0 text-sm font-bold",
