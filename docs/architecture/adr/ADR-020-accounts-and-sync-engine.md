@@ -118,7 +118,10 @@ NOTHING`). A replayed id is a success.
 | network error, 5xx, 408, 429                            | `attemptCount++`, `nextAttemptAt = now + min(base·2^n, max)` with ±20 % jitter (`SYNC_CONFIG`); kept `pending`                                                         |
 | 401                                                     | stop the round. supabase-js refreshes once; if the next round is still 401, status `error` with `session_expired`. The queue is kept and the user signs in again (§7). |
 | other 4xx (check, RLS 42501, invalid input 22P02/23514) | if a batch fails, retry its records one by one to isolate the bad one; that record becomes `status: "rejected"`, kept and never retried (dev tools and logs)           |
-| `attemptCount ≥ SYNC_CONFIG.maxAttempts`                | `rejected`                                                                                                                                                             |
+
+Transient errors (network, timeout, 408, 429, 5xx) never reject a record; they only drive
+the backoff, so an outage can't strand a lesson result (CR-004, 2026-11-28). The trigger
+timings live in `SYNC_TIMINGS` in `src/lib/sync/config.ts`, not in the contract.
 
 **Column mapping.** Every payload is parsed with its contract schema before mapping. Column
 names are `camelToSnake` of the fields (checked by `supabase-schema.test.ts`), with these
