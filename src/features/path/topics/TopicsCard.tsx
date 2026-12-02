@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import type { Slug } from "@/contracts";
-import { cn } from "@/components/ui";
+import { VisuallyHidden, cn } from "@/components/ui";
 import { ChevronIcon } from "../components/ChevronIcon";
-import {
-  TOPICS_CARD_LINE,
-  TOPICS_HREF,
-  TOPICS_TITLE,
-  topicCountText,
-  topicsCardName,
-} from "./copy";
+import { TOPICS_CARD_LINE, TOPICS_HREF, TOPICS_TITLE, topicCountText } from "./copy";
 import { useCourseTopics } from "./use-topics";
 
 export interface TopicsCardViewProps {
@@ -21,14 +15,14 @@ export interface TopicsCardViewProps {
 
 /**
  * Practice "Life in Germany" card (GAM-016 AC1, PD-086): Review-card style, one link to
- * `/topics` named "Life in Germany, 7 topics". Renders nothing for `count` 0 (AC2).
+ * `/topics`, named by its visible text: "Life in Germany, Lessons for everyday situations,
+ * 7 topics" (`topicsCardName`). Renders nothing for `count` 0 (AC2).
  */
 export function TopicsCardView({ count, className }: TopicsCardViewProps) {
   if (count <= 0) return null;
   return (
     <Link
       href={TOPICS_HREF}
-      aria-label={topicsCardName(count)}
       data-testid="topics-card"
       className={cn(
         "flex min-h-12 items-center gap-3 rounded-card border-2 border-border bg-surface p-4 text-fg shadow-3d-card",
@@ -40,7 +34,9 @@ export function TopicsCardView({ count, className }: TopicsCardViewProps) {
         <span className="font-display text-xl leading-tight font-bold break-words text-fg">
           {TOPICS_TITLE}
         </span>
+        <VisuallyHidden>,</VisuallyHidden>{" "}
         <span className="break-words text-fg-muted">{TOPICS_CARD_LINE}</span>
+        <VisuallyHidden>,</VisuallyHidden>{" "}
         <span className="text-sm font-bold text-primary-fg">{topicCountText(count)}</span>
       </span>
       <ChevronIcon className="shrink-0 -rotate-90 text-primary" />

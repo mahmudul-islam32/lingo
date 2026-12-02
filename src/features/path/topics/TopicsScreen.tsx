@@ -20,7 +20,6 @@ import {
   TOPICS_TITLE,
   TOPIC_STATE_TEXT,
   topicLessonMeta,
-  topicLessonName,
   topicProgressText,
 } from "./copy";
 import { TopicStateIcon } from "./TopicStateIcon";
@@ -105,6 +104,17 @@ function EmptyState() {
   );
 }
 
+/** Screen-reader pause between the visible parts, so the name reads as one phrase. */
+const SEPARATOR = (
+  <>
+    <VisuallyHidden>,</VisuallyHidden>{" "}
+  </>
+);
+
+/**
+ * The visible text of a row is its accessible name (WCAG 2.5.3, axe
+ * `label-content-name-mismatch`): "<title>, A1 · Unit 11, Up next", the commas sr-only.
+ */
 function LessonRowContent({ entry }: { entry: TopicLessonView }) {
   const { state } = entry;
   return (
@@ -112,10 +122,12 @@ function LessonRowContent({ entry }: { entry: TopicLessonView }) {
       <TopicStateIcon state={state} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="line-clamp-2 font-bold break-words">{entry.lesson.title}</span>
+        {SEPARATOR}
         <span className="text-sm text-fg-muted">
           {topicLessonMeta(entry.level, entry.unitNumber)}
         </span>
       </span>
+      {SEPARATOR}
       <span
         className={cn(
           "shrink-0 text-sm font-bold",
@@ -131,25 +143,21 @@ function LessonRowContent({ entry }: { entry: TopicLessonView }) {
 const LESSON_ROW = "flex min-h-12 w-full items-center gap-3 rounded-control px-2 py-2";
 
 function LessonRow({ entry }: { entry: TopicLessonView }) {
-  const name = topicLessonName(entry.lesson.title, entry.level, entry.unitNumber, entry.state);
   return (
     <li data-lesson={entry.lesson.id} data-state={entry.state}>
       {isTopicLessonPlayable(entry.state) ? (
         // AC7: the same URL as the path; the lesson route decides lesson or practice.
         <Link
           href={lessonHref(entry.lesson.id)}
-          aria-label={name}
           className={cn(LESSON_ROW, "text-fg hover:bg-primary-tint", ROW_FOCUS)}
         >
           <LessonRowContent entry={entry} />
         </Link>
       ) : (
-        // AC8 (PD-064): no link, not focusable, no tap action; read as one phrase.
+        // AC8 (PD-064): no link, not focusable, no tap action; reads
+        // "<title>, A2 · Unit 12, Locked" from its visible text.
         <div className={cn(LESSON_ROW, "text-fg-muted")}>
-          <span aria-hidden="true" className="contents">
-            <LessonRowContent entry={entry} />
-          </span>
-          <VisuallyHidden>{name}</VisuallyHidden>
+          <LessonRowContent entry={entry} />
         </div>
       )}
     </li>

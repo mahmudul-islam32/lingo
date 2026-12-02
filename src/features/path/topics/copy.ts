@@ -22,9 +22,12 @@ export function topicCountText(count: number): string {
   return count === 1 ? "1 topic" : `${count} topics`;
 }
 
-/** Accessible name of the Practice card (AC1): "Life in Germany, 7 topics". */
+/**
+ * Accessible name of the Practice card (AC1), from its visible text with sr-only commas:
+ * "Life in Germany, Lessons for everyday situations, 7 topics" (WCAG 2.5.3).
+ */
 export function topicsCardName(count: number): string {
-  return `${TOPICS_TITLE}, ${topicCountText(count)}`;
+  return `${TOPICS_TITLE}, ${TOPICS_CARD_LINE}, ${topicCountText(count)}`;
 }
 
 /** "3 of 7 done" (AC4). */
@@ -46,8 +49,8 @@ export function topicLessonMeta(level: CefrLevel | null, unitNumber: number): st
 }
 
 /**
- * Accessible name of a lesson row (AC8): "<title>, A2 · Unit 12, locked". Same shape for
- * playable rows ("…, up next"), so it contains the visible text in order (WCAG 2.5.3).
+ * Accessible name of a lesson row (AC8), from its visible text with sr-only commas:
+ * "<title>, A2 · Unit 12, Locked" (WCAG 2.5.3: the name is the visible text).
  */
 export function topicLessonName(
   title: string,
@@ -55,5 +58,5 @@ export function topicLessonName(
   unitNumber: number,
   state: TopicLessonState,
 ): string {
-  return `${title}, ${topicLessonMeta(level, unitNumber)}, ${TOPIC_STATE_TEXT[state].toLowerCase()}`;
+  return `${title}, ${topicLessonMeta(level, unitNumber)}, ${TOPIC_STATE_TEXT[state]}`;
 }

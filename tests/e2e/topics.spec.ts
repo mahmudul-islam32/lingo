@@ -128,7 +128,9 @@ test.describe("Life in Germany topics (GAM-016)", () => {
 
     // Practice → Life in Germany (AC1), keyboard only.
     await page.goto("/practice");
-    const card = page.getByRole("link", { name: `Life in Germany, ${TOPICS.length} topics` });
+    const card = page.getByRole("link", {
+      name: `Life in Germany, Lessons for everyday situations, ${TOPICS.length} topics`,
+    });
     await expect(card).toBeVisible();
     await tabTo(page, card);
     await page.keyboard.press("Enter");
@@ -179,7 +181,7 @@ test.describe("Life in Germany topics (GAM-016)", () => {
     await expectNoHorizontalScroll(page);
 
     // AC7: the Up next row opens the same /lesson/<id> URL as the path.
-    const upNextLink = panel.getByRole("link", { name: new RegExp(`, up next$`) });
+    const upNextLink = panel.getByRole("link", { name: /, Up next$/ });
     await expect(upNextLink).toHaveAttribute("href", `/lesson/${upNextId}`);
     await expect(upNextLink).toContainText(upNext.title);
     const linkBox = await upNextLink.boundingBox();

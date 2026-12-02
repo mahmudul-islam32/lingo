@@ -136,7 +136,7 @@ describe("TopicsScreen (GAM-016)", () => {
     await user.click(await topicButton(/^Meeting people/));
     await user.click(screen.getByRole("button", { name: /^Food and shopping/ }));
 
-    const upNext = screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, up next" });
+    const upNext = screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, Up next" });
     expect(upNext).toHaveAttribute("href", "/lesson/de-a1-u01-l1-hallo");
     expect(upNext).toHaveTextContent("Up next");
     expect(upNext).toHaveTextContent("A1 · Unit 1");
@@ -148,13 +148,14 @@ describe("TopicsScreen (GAM-016)", () => {
     expect(within(locked).queryByRole("link")).toBeNull();
     expect(within(locked).queryByRole("button")).toBeNull();
     expect(locked.querySelector("[tabindex]")).toBeNull();
-    expect(within(locked).getByText("At the Supermarket, A2 · Unit 1, locked")).toBeInTheDocument();
+    // Read by screen readers as one phrase from its visible text (sr-only commas).
+    expect(locked).toHaveTextContent(/^At the Supermarket, A2 · Unit 1, Locked$/);
     expect(locked.querySelector("[data-icon='locked']")).not.toBeNull();
     // Visible label next to the icon: never colour alone (AC18).
     expect(locked).toHaveTextContent("Locked");
 
     // Only one playable lesson with nothing done.
-    expect(screen.getAllByRole("link", { name: /, (up next|open|done)$/ })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /, (Up next|Open|Done)$/ })).toHaveLength(1);
     await user.click(upNext);
     expect(followed).toEqual(["/lesson/de-a1-u01-l1-hallo"]);
   });
@@ -185,15 +186,15 @@ describe("TopicsScreen (GAM-016)", () => {
       ["de-a2-u01-l1-im-supermarkt", "up_next"],
       ["de-a2-u01-l2-was-kostet-das", "locked"],
     ]);
-    expect(screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, done" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, Done" })).toHaveAttribute(
       "href",
       "/lesson/de-a1-u01-l2-wie-geht-s",
     );
-    expect(screen.getByRole("link", { name: "Bread, A1 · Unit 2, open" })).toHaveTextContent(
+    expect(screen.getByRole("link", { name: "Bread, A1 · Unit 2, Open" })).toHaveTextContent(
       "Open",
     );
     expect(
-      screen.getByRole("link", { name: "At the Supermarket, A2 · Unit 1, up next" }),
+      screen.getByRole("link", { name: "At the Supermarket, A2 · Unit 1, Up next" }),
     ).toBeInTheDocument();
   });
 
@@ -214,8 +215,8 @@ describe("TopicsScreen (GAM-016)", () => {
     expect(order).toEqual([
       "Back",
       "Meeting peopleSay hello, ask how someone is and be polite.1 of 3 done",
-      "Hallo!, A1 · Unit 1, done",
-      "How Are You?, A1 · Unit 1, up next",
+      "Hallo!, A1 · Unit 1, Done",
+      "How Are You?, A1 · Unit 1, Up next",
       "Food and shoppingBuy bread, ask for prices and find things in a shop.0 of 3 done",
     ]);
     // Locked rows are skipped: the next Tab leaves the screen.
@@ -230,7 +231,7 @@ describe("TopicsScreen (GAM-016)", () => {
     await client.invalidateQueries({ queryKey: ["progress", "en-de"] });
     expect(await topicButton(/^Meeting people.*1 of 3 done$/)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, up next" }),
+      screen.getByRole("link", { name: "How Are You?, A1 · Unit 1, Up next" }),
     ).toBeInTheDocument();
   });
 
@@ -282,13 +283,17 @@ describe("TopicsScreen (GAM-016)", () => {
     session.progress.listLessonResults.mockRejectedValue(new Error("quota"));
     const { user } = setup();
     await user.click(await topicButton(/^Meeting people.*0 of 3 done$/));
-    expect(screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, up next" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Hallo!, A1 · Unit 1, Up next" })).toBeInTheDocument();
   });
 
   describe("AC18: no serious or critical axe violations (jsdom; contrast is checked in e2e)", () => {
     async function seriousViolations() {
       const results = await axe.run(document.body, {
-        rules: { "color-contrast": { enabled: false } },
+        rules: {
+          "color-contrast": { enabled: false },
+          // WCAG 2.5.3: names come from the visible text (no overriding aria-label).
+          "label-content-name-mismatch": { enabled: true },
+        },
       });
       return results.violations
         .filter((v) => v.impact === "serious" || v.impact === "critical")

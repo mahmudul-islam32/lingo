@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Settings } from "@/contracts";
 import { createFullHearts } from "@/features/gamification";
@@ -38,9 +39,11 @@ function renderPractice(repository: BundledContentRepository) {
 }
 
 describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
-  it("one link to /topics named 'Life in Germany, 7 topics' with title, line and count", () => {
+  it("one link to /topics named by its visible text: title, line and count", () => {
     render(<TopicsCardView count={7} />);
-    const link = screen.getByRole("link", { name: "Life in Germany, 7 topics" });
+    const link = screen.getByRole("link", {
+      name: "Life in Germany, Lessons for everyday situations, 7 topics",
+    });
     expect(link).toHaveAttribute("href", "/topics");
     expect(link).toHaveTextContent("Life in Germany");
     expect(link).toHaveTextContent("Lessons for everyday situations");
@@ -48,9 +51,22 @@ describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
+  it("has no overriding aria-label, so axe label-content-name-mismatch passes", async () => {
+    render(<TopicsCardView count={7} />);
+    expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
+    const results = await axe.run(document.body, {
+      runOnly: ["label-content-name-mismatch"],
+    });
+    expect(results.violations).toEqual([]);
+  });
+
   it("singular count", () => {
     render(<TopicsCardView count={1} />);
-    expect(screen.getByRole("link", { name: "Life in Germany, 1 topic" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Life in Germany, Lessons for everyday situations, 1 topic",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("renders nothing without topics", () => {
@@ -62,7 +78,9 @@ describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
 describe("Practice with topics (GAM-016 AC1, AC2)", () => {
   it("shows the card below the Review card and above the finished lessons", async () => {
     renderPractice(createGermanTopicsFixtureRepository());
-    const card = await screen.findByRole("link", { name: "Life in Germany, 2 topics" });
+    const card = await screen.findByRole("link", {
+      name: "Life in Germany, Lessons for everyday situations, 2 topics",
+    });
     const review = await screen.findByTestId("review-card");
     expect(review.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const empty = await screen.findByText("Finish your first lesson to practise it here.");
