@@ -12,8 +12,9 @@ import { completeOnboarding } from "./onboarding-helpers";
  * (AC19); plus the empty state on a course without topics (AC14) and axe in every state
  * the e2e can reach (AC18).
  *
- * The real en-de topics come with CON-005 (`content/courses/en-de/topics.json`). Until
- * that file is in the tree the flow test skips with that reason instead of failing.
+ * The flow runs on the real en-de topics (`content/courses/en-de/topics.json`, CON-005).
+ * FIX-019: it fails, never skips, when that file is missing or has no topic, so a broken
+ * "Life in Germany" screen can't pass CI.
  */
 test.use({ viewport: { width: 375, height: 667 } });
 
@@ -25,8 +26,10 @@ interface TopicJson {
 }
 
 const TOPICS_FILE = path.join(process.cwd(), "content", "courses", "en-de", "topics.json");
+const TOPICS_FILE_LABEL = "content/courses/en-de/topics.json";
+/** `[]` when the file is missing; the flow test then fails naming the file (FIX-019). */
 const TOPICS: TopicJson[] = existsSync(TOPICS_FILE)
-  ? (JSON.parse(readFileSync(TOPICS_FILE, "utf8")) as { topics: TopicJson[] }).topics
+  ? ((JSON.parse(readFileSync(TOPICS_FILE, "utf8")) as { topics?: TopicJson[] }).topics ?? [])
   : [];
 const LESSONS = courseLessons(GERMAN);
 const pathIndex = (id: string) => LESSONS.findIndex((lesson) => lesson.id === id);
@@ -110,7 +113,10 @@ test.describe("Life in Germany topics (GAM-016)", () => {
   test("AC19: Practice → topic → Locked has no link → play Up next → count +1", async ({
     page,
   }) => {
-    test.skip(!TOPIC, "content/courses/en-de/topics.json is added by CON-005");
+    expect(
+      TOPIC,
+      `${TOPICS_FILE_LABEL} is missing or has no topic: the Topics flow needs the real data`,
+    ).toBeDefined();
     test.slow(); // onboarding + a full lesson + axe in several states
     const topic = TOPIC!;
     // The topic's first lesson in path order becomes the frontier: every path lesson before
