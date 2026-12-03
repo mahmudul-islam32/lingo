@@ -6,3 +6,4 @@ export * from "./rules";
 export * from "./data";
 export * from "./components";
 export * from "./practice";
+export * from "./topics";

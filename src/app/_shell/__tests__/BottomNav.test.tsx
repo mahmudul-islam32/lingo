@@ -35,6 +35,7 @@ describe("BottomNav (PLT-026, PD-066 §4)", () => {
     ["/leagues", "Leagues"],
     ["/profile", "Profile"],
     ["/profile/settings", "Profile"],
+    ["/topics", "Practice"],
   ])("on %s only %s has aria-current, is indigo and has the indicator bar", (path, active) => {
     navigationState.pathname = path;
     render(<BottomNav />);
@@ -74,6 +75,16 @@ describe("BottomNav (PLT-026, PD-066 §4)", () => {
 });
 
 describe("isActivePath", () => {
+  it("highlights Practice, and only Practice, on /topics (GAM-016 AC 16)", () => {
+    for (const path of ["/topics", "/topics/"]) {
+      expect(NAV_ITEMS.filter((item) => isActivePath(path, item.href)).map((i) => i.label)).toEqual(
+        ["Practice"],
+      );
+    }
+    expect(isActivePath("/topicsx", "/practice")).toBe(false);
+    expect(isActivePath("/practice", "/topics")).toBe(false);
+  });
+
   it("matches / only exactly and other tabs by prefix", () => {
     expect(isActivePath("/", "/")).toBe(true);
     expect(isActivePath("/profile", "/")).toBe(false);
