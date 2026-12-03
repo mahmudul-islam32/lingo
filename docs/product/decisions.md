@@ -1832,3 +1832,40 @@ together._
   exist yet). Rejected.
 - **Reversibility:** High for scope and the flag; medium for merge rules once real accounts hold
   data.
+
+## PD-088: How a lesson qualifies for a Life in Germany topic; final en-de mapping (CON-005)
+
+- **Date:** 2026-12-02 (CON-005)
+- **Decision:**
+  1. **Counting rule for CON-005 criterion 2.** A graded exercise counts for a topic when its
+     sentence or word pairs use the topic's **situation** (the place or task in the topic
+     description) or its **specific words** (e.g. Adresse, Formular, Termin, Gleis, Miete,
+     Bewerbung). General words that happen to appear in that situation (wohnen, a city name,
+     months, müde, Kaffee) do not count. A lesson's title, scenario or tip "names the topic" only
+     when it names the place or task, not a nearby feeling or grammar point ("Because I Was
+     Ill" does not name the doctor's).
+  2. **Task beats place.** A lesson that practises a task the description promises counts even
+     if its example place differs: `de-a1-u04-l4-what-does-it-cost` (prices, at a bakery) is in
+     the supermarket topic; `de-a2-u08-l3-moving-an-appointment` (a hairdresser's appointment)
+     is in the doctor's topic, because "move an appointment" is in its description.
+  3. **Dropped from the draft (6):** `de-a1-u02-l2-where-do-you-live`, `de-a1-u03-l5-spell-it`,
+     `de-a1-u12-l2-dates` (registering; 2, 5 and 5 of 12), `de-a2-u07-l2-how-do-you-feel`,
+     `de-a2-u08-l4-because` (doctor's; 4 and 4 of 12), `de-a1-u04-l3-id-like` (supermarket;
+     café ordering). "Registering your address" keeps 3 lessons, the minimum.
+  4. **Added beyond the draft (4):** `de-a2-u09-l1-where-is-it`, `de-a2-u09-l2-between`,
+     `de-a2-u09-l3-where-does-it-go` (your flat; furniture and rooms in 8–12 of 12; the keyword
+     scan missed them because their titles are grammar titles) and
+     `de-a2-u04-l5-office-birthday` (work; an office scenario whose tip is about German office
+     customs, the same footing as `monday-at-work`).
+  5. **Descriptions:** "Your flat" becomes one second-person sentence (criterion 5, UX note):
+     "Describe rooms and furniture, view a flat, meet the neighbours and report a repair."
+     "Work" adds "chat with colleagues" for its two office scenarios.
+  6. The final table with a reason per lesson lives in CON-005 ("Final mapping").
+- **Rationale:** a learner opening "Registering your address" expects the Bürgeramt, not
+  spelling drills or month names; a short, accurate topic is better than a padded one. A
+  written counting rule lets the B1 QA (PD-063) add lessons the same way.
+- **Alternatives considered:** keep the draft as is (3 lessons fail the ticket's own rule);
+  count any exercise in the lesson's unit (would admit grammar-only lessons); write new
+  registering lessons now (out of scope, CON-005 "Out of scope": a later CON ticket if the topic
+  turns out thin). Rejected.
+- **Reversibility:** High (one data file; no lesson, path or progress changes).
