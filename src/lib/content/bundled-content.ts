@@ -487,6 +487,9 @@ export const BUNDLED_CONTENT: ContentLoaders = {
       ),
     },
   },
+  topics: {
+    "en-de": json(() => import("../../../content/courses/en-de/topics.json")),
+  },
 };
 
 /** Raw bundled manifest, for build-time use (`generateStaticParams`). */
