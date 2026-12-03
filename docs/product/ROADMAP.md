@@ -1,6 +1,11 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-11-28 (PM-014: v0.5.6 "Life in Germany topics" tickets
+**Owner:** pm · **Last updated:** 2026-12-03 (release acceptance PM-ACC7: v0.5.6 "Life in
+Germany topics" accepted, CTO-023 / CON-005 / GAM-016 / FIX-015, ready for release once GAM-016
+merges on top of CON-005 with its e2e running; v0.6.0 part A PLT-010, 012 … 017 accepted on
+local Supabase and shipped dark inside v0.5.6; v0.6.0 stays reserved for accounts on, after
+CTO-024, FIX-017 and FIX-018; v0.6.0 is email-only, PLT-011 / PLT-018 deferred by the owner to
+a planned v0.6.1; FIX-019 test hardening; PD-089 … PD-091). Before that 2026-11-28 (PM-014: v0.5.6 "Life in Germany topics" tickets
 CON-005, CTO-023, GAM-016 written, topics go on Practice → `/topics`; FIX-015 shipped (#127);
 v0.6.0 "Accounts and sync" tickets PLT-010 … PLT-018 written with CTO-025 (part A, local
 Supabase) and CTO-024 (part B, owner's hosted project), owner items O1 … O5; build order
@@ -506,8 +511,13 @@ empty and fills as learners finish lessons, PD-080; FIX-015 listed as known); `p
 
 ### v0.5.6 — Life in Germany topics (tickets written 2026-11-28, PM-014; PD-071, PD-085, PD-086)
 
-**Milestone status: open.** Tickets written; builds in parallel with v0.6.0 part A (PD-085).
-Local only; needs no backend.
+**Milestone status: accepted, ready for release after one merge** (2026-12-03, PM-ACC7,
+`tickets/PM-ACC7-v0.5.6-v0.6.0a-acceptance.md`). CTO-023 and FIX-015 accepted on `main`
+`527d9c7`; CON-005 accepted on #141; GAM-016 accepted on `94f2c76` before its PR. **Release
+gate (PD-089):** #141 on `main` first, then GAM-016's PR, whose CI (and the release commit)
+must run the "AC19: Practice → topic …" e2e as passed, not skipped; `accounts-flag.spec.ts`
+green; production build without the Supabase variables. **One release, v0.5.6**, which also
+carries v0.6.0 part A dark (flag off). Local only; needs no backend.
 
 **Goal:** a "Life in Germany" screen (`/topics`, opened from a card on the **Practice** tab,
 PD-086) with 7 topics (registering your address, at the doctor's, at the supermarket, bus and
@@ -517,10 +527,11 @@ the same path state as Learn (Done / Up next / Open / Locked); **locked lessons 
 
 | ID | Title | Owner | Priority | Depends on |
 |---|---|---|---|---|
-| FIX-015 | Review error state says "Back" (**shipped**, merged #127; PM acceptance with this release) | dev-lessons (+ one line dev-platform) | P2 | LES-023, PLT-029 |
-| CTO-023 | Topics as course data? ADR-021, strict topic schema, content test (lesson ids exist, ≤ 2 topics a lesson), loader + query key, fixture | cto | P1 | CTO-008 |
-| CON-005 | Map 7 topics to existing `en-de` A1 / A2 lessons (draft mapping in the ticket; verify, then write the data file) | pm | P1 | CTO-023 (data file only) |
-| GAM-016 | Practice "Life in Germany" card, `/topics` screen with disclosure rows and each lesson's path state; dev-platform adds the route file (criterion 16) | dev-gamification (+ one file dev-platform) | P1 | CTO-023, GAM-011, GAM-012; CON-005 for real data |
+| FIX-015 | Review error state says "Back" (**accepted** 2026-12-03, PM-ACC7; merged #127) | dev-lessons (+ one line dev-platform) | P2 | LES-023, PLT-029 |
+| CTO-023 | Topics as course data? ADR-021, strict topic schema, content test (lesson ids exist, ≤ 2 topics a lesson), loader + query key, fixture (**accepted** 2026-12-03, PM-ACC7) | cto | P1 | CTO-008 |
+| CON-005 | Map 7 topics to existing `en-de` A1 / A2 lessons; final mapping and `topics.json` (**accepted** 2026-12-03, PM-ACC7; #141; PD-088) | pm | P1 | CTO-023 (data file only) |
+| GAM-016 | Practice "Life in Germany" card, `/topics` screen with disclosure rows and each lesson's path state; dev-platform adds the route file (criterion 16) (**accepted** 2026-12-03 on `94f2c76`, PM-ACC7; card name amended by PD-090; merges after #141) | dev-gamification (+ one file dev-platform) | P1 | CTO-023, GAM-011, GAM-012; CON-005 for real data |
+| FIX-019 | Topics e2e fails instead of skipping without `topics.json`; offline test checks a real topic row (**open**, not blocking, next milestone) | dev-gamification | P2 | GAM-016, CON-005 |
 
 **Parallel build plan** (see also the combined plan under v0.6.0):
 - **Now:** the pm verifies the CON-005 mapping (criteria 1–5) against the lesson files.
@@ -529,7 +540,13 @@ the same path state as Learn (Done / Up next / Open / Locked); **locked lessons 
   writes the CON-005 data file. dev-platform adds the `/topics` route file between two PLT
   tickets.
 - **Ready for release** when CTO-023, CON-005 and GAM-016 are accepted and FIX-015 passes its
-  acceptance. Doesn't wait for v0.6.0 and doesn't block v1.0.0.
+  acceptance. Doesn't wait for v0.6.0 and doesn't block v1.0.0. **Met on 2026-12-03**
+  (PM-ACC7), subject to the release gate above.
+
+**Release checklist (cto):** the PD-089 gate; CI green on the release commit (e2e incl.
+`pwa-prod`); `CHANGELOG.md` 0.5.6 (Life in Germany topics; FIX-015 under "Fixed"; "Internal:
+accounts and sync merged, disabled in this build"); `package.json` `0.5.5 → 0.5.6`; tag
+`v0.5.6`. Supabase migrations stay un-run on hosted Supabase.
 
 ### Later German levels (planned)
 
@@ -611,11 +628,15 @@ Tech needs list and which units benefit from each type: `curriculum-german.md` �
 
 ## v0.6.0 — Accounts and sync (formerly v0.4.0; tickets written 2026-11-28, PM-014; PD-054, PD-085, PD-087)
 
-**Milestone status: open; top engineering priority (PD-085).** Part A is built and accepted
-against a **local Supabase**; part B waits on the owner's hosted project. Released only after
-part B's hosted smoke test (PD-087).
+**Milestone status: part A accepted on local Supabase (2026-12-03, PM-ACC7); part B waits on
+the owner's hosted project.** PLT-010, 012, 013, 014, 015, 016 and 017 (#134 … #140) are
+accepted on a local Supabase (CI job "Accounts (local Supabase)" green on every merge); no
+hosted test yet. Part A ships **dark inside v0.5.6** (PD-089). **v0.6.0 is email-only**
+(PD-091): PLT-011 (Google) and PLT-018 are deferred by the owner to v0.6.1. Released only
+after part B's hosted smoke test (PD-087), with FIX-017 and FIX-018 merged and PM-ACC8
+(CTO-025 + CTO-024) done.
 
-**Goal:** a guest can create an account (email or Google) without losing progress, lessons
+**Goal:** a guest can create an account (email; Google follows in v0.6.1, PD-091) without losing progress, lessons
 finished offline sync when the device reconnects, and a learner can sign in on a second device
 and continue where they left off. Today progress is guest-only and stays on the device.
 
@@ -632,22 +653,30 @@ guest-only with no auth UI and no request to Supabase. Part A merges into `main`
 
 | ID | Title | Owner | Priority | Depends on |
 |---|---|---|---|---|
-| CTO-025 | ADR-020 (auth, push / pull, account switch, log-out), accounts and Google flags, `.env.example`, local harness + `accounts` e2e project, RLS / RPC tests, settings merge rule on log-in | cto | P0 | CTO-003, CTO-018, CTO-019, CTO-021 (done) |
-| PLT-010 | Supabase client, email sign-up and log-in screens, "check your inbox", offline state, session (`useSession`) | dev-platform | P0 | CTO-025 (e2e only) |
-| PLT-013 | "Save your progress" prompt (after lesson 1 and 5), guest → account migration, identity switch, nothing-lost e2e | dev-platform | P0 | PLT-010, CTO-025 |
-| PLT-014 | Sync engine push: triggers, idempotent upload, backoff, rejected vs. retried, 401 pause, one sync per device, `useSyncStatus` | dev-platform | P0 | CTO-025, PLT-010; PLT-013 (e2e) |
-| PLT-015 | Sync engine pull and second device: paged pull, merge (union / LWW), query refresh, two-device e2e (re-scoped; caching → PLT-031) | dev-platform | P0 | PLT-014, PLT-013 |
-| PLT-017 | Log out with final sync and unsynced warning, fresh guest; Account rows in Profile settings (no appearance row) | dev-platform | P0 | PLT-010, PLT-014, PLT-015 |
-| PLT-012 | Password reset by email (no account enumeration; local mail UI e2e) | dev-platform | P1 | PLT-010, CTO-025 |
-| PLT-011 | Google sign-in: button behind its flag, `/auth/callback`, cancel / error copy, open-redirect guard (mocked provider; live check in CTO-024) | dev-platform | P1 | PLT-010, CTO-025 |
-| PLT-016 | Profile account card: guest "Save your progress", "Signed in as …", sync line (saved / saving / offline n / paused / log in again) | dev-platform | P1 | PLT-010, PLT-013, PLT-014 |
-| PLT-018 | Onboarding "I already have an account" → log in → skip onboarding, load the account's progress | dev-platform | P1 | PLT-010, PLT-013, PLT-015 |
+| CTO-025 | ADR-020 (auth, push / pull, account switch, log-out), accounts and Google flags, `.env.example`, local harness + `accounts` e2e project, RLS / RPC tests, settings merge rule on log-in (**merged**; PM acceptance in PM-ACC8 with CTO-024) | cto | P0 | CTO-003, CTO-018, CTO-019, CTO-021 (done) |
+| PLT-010 | Supabase client, email sign-up and log-in screens, "check your inbox", offline state, session (`useSession`) (**accepted** on local Supabase 2026-12-03, PM-ACC7, #134) | dev-platform | P0 | CTO-025 (e2e only) |
+| PLT-013 | "Save your progress" prompt (after lesson 1 and 5), guest → account migration, identity switch, nothing-lost e2e (**accepted** on local Supabase, PM-ACC7, #135; notes → FIX-018) | dev-platform | P0 | PLT-010, CTO-025 |
+| PLT-014 | Sync engine push: triggers, idempotent upload, backoff, rejected vs. retried, 401 pause, one sync per device, `useSyncStatus` (**accepted** on local Supabase, PM-ACC7, #136) | dev-platform | P0 | CTO-025, PLT-010; PLT-013 (e2e) |
+| PLT-015 | Sync engine pull and second device: paged pull, merge (union / LWW), query refresh, two-device e2e (re-scoped; caching → PLT-031) (**accepted** on local Supabase, PM-ACC7, #137) | dev-platform | P0 | PLT-014, PLT-013 |
+| PLT-017 | Log out with final sync and unsynced warning, fresh guest; Account rows in Profile settings (no appearance row) (**accepted** on local Supabase, PM-ACC7, #138; copy → FIX-017) | dev-platform | P0 | PLT-010, PLT-014, PLT-015 |
+| PLT-012 | Password reset by email (no account enumeration; local mail UI e2e) (**accepted** on local Supabase, PM-ACC7, #139) | dev-platform | P1 | PLT-010, CTO-025 |
+| PLT-016 | Profile account card: guest "Save your progress", "Signed in as …", sync line (saved / saving / offline n / paused / log in again) (**accepted** on local Supabase, PM-ACC7, #140; copy gap → FIX-017) | dev-platform | P1 | PLT-010, PLT-013, PLT-014 |
+| FIX-017 | Profile account copy: no "0 results" offline line; singular log-out warning "it'll" (**open**; gates the accounts flag, PD-091) | dev-platform | P1 | PLT-016, PLT-017 |
+| FIX-018 | App `inert` under the "Saving / Loading your progress…" overlay; axe on saving and failure states (**open**; gates the accounts flag, PD-091) | dev-platform | P2 | PLT-013, PLT-015 |
+
+**Moved out of v0.6.0 (owner deferral, PD-091) → v0.6.1 "Google sign-in and onboarding log-in"
+(planned; starts when the owner asks for Google and O3 is done):**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| PLT-011 | Google sign-in: button behind its flag, `/auth/callback`, cancel / error copy, open-redirect guard (mocked provider; live check on hosted) (**deferred**) | dev-platform | P1 | PLT-010, CTO-025, O3 |
+| PLT-018 | Onboarding "I already have an account" → log in → skip onboarding, load the account's progress (**deferred**; until then: onboard, then Profile → Log in) | dev-platform | P1 | PLT-010, PLT-013, PLT-015 |
 
 **Part B — the owner's hosted project**
 
 | ID | Title | Owner | Priority | Depends on |
 |---|---|---|---|---|
-| CTO-024 | Runbook, migrations on hosted, auth settings (email confirmation on), env in hosting, hosted smoke test incl. second device and Google | cto | P0 | O1, O2, O4 (O3 for Google); part A accepted |
+| CTO-024 | Runbook, migrations on hosted, auth settings (email confirmation on), env in hosting, hosted smoke test incl. second device (also "onboard, then Profile → Log in", PD-091). Google is out of v0.6.0 | cto | P0 | O1, O2, O4; part A accepted (done 2026-12-03); FIX-017, FIX-018 before the flag goes on |
 
 **Owner items (PD-087; nothing in part A waits for them):**
 - **O1** Create a project at supabase.com (an EU region is suggested). Give the team the
@@ -656,8 +685,9 @@ guest-only with no auth UI and no request to Supabase. Part A merges into `main`
 - **O2** Let the cto apply migrations without sharing secrets: add the Supabase access token,
   project ref and database password as GitHub Actions secrets yourself, or run the runbook
   commands from CTO-024 yourself.
-- **O3** (for Google sign-in) Create an OAuth client in Google Cloud and enter its client ID and
-  secret in the Supabase dashboard yourself (Authentication → Providers → Google).
+- **O3** (for Google sign-in, **not needed for v0.6.0**; Google is deferred to v0.6.1, PD-091)
+  Create an OAuth client in Google Cloud and enter its client ID and secret in the Supabase
+  dashboard yourself (Authentication → Providers → Google).
 - **O4** The URL the app is served from (preview or public), for sign-in redirects and email
   links.
 - **O5** (before the public launch, not blocking v0.6.0) A custom email sender for auth emails.
@@ -679,6 +709,10 @@ guest-only with no auth UI and no request to Supabase. Part A merges into `main`
 - **Ready for release:** v0.5.6 when its three tickets are accepted (likely first). v0.6.0 when
   every part A ticket is accepted on local Supabase **and** CTO-024 is accepted on the hosted
   project. v0.7.0 starts after v0.6.0 (PD-071).
+- **Status 2026-12-03 (PM-ACC7, PD-089, PD-091):** v0.5.6 accepted; part A accepted on local
+  Supabase and released dark with v0.5.6. Next for dev-platform: **FIX-017**, **FIX-018**
+  (both before the flag goes on), then v1.0.0 groundwork while O1, O2, O4 are open. v0.6.0
+  release = CTO-024 + FIX-017 + FIX-018 + PM-ACC8 (CTO-025, CTO-024, hosted `accounts` e2e).
 
 The goal plan travels with settings as one plan per course (CTO-018); lesson results carry
 per-exercise outcomes and a review kind (CTO-019); PLT-014 uploads both unchanged. Marketing
