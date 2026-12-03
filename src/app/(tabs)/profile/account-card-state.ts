@@ -17,7 +17,12 @@ export const SAVING = "Saving…";
 export const SYNC_PAUSED = "Sync paused. We'll try again soon.";
 export const LOG_IN_AGAIN = "Log in again to keep syncing.";
 
+/**
+ * Offline with something pending (FIX-017): the number of lesson results, or "Your
+ * changes" when only settings, profile or hearts changes wait. Never "0 results".
+ */
 export function offlineText(pendingResults: number): string {
+  if (pendingResults <= 0) return "You're offline. Your changes will sync when you're back online.";
   const n = pendingResults === 1 ? "1 result" : `${pendingResults} results`;
   return `You're offline. ${n} will sync when you're back online.`;
 }
