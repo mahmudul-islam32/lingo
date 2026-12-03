@@ -9,7 +9,8 @@ import { exchangeCode, type ClientLoader } from "../email-auth";
 import { finishSignIn } from "../finish-sign-in";
 import { runAccountSwitch, type AccountSwitchOutcome } from "../account-switch";
 import { AUTH_COPY, AUTH_ERROR_MESSAGES } from "../messages";
-import { AccountSwitchResult } from "./AccountSwitchResult";
+import { AccountSwitchResult, PRIMARY_LINK_CLASSES } from "./AccountSwitchResult";
+import { sessionStore } from "../session-store";
 import { LINK_CLASSES } from "./EmailAuthForm";
 
 export interface AuthCallbackScreenProps {
@@ -20,6 +21,8 @@ interface CallbackParams {
   code: string | null;
   error: string | null;
   next: string;
+  /** A password-recovery link (PLT-012). */
+  recovery: boolean;
 }
 
 export function readCallbackParams(search: string): CallbackParams {
@@ -28,6 +31,7 @@ export function readCallbackParams(search: string): CallbackParams {
     code: params.get("code"),
     error: params.get("error") ?? params.get("error_code"),
     next: safeNextPath(params.get("next")),
+    recovery: params.get("type") === "recovery",
   };
 }
 
@@ -42,6 +46,7 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
   const router = useRouter();
   const started = useRef(false);
   const [failure, setFailure] = useState<AuthErrorCode | null>(null);
+  const [recoveryLink, setRecoveryLink] = useState(false);
   const [result, setResult] = useState<{
     outcome: Extract<AccountSwitchOutcome, { kind: "saved" | "failed" | "other-account" }>;
     userId: string;
@@ -52,8 +57,9 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    const { code, error, next } = readCallbackParams(window.location.search);
+    const { code, error, next, recovery } = readCallbackParams(window.location.search);
     void (async () => {
+      setRecoveryLink(recovery);
       if (error || !code) {
         setFailure("link_expired");
         return;
@@ -61,6 +67,12 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
       const outcome = await exchangeCode(code, load ? { load } : {});
       if (outcome.kind === "error") {
         setFailure(outcome.code === "network" ? "network" : "link_expired");
+        return;
+      }
+      if (recovery) {
+        // PLT-012: the session is the recovery session; the new password comes first.
+        sessionStore.getState().setSession(outcome.session);
+        router.replace("/reset-password/new");
         return;
       }
       // A confirmation link finishes a sign-up (PLT-013: the guest's progress is saved).
@@ -101,9 +113,15 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
           {failure === "network" ? "No connection" : "Link expired"}
         </h1>
         <p role="alert">{AUTH_ERROR_MESSAGES[failure]}</p>
-        <Link href="/log-in" className={LINK_CLASSES}>
-          {AUTH_COPY.logIn}
-        </Link>
+        {recoveryLink ? (
+          <Link href="/reset-password" className={PRIMARY_LINK_CLASSES}>
+            {AUTH_COPY.requestNewLink}
+          </Link>
+        ) : (
+          <Link href="/log-in" className={LINK_CLASSES}>
+            {AUTH_COPY.logIn}
+          </Link>
+        )}
         <Link href="/" className={LINK_CLASSES}>
           {AUTH_COPY.backToLearn}
         </Link>

@@ -39,12 +39,23 @@ export async function progressView(page: Page): Promise<ProgressView> {
   await page.goto("/practice");
   const reviewCard = page.getByTestId("review-card");
   await expect(reviewCard).toBeVisible();
+  await expect(reviewCard).not.toContainText(/loading/i);
   const review = (await reviewCard.innerText()).replace(/\s+/g, " ");
 
   await page.goto("/profile");
   await expect(page.getByTestId("profile-stats")).toBeVisible();
+  await expect(page.getByRole("status", { name: "Loading stats" })).toHaveCount(0);
   const stats = (await page.getByTestId("profile-stats").innerText()).replace(/\s+/g, " ");
-  const settings = (await page.locator("#settings").innerText()).replace(/\s+/g, " ");
+  // The Account rows (PLT-017) exist only when signed in; they are not progress.
+  const settings = (
+    await page.locator("#settings").evaluate((el) => {
+      const copy = el.cloneNode(true) as HTMLElement;
+      copy.querySelector('[data-testid="account-rows"]')?.remove();
+      return copy.textContent ?? "";
+    })
+  )
+    .replace(/\s+/g, " ")
+    .trim();
   return { header, dailyGoal, completedNodes, upNext, review, stats, settings };
 }
 
@@ -213,4 +224,142 @@ export async function logIn(page: Page, email: string, password: string): Promis
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Log in" }).click();
+}
+
+/** The device's sync queue records (IndexedDB `syncQueue`). */
+export async function deviceQueue(
+  page: Page,
+): Promise<{ id: string; kind: string; status: string }[]> {
+  return page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const open = indexedDB.open("polyglow");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const all = db.transaction("syncQueue").objectStore("syncQueue").getAll();
+          all.onsuccess = () => {
+            db.close();
+            resolve(all.result as { id: string; kind: string; status: string }[]);
+          };
+          all.onerror = () => reject(all.error);
+        };
+      }),
+  );
+}
+
+/** Puts a queue record back (e.g. a result whose response was lost) and reloads. */
+export async function requeueResults(page: Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve, reject) => {
+        const open = indexedDB.open("polyglow");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction(["lessonResults", "syncQueue"], "readwrite");
+          const read = tx.objectStore("lessonResults").getAll();
+          let n = 0;
+          read.onsuccess = () => {
+            const now = new Date().toISOString();
+            for (const payload of read.result as { id: string }[]) {
+              n += 1;
+              tx.objectStore("syncQueue").put({
+                id: payload.id,
+                schemaVersion: 1,
+                status: "pending",
+                createdAt: now,
+                attemptCount: 0,
+                nextAttemptAt: now,
+                lastError: null,
+                kind: "lesson_result",
+                payload,
+              });
+            }
+          };
+          tx.oncomplete = () => {
+            db.close();
+            resolve(n);
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+  );
+}
+
+/** A fresh device logs in (nothing to migrate), then onboards as the account. */
+export async function freshAccountDevice(page: Page, email: string, password: string) {
+  await logIn(page, email, password);
+  await expect(page).toHaveURL(/\/onboarding$/, { timeout: 15_000 });
+}
+
+/** Total XP on Learn's header. */
+export async function learnTotalXp(page: Page): Promise<number> {
+  await page.goto("/");
+  const img = page.getByRole("img", { name: /^Total XP: \d+/ });
+  await expect(img).toBeVisible();
+  return Number((await img.getAttribute("aria-label"))!.match(/\d+/)![0]);
+}
+
+/**
+ * Patches the stored settings like the app does (record + its queued sync record, so it is
+ * pushed), then reloads. For specs that need a start level or goal plans without the UI.
+ */
+export async function patchSyncedSettings(page: Page, patch: Record<string, unknown>) {
+  await page.evaluate(
+    (p) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("polyglow");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction(["settings", "syncQueue"], "readwrite");
+          const settings = tx.objectStore("settings");
+          const read = settings.get("current");
+          read.onsuccess = () => {
+            const now = new Date().toISOString();
+            const next = { ...read.result, ...p, updatedAt: now };
+            settings.put(next, "current");
+            const queue = tx.objectStore("syncQueue");
+            const all = queue.getAll();
+            all.onsuccess = () => {
+              for (const r of all.result as { id: string; kind: string; status: string }[]) {
+                if (r.kind === "settings" && r.status === "pending") queue.delete(r.id);
+              }
+              queue.put({
+                id: crypto.randomUUID(),
+                schemaVersion: 1,
+                status: "pending",
+                createdAt: now,
+                attemptCount: 0,
+                nextAttemptAt: now,
+                lastError: null,
+                kind: "settings",
+                payload: next,
+              });
+            };
+          };
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    patch,
+  );
+  await page.reload();
+}
+
+/** Plays German lessons (path order indices) online, each ending on Learn. */
+export async function playGermanLessons(page: Page, indices: number[]) {
+  const { GERMAN_LESSONS, playLesson, readLesson } = await import("../../e2e/helpers/course");
+  for (const i of indices) {
+    await page.goto(`/lesson/${GERMAN_LESSONS[i]!.id}`);
+    await playLesson(page, readLesson("en-de", GERMAN_LESSONS[i]!.id));
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
+    const notNow = page.getByRole("button", { name: "Not now" });
+    if (await notNow.isVisible()) await notNow.click();
+  }
 }

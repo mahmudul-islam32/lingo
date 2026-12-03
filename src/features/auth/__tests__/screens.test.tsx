@@ -194,12 +194,15 @@ describe("/sign-up (PLT-010)", () => {
 describe("/log-in (PLT-010)", () => {
   beforeEach(() => window.history.replaceState({}, "", "/log-in"));
 
-  it("criterion 6/9: fields, button, current-password, no Forgot password link yet", () => {
+  it("criterion 6/9: fields, button, current-password, and Forgot password? (PLT-012)", () => {
     render(<LogInScreen load={fake.load} />);
     expect(screen.getByRole("heading", { level: 1, name: "Welcome back" })).toBeVisible();
     expect(passwordField()).toHaveAttribute("autocomplete", "current-password");
     expect(screen.getByRole("button", { name: "Log in" })).toBeEnabled();
-    expect(screen.queryByRole("link", { name: "Forgot password?" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Forgot password?" })).toHaveAttribute(
+      "href",
+      "/reset-password",
+    );
   });
 
   it("criterion 6: wrong credentials never say which one", async () => {

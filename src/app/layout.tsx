@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BRAND_HEX } from "@/components/ui";
-import { AccountSwitchOverlay, AccountSwitchRetry, SessionBootstrap } from "@/features/auth";
+import {
+  AccountSwitchOverlay,
+  AccountSwitchRetry,
+  DeviceResetWatcher,
+  SessionBootstrap,
+} from "@/features/auth";
 import { GuestProfileBootstrap } from "@/features/profile";
 import { ICONS } from "./_pwa/pwa-config";
 import { DeviceDataBridge } from "./_shell/DeviceDataBridge";
@@ -10,6 +15,7 @@ import { ServiceWorkerRegistration } from "./_shell/ServiceWorkerRegistration";
 import { UpdateToast } from "./_shell/UpdateToast";
 import { APP_DESCRIPTION, APP_NAME, TITLE_TEMPLATE } from "./_shell/app-name";
 import { SkipLink } from "./_shell/SkipLink";
+import { SyncBootstrap } from "./_shell/SyncBootstrap";
 import { DEFAULT_THEME } from "./_shell/theme";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -59,7 +65,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <SessionBootstrap />
           <AccountSwitchRetry />
           <DeviceDataBridge />
+          <SyncBootstrap />
           <AccountSwitchOverlay />
+          <DeviceResetWatcher />
           {children}
         </Providers>
       </body>

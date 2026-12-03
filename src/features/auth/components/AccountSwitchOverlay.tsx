@@ -7,17 +7,18 @@ import { AUTH_COPY } from "../messages";
 
 /**
  * "Saving your progress…" (PLT-013 criterion 5) while the guest's data is uploaded, from
- * a sign-in screen or an automatic retry. It covers the whole app, so no lesson can be
+ * a sign-in screen or an automatic retry, and "Loading your progress…" during the first
+ * pull after a log-in with nothing to merge (PLT-015, at most 10 s). It covers the whole app, so no lesson can be
  * started meanwhile. Mounted once by the root layout; renders nothing otherwise.
  */
 export function AccountSwitchOverlay() {
   const phase = useAccountSwitchPhase();
   const ref = useRef<HTMLDivElement>(null);
-  const saving = phase === "saving";
+  const busy = phase === "saving" || phase === "loading";
   useEffect(() => {
-    if (saving) ref.current?.focus();
-  }, [saving]);
-  if (!saving) return null;
+    if (busy) ref.current?.focus();
+  }, [busy]);
+  if (!busy) return null;
   return (
     <div
       ref={ref}
@@ -27,7 +28,7 @@ export function AccountSwitchOverlay() {
     >
       <Lumi pose="happy" size="md" />
       <p role="status" className="font-display text-2xl font-bold">
-        {AUTH_COPY.savingProgress}
+        {phase === "saving" ? AUTH_COPY.savingProgress : AUTH_COPY.loadingProgress}
       </p>
     </div>
   );

@@ -24,6 +24,7 @@ export const AUTH_COPY = {
   backToLearn: "Back to Learn",
   signingIn: "Signing you in…",
   savingProgress: "Saving your progress…",
+  loadingProgress: "Loading your progress…",
   progressSaved: "Your progress is saved.",
   saveFailed: "We couldn't save your progress yet. It's safe on this device.",
   tryAgain: "Try again",
@@ -34,7 +35,27 @@ export const AUTH_COPY = {
   savePromptText: "Create an account to keep your XP, streak and goal date on every device.",
   notNow: "Not now",
   close: "Close",
+  resetTitle: "Reset your password",
+  resetIntro: "Enter the email of your account and we'll send you a link to set a new password.",
+  sendLink: "Send reset link",
+  sending: "Sending…",
+  newPasswordTitle: "Set a new password",
+  newPassword: "New password",
+  confirmPassword: "Confirm password",
+  showConfirmPassword: "Show confirm password",
+  saveNewPassword: "Save new password",
+  saving: "Saving…",
+  passwordsDontMatch: "The passwords don't match.",
+  samePassword: "Use a different password from your old one.",
+  passwordChanged: "Your password has been changed.",
+  requestNewLink: "Request a new link",
+  backToLogIn: "Back to log in",
 } as const;
+
+/** Always the same after "Send reset link" (PLT-012 criterion 2): never says if it exists. */
+export function resetSentText(email: string): string {
+  return `If there's an account for ${email}, we've sent a link to reset your password.`;
+}
 
 /** "Open the link we sent to <email> to finish creating your account." (criterion 7). */
 export function checkInboxText(email: string): string {

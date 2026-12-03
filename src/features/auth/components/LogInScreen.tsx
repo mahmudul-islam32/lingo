@@ -15,7 +15,7 @@ export interface LogInScreenProps {
   load?: ClientLoader;
 }
 
-/** `/log-in` (PLT-010 AC 6, 8–9, 11). "Forgot password?" arrives with PLT-012 (PD-077). */
+/** `/log-in` (PLT-010 AC 6, 8–9, 11) with "Forgot password?" (PLT-012 AC 1). */
 export function LogInScreen({ load }: LogInScreenProps) {
   const next = useNextParam();
   const signIn = useFinishSignIn("log-in", safeNextPath(next));
@@ -38,6 +38,11 @@ export function LogInScreen({ load }: LogInScreenProps) {
         mode="log-in"
         next={next}
         onSignedIn={signIn.finish}
+        extra={
+          <Link href="/reset-password" className={`${LINK_CLASSES} self-start`}>
+            {AUTH_COPY.forgotPassword}
+          </Link>
+        }
         {...(load ? { load } : {})}
       />
       <p className="text-center">

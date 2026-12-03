@@ -43,7 +43,13 @@ export const LESSON_ROUTES: readonly string[] = [
  * (ADR-020 §1). In a guest-only build they are redirects to Learn, which must never be
  * precached. Read from `process.env` directly: `next.config.ts` imports this file.
  */
-export const ACCOUNT_ROUTES: readonly string[] = ["/sign-up", "/log-in", "/auth/callback"];
+export const ACCOUNT_ROUTES: readonly string[] = [
+  "/sign-up",
+  "/log-in",
+  "/auth/callback",
+  "/reset-password",
+  "/reset-password/new",
+];
 
 const accountsBuild = Boolean(
   process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
