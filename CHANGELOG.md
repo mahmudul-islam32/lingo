@@ -16,6 +16,43 @@ the release where it becomes user-facing.
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-03
+
+Life in Germany topics: Practice has a new card with 7 everyday situations, each listing the
+A1 and A2 lessons that practise it. This build also contains accounts and sync for v0.6.0,
+merged but switched off: nothing about them is visible or sent anywhere yet.
+
+### Added
+
+- "Life in Germany" on Practice: 7 topics (registering your address, at the doctor's, at the
+  supermarket, bus and train, your flat, work, letters and forms), each listing its A1 and A2
+  lessons with the same Done / Up next / Open / Locked state as the path. Topics never unlock
+  a lesson early or change XP, and work offline [CTO-023] (#132) [CON-005] (#141) [GAM-016]
+  (#142)
+- Release acceptance for v0.5.6 and v0.6.0 part A, with the decisions on releasing accounts
+  dark and the topics card name (PD-088 to PD-091) [PM-014] (#130) [PM-ACC7] (#143)
+
+### Internal
+
+- Accounts and sync, switched off in this build: email sign-up, log-in and password reset, the
+  "Save your progress" prompt and guest-to-account migration, push and pull sync with a second
+  device, log-out, and the Profile account card. They switch on with v0.6.0; without the
+  Supabase build variables the app shows none of it and makes no request to Supabase, and the
+  Supabase library isn't downloaded or cached [CTO-025] (#131) [PLT-010] (#134) [PLT-013]
+  (#135) [PLT-014] (#136) [PLT-015] (#137) [PLT-017] (#138) [PLT-012] (#139) [PLT-016] (#140)
+- Logging in on a second device merges settings instead of replacing them: goal dates are kept
+  per course and the start level is never lost (ADR-020) [CTO-025] (#131)
+- The deprecated single goal-plan setting can no longer be written [CTO-021] (#126)
+- Formatting is checked in CI; marketing docs are left to their owner [CTO-022] (#128)
+- Team status for the 2026-11-27 run (#129)
+
+### Fixed
+
+- The review error screen's button says "Back", since it goes to Practice [FIX-015] (#127)
+- Accessibility checks in the e2e suite wait for entrance animations, ending a flaky
+  color-contrast failure [FIX-016] (#133)
+- The topics e2e fails, instead of skipping, if the topics data is missing [FIX-019] (#144)
+
 ## [0.5.5] - 2026-11-27
 
 Smart review: the exercises you got wrong, or haven't seen for a while, come back in short

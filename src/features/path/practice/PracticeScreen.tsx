@@ -18,6 +18,7 @@ import { courseQuery } from "../data/course-query";
 import { buildPracticeList, lessonHref, type PracticeUnitGroup } from "../rules";
 import { LEVEL_EYEBROW_PREFIX } from "../components/copy";
 import { PRIMARY_LINK, SOFT_LINK } from "./link-styles";
+import { TopicsCard } from "../topics/TopicsCard";
 import { ReviewCard } from "./ReviewCard";
 import {
   GO_TO_LEARN_TEXT,
@@ -133,7 +134,8 @@ function UnitGroup({ group }: { group: PracticeUnitGroup }) {
  * active course, grouped by unit, most recent first, each with a "Practise" link to
  * `/lesson/<id>`. The lesson route starts a completed lesson as practice (free, allowed
  * at 0 hearts, correct answers earn hearts), so the link is the same as on the path.
- * The smart review card (`ReviewCard`, GAM-015) sits between the intro and the list.
+ * The smart review card (`ReviewCard`, GAM-015) sits between the intro and the list, then
+ * the "Life in Germany" card (`TopicsCard`, GAM-016) when the course has topics.
  * Self-contained: reads the active course, its manifest, results and hearts through the
  * feature hooks; `/practice` (PLT-026) renders it with no props.
  */
@@ -187,6 +189,8 @@ export function PracticeScreen(options: PracticeScreenProps) {
       <Header hearts={free && view ? { current: view.current, max: view.max } : null} />
       {/* GAM-015 AC9: under the intro, above the lesson list, for every course. */}
       {!pending && <ReviewCard courseId={courseId} timeZone={options.timeZone} />}
+      {/* GAM-016 AC1, AC2 (PD-086): below Review, above the list; only with topics. */}
+      {!pending && <TopicsCard courseId={courseId} />}
       {body}
     </div>
   );
