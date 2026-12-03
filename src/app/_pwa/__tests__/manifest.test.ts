@@ -70,7 +70,15 @@ describe("web app manifest (PLT-002)", () => {
 describe("service worker config (PLT-002)", () => {
   it("precaches the app shell routes and the offline fallback", () => {
     expect(PRECACHED_ROUTES).toEqual(
-      expect.arrayContaining(["/", "/practice", "/leagues", "/profile", "/onboarding", "/offline"]),
+      expect.arrayContaining([
+        "/",
+        "/practice",
+        "/topics",
+        "/leagues",
+        "/profile",
+        "/onboarding",
+        "/offline",
+      ]),
     );
   });
 
