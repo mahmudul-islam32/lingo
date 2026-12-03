@@ -14,7 +14,8 @@
   [ADR-019 smart review outcomes](adr/ADR-019-smart-review-outcomes.md),
   [ADR-020 accounts and sync engine](adr/ADR-020-accounts-and-sync-engine.md),
   [ADR-021 topics](adr/ADR-021-topics.md)
-- Local Supabase harness: [local-supabase.md](local-supabase.md)
+- Local Supabase harness: [local-supabase.md](local-supabase.md); hosted project runbook:
+  [hosted-supabase.md](hosted-supabase.md)
 - Proposed (B1 tech plan CTO-010): [ADR-010 typed answers](adr/ADR-010-typed-answers.md),
   [ADR-011 reading passages](adr/ADR-011-reading-passages.md),
   [ADR-012 grammar note card](adr/ADR-012-grammar-note-card.md)
