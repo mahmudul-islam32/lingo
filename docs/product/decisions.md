@@ -20,7 +20,7 @@ mocks or placeholders and swap in the final answer when it arrives.
 | PRD Q7: TTS licence for pre-generated audio | Placeholder/mock audio files (or locally generated dev-only audio) not shipped to production | PRD §9 |
 | Native-speaker review of German content (A1 and A2) | pm self-review against CDS-1…13 (A2: CDS-1…19); "needs native review" lists kept in CON-DE-A1-QA and CON-DE-A2-QA | PD-038, PD-047 |
 | Legal check of mentioning exam names in marketing | No exam brand names in the app or store copy | PD-035 |
-| Hosted Supabase project and a public URL / domain. Concretely (PD-087): **O1** create a project at supabase.com and give the Project URL and the anon (public) key, never the service-role key or the database password; **O2** add the migration secrets to GitHub yourself or run the runbook; **O3** Google OAuth client entered in the Supabase dashboard yourself; **O4** the app's URL; **O5** a custom email sender before the public launch | Guest mode only in production. v0.6.0 part A (accounts and sync) is built and accepted against a **local** Supabase and stays dark (accounts flag off) until O1, O2 and O4 are done; then CTO-024 | PD-054, PD-071, PD-085, PD-087 |
+| Hosted Supabase project and a public URL / domain. Concretely (PD-087): **O1** create a project at supabase.com and give the Project URL and the anon (public) key, never the service-role key or the database password; **O2** add the migration secrets to GitHub yourself or run the runbook; **O3** Google OAuth client entered in the Supabase dashboard yourself (not needed for v0.6.0: Google is deferred, PD-091); **O4** the app's URL; **O5** a custom email sender before the public launch | Guest mode only in production. v0.6.0 part A (accounts and sync) is built and accepted against a **local** Supabase and stays dark (accounts flag off) until O1, O2 and O4 are done; then CTO-024 | PD-054, PD-071, PD-085, PD-087 |
 | Whether to charge at all; payment provider, legal set-up (Impressum, privacy, terms, withdrawal, cancel button), VAT, price approval | Free, no ads, no payments; no paywall, entitlement or price in the app | PD-072 |
 
 ---
@@ -1832,3 +1832,90 @@ together._
   exist yet). Rejected.
 - **Reversibility:** High for scope and the flag; medium for merge rules once real accounts hold
   data.
+
+## PD-089: One release, v0.5.6, ships topics with v0.6.0 part A merged dark; v0.6.0 stays for accounts on
+
+- **Date:** 2026-12-03 (PM-ACC7)
+- **Reason:** v0.6.0 part A (PLT-010, 012, 013, 014, 015, 016, 017; #134 … #140) is merged and
+  accepted on a local Supabase, with the accounts flag off in every build we ship. The v0.5.6
+  topics (CTO-023 on `main`, CON-005 #141, GAM-016 PR from `94f2c76`) are accepted and are the
+  only learner-visible change. Should these be one release or two, and which numbers?
+- **Decision:**
+  1. **One release: `v0.5.6`**, cut from `main` after GAM-016 merges. It contains the topics,
+     FIX-015 and, dark, all of part A. With `NEXT_PUBLIC_SUPABASE_URL` / `_ANON_KEY` unset
+     (production today) part A renders nothing, loads no supabase-js and sends no request, so
+     it is not a learner-facing change and gets no version of its own. The CHANGELOG lists it
+     under "Internal: merged, disabled in this build".
+  2. **`v0.6.0` stays reserved** for the release that switches accounts on: after CTO-024's
+     hosted smoke test, FIX-017 and FIX-018, and PM-ACC8 (CTO-025 + CTO-024), as PD-087 says.
+     No `v0.6.0` tag, pre-release or "part A" tag now.
+  3. **Release gate for v0.5.6:** CON-005 (#141) is on `main` before GAM-016 merges; GAM-016's
+     PR CI and the release commit run the "AC19: Practice → topic …" e2e as **passed, not
+     skipped**; `accounts-flag.spec.ts` is green on the release commit; the production build is
+     made without the Supabase variables. Nothing else must be fixed first.
+- **Rationale:** a version number tells learners and the owner what changed for them. Part A
+  is invisible, so tagging it as v0.6.0 would claim "accounts" when nobody can use them, and
+  PD-087 already rejected releasing part A with the flag off. Shipping it inside v0.5.6 keeps
+  `main` releasable and proves in production that the dark code changes nothing. The gate
+  exists because GAM-016's e2e flow skips without CON-005's file, so a green CI on the
+  GAM-016 branch alone proves nothing about the real topics.
+- **Alternatives considered:** two releases, v0.5.6 (topics) and v0.6.0 (part A, flag off)
+  (an empty v0.6.0; contradicts PD-087); hold v0.5.6 until accounts are on (delays a finished
+  feature for owner items with no date); revert part A from the release branch (needless risk
+  and work, the flag already isolates it). Rejected.
+- **Reversibility:** High (release labelling only).
+
+## PD-090: The Practice "Life in Germany" card is named by all of its visible text
+
+- **Date:** 2026-12-03 (PM-ACC7, GAM-016 AC 1)
+- **Reason:** GAM-016 AC 1 asked for the accessible name "Life in Germany, 7 topics". The card
+  also shows the line "Lessons for everyday situations". A name that leaves out visible text in
+  the middle fails axe `label-content-name-mismatch` (WCAG 2.5.3, Label in Name), which our
+  e2e helpers treat as serious. dev-gamification named the link by its visible text with
+  sr-only commas: "Life in Germany, Lessons for everyday situations, 7 topics".
+- **Decision:**
+  1. **Accepted.** GAM-016 AC 1 is amended to that name. The same holds for the lesson rows:
+     "<title>, A2 · Unit 12, Locked" with the visible capitalised state label.
+  2. **Rule for future tickets:** when a ticket specifies the accessible name of a link or
+     button whose content is several visible text parts, the name is those parts in visible
+     order (separators may be sr-only), never a shortened version. Tickets give the visible
+     parts; the name follows.
+- **Rationale:** WCAG 2.5.3 lets voice-control users say what they see; our own a11y bar
+  (CLAUDE.md DoD, axe in e2e) wins over my ticket's wording. The longer name costs a screen
+  reader user about one second.
+- **Alternatives considered:** drop the middle line from the card (loses the explanation of
+  what topics are); `aria-label` with the short name (fails axe); hide the line from assistive
+  technology (it would still be visible text missing from the name). Rejected.
+- **Reversibility:** High (copy).
+
+## PD-091: v0.6.0 is email-only; accounts flag waits for FIX-017 and FIX-018
+
+- **Date:** 2026-12-03 (PM-ACC7)
+- **Reason:** PM-ACC7 accepted all seven part A tickets on local Supabase with no FAIL, but
+  found two things a learner would see once accounts are on: the offline sync line can read
+  "0 results will sync" and the singular log-out warning says "they'll" (FIX-017), and the
+  "Saving your progress…" overlay leaves the app under it reachable by keyboard and its saving
+  and failure states had no axe run (FIX-018). The owner deferred Google sign-in (PLT-011) and
+  onboarding's "I already have an account" (PLT-018): Google comes later (relayed by the
+  orchestrator, 2026-12-03).
+- **Decision:**
+  1. **FIX-017 (P1) and FIX-018 (P2) gate switching the flag on**, i.e. they merge before
+     CTO-024 closes and before the v0.6.0 release. They don't gate v0.5.6 (flag off there).
+  2. **v0.6.0 is email-only:** email sign-up with confirmation, log-in, password reset, guest
+     migration, push / pull sync, second device, log-out, Profile account card. PLT-011 and
+     PLT-018 move to a planned **v0.6.1 "Google sign-in and onboarding log-in"**, started when
+     the owner asks for Google and has done **O3**. O3 is no longer needed for v0.6.0.
+  3. **Second device without PLT-018:** a returning learner on a new device onboards as a
+     guest, then uses Profile → "Log in". With no lesson played, the device data is replaced by
+     the account's (PD-087 #4, adopt rule); with lessons played, they are merged. CTO-024's
+     hosted smoke test includes this exact path once.
+  4. **PM-ACC8** accepts CTO-025 and CTO-024 together and re-runs the `accounts` e2e on the
+     hosted preview (PD-087); CTO-025's acceptance isn't needed for v0.5.6.
+- **Rationale:** the copy and focus issues are small, but they are exactly the moments
+  (offline, log-out, first save) where a learner decides whether to trust that progress is
+  safe; they should be right on day one. Google needs owner set-up and the owner asked to wait;
+  email covers the "does my progress carry over" question on its own.
+- **Alternatives considered:** fix both inside CTO-024 (mixes lanes in a cto PR); ship the flag
+  with them as known issues (trust risk on the first release of accounts); hold v0.6.0 until
+  Google (owner said later). Rejected.
+- **Reversibility:** High (scheduling and scope).
