@@ -22,3 +22,10 @@ export {
   type PathUnitSection,
 } from "./path-sections";
 export { buildPracticeList, type PracticeLesson, type PracticeUnitGroup } from "./practice-list";
+export {
+  buildTopicViews,
+  isTopicLessonPlayable,
+  type TopicLessonState,
+  type TopicLessonView,
+  type TopicView,
+} from "./topics";
