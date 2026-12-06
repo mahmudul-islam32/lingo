@@ -13,7 +13,8 @@
   [ADR-018 goal plan per course](adr/ADR-018-goal-plan-per-course.md),
   [ADR-019 smart review outcomes](adr/ADR-019-smart-review-outcomes.md),
   [ADR-020 accounts and sync engine](adr/ADR-020-accounts-and-sync-engine.md),
-  [ADR-021 topics](adr/ADR-021-topics.md)
+  [ADR-021 topics](adr/ADR-021-topics.md),
+  [ADR-022 motion library](adr/ADR-022-motion-library.md)
 - Local Supabase harness: [local-supabase.md](local-supabase.md); hosted project runbook:
   [hosted-supabase.md](hosted-supabase.md)
 - Proposed (B1 tech plan CTO-010): [ADR-010 typed answers](adr/ADR-010-typed-answers.md),
@@ -394,7 +395,8 @@ with the PWA ticket; until then the cto checks it in review.
 | Total precache (shell + Unit 1 content)      | ≤ 3 MB, audio cached at runtime |
 | Time from "Check" to feedback                | < 100 ms (pure, synchronous)    |
 
-Rules of thumb: Framer Motion via `LazyMotion` + `m` components; respect
+Rules of thumb: CSS motion tokens first; Framer Motion (`motion` package, ADR-022) only via
+`LazyMotion` + `m` components; respect
 `prefers-reduced-motion`; no third-party scripts; images via `next/image`; no web
 fonts until the brand font is self-hosted.
 
