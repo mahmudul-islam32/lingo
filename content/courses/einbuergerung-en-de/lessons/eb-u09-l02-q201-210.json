@@ -9,33 +9,33 @@
       "id": "eb-u09-l02-q201-210-ex01",
       "type": "choice",
       "title": "Frage 201 · Block 9",
-      "prompt": "Welches heutige deutsche Bundesland gehörte früher nicht zum Gebiet der DDR?",
+      "prompt": "Welche der folgenden Auflistungen enthält nur Bundesländer, die zum Gebiet der früheren DDR gehörten?",
       "options": [
         {
           "id": "a",
-          "text": "Brandenburg"
+          "text": "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg"
         },
         {
           "id": "b",
-          "text": "Thüringen"
+          "text": "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen"
         },
         {
           "id": "c",
-          "text": "Nordrhein-Westfalen"
+          "text": "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen"
         },
         {
           "id": "d",
-          "text": "Sachsen"
+          "text": "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg"
         }
       ],
-      "correctOptionId": "c",
-      "explanation": "**Correct answer:** Nordrhein-Westfalen\n\nThe series' twist ending (→Q192–200): a **nicht** variant. NRW is the answer: it was British-zone West Germany (→Q167), industrial heart of the Wirtschaftswunder, never DDR. If you know the five eastern Länder cold, every version of this question, positive or negated, is a free point.\n\n## Auf Deutsch\n\nNordrhein-Westfalen war IMMER West, nie DDR-Gebiet."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen\n\nThis is the last question of the series (see Q192–200), with a twist: it asks for a whole list. Only B lists exactly the five eastern Länder. Every other list mixes in western Länder: A has Niedersachsen, NRW, Hessen and Schleswig-Holstein; C has Bayern, Baden-Württemberg and Rheinland-Pfalz; D has Hessen and Niedersachsen. NRW was part of West Germany, in the British zone (see Q167), and never part of the DDR. If you know the five eastern Länder well, you can answer every version of this question.\n\n## Auf Deutsch\n\nDie fünf früheren DDR-Länder sind: Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt und Thüringen."
     },
     {
       "id": "eb-u09-l02-q201-210-ex02",
       "type": "choice",
       "title": "Frage 202 · Block 9",
-      "prompt": "Zu wem gehörte die DDR im „Kalten Krieg\"?",
+      "prompt": "Zu wem gehörte die DDR im „Kalten Krieg“?",
       "options": [
         {
           "id": "a",
@@ -55,7 +55,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** zum Warschauer Pakt\n\nThe DDR sat in the Soviet camp: **Warschauer Pakt** (military alliance, founded 1955 as NATO's mirror) plus COMECON economically.\n\nNATO/Westmächte was the BRD's side; \"blockfrei\" (non-aligned. India, Yugoslavia) was the third way Germany's two halves never had. One Germany, two alliances, one front line between them, that WAS the Cold War (→Q185).\n\n## Auf Deutsch\n\nDie DDR gehörte im Kalten Krieg zum Warschauer Pakt."
+      "explanation": "**Correct answer:** zum Warschauer Pakt\n\nThe DDR was in the Soviet camp: in the Warschauer Pakt (a military alliance, founded in 1955 as the counterpart to NATO), and economically in COMECON.\n\nNATO and the Westmächte were the side of the BRD. \"Blockfrei\" (non-aligned, e.g. India, Yugoslavia) was a third way that neither half of Germany ever had. One Germany, two alliances, and one front line between them: that was the Cold War (see Q185).\n\n## Auf Deutsch\n\nDie DDR gehörte im Kalten Krieg zum Warschauer Pakt."
     },
     {
       "id": "eb-u09-l02-q201-210-ex03",
@@ -73,15 +73,15 @@
         },
         {
           "id": "c",
-          "text": "soziale Marktwirtschaft"
+          "text": "Angebot und Nachfrage"
         },
         {
           "id": "d",
-          "text": "freie Wirtschaft"
+          "text": "Kapitalismus"
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Planwirtschaft\n\n**Planwirtschaft**: the state owned factories (VEB. Volkseigene Betriebe), set five-year plans, fixed prices and production. Result: no competition, chronic shortages (the legendary 10+-year wait for a Trabant), technological lag, a system that finally bankrupted itself.\n\nA/D describe the West generally; C is precisely the BRD's model (→Q50, Q171), the exam's most important economic contrast pair.\n\n## Auf Deutsch\n\nDas Wirtschaftssystem der DDR war die Planwirtschaft, der Staat plante alles."
+      "explanation": "**Correct answer:** Planwirtschaft\n\nPlanwirtschaft: the state owned the factories (VEB, Volkseigene Betriebe). It made five-year plans and fixed prices and production. The results: no competition, constant shortages (for example a wait of 10 years or more for a Trabant), and falling behind in technology. In the end the system went bankrupt.\n\nA, C and D all describe the market economy of the West in general: prices are set by supply and demand (Angebot und Nachfrage). The BRD's own model was the soziale Marktwirtschaft (see Q50, Q171). This is the most important economic contrast pair in the exam.\n\n## Auf Deutsch\n\nDas Wirtschaftssystem der DDR war die Planwirtschaft. Der Staat plante alles."
     },
     {
       "id": "eb-u09-l02-q201-210-ex04",
@@ -91,75 +91,75 @@
       "options": [
         {
           "id": "a",
-          "text": "Die Bundesrepublik hat die DDR besetzt"
+          "text": "Die Bundesrepublik hat die DDR besetzt."
         },
         {
           "id": "b",
-          "text": "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten"
+          "text": "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten."
         },
         {
           "id": "c",
-          "text": "Die westlichen Bundesländer sind der DDR beigetreten"
+          "text": "Die westlichen Bundesländer sind der DDR beigetreten."
         },
         {
           "id": "d",
-          "text": "Die beiden Staaten gründeten einen völlig neuen Staat"
+          "text": "Die DDR hat die Bundesrepublik Deutschland besetzt."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten\n\nLegally elegant: the DDR re-created its five Länder, which then **acceded** to the Federal Republic under Art. 23 GG (old version), the Grundgesetz, institutions, and EU membership simply *extended* eastward. Confirmed internationally by the **Zwei-plus-Vier-Vertrag** (the two Germanys + four Allies).\n\nNo occupation (A), no reverse accession (C), no new state (D, considered, rejected; the proven constitution won). That the freely-elected DDR Volkskammer *chose* accession matters: unification was voted, not imposed.\n\n## Auf Deutsch\n\n1990 traten die fünf östlichen Länder der Bundesrepublik bei."
+      "explanation": "**Correct answer:** Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten.\n\nThe DDR first re-created its five Länder. These Länder then joined (acceded to) the Federal Republic under Art. 23 GG (old version). So the Grundgesetz, the institutions and EU membership were simply extended to the east. The Zwei-plus-Vier-Vertrag (the two German states + the four Allies) confirmed this internationally.\n\nThere was no occupation in either direction (A, D) and no joining in the other direction (C). A completely new state was considered but rejected, and the proven constitution was kept. It is important that the freely elected DDR Volkskammer chose accession: unification was voted for, not imposed.\n\n## Auf Deutsch\n\n1990 traten die fünf östlichen Länder der Bundesrepublik bei."
     },
     {
       "id": "eb-u09-l02-q201-210-ex05",
       "type": "choice",
       "title": "Frage 205 · Block 9",
-      "prompt": "Seit der Wiedervereinigung Deutschlands gehören die neuen Bundesländer auch zur …",
+      "prompt": "Mit dem Beitritt der DDR zur Bundesrepublik Deutschland gehören die neuen Bundesländer nun auch …",
       "options": [
         {
           "id": "a",
-          "text": "EFTA"
+          "text": "zur Europäischen Union."
         },
         {
           "id": "b",
-          "text": "Europäischen Union"
+          "text": "zum Warschauer Pakt."
         },
         {
           "id": "c",
-          "text": "OPEC"
+          "text": "zur OPEC."
         },
         {
           "id": "d",
-          "text": "NATO-Osterweiterung"
+          "text": "zur Europäischen Verteidigungsgemeinschaft."
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** Europäischen Union\n\nBecause the *existing* Federal Republic simply grew (→Q204), the five new Länder entered the **EU** (then EC) automatically on 03.10.1990, the only territory ever to join without an accession process. Ossis woke up as EU citizens.\n\nEFTA is the non-EU trade club (Norway, Switzerland); OPEC is oil states; D is a process, not a membership, though the NVA's territory did join NATO too, the tested answer is the EU.\n\n## Auf Deutsch\n\nSeit der Wiedervereinigung gehören die neuen Länder auch zur EU."
+      "correctOptionId": "a",
+      "explanation": "**Correct answer:** zur Europäischen Union.\n\nThe existing Federal Republic simply grew (see Q204). So on 3 October 1990 the five new Länder became part of the European Communities (EC), the forerunner of today's EU, without a separate accession treaty; the EC made special transitional rules for them. EU citizenship itself only began when the Maastricht Treaty came into force on 1 November 1993. From then on all Germans, in East and West alike, were EU citizens.\n\nThe Warschauer Pakt (B) was the military alliance of the Soviet Union and its allies, including the DDR (see Q207); the DDR left it in 1990. OPEC is a group of oil states. The Europäische Verteidigungsgemeinschaft (D) was a 1950s plan for a European army that never came into force. The territory of the former DDR also became part of NATO, with special limits set in the Two-plus-Four Treaty, but the tested answer is the EU.\n\n## Auf Deutsch\n\nSeit der Wiedervereinigung 1990 gehören die neuen Länder zur Europäischen Gemeinschaft und damit heute zur EU."
     },
     {
       "id": "eb-u09-l02-q201-210-ex06",
       "type": "choice",
       "title": "Frage 206 · Block 9",
-      "prompt": "Woran erinnern die sogenannten „Stolpersteine\" in Deutschland?",
+      "prompt": "Woran erinnern die sogenannten „Stolpersteine“ in Deutschland?",
       "options": [
         {
           "id": "a",
-          "text": "an die Opfer des Nationalsozialismus"
+          "text": "an berühmte deutsche Politikerinnen und Politiker"
         },
         {
           "id": "b",
-          "text": "an die Verkehrstoten"
+          "text": "an die Opfer des Nationalsozialismus"
         },
         {
           "id": "c",
-          "text": "an die Opfer der Berliner Mauer"
+          "text": "an Verkehrstote"
         },
         {
           "id": "d",
-          "text": "an berühmte deutsche Politiker"
+          "text": "an bekannte jüdische Musiker"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** an die Opfer des Nationalsozialismus\n\n**Stolpersteine** (\"stumbling stones\"), small brass plaques set into pavements before victims' last freely-chosen homes: *Hier wohnte…* name, birth year, deportation, murder site. Over 100,000 across Europe, the world's largest decentralized memorial; most German cities have them, you've probably walked over some. Remembrance at eye-with-the-ground level: you bow to read a name. Interview connection: asked about Erinnerungskultur, describing a Stolperstein on your own street beats any abstract answer.\n\n## Auf Deutsch\n\nStolpersteine erinnern vor den Häusern an die Opfer des Nationalsozialismus."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** an die Opfer des Nationalsozialismus\n\nStolpersteine (\"stumbling stones\") are small brass plaques set into the pavement. They lie in front of the last homes that the victims chose freely. They show \"Hier wohnte…\", the name, birth year, deportation and place of murder. There are over 100,000 across Europe. Together they are the largest decentralized memorial in the world. Hannover and many other towns in Niedersachsen have them too. The stones are at ground level: to read a name, you bow your head. Tip for the interview: if you are asked about Erinnerungskultur, describing a real Stolperstein, for example in your own street, is better than an abstract answer.\n\n## Auf Deutsch\n\nStolpersteine erinnern vor den Häusern an die Opfer des Nationalsozialismus."
     },
     {
       "id": "eb-u09-l02-q201-210-ex07",
@@ -173,45 +173,45 @@
         },
         {
           "id": "b",
-          "text": "im Warschauer Pakt"
+          "text": "im Rheinbund"
         },
         {
           "id": "c",
-          "text": "in der Europäischen Verteidigungsgemeinschaft"
+          "text": "im Warschauer Pakt"
         },
         {
           "id": "d",
-          "text": "in den Vereinten Nationen"
+          "text": "im Europabündnis"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** im Warschauer Pakt\n\n→Q202 retested, military-specific. D is a category error worth noticing: the UN is not a military alliance, and both German states joined it in 1973 (→Q173's nuance).\n\n## Auf Deutsch\n\nDie DDR war Mitglied im Warschauer Pakt."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** im Warschauer Pakt\n\nQ202 is asked again here (see Q202), this time about the military alliance. NATO (A) was the alliance of the West. B is from the wrong century: the Rheinbund was the alliance of German states under Napoleon (1806–1813). An „Europabündnis“ (D) did not exist.\n\n## Auf Deutsch\n\nDie DDR war Mitglied im Warschauer Pakt."
     },
     {
       "id": "eb-u09-l02-q201-210-ex08",
       "type": "choice",
       "title": "Frage 208 · Block 9",
-      "prompt": "Was war eine Aufgabe der „Stasi\" in der DDR?",
+      "prompt": "Was war die „Stasi“?",
       "options": [
         {
           "id": "a",
-          "text": "die eigene Bevölkerung zu überwachen"
+          "text": "der Geheimdienst im „Dritten Reich“"
         },
         {
           "id": "b",
-          "text": "den Umweltschutz zu organisieren"
+          "text": "eine berühmte deutsche Gedenkstätte"
         },
         {
           "id": "c",
-          "text": "Pässe auszustellen"
+          "text": "der Geheimdienst der DDR"
         },
         {
           "id": "d",
-          "text": "den Verkehr zu regeln"
+          "text": "ein deutscher Sportverein während des Zweiten Weltkrieges"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** die eigene Bevölkerung zu überwachen\n\n→Q199: the Ministerium für Staatssicherheit existed to **surveil the DDR's own people**, perlustrated mail, tapped phones, informants in every workplace and stairwell, destroyed careers (\"Zersetzung\"). Files on ~6 million people. The contrast to internalize (and cite in the interview): a Rechtsstaat's services answer to law, courts, and parliament (→Q148); a political police answers only to the party. That's why \"Verfassungsschutz ≠ Stasi\", oversight is the difference.\n\n## Auf Deutsch\n\nDie Stasi überwachte die eigene Bevölkerung."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** der Geheimdienst der DDR\n\nSee Q199: the Stasi (Ministerium für Staatssicherheit) was the secret service of the DDR. It existed to watch (surveil) the DDR's own people. It secretly opened and checked letters, tapped phones, had informants in every workplace and apartment building, and destroyed careers („Zersetzung“). It had files on about 6 million people. A is a time trap: the secret police of the „Dritte Reich“ was the Gestapo. The contrast to remember (also useful in the interview): in a Rechtsstaat, the security services answer to the law, the courts and parliament (see Q148). A political police answers only to the party. That is why the Verfassungsschutz is not the same as the Stasi: control (oversight) is the difference.\n\n## Auf Deutsch\n\nDie Stasi war der Geheimdienst der DDR. Sie überwachte die eigene Bevölkerung."
     },
     {
       "id": "eb-u09-l02-q201-210-ex09",
@@ -272,23 +272,23 @@
       "options": [
         {
           "id": "a",
-          "text": "der landesweite Volksaufstand gegen die Regierung der DDR"
+          "text": "der feierliche Beitritt zum Warschauer Pakt"
         },
         {
           "id": "b",
-          "text": "der Bau der Berliner Mauer"
+          "text": "landesweite Streiks und ein Volksaufstand"
         },
         {
           "id": "c",
-          "text": "die Gründung des Warschauer Pakts"
+          "text": "der 1. SED-Parteitag"
         },
         {
           "id": "d",
-          "text": "die Öffnung der Grenze nach Ungarn"
+          "text": "der erste Besuch Fidel Castros"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** der landesweite Volksaufstand gegen die Regierung der DDR\n\n→Q186 retested by date. Workers' protest → nationwide uprising (a million people, 700 towns) → Soviet tanks, martial law, dozens dead, thousands jailed. West Germany made 17. Juni its national holiday until 1990; a grand Berlin boulevard still bears the date. First of the bloc's great risings, before Budapest '56 and Prague '68, and proof the DDR's power rested on Soviet armor, which is why 1989 succeeded only when Gorbachev kept the tanks home.\n\n## Auf Deutsch\n\n17. Juni 1953: landesweiter Volksaufstand gegen die DDR-Regierung."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** landesweite Streiks und ein Volksaufstand\n\nQ186 is asked again, this time by the date (see Q186). A workers' protest became a nationwide uprising (a million people, 700 towns). Then came Soviet tanks and martial law. Dozens of people died, and thousands were put in prison. West Germany made 17. Juni its national holiday until 1990. A big street in Berlin still has this date in its name. It was the first of the great uprisings in the Eastern bloc, before Budapest 1956 and Prague 1968. It showed that the power of the DDR rested on Soviet tanks. That is why 1989 succeeded only when Gorbachev kept the tanks at home.\n\n## Auf Deutsch\n\n17. Juni 1953: landesweiter Volksaufstand gegen die DDR-Regierung."
     }
   ]
 }

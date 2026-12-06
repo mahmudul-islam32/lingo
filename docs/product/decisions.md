@@ -2055,3 +2055,24 @@ together._
   (churns a live setting for two copy / focus issues); accept on local Supabase only (PD-087
   requires the hosted check). Rejected.
 - **Reversibility:** High (process; the flag can be turned off by unsetting the variables).
+
+## PD-095: Einbürgerungstest uses the official BAMF wording for all 310 questions
+
+- **Date:** 2026-12-07 (TELC-006, owner request)
+- **Reason:** a check against the BAMF Gesamtfragenkatalog (Stand 07.05.2025) found that 241 of
+  the 300 general questions imported from the telc app (TELC-001) were not the official text:
+  older wording, another option order, and from about Q98 on paraphrased questions with
+  invented distractors. The real test uses the official wording.
+- **Decision:** the telc app's `eb.json` now carries the official question and option texts
+  (Q1–Q300 from the B1 Werkstatt catalogue data, which matches the BAMF PDF; NDS-1–NDS-10 as in
+  PD-075), and the course is regenerated from it with `scripts/import-telc`.
+  - Every answer was checked against an independently written answer key (310/310) and the
+    picture answers against the catalogue page images.
+  - Explanations written for NRW were rewritten for Niedersachsen in the telc app's data.
+  - Q55 now has the official options. **Q176** (occupation zones) gets its catalogue map
+    (`public/images/eb/q176.jpg`), because the official options name the numbered zones. This
+    extends PD-076's picture list; the other photo questions still work without their picture.
+- **Rationale:** learners must see the questions in the form they meet in the test.
+- **Alternatives considered:** keep the paraphrased texts and fix only wrong answers (learners
+  would still practise wording that never appears in the test). Rejected.
+- **Reversibility:** High (regenerate from an earlier `eb.json`).

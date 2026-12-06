@@ -13,55 +13,55 @@
       "options": [
         {
           "id": "a",
-          "text": "kann man dafür bestraft werden"
+          "text": "geht das niemanden etwas an."
         },
         {
           "id": "b",
-          "text": "ist das erlaubt, wenn es die eigenen Eltern tun"
+          "text": "geht das nur die Familie etwas an."
         },
         {
           "id": "c",
-          "text": "geht das niemanden etwas an"
+          "text": "kann man dafür nicht bestraft werden."
         },
         {
           "id": "d",
-          "text": "ist das nur in der Schule verboten"
+          "text": "kann man dafür bestraft werden."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** kann man dafür bestraft werden\n\n§1631(2) BGB: children have a statutory right to a **gewaltfreie Erziehung**, violence-free upbringing. No corporal punishment, not by teachers (banned decades ago), not by parents (banned since 2000). \"Eine Ohrfeige hat noch niemandem geschadet\" is legally dead.\n\nB was the old law, explicitly repealed; C, child welfare is *everyone's* business (report to Jugendamt →Q258); D reverses history. Values question: children are rights-holders, not property.\n\n## Auf Deutsch\n\nKinder zu schlagen ist verboten. Kinder haben ein Recht auf gewaltfreie Erziehung."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** kann man dafür bestraft werden.\n\n§1631(2) BGB: children have a legal right to a „gewaltfreie Erziehung“ (upbringing without violence). Physical punishment is not allowed. Teachers may not do it (banned decades ago). Parents may not do it (banned since 2000). The old saying „Eine Ohrfeige hat noch niemandem geschadet“ (a slap never hurt anyone) is no longer valid in law.\n\nA and B are wrong: the welfare of children is everyone's business, not only the family's (report to the Jugendamt, see Q258). C was the old law: parents were once allowed to hit their children, but this was explicitly repealed. Values question: children have their own rights; they are not property.\n\n## Auf Deutsch\n\nKinder zu schlagen ist verboten. Kinder haben ein Recht auf gewaltfreie Erziehung."
     },
     {
       "id": "eb-u11-l03-q251-260-ex02",
       "type": "choice",
       "title": "Frage 252 · Block 11",
-      "prompt": "In Deutschland darf man zur gleichen Zeit nur mit einem Partner/einer Partnerin verheiratet sein. Wie viele Ehepartner darf man gleichzeitig haben?",
+      "prompt": "In Deutschland …",
       "options": [
         {
           "id": "a",
-          "text": "eine Person"
+          "text": "darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein."
         },
         {
           "id": "b",
-          "text": "zwei Personen"
+          "text": "kann man mehrere Ehepartnerinnen/Ehepartner gleichzeitig haben."
         },
         {
           "id": "c",
-          "text": "drei Personen"
+          "text": "darf man nicht wieder heiraten, wenn man einmal verheiratet war."
         },
         {
           "id": "d",
-          "text": "so viele, wie man möchte"
+          "text": "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** eine Person\n\n**Monogamie**, one spouse at a time (§1306 BGB; bigamy is criminal, §172 StGB). Foreign polygamous marriages aren't recognized as multiple valid marriages in Germany. Sequential remarriage after divorce/death: unlimited and fine. →Q272 retests as \"which living arrangement is not allowed.\"\n\n## Auf Deutsch\n\nMan darf nur mit EINER Person gleichzeitig verheiratet sein."
+      "explanation": "**Correct answer:** darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein.\n\nMonogamie: one spouse at a time (§1306 BGB). Bigamy is a crime (§172 StGB). Polygamous marriages from abroad are not recognized in Germany as several valid marriages. Marrying again after divorce or death is allowed, with no limit. Q272 asks this again as „which living arrangement is not allowed“.\n\n## Auf Deutsch\n\nMan darf nur mit EINER Person gleichzeitig verheiratet sein."
     },
     {
       "id": "eb-u11-l03-q251-260-ex03",
       "type": "choice",
       "title": "Frage 253 · Block 11",
-      "prompt": "Sie ziehen in Deutschland in eine andere Stadt um. Wo müssen Sie sich anmelden?",
+      "prompt": "Wo müssen Sie sich anmelden, wenn Sie in Deutschland umziehen?",
       "options": [
         {
           "id": "a",
@@ -69,123 +69,123 @@
         },
         {
           "id": "b",
-          "text": "beim Finanzamt"
-        },
-        {
-          "id": "c",
           "text": "beim Standesamt"
         },
         {
+          "id": "c",
+          "text": "beim Ordnungsamt"
+        },
+        {
           "id": "d",
-          "text": "bei der Agentur für Arbeit"
+          "text": "beim Gewerbeamt"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** beim Einwohnermeldeamt\n\n**Anmeldung beim Einwohnermeldeamt** (in many cities called Bürgeramt) within two weeks of moving, the **Meldepflicht** you've complied with since 2020; it feeds the voter register (→Q126), tax ID, everything. Standesamt = births/marriages/deaths (→Q265); Finanzamt learns automatically. You know this office well, your Meldebescheinigung is an application document.\n\n## Auf Deutsch\n\nNach dem Umzug meldet man sich beim Einwohnermeldeamt an."
+      "explanation": "**Correct answer:** beim Einwohnermeldeamt\n\nAnmeldung beim Einwohnermeldeamt (the name varies by city: Bürgerdienste or Bürgeramt). It must happen within two weeks of moving. This is the Meldepflicht (duty to register), and it applies to everyone living in Germany. The data is used for the voter register (see Q126), the tax ID and much more. Standesamt = births, marriages, deaths (see Q265). Ordnungsamt = public order (see Q56). Gewerbeamt = registering a business. The Finanzamt is informed automatically. The Meldebescheinigung (registration certificate) is a document needed for applications.\n\n## Auf Deutsch\n\nNach einem Umzug meldet man sich beim Einwohnermeldeamt an."
     },
     {
       "id": "eb-u11-l03-q251-260-ex04",
       "type": "choice",
       "title": "Frage 254 · Block 11",
-      "prompt": "Was bedeutet in Deutschland das „Trennungsjahr\" bei einer Ehescheidung?",
+      "prompt": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das „Trennungsjahr“ einhalten. Was bedeutet das?",
       "options": [
         {
           "id": "a",
-          "text": "Die Ehepartner müssen mindestens ein Jahr getrennt leben, bevor die Scheidung möglich ist"
+          "text": "Der Scheidungsprozess dauert ein Jahr."
         },
         {
           "id": "b",
-          "text": "Ein Jahr nach der Hochzeit ist eine Scheidung möglich"
+          "text": "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich."
         },
         {
           "id": "c",
-          "text": "Die Scheidung dauert immer genau ein Jahr"
+          "text": "Das Besuchsrecht für die Kinder gilt ein Jahr."
         },
         {
           "id": "d",
-          "text": "Nach jedem Ehestreit muss ein Jahr gewartet werden"
+          "text": "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Die Ehepartner müssen mindestens ein Jahr getrennt leben, bevor die Scheidung möglich ist\n\nGerman divorce is no-fault but not instant: the **Trennungsjahr** (year of living separately, separate \"Tisch und Bett,\" even possible within one flat) must precede the divorce decree, as proof the marriage has truly failed (Zerrüttungsprinzip). Then: family court + at least one lawyer (→Q275).\n\n## Auf Deutsch\n\nTrennungsjahr: mindestens ein Jahr getrennt leben, bevor die Scheidung möglich ist."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich.\n\nIn Germany, nobody has to prove fault for a divorce, but it is not instant. First comes the Trennungsjahr (a year of living apart, separate „Tisch und Bett“ (table and bed); this is even possible in one flat). Only then can the court grant the divorce. The year proves that the marriage has really failed (Zerrüttungsprinzip). After that: family court, and at least one lawyer (see Q275).\n\n## Auf Deutsch\n\nTrennungsjahr: Die Ehepartner müssen mindestens ein Jahr getrennt leben. Erst dann ist die Scheidung möglich."
     },
     {
       "id": "eb-u11-l03-q251-260-ex05",
       "type": "choice",
       "title": "Frage 255 · Block 11",
-      "prompt": "Bei Erziehungsproblemen können sich Eltern in Deutschland Hilfe holen …",
+      "prompt": "Bei Erziehungsproblemen können Eltern in Deutschland Hilfe erhalten vom …",
       "options": [
         {
           "id": "a",
-          "text": "beim Jugendamt"
+          "text": "Ordnungsamt."
         },
         {
           "id": "b",
-          "text": "beim Ordnungsamt"
+          "text": "Schulamt."
         },
         {
           "id": "c",
-          "text": "beim Finanzamt"
+          "text": "Jugendamt."
         },
         {
           "id": "d",
-          "text": "beim Einwohnermeldeamt"
+          "text": "Gesundheitsamt."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** beim Jugendamt\n\nThe **Jugendamt**'s friendly face: parenting advice, family support, Erziehungsberatung, free, on request (→Q273 retests). Its stern face (child removal in danger cases) is →Q258; the test asks about both because both matter: helper first, guardian when necessary. The Ämter sort: Ordnung = public order, Finanz = taxes, Einwohnermelde = registration.\n\n## Auf Deutsch\n\nBei Erziehungsproblemen hilft das Jugendamt."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** Jugendamt.\n\nThe helping side of the Jugendamt: advice on raising children, family support, Erziehungsberatung (parenting counselling). It is free and given on request (Q273 asks this again). Its strict side (taking children away when they are in danger) is in Q258. The test asks about both, because both matter: first helper, guardian when necessary. The offices: Ordnungsamt = public order, Schulamt = school supervision, Gesundheitsamt = public health.\n\n## Auf Deutsch\n\nBei Erziehungsproblemen hilft das Jugendamt."
     },
     {
       "id": "eb-u11-l03-q251-260-ex06",
       "type": "choice",
       "title": "Frage 256 · Block 11",
-      "prompt": "Ein Ehepaar möchte in Deutschland ein Restaurant eröffnen. Was braucht es dafür unbedingt?",
+      "prompt": "Ein Ehepaar möchte in Deutschland ein Restaurant eröffnen. Was braucht es dazu unbedingt?",
       "options": [
         {
           "id": "a",
-          "text": "eine Gaststättenerlaubnis"
+          "text": "eine Erlaubnis der Polizei"
         },
         {
           "id": "b",
-          "text": "einen Meisterbrief im Kochen"
+          "text": "eine Genehmigung einer Partei"
         },
         {
           "id": "c",
-          "text": "die Mitgliedschaft in einer Partei"
+          "text": "eine Genehmigung des Einwohnermeldeamts"
         },
         {
           "id": "d",
-          "text": "gar nichts, jeder darf sofort ein Restaurant eröffnen"
+          "text": "eine Gaststättenerlaubnis von der zuständigen Behörde"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** eine Gaststättenerlaubnis\n\nServing food & alcohol needs the **Gaststättenerlaubnis/Gaststättenkonzession** (plus Gewerbeanmeldung, health certificates…). **Gewerbefreiheit** is the German principle, anyone may start a business, but regulated trades need their specific license.\n\nNo Meisterbrief for restaurants (that's for craft trades like electricians); party membership as business condition = DDR/NS thinking, deliberately absurd here; D ignores public-health regulation.\n\n## Auf Deutsch\n\nFür ein Restaurant braucht man eine Gaststättenerlaubnis."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** eine Gaststättenerlaubnis von der zuständigen Behörde\n\nTo serve food and alcohol, you need the Gaststättenerlaubnis/Gaststättenkonzession (restaurant licence). You also need a Gewerbeanmeldung (business registration), health certificates and more. The German principle is Gewerbefreiheit (freedom of trade): anyone may start a business. But regulated trades need their own specific licence.\n\nA: the police do not hand out restaurant licences; the Gaststättenerlaubnis comes from the responsible local authority. B: a party's approval as a condition for a business is DDR/NS thinking; here it is a deliberately absurd option. C: the Einwohnermeldeamt only registers addresses (see Q253).\n\n## Auf Deutsch\n\nFür ein Restaurant braucht man eine Gaststättenerlaubnis."
     },
     {
       "id": "eb-u11-l03-q251-260-ex07",
       "type": "choice",
       "title": "Frage 257 · Block 11",
-      "prompt": "Eine erwachsene Frau möchte in Deutschland das Abitur nachholen. Wo kann sie das machen?",
+      "prompt": "Eine erwachsene Frau möchte in Deutschland das Abitur nachholen. Das kann sie an …",
       "options": [
         {
           "id": "a",
-          "text": "an einem Abendgymnasium"
+          "text": "einer Hochschule."
         },
         {
           "id": "b",
-          "text": "an einer Grundschule"
+          "text": "einem Abendgymnasium."
         },
         {
           "id": "c",
-          "text": "an einer Universität"
+          "text": "einer Hauptschule."
         },
         {
           "id": "d",
-          "text": "in einem Fitnessstudio"
+          "text": "einer Privatuniversität."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** an einem Abendgymnasium\n\n**Abendgymnasium** (or Kolleg): the second-chance route, adults earn the Abitur in evening classes while working (→Q261 retests). Grundschule is for 6-year-olds; university comes *after* the Abitur (→Q244), circularity again. The system's principle: no educational dead ends, *kein Abschluss ohne Anschluss.*\n\n## Auf Deutsch\n\nDas Abitur nachholen kann man am Abendgymnasium."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** einem Abendgymnasium.\n\nAbendgymnasium (or Kolleg) is the second-chance route. Adults take evening classes while working and earn the Abitur (Q261 asks this again). The Hauptschule (C) is a school for children. A Hochschule or Privatuniversität (A, D) comes after the Abitur (see Q244), so these answers are circular. The principle of the system: no dead ends in education, „kein Abschluss ohne Anschluss“ (every qualification leads to a next step).\n\n## Auf Deutsch\n\nDas Abitur kann man am Abendgymnasium nachholen."
     },
     {
       "id": "eb-u11-l03-q251-260-ex08",
@@ -195,75 +195,75 @@
       "options": [
         {
           "id": "a",
-          "text": "Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen"
+          "text": "Es entscheidet, welche Schule das Kind besucht."
         },
         {
           "id": "b",
-          "text": "Es bestimmt, welchen Beruf ein Kind später ergreift"
+          "text": "Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen."
         },
         {
           "id": "c",
-          "text": "Es legt die Namen der Kinder fest"
+          "text": "Es bezahlt das Kindergeld an die Eltern."
         },
         {
           "id": "d",
-          "text": "Es entscheidet über die Religion der Familie"
+          "text": "Es kontrolliert, ob das Kind einen Kindergarten besucht."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen\n\nThe state's **Wächteramt** (Art. 6(2) GG →Q248): when parents endanger a child's welfare, violence, neglect, hunger, the Jugendamt may intervene up to **Inobhutnahme** (taking the child into care), with family-court oversight.\n\nCareer, name, religion belong to the family (→Q2). The line runs exactly there: the state never *directs* upbringing, it *rescues* children from its failure.\n\n## Auf Deutsch\n\nDas Jugendamt darf Kinder in Gefahr aus der Familie nehmen."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Es kann ein Kind, das geschlagen wird oder hungern muss, aus der Familie nehmen.\n\nThis is the state's Wächteramt (guardian role, Art. 6(2) GG, see Q248). Sometimes parents put a child's welfare in danger: violence, neglect, hunger. Then the Jugendamt may act, up to Inobhutnahme (taking the child into care). A family court supervises this.\n\nWhich school a child attends is decided by the parents and the school system, not the Jugendamt (A). Kindergeld is paid by the Familienkasse of the Bundesagentur für Arbeit (C). Kindergarten is voluntary, so nobody checks whether a child goes there (D). The line is exactly there: the state never directs the upbringing. It only rescues children when the upbringing fails.\n\n## Auf Deutsch\n\nDas Jugendamt darf Kinder in Gefahr aus der Familie nehmen."
     },
     {
       "id": "eb-u11-l03-q251-260-ex09",
       "type": "choice",
       "title": "Frage 259 · Block 11",
-      "prompt": "Wobei hilft das Berufsinformationszentrum (BIZ) in Deutschland?",
+      "prompt": "Das Berufsinformationszentrum BIZ bei der Bundesagentur für Arbeit in Deutschland hilft bei der …",
       "options": [
         {
           "id": "a",
-          "text": "bei der Suche nach einem Ausbildungsplatz"
+          "text": "Rentenberechnung."
         },
         {
           "id": "b",
-          "text": "beim Ausfüllen der Steuererklärung"
+          "text": "Lehrstellensuche."
         },
         {
           "id": "c",
-          "text": "bei der Wohnungssuche"
+          "text": "Steuererklärung."
         },
         {
           "id": "d",
-          "text": "bei Probemen in der Ehe"
+          "text": "Krankenversicherung."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** bei der Suche nach einem Ausbildungsplatz\n\nThe **BIZ**, walk-in career library of the Agentur für Arbeit: vocational orientation, apprenticeship (**Lehrstelle/Ausbildungsplatz**) hunting, application help. Background concept worth knowing: Germany's **duale Ausbildung** (apprenticeship = paid company training + vocational school), the system behind the famous skilled-worker economy and a genuine German export hit.\n\n## Auf Deutsch\n\nDas BIZ hilft bei der Suche nach einem Ausbildungsplatz."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Lehrstellensuche.\n\nThe BIZ is a career information center of the Agentur für Arbeit. You can visit without an appointment. It helps with career orientation, with finding an apprenticeship (Lehrstelle/Ausbildungsplatz) and with applications. Useful background: Germany's „duale Ausbildung“ (dual training). An apprenticeship means paid training in a company plus vocational school. This system is the basis of Germany's well-known skilled workforce, and other countries copy it.\n\n## Auf Deutsch\n\nDas BIZ hilft bei der Lehrstellensuche, also bei der Suche nach einem Ausbildungsplatz."
     },
     {
       "id": "eb-u11-l03-q251-260-ex10",
       "type": "choice",
       "title": "Frage 260 · Block 11",
-      "prompt": "Was gilt für ein Kind in Deutschland, das eine Schule besucht?",
+      "prompt": "In Deutschland hat ein Kind in der Schule …",
       "options": [
         {
           "id": "a",
-          "text": "Anwesenheitspflicht"
+          "text": "Recht auf unbegrenzte Freizeit."
         },
         {
           "id": "b",
-          "text": "freie Wahl, ob es zum Unterricht kommt"
+          "text": "Wahlfreiheit für alle Fächer."
         },
         {
           "id": "c",
-          "text": "Unterricht nur, wenn die Eltern zustimmen"
+          "text": "Anspruch auf Schulgeld."
         },
         {
           "id": "d",
-          "text": "Anspruch auf Unterricht zu Hause"
+          "text": "Anwesenheitspflicht."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Anwesenheitspflicht\n\nEnrolled = **Anwesenheitspflicht** (attendance duty), the operative arm of Schulpflicht (→Q95): skipping school brings escalating consequences (talks → fines → in extreme cases police escort). Homeschooling (D) is, unusually among Western countries, essentially not permitted; the constitutional idea: school is also where society meets itself across all backgrounds.\n\n## Auf Deutsch\n\nIn der Schule gilt Anwesenheitspflicht."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Anwesenheitspflicht.\n\nA child who is enrolled has Anwesenheitspflicht (duty to attend). This is how Schulpflicht works in practice (see Q95). Skipping school has growing consequences: talks, then fines, in extreme cases a police escort. Homeschooling is basically not allowed, which is unusual among Western countries. The idea behind it: school is also where people from all backgrounds in society meet.\n\n## Auf Deutsch\n\nIn der Schule gilt Anwesenheitspflicht."
     }
   ]
 }

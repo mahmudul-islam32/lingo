@@ -9,85 +9,85 @@
       "id": "eb-u11-l02-q241-250-ex01",
       "type": "choice",
       "title": "Frage 241 · Block 11",
-      "prompt": "Was muss eine Frau in Deutschland tun, um Elterngeld zu erhalten? Sie muss …",
+      "prompt": "Frau Seger bekommt ein Kind. Was muss sie tun, um Elterngeld zu erhalten?",
       "options": [
         {
           "id": "a",
-          "text": "einen Antrag bei der Elterngeldstelle stellen"
+          "text": "Sie muss an ihre Krankenkasse schreiben."
         },
         {
           "id": "b",
-          "text": "nichts tun, das Geld kommt automatisch nach der Geburt"
+          "text": "Sie muss einen Antrag bei der Elterngeldstelle stellen."
         },
         {
           "id": "c",
-          "text": "sich beim Finanzamt melden"
+          "text": "Sie muss nichts tun, denn sie bekommt automatisch Elterngeld."
         },
         {
           "id": "d",
-          "text": "ihren Arbeitgeber fragen"
+          "text": "Sie muss das Arbeitsamt um Erlaubnis bitten."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** einen Antrag bei der Elterngeldstelle stellen\n\nGerman benefits follow one iron rule: **kein Antrag, kein Geld**, no application, no money. Elterngeld (parental allowance, replacing income for 12–14 months) comes from the Elterngeldstelle upon application.\n\nNothing arrives automatically (B, your Kindergeld also required an application, as you know); Finanzamt collects rather than pays (C); the employer handles *Elternzeit* (leave), not Elterngeld (money), a paired-vocabulary trap.\n\n## Auf Deutsch\n\nElterngeld muss man bei der Elterngeldstelle beantragen."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Sie muss einen Antrag bei der Elterngeldstelle stellen.\n\nGerman benefits follow one strict rule: „kein Antrag, kein Geld“ (no application, no money). Elterngeld (parental allowance) replaces income for 12–14 months. The Elterngeldstelle pays it after an application.\n\nNothing comes automatically (C). Kindergeld also needs an application. The Krankenkasse (A) pays Mutterschaftsgeld during Mutterschutz, but not Elterngeld. Nobody needs permission from the Arbeitsamt (D). The employer deals with Elternzeit (parental leave), not with Elterngeld (money). These two similar words are a trap.\n\n## Auf Deutsch\n\nElterngeld muss man bei der Elterngeldstelle beantragen."
     },
     {
       "id": "eb-u11-l02-q241-250-ex02",
       "type": "choice",
       "title": "Frage 242 · Block 11",
-      "prompt": "Wer entscheidet in Deutschland, ob ein Kind in den Kindergarten geht?",
+      "prompt": "Wer entscheidet, ob ein Kind in Deutschland in den Kindergarten geht?",
       "options": [
         {
           "id": "a",
-          "text": "die Eltern bzw. die Erziehungsberechtigten"
-        },
-        {
-          "id": "b",
           "text": "der Staat"
         },
         {
+          "id": "b",
+          "text": "die Bundesländer"
+        },
+        {
           "id": "c",
-          "text": "das Jugendamt"
+          "text": "die Eltern/die Erziehungsberechtigten"
         },
         {
           "id": "d",
-          "text": "die Grundschule"
+          "text": "die Schulen"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Eltern bzw. die Erziehungsberechtigten\n\nKindergarten is **optional**, the parents' call (you made it: Kita from August). Contrast with **Schulpflicht** (→Q95): school is NOT optional. The state guarantees a *place* from age 3 (→Q269) but never forces attendance; the Jugendamt only steps in where children are endangered (→Q258).\n\n## Auf Deutsch\n\nOb ein Kind in den Kindergarten geht, entscheiden die Eltern."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** die Eltern/die Erziehungsberechtigten\n\nKindergarten is optional. The parents decide. Compare this with Schulpflicht (see Q95): school is NOT optional. The state guarantees a place from age 3 (see Q269), but it never forces a child to attend. The Jugendamt only acts when children are in danger (see Q258).\n\n## Auf Deutsch\n\nDie Eltern entscheiden, ob ein Kind in den Kindergarten geht."
     },
     {
       "id": "eb-u11-l02-q241-250-ex03",
       "type": "choice",
       "title": "Frage 243 · Block 11",
-      "prompt": "Maik und Sybille wollen mit Freunden gegen ein neues Gesetz demonstrieren. Was müssen sie vorher tun?",
+      "prompt": "Maik und Sybille wollen mit Freunden an ihrem deutschen Wohnort eine Demonstration auf der Straße abhalten. Was müssen sie vorher tun?",
       "options": [
         {
           "id": "a",
-          "text": "die Demonstration anmelden"
+          "text": "Sie müssen die Demonstration anmelden."
         },
         {
           "id": "b",
-          "text": "eine Genehmigung beim Bundestag beantragen"
+          "text": "Sie müssen nichts tun. Man darf in Deutschland jederzeit überall demonstrieren."
         },
         {
           "id": "c",
-          "text": "nichts, Demonstrationen können nicht geregelt werden"
+          "text": "Sie können gar nichts tun, denn Demonstrationen sind in Deutschland grundsätzlich verboten."
         },
         {
           "id": "d",
-          "text": "die Demonstration von einem Gericht erlauben lassen"
+          "text": "Maik und Sybille müssen einen neuen Verein gründen, weil nur Vereine demonstrieren dürfen."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Demonstration anmelden\n\n**Versammlungsfreiheit** (Art. 8 GG) requires only **Anmeldung** (notification, usually 48h ahead, to the Versammlungsbehörde/Polizei). NOT permission. The authority can impose conditions (route, distance) but may ban only as a last resort.\n\nB/D invent approval regimes, a demonstration *against the government* needing the government's *permission* would gut the right; C ignores that even freedoms have traffic rules. Anmeldung ≠ Erlaubnis: the distinction IS the answer, and a fine interview point.\n\n## Auf Deutsch\n\nDemonstrationen muss man vorher anmelden, dann sind sie erlaubt (Art. 8 GG)."
+      "explanation": "**Correct answer:** Sie müssen die Demonstration anmelden.\n\nVersammlungsfreiheit (freedom of assembly, Art. 8 GG) only requires an Anmeldung (notification). It is usually made 48 hours ahead, to the Versammlungsbehörde or the police. It is NOT a request for permission. The authority can set conditions (route, distance). It may ban a demonstration only as a last resort.\n\nB ignores that even freedoms have rules, like traffic rules. C turns a basic right into a ban: Art. 8 GG protects demonstrations. D invents a rule: everyone may demonstrate, no Verein (club) is needed. Anmeldung (notification) is not Erlaubnis (permission). This difference is the answer, and it is a good point for the interview.\n\n## Auf Deutsch\n\nEine Demonstration muss man vorher anmelden. Dann ist sie erlaubt (Art. 8 GG)."
     },
     {
       "id": "eb-u11-l02-q241-250-ex04",
       "type": "choice",
       "title": "Frage 244 · Block 11",
-      "prompt": "Welchen Schulabschluss braucht man normalerweise, um an einer Universität in Deutschland zu studieren?",
+      "prompt": "Welchen Schulabschluss braucht man normalerweise, um an einer Universität in Deutschland ein Studium zu beginnen?",
       "options": [
         {
           "id": "a",
@@ -95,19 +95,19 @@
         },
         {
           "id": "b",
-          "text": "den Hauptschulabschluss"
+          "text": "ein Diplom"
         },
         {
           "id": "c",
-          "text": "die mittlere Reife"
+          "text": "die Prokura"
         },
         {
           "id": "d",
-          "text": "ein Diplom"
+          "text": "eine Gesellenprüfung"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** das Abitur\n\nThe **Abitur** (after ~12–13 years, \"allgemeine Hochschulreife\") unlocks university. The German ladder: Hauptschulabschluss → mittlerer Schulabschluss/mittlere Reife → (Fach-)Abitur. A Diplom (D) is what universities *award*, not require, circular decoy. Adult second chances →Q257/261.\n\n## Auf Deutsch\n\nFür die Universität braucht man normalerweise das Abitur."
+      "explanation": "**Correct answer:** das Abitur\n\nThe Abitur („allgemeine Hochschulreife“, after about 12–13 years of school) gives access to university. The German school levels: Hauptschulabschluss, then mittlerer Schulabschluss/mittlere Reife, then (Fach-)Abitur. A Diplom (B) is something a university gives at the end, not something it requires. So B is a circular wrong answer. Prokura (C) is not a school certificate at all: it is a power to act for a company. The Gesellenprüfung (D) is the final exam of a craft apprenticeship. For adults who want a second chance, see Q257 and Q261.\n\n## Auf Deutsch\n\nFür die Universität braucht man normalerweise das Abitur."
     },
     {
       "id": "eb-u11-l02-q241-250-ex05",
@@ -117,23 +117,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Hans (20) und Marie (19)"
+          "text": "Hans (20 Jahre) und Marie (19 Jahre)"
         },
         {
           "id": "b",
-          "text": "Tom (20) und Klaus (45)"
+          "text": "Tom (20 Jahre) und Klaus (45 Jahre)"
         },
         {
           "id": "c",
-          "text": "Sofie (35) und Lisa (33)"
+          "text": "Sofie (35 Jahre) und Lisa (40 Jahre)"
         },
         {
           "id": "d",
-          "text": "Anne (13) und Tim (25)"
+          "text": "Anne (13 Jahre) und Tim (25 Jahre)"
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** Anne (13) und Tim (25)\n\nA 13-year-old is a **child**; the age of consent rules (§176 StGB. Schutzalter 14, with further protections to 16/18) make an adult \"relationship\" with her criminal child abuse, full stop.\n\nUnmarried couples (A), large age gaps between adults (B), same-sex couples (C, marriage equality since 2017) are all simply legal. The question's real test: do you know that liberal tolerance ends exactly where child protection begins.\n\n## Auf Deutsch\n\nAnne (13) ist minderjährig, mit 25-jährigem Partner verboten (Schutz von Kindern)."
+      "explanation": "**Correct answer:** Anne (13 Jahre) und Tim (25 Jahre)\n\nA 13-year-old is a child. The age of consent rules apply (§176 StGB: Schutzalter 14, with more protection up to 16 and 18). So an adult „relationship“ with her is criminal child abuse.\n\nUnmarried couples (A), big age differences between adults (B) and same-sex couples (C, marriage for same-sex couples since 2017) are all legal. What the question tests: tolerance ends where child protection begins.\n\n## Auf Deutsch\n\nAnne ist 13 und damit minderjährig. Ein Paar mit einem 25-jährigen Partner ist verboten. Das schützt Kinder."
     },
     {
       "id": "eb-u11-l02-q241-250-ex06",
@@ -151,119 +151,119 @@
         },
         {
           "id": "c",
-          "text": "21"
+          "text": "19"
         },
         {
           "id": "d",
-          "text": "25"
+          "text": "21"
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** 18\n\n**Volljährigkeit = 18**: full contracts, marriage, voting (→Q94), driving alone, parents' authority ends (→Q267). The milestone table: **14** strafmündig + religionsmündig (→Q2, Q263) · **16** some local/EU votes (→NDS-4) · **18** everything.\n\n## Auf Deutsch\n\nVolljährig ist man in Deutschland mit 18."
+      "explanation": "**Correct answer:** 18\n\nVolljährigkeit (legal adulthood) = 18. From then on: full contracts, marriage, voting (see Q94), driving alone. The parents' authority ends (see Q267). Age table: 14 = strafmündig (criminally responsible) and religionsmündig (free choice of religion) (see Q2, Q263). 16 = some local and EU votes (see NDS-4). 18 = everything.\n\n## Auf Deutsch\n\nVolljährig ist man in Deutschland mit 18."
     },
     {
       "id": "eb-u11-l02-q241-250-ex07",
       "type": "choice",
       "title": "Frage 247 · Block 11",
-      "prompt": "Wie heißt der besondere gesetzliche Schutz, den eine Frau kurz vor und nach der Geburt ihres Kindes genießt?",
+      "prompt": "Eine Frau ist schwanger. Sie ist kurz vor und nach der Geburt ihres Kindes vom Gesetz besonders beschützt. Wie heißt dieser Schutz?",
       "options": [
         {
           "id": "a",
-          "text": "Mutterschutz"
-        },
-        {
-          "id": "b",
           "text": "Elternzeit"
         },
         {
+          "id": "b",
+          "text": "Mutterschutz"
+        },
+        {
           "id": "c",
-          "text": "Kindergeld"
+          "text": "Geburtsvorbereitung"
         },
         {
           "id": "d",
-          "text": "Erziehungsgeld"
+          "text": "Wochenbett"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Mutterschutz\n\n**Mutterschutz** (Mutterschutzgesetz): work ban 6 weeks before / 8 weeks after birth at full pay protection, plus the near-absolute dismissal shield (→Q104).\n\n## Auf Deutsch\n\nDer Schutz vor und nach der Geburt heißt Mutterschutz."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Mutterschutz\n\nMutterschutz (Mutterschutzgesetz): in the 6 weeks before the expected birth the mother does not have to work (she may choose to). In the 8 weeks after the birth she is not allowed to work. This becomes 12 weeks after the birth for a premature birth or a multiple birth (for example twins). It is also 12 weeks if a doctor finds a disability in the child within 8 weeks of the birth and the mother applies for it. If the baby comes early, the days she lost before the birth are added after it. Her pay is protected. There is also very strong protection against dismissal (see Q104).\n\n## Auf Deutsch\n\nDer Schutz vor und nach der Geburt heißt Mutterschutz."
     },
     {
       "id": "eb-u11-l02-q241-250-ex08",
       "type": "choice",
       "title": "Frage 248 · Block 11",
-      "prompt": "Wer ist in Deutschland hauptsächlich verantwortlich für die Erziehung der Kinder?",
+      "prompt": "Die Erziehung der Kinder ist in Deutschland vor allem Aufgabe …",
       "options": [
         {
           "id": "a",
-          "text": "die Eltern"
+          "text": "des Staates."
         },
         {
           "id": "b",
-          "text": "der Staat"
+          "text": "der Eltern."
         },
         {
           "id": "c",
-          "text": "die Schulen"
+          "text": "der Großeltern."
         },
         {
           "id": "d",
-          "text": "die Großeltern"
+          "text": "der Schulen."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Eltern\n\nArt. 6(2) GG verbatim-ish: care and upbringing of children are *\"das natürliche Recht der Eltern und die zuvörderst ihnen obliegende Pflicht\"*, the parents' natural right AND duty; the state only watches over it (Wächteramt →Q258). This is a values question in disguise: family primacy with state backstop, neither DDR-style state upbringing nor absent-state indifference.\n\n## Auf Deutsch\n\nFür die Erziehung sind hauptsächlich die Eltern verantwortlich (Art. 6 GG)."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** der Eltern.\n\nArt. 6(2) GG says, almost word for word: care and upbringing of children are „das natürliche Recht der Eltern und die zuvörderst ihnen obliegende Pflicht“. This means it is the parents' natural right AND their first duty. The state only watches over it (Wächteramt, see Q258). This is also a values question: the family comes first, and the state is the safety net. It is neither state upbringing as in the DDR, nor a state that does not care.\n\n## Auf Deutsch\n\nFür die Erziehung sind hauptsächlich die Eltern verantwortlich (Art. 6 GG)."
     },
     {
       "id": "eb-u11-l02-q241-250-ex09",
       "type": "choice",
       "title": "Frage 249 · Block 11",
-      "prompt": "Die Erziehung der Kinder ist in Deutschland vor allem Aufgabe …",
+      "prompt": "Wer ist in Deutschland hauptsächlich verantwortlich für die Kindererziehung?",
       "options": [
         {
           "id": "a",
-          "text": "der Eltern"
+          "text": "der Staat"
         },
         {
           "id": "b",
-          "text": "des Staates"
+          "text": "die Eltern"
         },
         {
           "id": "c",
-          "text": "der Kirchen"
+          "text": "die Verwandten"
         },
         {
           "id": "d",
-          "text": "der Schulen"
+          "text": "die Schulen"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** der Eltern\n\n→Q248 retested word-shuffled. Churches educate only where parents choose them (→Q2, Q33); schools teach, parents raise. Two questions, one Grundgesetz article.\n\n## Auf Deutsch\n\nErziehung ist vor allem Aufgabe der Eltern."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** die Eltern\n\nQ248 asked again with other words. Relatives such as grandparents can help, but the responsibility lies with the parents. Schools teach; parents raise the children. Two questions, one article of the Grundgesetz.\n\n## Auf Deutsch\n\nDie Erziehung ist vor allem Aufgabe der Eltern."
     },
     {
       "id": "eb-u11-l02-q241-250-ex10",
       "type": "choice",
       "title": "Frage 250 · Block 11",
-      "prompt": "Wann haben Menschen in Deutschland die besten Chancen auf einen gut bezahlten Arbeitsplatz? Wenn sie …",
+      "prompt": "In Deutschland hat man die besten Chancen auf einen gut bezahlten Arbeitsplatz, wenn man …",
       "options": [
         {
           "id": "a",
-          "text": "gut ausgebildet sind"
+          "text": "katholisch ist."
         },
         {
           "id": "b",
-          "text": "Mitglied einer Partei sind"
+          "text": "gut ausgebildet ist."
         },
         {
           "id": "c",
-          "text": "die „richtige\" Religion haben"
+          "text": "eine Frau ist."
         },
         {
           "id": "d",
-          "text": "gute Beziehungen zu Behörden haben"
+          "text": "Mitglied einer Partei ist."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** gut ausgebildet sind\n\nThe merit principle: **Ausbildung/Qualifikation** decides (formally, the AGG outlaws the alternatives in B/C as discrimination →Q262, and party books stopped being career keys when the DDR ended). Your master's degree + AI specialization are this answer in action; the question could be your biography's caption.\n\n## Auf Deutsch\n\nGute Ausbildung = beste Chancen auf gut bezahlte Arbeit."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** gut ausgebildet ist.\n\nThe merit principle: Ausbildung/Qualifikation (training and qualifications) decide. The AGG forbids discrimination because of religion (A) or sex (C) (see Q262). Party membership (D) stopped being the key to a career when the DDR ended.\n\n## Auf Deutsch\n\nWer gut ausgebildet ist, hat die besten Chancen auf gut bezahlte Arbeit."
     }
   ]
 }
