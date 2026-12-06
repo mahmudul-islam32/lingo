@@ -36,3 +36,49 @@ export const THEMES = ["light"] as const;
  * compatibility: it renders the same light tokens (nothing keys off `data-theme` in v2).
  */
 export type Theme = (typeof THEMES)[number] | "dark";
+
+/** One step of the type scale (DES-002). Sizes and line-heights in rem (16 px = 1 rem). */
+export interface TypeStep {
+  /** `--text-<name>`. */
+  size: string;
+  lineHeight: string;
+  /** Default weight set by the utility; `undefined` = inherited (400 for body text). */
+  weight?: number;
+  letterSpacing?: string;
+}
+
+/**
+ * Type-scale tokens (DES-002), mirrored from `tokens.css` (`text-display` … `text-caption`
+ * Tailwind utilities). `tokens.test.ts` checks that both agree.
+ */
+export const TYPE_SCALE = {
+  display: { size: "2.125rem", lineHeight: "2.5rem", weight: 800, letterSpacing: "-0.02em" },
+  title: { size: "1.75rem", lineHeight: "2.125rem", weight: 800, letterSpacing: "-0.015em" },
+  heading: { size: "1.375rem", lineHeight: "1.75rem", weight: 700, letterSpacing: "-0.01em" },
+  "body-lg": { size: "1.0625rem", lineHeight: "1.5rem" },
+  body: { size: "0.9375rem", lineHeight: "1.375rem" },
+  label: { size: "0.8125rem", lineHeight: "1.125rem", weight: 700, letterSpacing: "0.04em" },
+  caption: { size: "0.75rem", lineHeight: "1rem", weight: 500 },
+  stat: { size: "1.375rem", lineHeight: "1.625rem", weight: 800 },
+} as const satisfies Record<string, TypeStep>;
+
+export type TypeScaleStep = keyof typeof TYPE_SCALE;
+
+/**
+ * Motion tokens (DES-002) for JavaScript, e.g. a future Framer Motion `transition`
+ * (`{ duration: MOTION.duration.base / 1000, ease: MOTION.ease.outSoft }`). CSS uses the
+ * `--duration-*` / `--ease-*` custom properties, which collapse under reduced motion; JS
+ * callers must check `prefers-reduced-motion` themselves (use `MOTION.reducedDuration`).
+ */
+export const MOTION = {
+  /** Durations in ms. */
+  duration: { instant: 80, fast: 140, base: 220, slow: 300, celebrate: 1200 },
+  /** Cubic-bezier control points. */
+  ease: {
+    outSoft: [0.22, 1, 0.36, 1],
+    inSoft: [0.4, 0, 1, 1],
+    spring: [0.34, 1.56, 0.64, 1],
+  },
+  /** Duration (ms) every token except `instant` takes under `prefers-reduced-motion`. */
+  reducedDuration: 1,
+} as const;

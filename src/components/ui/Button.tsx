@@ -40,15 +40,15 @@ export const buttonVariantClasses: Record<ButtonVariant, string> = {
 };
 
 export const buttonSizeClasses: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3 text-sm gap-1.5 rounded-chip",
-  md: "min-h-13 px-5 text-base gap-2",
-  lg: "min-h-14 px-6 text-[1.0625rem] gap-2",
+  sm: "min-h-9 px-3 text-body gap-1.5 rounded-chip",
+  md: "min-h-13 px-5 text-body-lg gap-2",
+  lg: "min-h-14 px-6 text-body-lg gap-2",
 };
 
 /** Base classes shared by Button and IconButton. */
 export const controlBaseClasses =
   "inline-flex items-center justify-center rounded-control font-bold select-none " +
-  "focus-visible:focus-ring motion-safe:transition-[color,background-color,box-shadow,transform] motion-safe:duration-100 " +
+  "focus-visible:focus-ring motion-safe:transition-[color,background-color,box-shadow,transform] motion-safe:duration-(--duration-instant) " +
   "disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled disabled:border-transparent disabled:shadow-none " +
   "aria-disabled:cursor-not-allowed aria-busy:opacity-80";
 

@@ -4,7 +4,15 @@
  * open to every dev; changing an existing one needs a note in the PR description.
  */
 export { cn } from "./cn";
-export { BRAND_HEX, THEMES, type Theme } from "./tokens";
+export {
+  BRAND_HEX,
+  MOTION,
+  THEMES,
+  TYPE_SCALE,
+  type Theme,
+  type TypeScaleStep,
+  type TypeStep,
+} from "./tokens";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
 export { IconButton, type IconButtonProps, type IconButtonSize } from "./IconButton";
 export { Card, type CardElement, type CardPadding, type CardProps, type CardTone } from "./Card";
@@ -40,7 +48,10 @@ export {
   type OptionCardStatus,
 } from "./OptionCard";
 export { NavTab, navTabClassName, type NavTabProps } from "./NavTab";
+export { TextField, type TextFieldProps } from "./TextField";
+export { WordTile, type WordTileProps, type WordTileStatus } from "./WordTile";
 export {
+  AlertIcon,
   BoltIcon,
   CheckIcon,
   CloseIcon,

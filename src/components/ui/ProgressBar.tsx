@@ -60,7 +60,7 @@ export function ProgressBar({
     >
       <div
         className={cn(
-          "h-full rounded-full motion-safe:transition-[width] motion-safe:duration-300",
+          "h-full rounded-full motion-safe:transition-[width] motion-safe:duration-(--duration-slow)",
           TONE[tone],
         )}
         style={{ width: `${percent}%` }}

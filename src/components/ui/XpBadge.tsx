@@ -19,9 +19,9 @@ export interface XpBadgeProps {
 }
 
 const TEXT: Record<GameIconSize, string> = {
-  sm: "text-sm",
-  md: "text-base",
-  lg: "text-xl",
+  sm: "text-body",
+  md: "text-body-lg",
+  lg: "text-heading",
 };
 
 const PILL: Record<GameIconSize, string> = {
