@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DES-002 · Type, inputs, word tiles</title>
+<!--
+  DES-002 mock-up (design system v3, Polyglow). Static HTML, 375 px wide; values mirror
+  src/components/ui/tokens.css. System font stack only (no downloaded fonts, no licence needed).
+  Original work: no third-party screens, assets or brand elements.
+-->
+<style>
+  :root {
+    --canvas: #f6f7fb; --surface: #ffffff; --surface-raised: #f1f2f8;
+    --fg: #1b1d2a; --fg-muted: #5b6070; --border: #e3e5ee; --border-muted: #cdd0dd;
+    --border-input: #7a7f92; --primary: #4338ca; --primary-tint: #eef2ff; --primary-ring: #c7d2fe;
+    --primary-fg: #3730a3; --eyebrow: #6d28d9;
+    --success: #15803d; --success-soft: #dcfce7; --success-fg: #14532d; --success-edge: #14532d;
+    --danger: #b91c1c; --danger-tint: #fff5f5; --danger-soft: #fee2e2; --danger-fg: #7f1d1d;
+    --danger-border-strong: #b91c1c; --danger-edge: #7f1d1d;
+    --night-100: #e0e7ff; --night-200: #c7d2fe; --night-700: #3730a3;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+    --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font-family: var(--font); }
+  .page { width: 375px; margin: 0 auto; padding: 20px 16px 32px; }
+  h1.doc { font-size: 1.75rem; line-height: 2.125rem; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 4px; }
+  .sub { font-size: .9375rem; line-height: 1.375rem; color: var(--fg-muted); margin: 0 0 20px; }
+  .eyebrow { font-size: .8125rem; line-height: 1.125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--eyebrow); margin: 24px 0 10px; }
+  .card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; box-shadow: 0 3px 0 var(--border); padding: 16px; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .row:last-child { border-bottom: 0; }
+  .meta { font-size: .75rem; line-height: 1rem; font-weight: 500; color: var(--fg-muted); white-space: nowrap; }
+  .t-display { font-size: 2.125rem; line-height: 2.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .t-title { font-size: 1.75rem; line-height: 2.125rem; font-weight: 800; letter-spacing: -0.015em; }
+  .t-heading { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+  .t-body-lg { font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600; }
+  .t-body { font-size: .9375rem; line-height: 1.375rem; }
+  .t-label { font-size: .8125rem; line-height: 1.125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .t-caption { font-size: .75rem; line-height: 1rem; font-weight: 500; }
+  .t-stat { font-size: 1.375rem; line-height: 1.625rem; font-weight: 800; font-family: var(--font-num); }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: .9375rem; line-height: 1.375rem; font-weight: 600; }
+  .input { min-height: 48px; border-radius: 16px; border: 2px solid var(--border-input); background: var(--surface); padding: 0 16px; font-size: 1.0625rem; display: flex; align-items: center; color: var(--fg); }
+  .input.ph { color: var(--fg-muted); }
+  .input.hover { border-color: var(--fg-muted); }
+  .input.focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); }
+  .input.invalid { border-color: var(--danger-border-strong); }
+  .input.invalid.focus { box-shadow: 0 0 0 3px var(--danger-soft); }
+  .input.disabled { border-color: var(--border); background: var(--surface-raised); color: var(--fg-muted); }
+  .hint { font-size: .8125rem; line-height: 1.125rem; font-weight: 500; color: var(--fg-muted); }
+  .error { font-size: .8125rem; line-height: 1.125rem; font-weight: 600; color: var(--danger-fg); display: flex; gap: 6px; align-items: flex-start; }
+  .state { font-size: .75rem; font-weight: 500; color: var(--fg-muted); margin-left: auto; }
+  .lab { display: flex; align-items: baseline; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+  .tile { min-height: 48px; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); box-shadow: 0 4px 0 var(--border-muted); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .tile.selected { background: var(--primary-tint); border-color: var(--primary); color: var(--primary-fg); box-shadow: 0 4px 0 var(--primary-ring); }
+  .tile.matched { background: var(--surface-raised); border-color: transparent; color: var(--fg-muted); box-shadow: none; }
+  .tile.placeholder { background: var(--surface-raised); border-color: transparent; color: transparent; box-shadow: none; }
+  .tile.correct { background: var(--success-soft); border-color: var(--success); color: var(--success-fg); box-shadow: 0 4px 0 var(--success-edge); }
+  .tile.incorrect { background: var(--danger-tint); border-color: var(--danger); color: var(--danger-fg); box-shadow: 0 4px 0 var(--danger-edge); }
+  .tile.focus { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .cap { font-size: .75rem; line-height: 1rem; font-weight: 500; color: var(--fg-muted); text-align: center; margin-top: 8px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .motion td { font-size: .8125rem; padding: 4px 0; vertical-align: top; }
+  .motion td:first-child { font-weight: 700; padding-right: 8px; white-space: nowrap; }
+  .lumis { display: flex; justify-content: space-around; align-items: end; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="doc">DES-002</h1>
+  <p class="sub">Type scale, motion, accessible text field, one word-tile look, unlit Lumi. 375 px.</p>
+
+  <p class="eyebrow">1 · Type scale</p>
+  <div class="card">
+    <div class="row"><span class="t-display">Lesson complete!</span><span class="meta">display 34/40 · 800</span></div>
+    <div class="row"><span class="t-title">Practice</span><span class="meta">title 28/34 · 800</span></div>
+    <div class="row"><span class="t-heading">Which one means “hello”?</span><span class="meta">heading 22/28 · 700</span></div>
+    <div class="row"><span class="t-body-lg">Guten Morgen</span><span class="meta">body-lg 17/24 · 600</span></div>
+    <div class="row"><span class="t-body">Greet people at any time of day.</span><span class="meta">body 15/22 · 400</span></div>
+    <div class="row"><span class="t-label" style="color:var(--eyebrow)">New word</span><span class="meta">label 13/18 · 700 caps</span></div>
+    <div class="row"><span class="t-caption">Leagues</span><span class="meta">caption 12/16 · 500</span></div>
+    <div class="row"><span class="t-stat">1,240</span><span class="meta">stat 22/26 · 800 num</span></div>
+  </div>
+
+  <p class="eyebrow">2 · TextField states</p>
+  <div class="card">
+    <div class="field"><div class="lab"><label>Email</label><span class="state">default · 3.98:1</span></div><div class="input ph">you@example.com</div><span class="hint">We send a sign-in link.</span></div>
+    <div class="field"><div class="lab"><label>Email</label><span class="state">hover</span></div><div class="input hover ph">you@example.com</div></div>
+    <div class="field"><div class="lab"><label>Email</label><span class="state">focus-visible</span></div><div class="input focus">lumi@polyglow.app</div></div>
+    <div class="field"><div class="lab"><label>Email</label><span class="state">invalid · 6.5:1</span></div><div class="input invalid">lumi@</div>
+      <span class="error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="margin-top:1px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Enter a valid email address.</span></div>
+    <div class="field"><div class="lab"><label>Email</label><span class="state">invalid + focus</span></div><div class="input invalid focus">lumi@</div>
+      <span class="error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="margin-top:1px;flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Enter a valid email address.</span></div>
+    <div class="field" style="margin-bottom:0"><div class="lab"><label>Display name</label><span class="state">disabled</span></div><div class="input disabled">Lumi</div></div>
+  </div>
+
+  <p class="eyebrow">3 · WordTile states</p>
+  <div class="card">
+    <div class="tiles">
+      <span class="tile">Hallo</span>
+      <span class="tile selected">Tschüss</span>
+      <span class="tile matched">Danke</span>
+      <span class="tile placeholder">Bitte</span>
+      <span class="tile focus">Morgen</span>
+    </div>
+    <p class="cap">default · selected · matched · placeholder · keyboard focus</p>
+    <div class="tiles" style="margin-top:14px">
+      <span class="tile correct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Guten Tag</span>
+      <span class="tile incorrect"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Gute Nacht</span>
+    </div>
+    <p class="cap">correct · incorrect (icon + colour)</p>
+  </div>
+
+  <p class="eyebrow">4 · Lumi “ember”: unlit, not burnt</p>
+  <div class="card lumis">
+    <figure style="margin:0;text-align:center">
+      <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1b1d2a">
+          <path d="M44 16q6-11 12 0" fill="none"/><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" fill="none"/>
+          <path d="M50 88v6"/><path d="M46 94h8l-1 4h-6z" fill="#6b4b00" stroke-width="2"/>
+          <ellipse cx="50" cy="54" rx="31" ry="30" fill="#6b4b00"/>
+          <ellipse cx="50" cy="58" rx="17" ry="18" fill="#8a6200" opacity=".55" stroke="none"/>
+          <rect x="38" y="16" width="24" height="9" rx="2.5" fill="#3730a3"/><rect x="40" y="82" width="20" height="7" rx="2.5" fill="#3730a3"/>
+        </g>
+        <g stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#fef3c7"><path d="M37 53q4 3 8 0M55 53q4 3 8 0"/><path d="M46 64h8"/></g>
+      </svg>
+      <figcaption class="cap">before · glow-800</figcaption>
+    </figure>
+    <figure style="margin:0;text-align:center">
+      <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1b1d2a">
+          <path d="M44 16q6-11 12 0" fill="none"/><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" fill="none"/>
+          <path d="M50 88v6"/><path d="M46 94h8l-1 4h-6z" fill="#c7d2fe" stroke-width="2"/>
+          <ellipse cx="50" cy="54" rx="31" ry="30" fill="#e0e7ff"/>
+          <ellipse cx="50" cy="58" rx="17" ry="18" fill="#c7d2fe" opacity=".55" stroke="none"/>
+          <path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" fill="none" stroke="#3730a3" stroke-width="1.5" opacity=".25"/>
+          <rect x="38" y="16" width="24" height="9" rx="2.5" fill="#3730a3"/><rect x="40" y="82" width="20" height="7" rx="2.5" fill="#3730a3"/>
+        </g>
+        <g stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#3730a3"><path d="M37 53q4 3 8 0M55 53q4 3 8 0"/><path d="M46 64h8"/></g>
+      </svg>
+      <figcaption class="cap">after · night-100 paper, night-700 face</figcaption>
+    </figure>
+  </div>
+
+  <p class="eyebrow">5 · Motion tokens</p>
+  <div class="card">
+    <table class="motion">
+      <tr><td>instant 80 ms</td><td>press: 2 px down + shorter edge</td></tr>
+      <tr><td>fast 140 ms</td><td>tile select, colour, field border</td></tr>
+      <tr><td>base 220 ms</td><td>sheet-up, dialog slide-up</td></tr>
+      <tr><td>slow 300 ms</td><td>progress, layout moves, shake</td></tr>
+      <tr><td>celebrate 1.2 s</td><td>results burst, skippable</td></tr>
+      <tr><td>out-soft</td><td>cubic-bezier(.22, 1, .36, 1) entrances</td></tr>
+      <tr><td>spring</td><td>cubic-bezier(.34, 1.56, .64, 1) pop</td></tr>
+      <tr><td>reduced</td><td>all but instant → 1 ms; moves → fade</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

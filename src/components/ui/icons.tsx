@@ -155,3 +155,13 @@ export function GearIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** Exclamation in a circle: field errors (DES-002). Pair it with error text, never alone. */
+export function AlertIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx={12} cy={12} r={9} />
+      <path d="M12 7.5v5.5M12 16.5v.01" />
+    </Icon>
+  );
+}

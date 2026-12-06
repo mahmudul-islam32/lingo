@@ -75,10 +75,8 @@ export function StatTile({
           </span>
         )}
         <span className="flex min-w-0 flex-col-reverse">
-          <span className="text-sm text-fg-muted">{label}</span>
-          <span className="font-display text-xl leading-tight font-bold text-fg tabular-nums">
-            {value}
-          </span>
+          <span className="text-body text-fg-muted">{label}</span>
+          <span className="text-stat text-fg tabular-nums">{value}</span>
         </span>
       </Component>
     );
@@ -92,12 +90,14 @@ export function StatTile({
         className,
       )}
     >
-      <span className={cn("px-2 py-1.5 text-xs font-extrabold tracking-wide uppercase", t.strip)}>
+      <span
+        className={cn("px-2 py-1.5 text-caption font-extrabold tracking-wide uppercase", t.strip)}
+      >
         {label}
       </span>
       <span
         className={cn(
-          "flex items-center justify-center gap-1 px-2 py-3 font-display text-2xl font-bold tabular-nums",
+          "flex items-center justify-center gap-1 px-2 py-3 text-stat tabular-nums",
           t.value,
         )}
       >

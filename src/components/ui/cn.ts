@@ -21,6 +21,11 @@ const SHADOWS = [
   "ring-selected",
 ];
 const RADII = ["card", "control", "chip", "tile", "banner"];
+/** DES-002 type scale (`text-display` …): font sizes, so they never clash with `text-fg`. */
+const TEXT = ["display", "title", "heading", "body-lg", "body", "label", "caption", "stat"];
+/** DES-002 motion tokens. */
+const EASE = ["out-soft", "in-soft", "spring"];
+const ANIMATE = ["slide-up", "fade-in", "shake", "sheet-up", "pop"];
 
 const twMerge = extendTailwindMerge<"focus-ring" | "eyebrow">({
   extend: {
@@ -32,6 +37,9 @@ const twMerge = extendTailwindMerge<"focus-ring" | "eyebrow">({
       shadow: SHADOWS,
       radius: RADII,
       font: ["display", "body"],
+      text: TEXT,
+      ease: EASE,
+      animate: ANIMATE,
     },
   },
 });

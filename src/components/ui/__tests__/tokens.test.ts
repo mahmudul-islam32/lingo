@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BRAND_HEX, THEMES } from "../tokens";
+import { BRAND_HEX, MOTION, THEMES, TYPE_SCALE } from "../tokens";
 
 const css = readFileSync(join(__dirname, "..", "tokens.css"), "utf8");
 
@@ -108,12 +108,28 @@ const PAIRS: Array<[string, string, number]> = [
   ["night-900", "glow-400", TEXT],
   ["night-900", "glow-300", TEXT],
   ["glow-100", "glow-800", TEXT],
+  // DES-002: the unlit ember lantern's face (AAA, it is small).
+  ["night-700", "night-100", 7],
+  // DES-002 TextField: label, hint and error text.
+  ["fg-muted", "surface", TEXT],
+  ["danger-fg", "surface", TEXT],
+  ["danger-fg", "canvas", TEXT],
+  ["fg-muted", "surface-raised", TEXT],
+  // DES-002 WordTile: selected tile text.
+  ["primary-fg", "primary-tint", TEXT],
   // Non-text UI (WCAG 1.4.11): focus ring, control outlines, icons, progress fills.
   ["focus", "canvas", UI],
   ["focus", "surface", UI],
   ["border-strong", "surface", UI],
   ["border-strong", "canvas", UI],
   ["border-strong", "surface-raised", UI],
+  // DES-002: text-input outlines (WCAG 1.4.11), incl. the error state and hover.
+  ["border-input", "surface", UI],
+  ["border-input", "canvas", UI],
+  ["danger-border-strong", "surface", UI],
+  ["danger-border-strong", "canvas", UI],
+  ["fg-muted", "surface", UI],
+  ["primary", "surface", UI],
   ["fg-subtle", "surface", UI],
   ["fg-subtle", "canvas", UI],
   ["heart", "surface", UI],
@@ -250,5 +266,87 @@ describe("BRAND_HEX", () => {
     expect(BRAND_HEX.glow400).toBe(colors["glow-400"]);
     expect(BRAND_HEX.canvasDark).toBe(colors.canvas);
     expect(BRAND_HEX.canvasLight).toBe(colors.canvas);
+  });
+});
+
+describe("type scale (DES-002)", () => {
+  const text = vars(theme, "text");
+
+  it.each(Object.entries(TYPE_SCALE))("--text-%s matches TYPE_SCALE", (name, step) => {
+    expect(text[name]).toBe(step.size);
+    expect(text[`${name}--line-height`]).toBe(step.lineHeight);
+    const s = step as { weight?: number; letterSpacing?: string };
+    expect(text[`${name}--font-weight`]).toBe(
+      s.weight === undefined ? undefined : String(s.weight),
+    );
+    expect(text[`${name}--letter-spacing`]).toBe(s.letterSpacing);
+  });
+
+  it("uses rem only, no text below 12 px, and the steps the ticket specifies", () => {
+    for (const step of Object.values(TYPE_SCALE)) {
+      expect(step.size).toMatch(/^\d+(\.\d+)?rem$/);
+      expect(step.lineHeight).toMatch(/^\d+(\.\d+)?rem$/);
+      expect(parseFloat(step.size) * 16).toBeGreaterThanOrEqual(12);
+      expect(parseFloat(step.lineHeight)).toBeGreaterThan(parseFloat(step.size));
+    }
+    expect(Object.keys(TYPE_SCALE)).toEqual([
+      "display",
+      "title",
+      "heading",
+      "body-lg",
+      "body",
+      "label",
+      "caption",
+      "stat",
+    ]);
+    expect(TYPE_SCALE.title.size).toBe("1.75rem");
+    expect(TYPE_SCALE["body-lg"].size).toBe("1.0625rem");
+  });
+
+  it("the eyebrow utility uses the label step", () => {
+    const eyebrow = block("@utility eyebrow");
+    expect(eyebrow).toContain("var(--text-label)");
+    expect(eyebrow).toContain("uppercase");
+  });
+});
+
+describe("motion (DES-002)", () => {
+  const durations = vars(theme, "duration");
+  const eases = vars(theme, "ease");
+  const animations = vars(theme, "animate");
+
+  it("durations match MOTION and UI feedback stays under 300 ms", () => {
+    for (const [name, ms] of Object.entries(MOTION.duration)) {
+      expect(durations[name], name).toBe(`${ms}ms`);
+    }
+    for (const name of ["instant", "fast", "base", "slow"] as const) {
+      expect(MOTION.duration[name]).toBeLessThanOrEqual(300);
+    }
+  });
+
+  it("easings match MOTION", () => {
+    const bezier = (a: readonly number[]) => `cubic-bezier(${a.join(", ")})`;
+    expect(eases["out-soft"]).toBe(bezier(MOTION.ease.outSoft));
+    expect(eases["in-soft"]).toBe(bezier(MOTION.ease.inSoft));
+    expect(eases.spring).toBe(bezier(MOTION.ease.spring));
+  });
+
+  it("keeps the existing animation names and drives them by tokens", () => {
+    for (const name of ["slide-up", "fade-in", "shake", "sheet-up", "pop"]) {
+      expect(animations[name], name).toMatch(/var\(--duration-(fast|base|slow)\)/);
+    }
+  });
+
+  it("collapses durations and movement under prefers-reduced-motion", () => {
+    const reduced = block("@media (prefers-reduced-motion: reduce)");
+    for (const name of ["fast", "base", "slow", "celebrate"]) {
+      expect(reduced).toContain(`--duration-${name}: 1ms`);
+    }
+    expect(reduced).not.toContain("--duration-instant");
+    for (const name of ["slide-up", "sheet-up", "pop"]) {
+      expect(reduced).toMatch(new RegExp(`--animate-${name}: fade-in`));
+    }
+    expect(reduced).toContain("--animate-shake: none");
+    expect(MOTION.reducedDuration).toBe(1);
   });
 });

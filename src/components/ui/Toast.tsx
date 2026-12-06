@@ -64,7 +64,7 @@ export function Toast({
       {tone === "error" && <CrossIcon className="mt-0.5 shrink-0" />}
       <div className="min-w-0 flex-1">
         <p className="font-bold">{title}</p>
-        {description && <p className="mt-1 text-sm opacity-90">{description}</p>}
+        {description && <p className="mt-1 text-body opacity-90">{description}</p>}
         {action && (
           <Button
             size="sm"
