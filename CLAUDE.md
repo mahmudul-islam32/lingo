@@ -15,15 +15,17 @@ hearts, skill path, leagues). Inspired by apps like Duolingo in **mechanics only
 |---|---|---|
 | orchestrator (CEO session) | `CLAUDE.md`, `ORCHESTRATOR.md`, `KICKOFF.md`, `/.claude/agents/**`, `docs/STATUS.md`, `README.md`, `docs/media/**`, `scripts/readme-media/**` | feature code |
 | `pm` | `/docs/product/**` (incl. `ROADMAP.md`, product decisions in `docs/product/decisions.md`), `/content/**` (course data) | source code |
-| `cto` | `/docs/architecture/**` (technical decisions as ADRs), `/src/contracts/**`, `/supabase/**`, CI config, root tooling config, `package.json` version, `CHANGELOG.md`, releases, code review, opening and merging pull requests into `main` | feature code unless fixing a merge |
+| `cto` | `/docs/architecture/**` (technical decisions as ADRs), `/src/contracts/**`, `/supabase/**`, CI config, root tooling config, `package.json` version, `CHANGELOG.md`, releases, code review, opening and merging pull requests into `main`; may also implement **complex features** in any feature folder | — |
 | `marketing` | `/docs/marketing/**` (market research, positioning, pricing, feature proposals, launch plan, ready-to-publish copy kit) | source code, content, product docs; never publishes, spends money or contacts anyone |
 | owner (human) | `docs/OWNER-NOTES.md` — agents read it every run, never edit it | — |
-| `dev-lessons` | `/src/features/lessons/**` | contracts, other features |
-| `dev-gamification` | `/src/features/gamification/**`, `/src/features/path/**` | contracts, other features |
+| `designer` | `/docs/design/**` (except the owner's `docs/design/v2/**`), design tokens (`src/components/ui/tokens.css`, `tokens.ts`), the look of shared components in `/src/components/ui/**`, design tickets `DES-NNN` | feature folders, app routes, contracts, content, product docs |
+| `dev-gamification` | `/src/features/lessons/**` (lesson engine, formerly `dev-lessons`), `/src/features/gamification/**`, `/src/features/path/**` | contracts, other features |
 | `dev-platform` | `/src/app/**` (shell, routing), `/src/features/auth/**`, `/src/features/profile/**`, `/src/lib/offline/**`, `/src/lib/sync/**`, PWA config | contracts, other features |
 
 Shared UI components live in `/src/components/ui/**`. Any dev may add a component;
-changing an existing one requires a note in the PR description.
+changing an existing one requires a note in the PR description. The `designer` owns how
+they look; screen designs are `DES-` specs in `docs/design/tickets/` that the owning dev
+implements. `LES-` tickets now go to `dev-gamification` (the `dev-lessons` agent was retired).
 
 ## Tech stack
 - **Framework:** Next.js (App Router) + React + TypeScript (strict)
