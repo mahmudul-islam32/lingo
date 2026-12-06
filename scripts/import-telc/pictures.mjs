@@ -8,8 +8,9 @@
  * correct option is the catalogue's; the alt texts describe each picture without naming
  * it. `note` lists what each picture is, after the answer, in the explanation.
  *
- * Only questions that can't be answered without the picture get one. The telc app
- * rewrote 70, 176, 181, 187, 216 and 235 so they work without their picture.
+ * Only questions that can't be answered without the picture get one. 70, 181, 187, 216 and
+ * 235 work without their picture. Q176 (occupation zones) needs its map since the official
+ * options name the numbered zones (TELC-006).
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -68,6 +69,17 @@ export const PICTURES = {
       credit: CREDIT,
     },
     note: "**The ballots:** 1 = one cross per column (valid) · 2 = two crosses in the Zweitstimme column · 3 = two crosses in the Erststimme column · 4 = three crosses in the Erststimme column.",
+  },
+  Q176: {
+    figure: {
+      images: [
+        {
+          src: "/images/eb/q176.jpg",
+          alt: "Map of Germany in four coloured zones, numbered: 1 in the northwest, 2 in the east (with Berlin divided inside it), 3 in the south, 4 in the southwest.",
+        },
+      ],
+      credit: CREDIT,
+    },
   },
   Q209: {
     o: BILD,

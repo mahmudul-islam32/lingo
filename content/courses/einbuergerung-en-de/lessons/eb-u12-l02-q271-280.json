@@ -13,23 +13,23 @@
       "options": [
         {
           "id": "a",
-          "text": "einen Tannenbaum schmücken"
+          "text": "bunte Eier verstecken"
         },
         {
           "id": "b",
-          "text": "Eier bemalen"
+          "text": "einen Tannenbaum schmücken"
         },
         {
           "id": "c",
-          "text": "Kostüme tragen"
+          "text": "sich mit Masken und Kostümen verkleiden"
         },
         {
           "id": "d",
-          "text": "Feuerwerk zünden"
+          "text": "Kürbisse vor die Tür stellen"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** einen Tannenbaum schmücken\n\nThe **Weihnachtsbaum**, a German invention the world adopted. Others belong elsewhere on the calendar: eggs → Ostern (→Q293), costumes → Karneval (→Q264), fireworks → Silvester. Four customs, four festivals, two test questions between them, free points both.\n\n## Auf Deutsch\n\nWeihnachtsbrauch: einen Tannenbaum schmücken."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** einen Tannenbaum schmücken\n\nThe Weihnachtsbaum is a German invention that the world adopted. The other customs belong to other festivals: eggs belong to Ostern (see Q293), masks and costumes to Karneval (see Q264), pumpkins in front of the door to Halloween (31 October), a newer custom that came to Germany from the USA. Four customs, four festivals; two test questions use them.\n\n## Auf Deutsch\n\nEin Brauch zu Weihnachten: einen Tannenbaum schmücken."
     },
     {
       "id": "eb-u12-l02-q271-280-ex02",
@@ -39,75 +39,75 @@
       "options": [
         {
           "id": "a",
-          "text": "Ein geschiedenes Paar lebt zusammen, ohne verheiratet zu sein"
+          "text": "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen."
         },
         {
           "id": "b",
-          "text": "Ein Mann ist gleichzeitig mit zwei Frauen verheiratet"
+          "text": "Zwei Frauen leben zusammen."
         },
         {
           "id": "c",
-          "text": "Zwei Frauen leben als Paar zusammen"
+          "text": "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen."
         },
         {
           "id": "d",
-          "text": "Eine alleinerziehende Mutter lebt mit ihren Kindern"
+          "text": "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** Ein Mann ist gleichzeitig mit zwei Frauen verheiratet\n\n→Q252's monogamy rule as a nicht-question: **Polygamie** is the one illegal arrangement listed.\n\nUnmarried cohabitation, same-sex partnership/marriage, single parenthood, all fully legal, all ordinary. The pattern from Q245 repeats: German family law is liberal about *forms* of adult life and strict on exactly two things, one marriage at a time, and no children as partners.\n\n## Auf Deutsch\n\nMit zwei Personen gleichzeitig verheiratet sein ist verboten (keine Vielehe)."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet.\n\nThis asks the monogamy rule from Q252 (see Q252) as a \"nicht\" question: Polygamie is the only illegal arrangement in the list.\n\nUnmarried cohabitation, same-sex partnership or marriage, and single parenthood are all fully legal and ordinary. The pattern from Q245 repeats: German family law is liberal about the forms of adult life. It is strict on exactly two things: only one marriage at a time, and no children as partners.\n\n## Auf Deutsch\n\nMit zwei Personen gleichzeitig verheiratet sein ist verboten (keine Vielehe)."
     },
     {
       "id": "eb-u12-l02-q271-280-ex03",
       "type": "choice",
       "title": "Frage 273 · Block 12",
-      "prompt": "Eine junge Familie hat große Probleme bei der Erziehung ihres Sohnes. Wohin kann sie sich wenden, um Rat und Hilfe zu bekommen?",
+      "prompt": "Bei Erziehungsproblemen gehen Sie in Deutschland …",
       "options": [
         {
           "id": "a",
-          "text": "an das Jugendamt"
+          "text": "zur Ärztin/zum Arzt."
         },
         {
           "id": "b",
-          "text": "an das Ordnungsamt"
+          "text": "zum Gesundheitsamt."
         },
         {
           "id": "c",
-          "text": "an die Agentur für Arbeit"
+          "text": "zum Einwohnermeldeamt."
         },
         {
           "id": "d",
-          "text": "an das Finanzamt"
+          "text": "zum Jugendamt."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** an das Jugendamt\n\n→Q255 retested as a story. The Jugendamt (and its Erziehungsberatungsstellen) exists to be *asked*, free, confidential, no stigma intended. Amt-matching remains the skill: parenting → Jugend, noise → Ordnung, job → Arbeit, tax → Finanz.\n\n## Auf Deutsch\n\nBei großen Erziehungsproblemen: an das Jugendamt wenden."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** zum Jugendamt.\n\nQ255 asked again (see Q255). The Jugendamt (and its Erziehungsberatungsstellen) is there to be asked for help. The help is free and confidential, and it is meant to carry no stigma. The skill is still matching the problem to the right place: parenting = Jugendamt, illness = Ärztin/Arzt, public health = Gesundheitsamt, address = Einwohnermeldeamt.\n\n## Auf Deutsch\n\nBei großen Problemen in der Erziehung kann man sich an das Jugendamt wenden."
     },
     {
       "id": "eb-u12-l02-q271-280-ex04",
       "type": "choice",
       "title": "Frage 274 · Block 12",
-      "prompt": "Sie öffnen absichtlich einen Brief, der an eine andere Person adressiert ist. Was haben Sie nicht beachtet?",
+      "prompt": "Sie haben in Deutschland absichtlich einen Brief geöffnet, der an eine andere Person adressiert ist. Was haben Sie nicht beachtet?",
       "options": [
         {
           "id": "a",
-          "text": "das Briefgeheimnis"
+          "text": "das Schweigerecht"
         },
         {
           "id": "b",
-          "text": "die Schweigepflicht"
+          "text": "das Briefgeheimnis"
         },
         {
           "id": "c",
-          "text": "die Meinungsfreiheit"
+          "text": "die Schweigepflicht"
         },
         {
           "id": "d",
-          "text": "das Petitionsrecht"
+          "text": "die Meinungsfreiheit"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** das Briefgeheimnis\n\n**Briefgeheimnis** (Art. 10 GG): letters, post, and telecommunications are confidential, binding the state (wiretaps need warrants →Q148, the Stasi contrast →Q208) and punishable between private persons (§202 StGB). Yes: opening your *spouse's* mail is technically covered too.\n\nSchweigepflicht binds professionals (doctors/lawyers); Meinungsfreiheit and Petitionsrecht are your *own* rights, not duties toward others.\n\n## Auf Deutsch\n\nFremde Briefe öffnen verletzt das Briefgeheimnis (Art. 10 GG)."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** das Briefgeheimnis\n\nBriefgeheimnis (Art. 10 GG): letters, post and telecommunications are confidential. This binds the state: wiretaps need warrants (see Q148); compare the Stasi (see Q208). Between private persons, breaking it is punishable (§202 StGB). Opening your spouse's mail is technically covered too.\n\nSchweigepflicht binds professionals (doctors, lawyers). Schweigerecht is the right to stay silent, for example as an accused person in a criminal case. Meinungsfreiheit is a person's own right, not a duty toward others.\n\n## Auf Deutsch\n\nFremde Briefe zu öffnen verletzt das Briefgeheimnis (Art. 10 GG)."
     },
     {
       "id": "eb-u12-l02-q271-280-ex05",
@@ -117,153 +117,153 @@
       "options": [
         {
           "id": "a",
-          "text": "die Unterstützung durch einen Rechtsanwalt/eine Rechtsanwältin"
+          "text": "die Einwilligung der Eltern"
         },
         {
           "id": "b",
-          "text": "die Zustimmung der Eltern"
+          "text": "ein Attest einer Ärztin/eines Arztes"
         },
         {
           "id": "c",
-          "text": "die Erlaubnis einer Kirche"
+          "text": "die Einwilligung der Kinder"
         },
         {
           "id": "d",
-          "text": "einen neuen Ehepartner/eine neue Ehepartnerin"
+          "text": "die Unterstützung einer Anwältin/eines Anwalts"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Unterstützung durch einen Rechtsanwalt/eine Rechtsanwältin\n\nDivorce = family-court proceeding with **Anwaltszwang** (at least the filing spouse must have a lawyer), after the Trennungsjahr (→Q254).\n\nAdults need no parental consent (→Q267); churches lost legal power over marriage in 1876 (→Q265, religious law governs no civil divorce); D is cynical comedy. State marriage, state divorce: the civil-law bracket around family life.\n\n## Auf Deutsch\n\nFür eine Scheidung braucht man einen Rechtsanwalt / eine Rechtsanwältin."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** die Unterstützung einer Anwältin/eines Anwalts\n\nA divorce is a family-court proceeding with Anwaltszwang: at least the spouse who files must have a lawyer. It comes after the Trennungsjahr (see Q254).\n\nAdults need no parental consent (A, see Q267). A divorce is a legal matter, not a medical one, so no doctor's certificate is needed (B). Children do not decide about their parents' divorce (C); the family court looks after their interests. Churches lost legal power over marriage in 1876 (see Q265). Marriage and divorce are both matters of the state: civil law frames family life at both ends.\n\n## Auf Deutsch\n\nFür eine Scheidung braucht man einen Rechtsanwalt / eine Rechtsanwältin."
     },
     {
       "id": "eb-u12-l02-q271-280-ex06",
       "type": "choice",
       "title": "Frage 276 · Block 12",
-      "prompt": "Sie werden von einem Mitarbeiter/einer Mitarbeiterin einer Behörde sehr unfreundlich und schlecht behandelt. Was können Sie tun?",
+      "prompt": "Was sollten Sie tun, wenn Sie von Ihrer Ansprechpartnerin/Ihrem Ansprechpartner in einer deutschen Behörde schlecht behandelt werden?",
       "options": [
         {
           "id": "a",
-          "text": "sich beim Leiter/bei der Leiterin der Behörde beschweren"
+          "text": "Ich kann nichts tun."
         },
         {
           "id": "b",
-          "text": "nichts: gegen Behörden kann man nichts machen"
+          "text": "Ich muss mir diese Behandlung gefallen lassen."
         },
         {
           "id": "c",
-          "text": "nie wieder zu einer Behörde gehen"
+          "text": "Ich drohe der Person."
         },
         {
           "id": "d",
-          "text": "den Mitarbeiter ebenfalls beschimpfen"
+          "text": "Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** sich beim Leiter/bei der Leiterin der Behörde beschweren\n\nThe **Dienstaufsichtsbeschwerde**, complaint to the official's superior: formless, free, and your right. Escalation ladder beyond it: Widerspruch against decisions (→Q283), Verwaltungsgericht against the agency (→Q80), Petitionsrecht to parliament (→Q17).\n\nB is learned helplessness the Rechtsstaat specifically abolishes, citizens are not subjects; C is avoidance (Behörden are unavoidable, as your document checklist proves); D earns a Beleidigung complaint *against you* (→Q14).\n\n## Auf Deutsch\n\nBei unfreundlicher Behandlung: beim Leiter der Behörde beschweren."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren.\n\nThis is the Dienstaufsichtsbeschwerde: a complaint to the official's superior. It needs no special form, it is free, and it is a right. Further steps: Widerspruch against decisions (see Q283), Verwaltungsgericht against the agency (see Q80), Petitionsrecht to parliament (see Q17).\n\nA and B are wrong: the Rechtsstaat abolished this kind of helplessness. Citizens are not subjects. C can itself be a crime: threatening a person can be punishable (for example as Bedrohung).\n\n## Auf Deutsch\n\nBei unfreundlicher Behandlung kann man sich beim Leiter der Behörde beschweren."
     },
     {
       "id": "eb-u12-l02-q271-280-ex07",
       "type": "choice",
       "title": "Frage 277 · Block 12",
-      "prompt": "Was ist ein Beispiel für Diskriminierung im Berufsleben?",
+      "prompt": "Eine Frau, die ein zweijähriges Kind hat, bewirbt sich in Deutschland um eine Stelle. Was ist ein Beispiel für Diskriminierung? Sie bekommt die Stelle nur deshalb nicht, weil sie …",
       "options": [
         {
           "id": "a",
-          "text": "Eine Frau bekommt eine Stelle nicht, weil sie Mutter von kleinen Kindern ist"
+          "text": "kein Englisch spricht."
         },
         {
           "id": "b",
-          "text": "Ein Bewerber bekommt die Stelle nicht, weil ihm die nötige Ausbildung fehlt"
+          "text": "zu hohe Gehaltsvorstellungen hat."
         },
         {
           "id": "c",
-          "text": "Eine Bewerberin bekommt die Stelle nicht, weil sie zu wenig Berufserfahrung hat"
+          "text": "keine Erfahrungen in diesem Beruf hat."
         },
         {
           "id": "d",
-          "text": "Ein Bewerber bekommt die Stelle nicht, weil er die Arbeitszeiten nicht akzeptiert"
+          "text": "Mutter ist."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Eine Frau bekommt eine Stelle nicht, weil sie Mutter von kleinen Kindern ist\n\nRejecting someone for **being a mother** = discrimination by family status/sex (AGG →Q262, Mutterschutz-logic →Q104).\n\nMissing qualifications, experience, or refusing the job's actual terms are *sachliche Gründe*, legitimate, merit-based reasons (→Q250). The discrimination test: was the reason WHO SHE IS (illegal) or WHAT THE JOB NEEDS (legal)? Apply that lens to Q278/281/289.\n\n## Auf Deutsch\n\nEine Stelle wegen kleiner Kinder zu verweigern ist Diskriminierung."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Mutter ist.\n\nRejecting someone for being a mother is discrimination by family status or sex (AGG, see Q262; same logic as Mutterschutz, see Q104).\n\nNot speaking English (where the job needs it), salary demands that are too high, or no experience in the job are sachliche Gründe: legitimate, merit-based reasons (see Q250). The test for discrimination: was the reason who she is (illegal) or what the job needs (legal)? Use the same test for Q278, Q281 and Q289.\n\n## Auf Deutsch\n\nEine Stelle wegen kleiner Kinder zu verweigern ist Diskriminierung."
     },
     {
       "id": "eb-u12-l02-q271-280-ex08",
       "type": "choice",
       "title": "Frage 278 · Block 12",
-      "prompt": "Was ist ein Beispiel für Diskriminierung?",
+      "prompt": "Ein Mann im Rollstuhl hat sich auf eine Stelle als Buchhalter beworben. Was ist ein Beispiel für Diskriminierung? Er bekommt die Stelle nur deshalb nicht, weil er …",
       "options": [
         {
           "id": "a",
-          "text": "Herr Sonmez bekommt eine Stelle nicht, weil er im Rollstuhl sitzt, obwohl er die beste Qualifikation hat"
+          "text": "im Rollstuhl sitzt."
         },
         {
           "id": "b",
-          "text": "Eine Bewerberin bekommt die Stelle nicht, weil sie den Test nicht bestanden hat"
+          "text": "keine Erfahrung hat."
         },
         {
           "id": "c",
-          "text": "Ein Bewerber wird abgelehnt, weil die Stelle schon besetzt ist"
+          "text": "zu hohe Gehaltsvorstellungen hat."
         },
         {
           "id": "d",
-          "text": "Ein Bewerber ohne Führerschein wird nicht Busfahrer"
+          "text": "kein Englisch spricht."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Herr Sonmez bekommt eine Stelle nicht, weil er im Rollstuhl sitzt, obwohl er die beste Qualifikation hat\n\nBest-qualified but rejected for the **wheelchair** = disability discrimination, the AGG's textbook case (→Q262 named it directly).\n\nFailed test, filled position, missing licence for a driving job, all sachliche Gründe (D is even a *legal requirement*). Same lens as Q277; BAMF wants the reflex automatic.\n\n## Auf Deutsch\n\nAblehnung wegen Rollstuhl = Diskriminierung (verboten)."
+      "explanation": "**Correct answer:** im Rollstuhl sitzt.\n\nHe is rejected only because of the wheelchair. This is disability discrimination, the AGG's classic case (Q262 named it directly, see Q262).\n\nNo experience, salary demands that are too high, or no English (where the job needs it) are all sachliche Gründe. Use the same test as in Q277. The BAMF expects this answer to come automatically.\n\n## Auf Deutsch\n\nAblehnung wegen Rollstuhl ist Diskriminierung (verboten)."
     },
     {
       "id": "eb-u12-l02-q271-280-ex09",
       "type": "choice",
       "title": "Frage 279 · Block 12",
-      "prompt": "Was steht in der „Hausordnung\" eines Mietshauses?",
+      "prompt": "In den meisten Mietshäusern in Deutschland gibt es eine „Hausordnung“. Was steht in einer solchen „Hausordnung“? Sie nennt …",
       "options": [
         {
           "id": "a",
-          "text": "Regeln, an die sich alle Bewohner und Bewohnerinnen halten müssen"
+          "text": "Regeln für die Benutzung öffentlicher Verkehrsmittel."
         },
         {
           "id": "b",
-          "text": "die Namen aller Mieter und Mieterinnen"
+          "text": "alle Mieterinnen und Mieter im Haus."
         },
         {
           "id": "c",
-          "text": "die Höhe der Mieten im Haus"
+          "text": "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen."
         },
         {
           "id": "d",
-          "text": "die Öffnungszeiten des Ordnungsamtes"
+          "text": "die Adresse des nächsten Ordnungsamtes."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Regeln, an die sich alle Bewohner und Bewohnerinnen halten müssen\n\nThe **Hausordnung**, the shared-living rulebook attached to your rental contract: Nachtruhe (→Q266), stairwell cleaning (Kehrwoche culture), laundry rooms, bikes in the Hof. Legally binding as part of the Mietvertrag. B–C confuse it with registers and contracts; D puns on \"Ordnung.\" Deutschland in einem Dokument, honestly.\n\n## Auf Deutsch\n\nDie Hausordnung enthält Regeln für alle Bewohner des Hauses."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen.\n\nThe Hausordnung is the set of rules for living together in the building, attached to the rental contract. It covers Nachtruhe (see Q266), cleaning the stairwell (Kehrwoche culture), laundry rooms and bikes in the Hof. It is legally binding as part of the Mietvertrag. A confuses it with the rules for buses and trains. B confuses it with a list of tenants. D plays on the word \"Ordnung\".\n\n## Auf Deutsch\n\nDie Hausordnung enthält Regeln für alle Bewohner des Hauses."
     },
     {
       "id": "eb-u12-l02-q271-280-ex10",
       "type": "choice",
       "title": "Frage 280 · Block 12",
-      "prompt": "Sie haben in Deutschland einen Bescheid vom Finanzamt bekommen und halten ihn für falsch. Was können Sie machen?",
+      "prompt": "Wenn Sie sich in Deutschland gegen einen falschen Steuerbescheid wehren wollen, müssen Sie …",
       "options": [
         {
           "id": "a",
-          "text": "Einspruch einlegen"
+          "text": "nichts machen."
         },
         {
           "id": "b",
-          "text": "nichts, Bescheide sind endgültig"
+          "text": "den Bescheid wegwerfen."
         },
         {
           "id": "c",
-          "text": "einfach nicht zahlen"
+          "text": "Einspruch einlegen."
         },
         {
           "id": "d",
-          "text": "das Finanzamt wechseln"
+          "text": "warten, bis ein anderer Bescheid kommt."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Einspruch einlegen\n\nWrong Steuerbescheid → **Einspruch** within **one month**, free, written, the Finanzamt must re-examine; after that, Finanzgericht. Every German Bescheid ends with a **Rechtsbehelfsbelehrung** (instructions on appeal, read that paragraph, always: it tells you the remedy and deadline).\n\nB, no Bescheid is beyond challenge (Rechtsstaat →Q3); C creates enforcement + Säumniszuschläge; D isn't a thing (jurisdiction follows residence). Twin: →Q283 (Widerspruch).\n\n## Auf Deutsch\n\nGegen einen Bescheid vom Finanzamt: Einspruch einlegen."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** Einspruch einlegen.\n\nIf a Steuerbescheid is wrong, you can file an Einspruch. The deadline is one month after the Bescheid is officially received. A letter sent by post within Germany normally counts as received on the fourth day after it was posted; if it actually arrived later, the later date counts. You can file the Einspruch in writing, electronically, or in person at the Finanzamt, where it is written down for you. The Finanzamt must then check the case again. After that comes the Finanzgericht. A Bescheid normally ends with a Rechtsbehelfsbelehrung (instructions on appeal) that names the remedy, the office and the deadline. If these instructions are missing or wrong, the one-month deadline does not start; the Einspruch is then usually possible for one year.\n\nA and B are wrong: if you do nothing or throw the Bescheid away, the deadline passes and the Bescheid becomes final, although a tax Bescheid can be challenged (Rechtsstaat, see Q3). D: waiting does not help; without an Einspruch the wrong Bescheid stays. Related question: Q283 (Widerspruch), see Q283.\n\n## Auf Deutsch\n\nGegen einen Bescheid vom Finanzamt kann man Einspruch einlegen."
     }
   ]
 }
