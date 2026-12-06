@@ -16,14 +16,16 @@ the production build (ADR-020 §1).
 | Auth: Site URL and Redirect URLs         | in progress (owner, values in the table below)                                                                                  | owner                                |
 | Render variables, rebuild                | in progress (owner): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`. `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED` stays unset | owner                                |
 | FIX-017, FIX-018 on `main` (PD-091 gate) | done (#147, #150)                                                                                                               | cto                                  |
-| Production smoke test                    | **open**: "Smoke test on production" below; results go in the v0.6.0 release PR                                                 | owner + cto                          |
+| Production smoke test                    | **open**: PM-ACC8 plus "Smoke test on production" below; results go in the v0.6.0 release PR                                    | owner + cto                          |
 | PM-ACC8                                  | **open**: CTO-024, CTO-025, FIX-017, FIX-018 and the smoke test                                                                 | pm                                   |
 
 **Owner decision (2026-12-05):** the owner switches accounts on in production now, by setting the
-two Render variables, instead of after PM-ACC8 (which PD-089 / PD-091 planned). The PD-091 gate
-(FIX-017 and FIX-018 on `main`) is met first, so the build that turns accounts on contains them.
-PM-ACC8 and the smoke test therefore run on production, after the switch, and the v0.6.0 release
-(CHANGELOG, version, tag) follows PM-ACC8. Until then production runs accounts on an untagged
+two Render variables, instead of after PM-ACC8 (which PD-089 / PD-091 planned). FIX-017 and FIX-018
+(the PD-091 gate) are on `main` as of this change; a build that turned accounts on before them
+is tolerated (PD-094) and the next deploy picks them up.
+PM-ACC8 and the smoke test therefore run on production, after the switch (PD-094), and the v0.6.0
+release (CHANGELOG, version, tag) follows PM-ACC8: no `v0.6.0` tag until FIX-017 and FIX-018 are
+merged, deployed and accepted. Until then production runs accounts on an untagged
 `main`; if the smoke test finds a blocker, the fallback is "Switching accounts off" below.
 
 ## Secrets (owner, done: O2)
@@ -123,35 +125,30 @@ So:
 - after the deploy, the app's service worker updates on the learner's next visit; an already-open
   tab keeps the guest build until it is reloaded.
 
-## Smoke test on production (CTO-024 AC 5, PD-087, PD-091 #3)
+## Smoke test on production (CTO-024 AC 5–7, PD-087, PD-094)
 
-Run on `https://lingo-sw35.onrender.com` after the deploy above, with two **test** accounts (A, B)
-on addresses the tester can read. Record PASS/FAIL per line in the v0.6.0 release PR; never paste
-a password, key or token anywhere.
+The learner checklist is **PM-ACC8** (`docs/product/tickets/PM-ACC8-v0.6.0-acceptance.md`): sign
+up with confirmation, guest migration, offline sync, second device via Profile → "Log in"
+(PD-091 #3), password reset, log out, accounts-off build. Items that need a real inbox, a phone or
+the dashboards are owner checks. The cto adds these, recorded in the v0.6.0 release PR:
 
-1. **Flag on:** a fresh guest sees "Log in" / "Sign up" (Profile, after a lesson); signing up
-   sends requests to `<project-ref>.supabase.co` (DevTools → Network), not to `localhost`.
-2. **Sign up A with email confirmation:** the confirmation mail arrives; its link opens
-   `/auth/callback` on the Render URL (not `localhost`) and lands signed in.
-3. **Guest → account:** play one lesson as a guest first, then sign up or log in: "Saving your
-   progress…" shows (Tab stays on it, FIX-018), then the XP and the lesson are on the account.
-4. **Offline → online:** signed in, go offline, finish a lesson; Profile reads "You're offline.
-   1 result will sync…" (FIX-017); go online; within about 10 s it reads "All progress saved".
-5. **Second device (no PLT-018):** on another browser or device, onboard as a guest without
-   playing, then Profile → "Log in" as A: A's progress replaces the empty device (adopt rule).
-6. **RLS:** log in as B on a third browser: none of A's XP, results or settings show. (Table-level
-   RLS for anon was verified above; the `accounts` e2e checks A-vs-B on the local stack.)
-7. **Password reset:** "Forgot password" for A: the mail arrives, its link opens
-   `/auth/callback?type=recovery` on the Render URL, a new password works and the old one
-   doesn't.
-8. **Log out:** with one unsynced result offline, the warning reads "1 result hasn't been saved …
-   it'll be lost" (FIX-017); online, log out leaves a fresh guest.
-9. **No secret leaked:** on `main`, `git grep -nE "sb_secret_|eyJ[A-Za-z0-9_-]{20,}"` finds nothing
-   (no secret key, no JWT-style key); the Render build log doesn't print the variables.
-10. **Release notes:** "Google sign-in follows" (PD-091).
+1. **Live commit:** the Render deploy is the expected `main` commit and contains FIX-017 (#147)
+   and FIX-018 (#150) (PM-ACC8 P3, P5).
+2. **Links point at production:** the confirmation and recovery mails link to
+   `https://lingo-sw35.onrender.com/auth/callback…`, never `localhost` (Site URL / Redirect URLs).
+3. **RLS between accounts:** table-level RLS for anon is verified above; account A vs B is
+   covered by the `accounts` e2e on the local stack (same migrations). On production, B never
+   sees A's XP, results or settings.
+4. **`accounts` e2e on the live URL** (CTO-024 AC 6): not run against production, because it
+   reads mail from the local stack's mail UI and would create real accounts. Deviation for
+   PM-ACC8: CI's "Accounts (local Supabase)" run on the release commit plus PM-ACC8's live
+   checklist stand in for it.
+5. **No secret leaked** (AC 7): on `main`, `git grep -nE "sb_secret_|eyJ[A-Za-z0-9_-]{20,}"`
+   finds nothing; the Render build log doesn't print the variables.
+6. **Release notes** say "Google sign-in follows" (PD-091).
 
-Mail from Supabase's built-in sender is rate-limited (a few per hour). If a mail doesn't arrive,
-wait and retry before calling it a FAIL; a custom SMTP sender is O5, before the public launch.
+Supabase's built-in mailer allows only a few auth mails per hour; a rate-limit message is not a
+FAIL (custom SMTP is O5, before the public launch).
 
 ## Switching accounts off (rollback)
 
