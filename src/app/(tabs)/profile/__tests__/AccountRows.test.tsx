@@ -80,7 +80,7 @@ describe("Account rows (PLT-017)", () => {
     await user.click(screen.getByRole("button", { name: "Log out" }));
     const alert = await screen.findByRole("alertdialog", { name: "Log out on this device?" });
     expect(alert).toHaveAccessibleDescription(
-      "1 result hasn't been saved to your account yet. If you log out now, they'll be lost.",
+      "1 result hasn't been saved to your account yet. If you log out now, it'll be lost.",
     );
     expect(screen.getByRole("button", { name: "Stay logged in" })).toHaveFocus();
     await user.keyboard("{Escape}");
@@ -97,6 +97,15 @@ describe("Account rows (PLT-017)", () => {
     expect(unsyncedWarning({ results: 3, total: 4 })).toBe(
       "3 results haven't been saved to your account yet. If you log out now, they'll be lost.",
     );
-    expect(unsyncedWarning({ results: 0, total: 1 })).toMatch(/^Some changes haven't been saved/);
+    expect(unsyncedWarning({ results: 0, total: 1 })).toBe(
+      "Some changes haven't been saved to your account yet. If you log out now, they'll be lost.",
+    );
+    // FIX-017 AC 4: one result is "it".
+    expect(unsyncedWarning({ results: 1, total: 1 })).toBe(
+      "1 result hasn't been saved to your account yet. If you log out now, it'll be lost.",
+    );
+    expect(unsyncedWarning({ results: 2, total: 2 })).toBe(
+      "2 results haven't been saved to your account yet. If you log out now, they'll be lost.",
+    );
   });
 });
