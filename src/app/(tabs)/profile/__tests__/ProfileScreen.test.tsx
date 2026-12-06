@@ -82,9 +82,15 @@ describe("Profile screen (PLT-026)", () => {
     vi.restoreAllMocks();
   });
 
-  it("10: guest header with Lumi avatar, Guest, Learning German · Joined <Month YYYY>, gear", async () => {
+  it("10 (DES-007): visible Profile h1, guest Lumi avatar on glow-100, Guest, Learning German · Joined <Month YYYY>, no gear", async () => {
     renderProfile([]);
-    expect(screen.getByRole("heading", { level: 1, name: "Profile" })).toBeInTheDocument();
+    const h1s = screen.getAllByRole("heading", { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent("Profile");
+    expect(h1s[0]!.className).not.toContain("sr-only");
+    expect(h1s[0]!.closest("header")).not.toBeNull();
+    expect(screen.getByTestId("profile-avatar").className).toContain("bg-glow-100");
+    expect(screen.getByTestId("profile-avatar").className).toContain("size-16");
     expect(screen.getByTestId("profile-name")).toHaveTextContent("Guest");
     expect(screen.getByTestId("profile-avatar").querySelector("svg[data-pose]")).not.toBeNull();
     await waitFor(() =>
@@ -92,18 +98,18 @@ describe("Profile screen (PLT-026)", () => {
         /^Learning German · Joined September 2026$/,
       ),
     );
-    expect(screen.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "#settings");
+    expect(screen.queryByRole("link", { name: "Settings" })).not.toBeInTheDocument();
     expect(document.getElementById("settings")).toContainElement(
       screen.getByRole("heading", { level: 2, name: "Settings" }),
     );
   });
 
-  it("10: a named learner gets white initials on the indigo circle", () => {
+  it("10 (DES-007): a named learner gets primary-fg initials on primary-soft", () => {
     renderProfile([], profile({ displayName: "Alex Lindqvist" }));
     const avatar = screen.getByTestId("profile-avatar");
     expect(avatar).toHaveTextContent("AL");
-    expect(avatar.className).toContain("bg-primary");
-    expect(avatar.className).toContain("text-on-primary");
+    expect(avatar.className).toContain("bg-primary-soft");
+    expect(avatar.className).toContain("text-primary-fg");
     expect(screen.getByTestId("profile-name")).toHaveTextContent("Alex Lindqvist");
   });
 
@@ -156,7 +162,7 @@ describe("Profile screen (PLT-026)", () => {
     const client = renderProfile([]);
     const user = userEvent.setup();
 
-    expect(await screen.findByTestId("daily-goal-value")).toHaveTextContent("Regular · 20 XP");
+    expect(await screen.findByTestId("daily-goal-value")).toHaveTextContent("20 XP / day");
     expect(screen.getByRole("heading", { name: "Daily goal" })).toBeInTheDocument();
     const change = screen.getByRole("button", { name: CHANGE_DAILY_GOAL });
     await user.click(change);
@@ -168,11 +174,26 @@ describe("Profile screen (PLT-026)", () => {
     await user.click(within(dialog).getByRole("radio", { name: "Intense 50 XP" }));
     await user.click(within(dialog).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(screen.getByTestId("daily-goal-value")).toHaveTextContent("Intense · 50 XP");
+    expect(screen.getByTestId("daily-goal-value")).toHaveTextContent("50 XP / day");
     expect(screen.getByTestId("weekly-xp-goal")).toHaveTextContent("Goal 50 XP / day");
     expect((await session.profile.getSettings()).dailyGoalXp).toBe(50);
     expect(client.getQueryData<Settings>(queryKeys.settings())?.dailyGoalXp).toBe(50);
     expect(change).toHaveFocus();
+  });
+
+  it("7.04: Settings is one grouped list; every Change button names its setting", async () => {
+    renderProfile([]);
+    const settingsList = within(document.getElementById("settings")!).getByRole("list");
+    await waitFor(() =>
+      expect(within(settingsList).getByRole("switch", { name: "Sound effects" })).toBeVisible(),
+    );
+    const rows = within(settingsList).getAllByRole("listitem");
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    for (const button of within(settingsList).getAllByRole("button")) {
+      const name = button.getAttribute("aria-label") ?? "";
+      expect(name).toMatch(/^(Change|Set) (course|daily goal|goal date|start level)$/i);
+      expect(name.startsWith(button.textContent ?? "")).toBe(true);
+    }
   });
 
   it("error: the chart says it couldn't load, the rest of Profile still renders", async () => {

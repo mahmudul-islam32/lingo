@@ -61,19 +61,18 @@ describe("Profile account card (PLT-016)", () => {
     expect(screen.getByTestId("account-card")).not.toHaveTextContent(/./);
   });
 
-  it("criterion 2: a guest gets Save your progress, Create account and Log in", () => {
+  it("criterion 2 (DES-007): a guest gets one Save your progress row to sign-up and a separate Log in link", () => {
     guestProfileStore.setState({ identity: { kind: "guest", guestId: USER } });
     sessionStore.setState({ ready: true, status: "signed-out", user: null });
     render(<AccountCard />);
-    expect(screen.getByRole("heading", { name: "Save your progress" })).toBeVisible();
-    expect(
-      screen.getByText("Create an account to keep your XP, streak and goal date on every device."),
-    ).toBeVisible();
-    expect(screen.getByRole("link", { name: "Create account" })).toHaveAttribute(
-      "href",
-      "/sign-up",
-    );
-    expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/log-in");
+    const save = screen.getByRole("link", { name: "Save your progress Create an account" });
+    expect(save).toHaveAttribute("href", "/sign-up");
+    const logIn = screen.getByRole("link", { name: "Log in" });
+    expect(logIn).toHaveAttribute("href", "/log-in");
+    // Two actions never share one row.
+    expect(save).not.toContainElement(logIn);
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 
   it("criteria 3 and 5: signed in as the email (long ones shortened, full name kept)", () => {

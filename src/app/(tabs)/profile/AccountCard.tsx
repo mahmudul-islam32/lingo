@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button, CheckIcon, Lumi, Skeleton } from "@/components/ui";
+import {
+  Button,
+  CheckIcon,
+  cn,
+  linkButtonClassName,
+  ListGroup,
+  ListRow,
+  Lumi,
+  Skeleton,
+} from "@/components/ui";
 import { EmailText, logInHref, useSession } from "@/features/auth";
 import { useGuestProfile } from "@/features/profile";
 import { accountsEnabled } from "@/lib/supabase";
@@ -10,24 +19,21 @@ import { useSyncStatus } from "@/lib/sync";
 import { syncLine, type SyncLine } from "./account-card-state";
 
 export const SAVE_TITLE = "Save your progress";
-export const SAVE_TEXT = "Create an account to keep your XP, streak and goal date on every device.";
-export const CREATE_ACCOUNT = "Create account";
+export const SAVE_TEXT = "Create an account";
 export const LOG_IN = "Log in";
 export const TRY_NOW = "Try now";
 
 const CARD =
   "flex flex-col gap-3 rounded-card border-2 border-border bg-surface p-4 shadow-3d-card";
-const PRIMARY_LINK =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-control bg-primary px-5 font-bold " +
-  "text-on-primary shadow-3d-primary hover:bg-primary-hover active:translate-y-0.5 " +
-  "active:shadow-3d-primary-pressed focus-visible:focus-ring";
 const TEXT_LINK =
   "inline-flex min-h-12 items-center justify-center rounded-control px-3 font-bold text-primary " +
   "underline-offset-4 hover:underline focus-visible:focus-ring";
 
 /**
- * Profile's account card (PLT-016), under the stat tiles. Nothing with accounts disabled.
- * A guest gets "Save your progress" with Create account and Log in; an account device
+ * Profile's account card (PLT-016), under Settings. Nothing with accounts disabled.
+ * A guest gets one link row "Save your progress · Create an account" to sign-up and a
+ * separate "Log in" text link under it (DES-007: two actions never share a row); an
+ * account device
  * "Signed in as <email>" and one sync line, a polite live region whose text only changes
  * on a real change. The state is never shown by colour alone (text plus icon).
  */
@@ -51,23 +57,23 @@ function AccountCardBody() {
 
   if (identity.kind === "guest") {
     return (
-      <section aria-labelledby="account-card-title" className={CARD} data-testid="account-card">
-        <div className="flex items-start gap-3">
-          <Lumi pose="happy" size="sm" />
-          <div className="flex min-w-0 flex-col gap-1">
-            <h2 id="account-card-title" className="font-display text-lg font-extrabold">
-              {SAVE_TITLE}
-            </h2>
-            <p className="text-fg-muted">{SAVE_TEXT}</p>
-          </div>
-        </div>
-        <Link href="/sign-up" className={PRIMARY_LINK}>
-          {CREATE_ACCOUNT}
-        </Link>
-        <Link href="/log-in" className={`${TEXT_LINK} self-center`}>
+      <div className="flex flex-col items-center gap-2" data-testid="account-card">
+        <ListGroup className="w-full">
+          <ListRow
+            title={SAVE_TITLE}
+            description={SAVE_TEXT}
+            href="/sign-up"
+            leading={
+              <span className="flex size-10 items-center justify-center overflow-hidden rounded-chip bg-glow-100">
+                <Lumi pose="happy" size="sm" className="size-9" />
+              </span>
+            }
+          />
+        </ListGroup>
+        <Link href="/log-in" className={TEXT_LINK}>
           {LOG_IN}
         </Link>
-      </section>
+      </div>
     );
   }
 
@@ -124,7 +130,10 @@ function SyncLineView({ line, onTryNow }: { line: SyncLine; onTryNow: () => Prom
         </Button>
       )}
       {line.kind === "expired" && (
-        <Link href={logInHref("/profile")} className={`${PRIMARY_LINK} self-stretch`}>
+        <Link
+          href={logInHref("/profile")}
+          className={cn(linkButtonClassName("primary", "md"), "self-stretch")}
+        >
           {LOG_IN}
         </Link>
       )}
