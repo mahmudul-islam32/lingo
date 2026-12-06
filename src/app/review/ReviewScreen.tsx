@@ -157,6 +157,8 @@ function ReviewEmpty() {
     const heading = stateRef.current?.querySelector<HTMLElement>("h2");
     if (!heading) return;
     heading.tabIndex = -1;
+    // Not an interactive control: no focus ring on the programmatic focus (as before).
+    heading.classList.add("outline-none");
     heading.focus();
   }, []);
   return (
