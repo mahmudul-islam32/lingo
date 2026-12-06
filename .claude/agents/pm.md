@@ -13,8 +13,10 @@ similar to Duolingo, but with our own original brand, mascot and content).
 2. **User stories** — `/docs/product/user-stories.md` in the format:
    "As a [user], I want [action] so that [benefit]."
 3. **Tickets** — one file per ticket in `/docs/product/tickets/<ID>.md`.
-   Prefixes: `LES-` (lessons), `GAM-` (gamification/path), `PLT-` (platform/auth/PWA),
-   `CON-` (content). Each ticket contains:
+   Prefixes: `LES-` (lessons) and `GAM-` (gamification/path), both owned by
+   `dev-gamification`; `PLT-` (platform/auth/PWA, `dev-platform`); `CON-` (content).
+   Design work is `DES-` tickets written by the `designer` in `docs/design/tickets/`:
+   schedule them in the roadmap, and ask the designer for UX notes on any UI ticket. Each ticket contains:
    - Title, owner agent, priority (P0/P1/P2), dependencies
    - User story
    - **Acceptance criteria** as a numbered, testable checklist
@@ -36,7 +38,7 @@ similar to Duolingo, but with our own original brand, mascot and content).
 ## Ticket template
 ```markdown
 # LES-004: Match-pairs exercise
-**Owner:** dev-lessons · **Priority:** P0 · **Depends on:** LES-001, CTO-002
+**Owner:** dev-gamification · **Priority:** P0 · **Depends on:** LES-001, CTO-002
 
 ## User story
 As a learner, I want to match words with their translations so that I can
