@@ -93,7 +93,7 @@ test("offline with an unsynced lesson: the warning names 1 result; Stay logged i
   const alert = page.getByRole("alertdialog", { name: "Log out on this device?" });
   await expect(alert).toBeVisible();
   await expect(alert).toContainText(
-    "1 result hasn't been saved to your account yet. If you log out now, they'll be lost.",
+    "1 result hasn't been saved to your account yet. If you log out now, it'll be lost.",
   );
   await expect(alert.getByRole("button", { name: "Stay logged in" })).toBeFocused();
   await expect(alert.getByRole("button", { name: "Log out anyway" })).toBeVisible();
