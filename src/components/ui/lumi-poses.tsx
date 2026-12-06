@@ -9,9 +9,10 @@
  * - Outline: `stroke-fg`, the semantic ink (#1B1D2A in design system v2, light theme
  *   only), >= 15:1 against the canvas and white surfaces.
  * - Face and seams on the lit paper: `night-900` (deep indigo on gold, >= 4.5:1, checked in
- *   tokens.test.ts). On the dim ember body (`glow-800`) the face flips to light `glow-100` ink.
- * - Glow: `glow-300` / `glow-400` body (v2 XP gold), `glow-100` highlights; ember uses
- *   `glow-700/800`. Caps are `night-700`, the v2 indigo, so Lumi matches the new palette.
+ *   tokens.test.ts). The unlit ember lantern (`night-100` paper) uses `night-700` ink (DES-002).
+ * - Glow: `glow-300` / `glow-400` body (v2 XP gold), `glow-100` highlights; ember is unlit:
+ *   `night-100` paper, `night-200` ribs and inner light, no halo. Caps are `night-700`, the
+ *   v2 indigo, so Lumi matches the new palette.
  */
 import type { ReactNode } from "react";
 
@@ -46,11 +47,12 @@ const STYLES: Record<LumiPose, PoseStyle> = {
     ink: { line: "fill-none stroke-night-900", solid: "fill-night-900" },
     armsUp: false,
   },
+  // DES-002: an unlit paper lantern (cool indigo paper, no glow), not a burnt one.
   ember: {
-    halo: [0, 0.12],
-    body: "fill-glow-800",
-    light: "fill-glow-700",
-    ink: { line: "fill-none stroke-glow-100", solid: "fill-glow-100" },
+    halo: [0, 0],
+    body: "fill-night-100",
+    light: "fill-night-200",
+    ink: { line: "fill-none stroke-night-700", solid: "fill-night-700" },
     armsUp: false,
   },
   celebrating: {
@@ -125,7 +127,9 @@ export function LumiArtwork({ pose }: { pose: LumiPose }) {
       {s.halo[0] > 0 && (
         <circle cx={50} cy={52} r={46} className="fill-glow-300" opacity={s.halo[0]} />
       )}
-      <circle cx={50} cy={54} r={40} className="fill-glow-400" opacity={s.halo[1]} />
+      {s.halo[1] > 0 && (
+        <circle cx={50} cy={54} r={40} className="fill-glow-400" opacity={s.halo[1]} />
+      )}
       <g strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
         <path d="M44 16q6-11 12 0" className={`fill-none ${outline}`} />
         <path d={arms} className={`fill-none ${outline}`} />

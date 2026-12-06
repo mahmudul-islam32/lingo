@@ -141,7 +141,7 @@ export function Dialog({
           className,
         )}
       >
-        <h2 id={titleId} className="font-display text-2xl font-bold">
+        <h2 id={titleId} className="font-display text-heading">
           {title}
         </h2>
         {description && (

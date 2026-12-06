@@ -16,8 +16,8 @@ export interface NavTabProps {
 /** Classes for a bottom-nav tab (design v2), for callers that render their own element. */
 export function navTabClassName(active: boolean): string {
   return cn(
-    "relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-chip px-2 text-xs font-bold",
-    "focus-visible:focus-ring motion-safe:transition-colors",
+    "relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-chip px-2 text-caption font-bold",
+    "focus-visible:focus-ring motion-safe:transition-colors motion-safe:duration-(--duration-fast)",
     active ? "text-primary" : "text-fg-muted hover:text-fg",
   );
 }

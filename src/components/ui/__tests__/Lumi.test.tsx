@@ -42,6 +42,17 @@ describe("<Lumi /> poses and sizes (GAM-001 AC1, AC9)", () => {
     expect(count("ember")).toBeLessThan(count("idle"));
   });
 
+  it("ember is an unlit lantern: cool paper, dark indigo face, no halo (DES-002)", () => {
+    const markup = renderToStaticMarkup(<Lumi pose="ember" />);
+    expect(markup).toContain("fill-night-100");
+    expect(markup).toContain("fill-night-200");
+    expect(markup).toContain("stroke-night-700");
+    expect(markup).not.toMatch(/glow-(700|800)/);
+    expect(
+      render(<Lumi pose="ember" />).container.querySelectorAll("circle[opacity]"),
+    ).toHaveLength(0);
+  });
+
   it("forwards className", () => {
     const { container } = render(<Lumi pose="happy" className="mx-auto" />);
     expect(container.querySelector("svg")).toHaveClass("mx-auto");

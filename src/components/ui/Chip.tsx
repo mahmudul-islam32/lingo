@@ -32,9 +32,9 @@ const TONE: Record<ChipTone, string> = {
 };
 
 const SIZE: Record<ChipSize, string> = {
-  xs: "min-w-7 h-7 px-1.5 text-xs rounded-lg",
-  sm: "min-w-10 h-10 px-2 text-sm rounded-chip",
-  md: "min-w-11 h-11 px-2 text-sm rounded-chip",
+  xs: "min-w-7 h-7 px-1.5 text-caption rounded-lg",
+  sm: "min-w-10 h-10 px-2 text-body rounded-chip",
+  md: "min-w-11 h-11 px-2 text-body rounded-chip",
 };
 
 /**

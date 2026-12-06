@@ -70,7 +70,7 @@ export function OptionCard({
       disabled={disabled}
       className={cn(
         "relative w-full border-2 text-left text-fg focus-visible:focus-ring",
-        "motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-100",
+        "motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-(--duration-fast)",
         "disabled:cursor-not-allowed",
         layout === "row"
           ? "flex min-h-16 items-center gap-3.5 rounded-card px-4 py-3"
@@ -85,13 +85,13 @@ export function OptionCard({
         <span
           className={cn(
             "font-bold",
-            layout === "tile" ? "mt-auto font-display text-xl" : "text-[1.0625rem]",
+            layout === "tile" ? "mt-auto font-display text-xl" : "text-body-lg",
           )}
         >
           {title}
         </span>
         {description && (
-          <span className={cn("text-sm", status ? "opacity-90" : "text-fg-muted")}>
+          <span className={cn("text-body", status ? "opacity-90" : "text-fg-muted")}>
             {description}
           </span>
         )}
