@@ -138,9 +138,11 @@ describe("app shell", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
-  it("404: message, Back to Learn link, no bottom nav", () => {
+  it("404: wordmark link, message, Back to Learn link, no bottom nav (DES-005)", () => {
     render(<NotFound />);
     expectOneMainAndOneH1();
+    expect(screen.getByRole("link", { name: "Polyglow" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("region", { name: "We couldn't find that page" })).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "We couldn't find that page" }),
     ).toBeInTheDocument();
