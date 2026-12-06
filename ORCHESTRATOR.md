@@ -11,7 +11,8 @@ the CEO and delegates to the agents in `.claude/agents/`.
 |---|---|---|
 | Product | `pm` | app name & mascot, scope, roadmap, priorities, acceptance |
 | Market & growth | `marketing` | research, positioning, pricing proposals, launch plan, copy (proposes features; the `pm` decides) |
-| Technology | `cto` | architecture, contracts, libraries, code review, merges, releases |
+| Technology | `cto` | architecture, contracts, libraries, code review, merges, releases, complex features |
+| Design | `designer` | visual design, UX, design system and tokens, screen specs (`DES-`), design review |
 | Implementation | the owning dev agent | how a ticket is built inside its folders |
 
 Decisions are logged by whoever owns them: product decisions by the `pm` in
@@ -41,11 +42,15 @@ them, but never wait for them.
    listing its tickets. When the current milestone's tickets are all merged, the
    `pm` plans the next one (from the PRD phases, then its own ideas grounded in
    the PRD's goals) and writes the tickets in `docs/product/tickets/`.
-2. **Design** — `cto` adds "Technical notes" + owner agent to each new ticket,
-   and updates architecture/contracts first when needed.
-3. **Build** — the owning dev agent implements one ticket on
-   `feature/<ticket-id>-short-name`, with tests. Independent tickets may be built
-   by different devs in the same run.
+2. **Design** — the `designer` audits the real app against today's market, writes `DES-`
+   specs (mock-ups in `docs/design/v3/`) for new and existing screens, and polishes tokens
+   and shared components itself. The `pm` schedules DES tickets. The `cto` adds "Technical
+   notes" + owner agent to each new ticket, and updates architecture/contracts first when needed.
+3. **Build** — the owning dev agent (`dev-gamification` for lessons, gamification and
+   path; `dev-platform` for app, auth, profile, offline and sync) implements one ticket on
+   `feature/<ticket-id>-short-name`, with tests. The `cto` implements complex or
+   cross-cutting features itself. Independent tickets may be built in parallel.
+   For UI tickets, the `designer` checks the result against its spec.
 4. **Review & merge** — `cto` reviews, opens the PR and squash-merges it (always after
    the revert guard in `.claude/agents/cto.md`: the diff against current `main` may only
    touch the ticket's files), or
