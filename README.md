@@ -7,7 +7,7 @@ skill path. Our guide is **Lumi**, a small paper lantern whose glow grows with y
 > **New look (v0.5.3):** a light indigo-and-coral design with Bricolage Grotesque and DM Sans,
 > raised 3D buttons and cards, and four tabs: Learn, Practice, Leagues and Profile.
 
-> Built by an autonomous team of AI agents (product, tech lead and three developers)
+> Built by an autonomous team of AI agents (product, tech lead, designer, marketing and two developers)
 > that plans, builds, reviews and merges every night. This README is refreshed by the
 > nightly run: screenshots and recordings are captured from the real app on `main`.
 
