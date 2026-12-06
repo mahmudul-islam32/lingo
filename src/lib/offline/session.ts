@@ -4,9 +4,11 @@
  * (some private browsing modes); `storage.persistent` tells the UI to show the
  * "can't save" notice.
  */
-import { openDexieStore, type OpenDexieOptions } from "./db";
+import { createLocalAccountStore, type LocalAccountStore } from "./account";
+import { DB_NAME, openDexieStore, type OpenDexieOptions } from "./db";
 import { newUuid, systemClock } from "./ids";
 import { MemoryLocalStore } from "./memory-store";
+import { withQueueEvents } from "./queue-events";
 import {
   createLocalProfileRepository,
   createLocalProgressRepository,
@@ -31,6 +33,10 @@ export interface LocalSession {
   profile: LocalProfileRepository;
   progress: LocalProgressRepository;
   syncQueue: SyncQueueStore;
+  /** The raw store, for the sync engine's own transactions (PLT-014, PLT-015). */
+  store: LocalStore;
+  /** Guest → account switch (PLT-013). */
+  account: LocalAccountStore;
   close(): void;
 }
 
@@ -43,15 +49,18 @@ export interface OpenLocalSessionOptions extends OpenDexieOptions {
 }
 
 function wire(
-  store: LocalStore,
+  rawStore: LocalStore,
   deps: RepositoryDeps,
   fallbackReason: string | null,
 ): LocalSession {
+  const store = withQueueEvents(rawStore);
   return {
     storage: { kind: store.kind, persistent: store.persistent, fallbackReason },
     profile: createLocalProfileRepository(store, deps),
     progress: createLocalProgressRepository(store, deps),
     syncQueue: createSyncQueueStore(store, deps.report),
+    store,
+    account: createLocalAccountStore(store, deps),
     close: () => store.close(),
   };
 }
@@ -93,6 +102,35 @@ let shared: Promise<LocalSession> | null = null;
 export function getLocalSession(): Promise<LocalSession> {
   shared ??= openLocalSession();
   return shared;
+}
+
+/**
+ * Log-out (PLT-017, ADR-020 §8 step 4): closes the shared session and deletes the whole
+ * IndexedDB database of this device. Other tabs close their connection on the version
+ * change (Dexie default). The next `getLocalSession()` creates a fresh guest.
+ */
+export async function deleteLocalData(
+  options: { name?: string; indexedDB?: IDBFactory } = {},
+): Promise<void> {
+  const name = options.name ?? DB_NAME;
+  const factory = options.indexedDB ?? (typeof indexedDB === "undefined" ? null : indexedDB);
+  const open = shared;
+  shared = null;
+  if (open) {
+    try {
+      (await open).close();
+    } catch {
+      // Never opened: nothing to close.
+    }
+  }
+  if (!factory) return;
+  await new Promise<void>((resolve) => {
+    const request = factory.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => resolve();
+    // Another tab still holds it: it closes on `versionchange`; resolve on success.
+    request.onblocked = () => undefined;
+  });
 }
 
 /** Test helper: forget the shared session so the next call opens a new one. */

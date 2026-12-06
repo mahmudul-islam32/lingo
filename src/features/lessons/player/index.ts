@@ -6,6 +6,7 @@ export {
   createSession,
   sessionReducer,
   sessionStats,
+  heartsDelta,
   type CreatePlayerStateInput,
   type CreateSessionInput,
   type PlayerPhase,
@@ -16,8 +17,11 @@ export {
 export { createSessionStore, usePlayerState, type SessionStore } from "./session-store";
 export {
   buildLessonResult,
+  exerciseOutcomesOf,
   lessonAccuracy,
   summarizeSession,
   type BuildLessonResultInput,
   type LessonSessionSummary,
+  type ReviewSource,
+  type SessionHeartsTotals,
 } from "./summary";

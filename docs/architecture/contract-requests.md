@@ -26,6 +26,88 @@ features, follow-up PR
 
 ## Requests
 
+### CR-004: Sync trigger timings in `SYNC_CONFIG`
+
+- **Requested by:** dev-platform · **Date:** 2026-11-28 · **Ticket:** PLT-014 (also PLT-017)
+- **Status:** rejected (timings), decided (rejection rule)
+- **Contract(s):** `src/contracts/config.ts` → `SYNC_CONFIG`
+- **Problem:** PLT-014 criterion 2 says the triggers use "the values from `SYNC_CONFIG`": a push
+  2 s after the last enqueue (debounced) and every 60 s while the page is visible. ADR-020 §7
+  adds a 30 s lease for browsers without Web Locks, and §8 / PLT-017 a 10 s limit for the
+  final sync before log-out. `SYNC_CONFIG` only has the retry backoff and `maxAttempts`.
+- **Proposed change:** add to `SYNC_CONFIG` (and a guard in a schema if wanted):
+  `pushDebounceMs: 2_000`, `pollIntervalMs: 60_000`, `lockLeaseMs: 30_000`,
+  `logOutSyncTimeoutMs: 10_000`, `requestTimeoutMs: 15_000`, `lessonResultBatchSize: 100`.
+- **Breaking?:** no (constants only; nothing persisted or synced changes).
+- **Workaround in place:** the same values live in `src/lib/sync/config.ts` (`SYNC_TIMINGS`)
+  with a note pointing here; the engine reads only that object, so switching to the contract
+  is a one-line change.
+- **Related question (no change requested):** ADR-020 §5 marks a record `rejected` when
+  `attemptCount >= SYNC_CONFIG.maxAttempts`, while PLT-014 criterion 4 says network errors,
+  timeouts and 5xx keep the record and only a 4xx validation / RLS error rejects it. The
+  engine follows the ticket (a server outage never turns a lesson result into a record that
+  is never sent again); `attemptCount` only drives the backoff. Please confirm or decide.
+
+**CTO decision (2026-11-28):**
+
+- **Timings: rejected as a contract change; keep `SYNC_TIMINGS` in `src/lib/sync/config.ts`.**
+  These values tune one engine inside dev-platform's lane: no other feature reads them, and
+  nothing persisted or synced depends on them. `SYNC_CONFIG` stays for what other code shares
+  (backoff and `maxAttempts`). PLT-014 criterion 2 is met by `SYNC_TIMINGS`.
+- **Rejection rule: the ticket wins.** Network errors, timeouts, 408, 429 and 5xx never reject a
+  record. They only drive the backoff, so a server outage can't strand a lesson result.
+  `rejected` is only for non-retryable 4xx responses (validation, RLS) after the batch is split
+  to isolate the record, which matches `SYNC_CONFIG.maxAttempts`' own doc ("with a
+  non-retryable error"). ADR-020 §5 is amended; its `attemptCount ≥ maxAttempts → rejected`
+  row is removed.
+- **Affected features:** none beyond PLT-014 / PLT-017, which already follow both points.
+
+### CTO-017: Goal date (cto-initiated change notice)
+
+- **Requested by:** pm (PD-071 §1) · **Date:** 2026-11-21 · **Ticket:** CTO-017
+- **Status:** done
+- **Contract(s):** `user.ts` (`GoalPlanSchema` / `GoalPlan`,
+  `SettingsSchema.goalPlan: GoalPlanSchema.nullable().optional()`), `config.ts`
+  (`GAME_CONFIG.goalPlanMaxDays: 730`, validated by `GameConfigSchema`), `gamification.ts`
+  (`GoalPlanStateSchema`, `GoalPlanStatusSchema` / `GoalPlanStatus`), `api.ts`
+  (`ComputeGoalPlan`, `SettingsPatch.goalPlan`; `goalPlan: null` clears). Supabase:
+  `20261121120000_settings_goal_plan.sql` (nullable `settings.goal_plan jsonb` with a shape
+  CHECK; `migrate_guest_to_account` carries it; RLS unchanged). Rules in [ADR-015](adr/ADR-015-goal-date.md).
+- **Breaking?:** no. The field is optional, so stored settings and queued sync records stay
+  valid; no Dexie bump; `CONTRACTS_VERSION` stays 1.
+
+**CTO decision:** done. Missing and `null` both mean "no goal date"; the status is computed
+on the device and never stored. Affected features: **gamification** (GAM-013:
+`computeGoalPlan`, `useGoalPlan`, `GoalPlanCard`), **profile / app shell** (PLT-027: Profile
+row and dialog, Learn and results wiring), **lessons** (LES-022: results-screen row). No
+existing code needs a change.
+
+### CTO-015: Start level and hearts earned per correct answer (cto-initiated change notice)
+
+- **Requested by:** owner (via orchestrator) · **Date:** 2026-11-18 · **Ticket:** CTO-015
+- **Status:** done
+- **Contract(s):** `user.ts` (`SettingsSchema.startLevel: CefrLevelSchema.optional()`),
+  `config.ts` (`GAME_CONFIG.heartsGainedPerCorrectAnswer: 1`,
+  `GAME_CONFIG.practiceCostsHearts: false`, both validated by `GameConfigSchema`),
+  `api.ts` (`GainHearts`, optional 4th `startLevel` argument of `ComputePathNodes`,
+  `SettingsPatch.startLevel`), `gamification.ts` (doc of `HeartsView.canStartLesson`).
+  Supabase: `20261118120000_settings_start_level.sql` (nullable `settings.start_level`,
+  `migrate_guest_to_account` carries it). Rules in
+  [ADR-013](adr/ADR-013-start-level-and-earning-hearts.md).
+- **Breaking?:** no. Additive and optional; stored Dexie settings and queued sync records
+  stay valid; no data migration; `CONTRACTS_VERSION` stays 1. Existing
+  `computePathNodes` callers compile unchanged.
+- **Affected features:**
+  - gamification/path: `computePathNodes` with `startLevel`; `gainHearts` rule and
+    `useGainHearts` hook; 0-hearts gate lets completed lessons start; "Start here" on
+    locked level headers.
+  - lessons: `HeartsLessonPlayer` gains hearts on correct Checks; practice replays cost
+    no hearts.
+  - platform: onboarding start-level step; profile/settings setter; the lesson-route
+    lock check passes `startLevel`. A future Supabase pull mapper must map
+    `start_level` null to a missing key.
+  - Content: none.
+
 ### CTO-009: `cloze` exercise type (cto-initiated change notice)
 
 - **Requested by:** pm (PD-049) · **Date:** 2026-11-16 · **Ticket:** CTO-009

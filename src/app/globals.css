@@ -4,12 +4,6 @@
 body {
   background: var(--color-canvas);
   color: var(--color-fg);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  /* System font stack, as in the telc B1 app (TELC-002). */
+  font-family: var(--font-body);
 }

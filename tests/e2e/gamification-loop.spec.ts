@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectNoSeriousA11yViolations } from "./axe";
 import {
   answerWrong,
@@ -45,6 +45,53 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
+/** The skill path sets `data-auto-scroll="settled"` once its load-time scroll is over. */
+async function expectPathScrollSettled(page: Page) {
+  await expect(page.locator('[data-auto-scroll="settled"]')).toHaveCount(1);
+}
+
+/**
+ * FIX-009: after the load-time auto-scroll, the current level's header card is not left
+ * half under the sticky top bar, and the up-next node is fully visible between the bar
+ * and the bottom nav.
+ */
+async function expectHeaderClearOfTopBar(page: Page, level: RegExp, upNext: Locator) {
+  await expect(page.locator('[data-auto-scroll="settled"]')).toHaveCount(1);
+  const bar = (await page.getByRole("region", { name: "Your progress" }).boundingBox())!;
+  const header = (await page.getByRole("button", { name: level }).boundingBox())!;
+  const barBottom = bar.y + bar.height;
+  const hidden = header.y + header.height <= barBottom + 1;
+  expect(hidden || header.y >= barBottom - 1, "header straddles the top bar").toBe(true);
+  const node = (await upNext.boundingBox())!;
+  const navTop = (await page.getByRole("navigation", { name: "Main" }).boundingBox())!.y;
+  expect(node.y).toBeGreaterThanOrEqual(barBottom - 1);
+  expect(node.y + node.height).toBeLessThanOrEqual(navTop + 1);
+}
+
+/** Scroll position and the top bar / first unit heading unchanged across two frames. */
+async function expectLayoutStable(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        const snapshot = () => {
+          const unit = document.querySelector("[data-unit] h2, [data-unit] h3");
+          const bar = document.querySelector('[aria-label="Your progress"]');
+          return JSON.stringify([
+            window.scrollY,
+            unit?.getBoundingClientRect().top ?? null,
+            bar?.getBoundingClientRect().bottom ?? null,
+          ]);
+        };
+        const before = snapshot();
+        await frame();
+        await frame();
+        return snapshot() === before;
+      }),
+    )
+    .toBe(true);
+}
+
 test.describe("Learn with the gamification loop (PLT-009)", () => {
   test("AC 10 loop: onboarding (goal 20), Lesson 1 all correct, results, then Learn updated", async ({
     page,
@@ -58,6 +105,7 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
       "true",
     );
     await page.getByRole("button", { name: "Continue" }).press("Enter");
+    await page.getByRole("button", { name: "Continue" }).press("Enter"); // PLT-025: start level A1
     await page.getByRole("radio", { name: "Regular 20 XP" }).click();
     await page.getByRole("button", { name: "Start learning" }).press("Enter");
     await expect(page).toHaveURL(lessonUrl(LESSON_1.id));
@@ -66,7 +114,8 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByTestId("lesson-hearts-meter")).toBeVisible();
     await expect(page.getByRole("img", { name: "Hearts: 5 of 5" })).toBeVisible();
     await playLesson(page, germanLesson1());
-    await expect(page.getByTestId("celebration-banner")).toContainText("Streak started!");
+    // FIX-010: the gold pill shows only the perfect-lesson line; the streak is in the stats row.
+    await expect(page.getByTestId("celebration-banner")).toHaveText("Perfect lesson! +5 bonus XP");
     const stats = page.getByRole("list", { name: "Lesson stats" });
     await expect(stats.getByRole("listitem").nth(0)).toContainText("15");
     await expect(stats.getByRole("listitem").nth(3)).toContainText("Streak started!");
@@ -164,7 +213,10 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     // AC 1: one h1; top bar, then Lumi + ring, then the path. (The path scrolls its next
     // lesson into view on load; measure from the top.)
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    // Retried, in case the path's smooth scroll is still running.
+    // FIX-006: wait for that smooth scroll to finish (the path's deterministic signal)
+    // so it can't move the page again while the layout is measured.
+    await expectPathScrollSettled(page);
+    await expectHeaderClearOfTopBar(page, /^A1 · Beginner/, lesson1(page, "up next"));
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -173,6 +225,8 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
         }),
       )
       .toBe(0);
+    // And the layout itself holds still across two animation frames before measuring.
+    await expectLayoutStable(page);
     const bar = (await topBar(page).boundingBox())!;
     const lumi = (await page.getByTestId("streak-lumi").boundingBox())!;
     const ring = (await page.getByRole("progressbar").boundingBox())!;

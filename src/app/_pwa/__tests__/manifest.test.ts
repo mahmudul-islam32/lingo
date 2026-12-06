@@ -4,7 +4,13 @@ import { describe, expect, it } from "vitest";
 import { BRAND_HEX } from "@/components/ui";
 import manifest from "../../manifest";
 import { allBundledLessonPaths } from "@/lib/content/static-params";
-import { ICONS, LESSON_ROUTES, PRECACHED_ROUTES, isSupabaseRequest } from "../pwa-config";
+import {
+  ACCOUNT_ROUTES,
+  ICONS,
+  LESSON_ROUTES,
+  PRECACHED_ROUTES,
+  isSupabaseRequest,
+} from "../pwa-config";
 
 const PUBLIC_DIR = path.resolve(__dirname, "../../../../public");
 
@@ -29,9 +35,9 @@ describe("web app manifest (PLT-002)", () => {
     });
   });
 
-  it("takes its colours from the brand tokens", () => {
-    expect(m.theme_color).toBe(BRAND_HEX.night950);
-    expect(m.background_color).toBe(BRAND_HEX.canvasLight);
+  it("takes its colours from the v2 brand tokens (ADR-014)", () => {
+    expect(m.theme_color).toBe(BRAND_HEX.primary);
+    expect(m.background_color).toBe(BRAND_HEX.canvas);
   });
 
   it("lists 192 and 512 icons plus a maskable 512 icon", () => {
@@ -64,8 +70,21 @@ describe("web app manifest (PLT-002)", () => {
 describe("service worker config (PLT-002)", () => {
   it("precaches the app shell routes and the offline fallback", () => {
     expect(PRECACHED_ROUTES).toEqual(
-      expect.arrayContaining(["/", "/profile", "/onboarding", "/offline"]),
+      expect.arrayContaining([
+        "/",
+        "/practice",
+        "/topics",
+        "/leagues",
+        "/profile",
+        "/onboarding",
+        "/offline",
+      ]),
     );
+  });
+
+  it("never precaches the account screens in a guest-only build (PLT-010, ADR-020 §1)", () => {
+    // The test environment has no Supabase variables: these routes are redirects to Learn.
+    for (const route of ACCOUNT_ROUTES) expect(PRECACHED_ROUTES).not.toContain(route);
   });
 
   it("precaches every prerendered lesson page (PLT-007 criterion 7)", () => {

@@ -52,7 +52,7 @@ test.describe("German course (PLT-024)", () => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/onboarding$/);
     // AC 3: the heading names the default course's language.
-    await expect(h1(page)).toHaveText("Learn German in five minutes a day");
+    await expect(h1(page)).toHaveText("Learn German in five minutes a day.");
     await page.keyboard.press("Tab"); // skip link
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Get started" })).toBeFocused();
@@ -62,7 +62,8 @@ test.describe("German course (PLT-024)", () => {
     await expect(h1(page)).toHaveText("What do you want to learn?");
     const group = page.getByRole("radiogroup", { name: "What do you want to learn?" });
     const german = group.getByRole("radio", { name: "German" });
-    await expect(group.getByRole("radio")).toHaveCount(1);
+    // TELC-001: German plus the two exam courses; German stays preselected.
+    await expect(group.getByRole("radio")).toHaveCount(3);
     await expect(german).toHaveAccessibleDescription("for English speakers");
     await expect(german).toHaveAttribute("aria-checked", "true");
     await expect(page.getByText("Spanish")).toHaveCount(0);
@@ -76,6 +77,14 @@ test.describe("German course (PLT-024)", () => {
 
     await page.keyboard.press("Tab");
     await expect(german).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Continue" })).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    // PLT-025: the start level step, A1 preselected; Tab reaches Continue.
+    await expect(h1(page)).toHaveText("Where do you want to start?");
+    await expect(page.getByRole("radio", { name: "A1 · Beginner" })).toBeChecked();
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Continue" })).toBeFocused();
     await page.keyboard.press("Enter");

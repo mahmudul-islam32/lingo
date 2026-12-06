@@ -1,6 +1,31 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-11-16 (v1.1.0 German B1 planned: CON-DE-B1-PLAN,
+**Owner:** pm · **Last updated:** 2026-12-03 (release acceptance PM-ACC7: v0.5.6 "Life in
+Germany topics" accepted, CTO-023 / CON-005 / GAM-016 / FIX-015, ready for release once GAM-016
+merges on top of CON-005 with its e2e running; v0.6.0 part A PLT-010, 012 … 017 accepted on
+local Supabase and shipped dark inside v0.5.6; v0.6.0 stays reserved for accounts on, after
+CTO-024, FIX-017 and FIX-018; v0.6.0 is email-only, PLT-011 / PLT-018 deferred by the owner to
+a planned v0.6.1; FIX-019 test hardening; PD-089 … PD-091). Before that 2026-11-28 (PM-014: v0.5.6 "Life in Germany topics" tickets
+CON-005, CTO-023, GAM-016 written, topics go on Practice → `/topics`; FIX-015 shipped (#127);
+v0.6.0 "Accounts and sync" tickets PLT-010 … PLT-018 written with CTO-025 (part A, local
+Supabase) and CTO-024 (part B, owner's hosted project), owner items O1 … O5; build order
+v0.6.0 part A first with v0.5.6 in parallel; PD-085 … PD-087). Before that 2026-11-27 (release acceptance PM-ACC6: v0.5.5 "Smart
+review" ready for release, all eight tickets accepted incl. CTO-020; FIX-015 and CTO-021 are
+non-blocking follow-ups, PD-083; exam-prep courses hidden at public launch unless cleared,
+PLT-030 planned, PD-084). Before that 2026-11-26 (FIX-014 accepted, so PLT-027 is accepted and
+v0.5.4 "Goal date" is ready for release; and PM-012: v0.5.5 "Smart review" tickets written,
+CTO-019, GAM-015, LES-023, PLT-029; CTO-018 completed; GAM-014 and PLT-028 written; parallel
+build plan; PD-079 … PD-082). Before that 2026-11-25 (release acceptance PM-ACC5: in v0.5.4 "Goal
+date" CTO-017, GAM-013 and LES-022 are accepted, PLT-027 is rejected and FIX-014 blocks the
+release; per-course goal plan CTO-018 added to v0.5.5; PD-077, PD-078). Before that
+2026-11-21 (marketing proposals review: v0.5.4 "Goal date"
+added with CTO-017, GAM-013, PLT-027, LES-022; v0.5.5 "Smart review", v0.5.6 "Life in Germany
+topics" and v0.7.0 "Habit protection" planned; v1.0.0 and Phase 2/3 updated; PD-071, PD-072).
+Before that 2026-11-20 (release acceptance PM-ACC4: v0.5.3 "Redesign"
+ready for release; FIX-006 … FIX-011 ticket files; v0.5.2 marked released; PD-067 … PD-070).
+Before that 2026-11-19 (v0.5.3 "Redesign" added: CTO-016, PLT-026,
+GAM-012, LES-021, PD-066). Before that 2026-11-18 (v0.5.2 "Start level and earn hearts" added:
+CTO-015, GAM-011, LES-020, PLT-025, PD-064, PD-065). Before that 2026-11-16 (v1.1.0 German B1 planned: CON-DE-B1-PLAN,
 16 unit tickets, QA ticket, PD-056 … PD-063). Before that 2026-11-15 (release acceptance
 PM-ACC3 for v0.3.0 … v0.5.0; one combined v0.5.0 release; accounts renumbered v0.6.0; cloze
 to v0.5.1; B1 planning starts; PD-053 … PD-055) ·
@@ -341,6 +366,188 @@ v1.1.0, where B1 needs cloze anyway.
 - **Ready for release** when CON-DE-A2-01…14, CON-DE-A2-QA and LES-013 are accepted. As the
   combined release (PD-054) it also needs LES-014 (#55), FIX-003 and FIX-004.
 
+### v0.5.2 — Start level and earn hearts (planned 2026-11-18, PD-064, PD-065)
+
+**Milestone status: released** as 0.5.2 on 2026-11-19 (`CHANGELOG.md`, with v0.5.1 and
+FIX-005 … FIX-007; status corrected in PM-ACC4). Owner request of 2026-11-18; design in
+ADR-013. The three feature tickets start in parallel from the ADR once CTO-015 is merged.
+
+**Goal:** a learner can start at A2 instead of A1 (onboarding, path "Start here", Profile),
+and correct answers earn hearts back, so practising a finished lesson (free, also at 0
+hearts) replaces waiting for the 4-hour refill.
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-015 | Contract for `settings.startLevel`, path start level, heart gains and the practice flag (ADR-013) | cto | P1 | — |
+| GAM-011 | Path start level, "Start here", `gainHearts` rule and hook, 0-hearts gate for completed lessons | dev-gamification | P1 | CTO-015, GAM-008 |
+| LES-020 | Earn a heart per correct Check, free practice, out-of-hearts copy | dev-lessons | P1 | CTO-015, GAM-011, LES-009 |
+| PLT-025 | Onboarding "Where do you want to start?", Profile start level, lesson route with start level and practice | dev-platform | P1 | CTO-015, GAM-011, LES-020 |
+
+LES-016 … LES-019 are reserved (PD-055, CTO-010), so the lessons ticket is LES-020. Runs in
+parallel with v0.5.1 and v0.6.0; it doesn't block v1.0.0. **Ready for release** when the four
+tickets are accepted.
+
+### v0.5.3 — Redesign (planned 2026-11-19, PD-066)
+
+**Milestone status: ready for release** (2026-11-20, PM-ACC4,
+`tickets/PM-ACC4-v0.5.3-acceptance.md`). All four tickets are **accepted** on `main`
+`053a37b`, as are the review fixes FIX-008 (Practice test clock), FIX-009 (path header vs. top
+bar) and FIX-010 (results streak once, gold goal bar, audio timeout). Accepted deviations:
+PD-067 … PD-069. CTO-016 AC 1 (design README) moves to **FIX-011** (cto, P2, not blocking,
+PD-070). Release PR #94. Owner design of 2026-11-19 (brief and 8 reference screens, copied
+to `docs/design/v2/` by CTO-016). Polyglow and Lumi stay; the design's "parla" name and logo
+are not used.
+
+**Goal:** every screen matches the owner's v2 design (light theme, Bricolage Grotesque + DM
+Sans, indigo / coral palette, 3D cards and buttons, 4-tab nav Learn / Practice / Leagues /
+Profile) with **no behaviour change**; Practice lists real finished lessons (PD-065), Leagues
+shows an honest "arrives with accounts" state, Profile shows only real stats.
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-016 | Design system v2: tokens, fonts, shared components (Button 3D, Card, ProgressBar, StatTile, Chip, OptionCard), `docs/design/v2` references | cto | P1 | — |
+| PLT-026 | Onboarding (screen 1), app shell + 4-tab nav, Profile (screen 8) with "XP this week", settings rows, offline banner / 404 / install card | dev-platform | P1 | CTO-016 |
+| GAM-012 | Learn path (screen 2), level headers + "Start here", Practice tab, Leagues "arrives with accounts", hearts dialog | dev-gamification | P1 | CTO-016, PLT-026 |
+| LES-021 | Lesson player (screens 3–6): header, MC 2 × 2, word bank, listen, match, cloze, feedback sheets, tip card, out-of-hearts, results | dev-lessons | P1 | CTO-016 |
+| FIX-008 | Practice tab test uses a fixed clock (accepted) | dev-gamification | P1 | GAM-012 |
+| FIX-009 | Path auto-scroll keeps headers clear of the top bar (accepted) | dev-gamification | P1 | GAM-012 |
+| FIX-010 | Results streak line once, gold goal bar, audio load timeout (accepted) | dev-lessons | P1 | LES-021 |
+| FIX-011 | `docs/design/v2/README.md` screen → ticket map (open, **not blocking**, PD-070) | cto | P2 | CTO-016 |
+
+CTO-016 goes first; PLT-026 and LES-021 then run in parallel, GAM-012 starts once PLT-026's
+routes and nav are merged. Runs after v0.5.2 and in parallel with v0.5.1 and v0.6.0; it
+doesn't block v1.0.0. **Ready for release** when the four tickets are accepted.
+
+### v0.5.4 — Goal date (planned 2026-11-21, PD-071)
+
+**Milestone status: ready for release** (2026-11-26, FIX-014 re-check; PM-ACC5,
+`tickets/PM-ACC5-v0.5.4-acceptance.md`). FIX-014 (#112, `main` 96a1948) is **accepted**
+(7 of 7 PASS; cto e2e 156/156), so PLT-027 now counts as **accepted** and every ticket is
+accepted. Only the cto release checklist remains (`chore/release-v0.5.4`). History: on
+2026-11-25 PLT-027 was rejected on AC 10 (a dead "Set a goal date" link on courses without
+levels) and FIX-014 blocked the release (PD-077). The single
+global plan ships as built; per-course plans follow in v0.5.5 (CTO-018, PD-078). Marketing
+proposal #1, accepted in PD-071. Needs no backend.
+
+**Goal:** a learner can set a target level and date in Profile; Learn shows lessons left,
+days to go and whether the daily goal gets them there, with a one-tap suggested goal; the
+results screen shows lessons left. Free (PD-072). Kind copy, no exam names (PD-035).
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-017 | Contract: `settings.goalPlan`, `GoalPlanStatus`, `computeGoalPlan` signature, `goalPlanMaxDays` (accepted) | cto | P1 | CTO-015 |
+| GAM-013 | `computeGoalPlan` rule, `useGoalPlan` hook, `GoalPlanCard` (5 statuses + no-plan link) (accepted) | dev-gamification | P1 | CTO-017, GAM-003, GAM-006, GAM-011 |
+| PLT-027 | Profile "Goal date" row and dialog, Learn card mount, suggested-goal wiring, results wiring, e2e (accepted 2026-11-26 through FIX-014; rejected on AC 10 on 2026-11-25) | dev-platform | P1 | CTO-017, GAM-013, LES-022 (AC 13), PLT-025, PLT-026 |
+| LES-022 | Results screen goal-date row (accepted) | dev-lessons | P2 | CTO-017, LES-021 |
+| FIX-014 | No goal-date card or link on Learn for courses without levels (accepted 2026-11-26, #112, PD-077) | dev-platform | P1 | PLT-027, GAM-013 |
+
+**Parallel build plan:** CTO-017 first. Then GAM-013 and LES-022 in parallel (different
+folders). PLT-027 can build the Profile row and dialog against the contract at once and
+mounts the card and the results prop when GAM-013 and LES-022 are merged. Runs in parallel
+with v0.6.0 (blocked on the owner's hosted Supabase); doesn't block v1.0.0. **Ready for
+release** since 2026-11-26: FIX-014 is accepted, so PLT-027 counts as accepted.
+
+### v0.5.5 — Smart review (tickets written 2026-11-26, PM-012; PD-071, PD-078 … PD-082)
+
+**Milestone status: ready for release** (2026-11-27, PM-ACC6,
+`tickets/PM-ACC6-v0.5.5-acceptance.md`). All eight tickets are **accepted** on `main`
+`6bb29a4` (cto e2e 164/164 on a production build, mobile-chrome / desktop-chrome / pwa-prod).
+PLT-029 AC 10 ("Back" label on the review error state) moved to **FIX-015** (P2, not
+blocking, PD-083). The deprecated `SettingsPatch.goalPlan` is removed by **CTO-021** before
+v0.6.0 sync (not blocking). Only the cto release checklist remains (`chore/release-v0.5.5`).
+Local only; needs no backend.
+
+**Goal:** Practice gets a "Review" session built from the exercises the learner already
+answered and got wrong or hasn't seen for a while (spaced repetition: 1, 3, 7, 14, 30 days),
+up to 10 exercises, free with no daily cap, at 0 hearts too, earning hearts like practice
+(PD-065) and XP like a lesson (PD-079). No new content. In the same milestone, each course
+gets its own goal plan (PD-078) before v0.6.0's settings sync.
+
+**Smart review (PD-079 … PD-081):**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-019 | Per-exercise outcomes on `LessonResult`, review-result kind, `ReviewItem`, `SelectReviewItems`, `reviewSessionSize`, `reviewIntervalsDays`, `REVIEW_EXERCISE_TYPES`, Supabase column (accepted 2026-11-27, #115) | cto | P1 | CTO-015, CTO-018 |
+| GAM-015 | `selectReviewItems` rule, review results count XP but never complete a lesson, `useReviewQueue`, Practice "Review" card (accepted 2026-11-27, #119) | dev-gamification | P1 | CTO-019, GAM-012 |
+| LES-023 | Outcomes in every finished result, review mode in the player (practice rules, "Review" label), review results screen ("Review more") (accepted 2026-11-27, #116) | dev-lessons | P1 | CTO-019, LES-020, LES-021, LES-022 |
+| PLT-029 | `/review` route (load items, empty / error / offline), save outcomes with the result, guest-migration payload, e2e (accepted 2026-11-27, #120; AC 10 → FIX-015) | dev-platform | P1 | CTO-019, GAM-015, LES-023, PLT-025 |
+| CTO-020 | Exercise-id uniqueness documented as a review guarantee (content test, contracts, ADR-019 §5) (accepted 2026-11-27, #123; ticket file written after the merge) | cto | P1 | CTO-008, CTO-019 |
+| FIX-015 | The review error state says "Back", not "Back to Learn" (**shipped**, merged #127; carried into v0.5.6, PD-083) | dev-lessons (+ one line dev-platform) | P2 | LES-023, PLT-029 |
+
+**Per-course goal plan (PD-078, PD-082), contract first:**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-018 | A goal plan per course: contract, stored-data migration, `goalPlanFor` selector, Supabase column, LWW note (accepted 2026-11-27, #114) | cto | P1 | CTO-017, FIX-014 |
+| GAM-014 | `useGoalPlan({ courseId })` reads that course's plan (accepted 2026-11-27, #117) | dev-gamification | P1 | CTO-018, GAM-013 |
+| PLT-028 | Profile row and dialog read / write the active course's plan; results row uses the lesson's course; switch-course e2e (accepted 2026-11-27, #118) | dev-platform | P1 | CTO-018, GAM-014, FIX-014 |
+| CTO-021 | Remove the deprecated `SettingsPatch.goalPlan` write path (ADR-018 §5). Not blocking v0.5.5; **must merge before PLT-010 / PLT-014** (PD-083). **Done** (on `main` before v0.6.0 starts, recorded in PM-014) | cto | P1 | PLT-028 |
+
+CTO-018 must merge **before** v0.6.0's settings sync (PLT-010 / PLT-014). Done (#114).
+
+**Parallel build plan**
+- **Wave 0 (cto, one session, in order):** **CTO-018**, then **CTO-019** (both edit
+  `user.ts` / `config.ts` / `api.ts` and the Supabase schema; two PRs, merged in that order).
+  FIX-014 must be merged first (v0.5.4).
+- **Wave 1 (after CTO-018):** **GAM-014** (dev-gamification, small) and **PLT-028**
+  (dev-platform; can build against the selector and stub the hook until GAM-014 merges).
+- **Wave 2 (after CTO-019):** **GAM-015** (dev-gamification, after GAM-014) and **LES-023**
+  (dev-lessons) in parallel: different folders, both only need the contract. dev-platform
+  starts **PLT-029**'s storage part (criteria 1–4) at the same time.
+- **Wave 3:** **PLT-029**'s route and e2e once GAM-015 and LES-023 are merged (it may build
+  the route against stubs of `useReviewQueue` and the review player props from the ADR).
+- **Across agents:** dev-platform carries the critical path (PLT-028 → PLT-029); dev-lessons
+  has one ticket; dev-gamification has GAM-014 → GAM-015. Nothing in v0.5.5 waits on the
+  owner.
+- **Ready for release** when the seven tickets are accepted. v0.5.5 doesn't block v1.0.0;
+  CTO-018 (and in practice CTO-019, whose outcomes ride on synced results) must be on `main`
+  before PLT-010 / PLT-014 start. **Met on 2026-11-27** (PM-ACC6), with CTO-020 as an eighth
+  accepted ticket.
+
+**Release checklist (cto):** CI green on the release commit (e2e incl. `pwa-prod`);
+`CHANGELOG.md` 0.5.5 (Smart review, per-course goal plans; note that review history starts
+empty and fills as learners finish lessons, PD-080; FIX-015 listed as known); `package.json`
+`0.5.4 → 0.5.5`; tag `v0.5.5`. Supabase migrations stay un-run on hosted Supabase.
+
+### v0.5.6 — Life in Germany topics (tickets written 2026-11-28, PM-014; PD-071, PD-085, PD-086)
+
+**Milestone status: accepted, ready for release after one merge** (2026-12-03, PM-ACC7,
+`tickets/PM-ACC7-v0.5.6-v0.6.0a-acceptance.md`). CTO-023 and FIX-015 accepted on `main`
+`527d9c7`; CON-005 accepted on #141; GAM-016 accepted on `94f2c76` before its PR. **Release
+gate (PD-089):** #141 on `main` first, then GAM-016's PR, whose CI (and the release commit)
+must run the "AC19: Practice → topic …" e2e as passed, not skipped; `accounts-flag.spec.ts`
+green; production build without the Supabase variables. **One release, v0.5.6**, which also
+carries v0.6.0 part A dark (flag off). Local only; needs no backend.
+
+**Goal:** a "Life in Germany" screen (`/topics`, opened from a card on the **Practice** tab,
+PD-086) with 7 topics (registering your address, at the doctor's, at the supermarket, bus and
+train, your flat, work, letters and forms). Each topic lists its existing A1 / A2 lessons with
+the same path state as Learn (Done / Up next / Open / Locked); **locked lessons stay locked**
+(PD-064). No new content. Public topic landing pages wait for the public URL (v1.0.0).
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| FIX-015 | Review error state says "Back" (**accepted** 2026-12-03, PM-ACC7; merged #127) | dev-lessons (+ one line dev-platform) | P2 | LES-023, PLT-029 |
+| CTO-023 | Topics as course data? ADR-021, strict topic schema, content test (lesson ids exist, ≤ 2 topics a lesson), loader + query key, fixture (**accepted** 2026-12-03, PM-ACC7) | cto | P1 | CTO-008 |
+| CON-005 | Map 7 topics to existing `en-de` A1 / A2 lessons; final mapping and `topics.json` (**accepted** 2026-12-03, PM-ACC7; #141; PD-088) | pm | P1 | CTO-023 (data file only) |
+| GAM-016 | Practice "Life in Germany" card, `/topics` screen with disclosure rows and each lesson's path state; dev-platform adds the route file (criterion 16) (**accepted** 2026-12-03 on `94f2c76`, PM-ACC7; card name amended by PD-090; merges after #141) | dev-gamification (+ one file dev-platform) | P1 | CTO-023, GAM-011, GAM-012; CON-005 for real data |
+| FIX-019 | Topics e2e fails instead of skipping without `topics.json`; offline test checks a real topic row (**open**, not blocking, next milestone) | dev-gamification | P2 | GAM-016, CON-005 |
+
+**Parallel build plan** (see also the combined plan under v0.6.0):
+- **Now:** the pm verifies the CON-005 mapping (criteria 1–5) against the lesson files.
+- **cto:** CTO-023 right after CTO-025, in the same run (PD-085).
+- **After CTO-023:** GAM-016 (dev-gamification) builds against the CTO-023 fixture; the pm
+  writes the CON-005 data file. dev-platform adds the `/topics` route file between two PLT
+  tickets.
+- **Ready for release** when CTO-023, CON-005 and GAM-016 are accepted and FIX-015 passes its
+  acceptance. Doesn't wait for v0.6.0 and doesn't block v1.0.0. **Met on 2026-12-03**
+  (PM-ACC7), subject to the release gate above.
+
+**Release checklist (cto):** the PD-089 gate; CI green on the release commit (e2e incl.
+`pwa-prod`); `CHANGELOG.md` 0.5.6 (Life in Germany topics; FIX-015 under "Fixed"; "Internal:
+accounts and sync merged, disabled in this build"); `package.json` `0.5.5 → 0.5.6`; tag
+`v0.5.6`. Supabase migrations stay un-run on hosted Supabase.
+
 ### Later German levels (planned)
 
 | Milestone | Content | Content tickets (planned) | Tech needed (planned, curriculum §6) |
@@ -419,32 +626,107 @@ Tech needs list and which units benefit from each type: `curriculum-german.md` �
 
 ---
 
-## v0.6.0 — Accounts and sync (formerly v0.4.0; **resumes now**, PD-054)
+## v0.6.0 — Accounts and sync (formerly v0.4.0; tickets written 2026-11-28, PM-014; PD-054, PD-085, PD-087)
 
-**Goal:** a guest can create an account (email or Google) without losing progress, and
-lessons finished offline sync reliably when the device reconnects.
+**Milestone status: part A accepted on local Supabase (2026-12-03, PM-ACC7); part B waits on
+the owner's hosted project.** PLT-010, 012, 013, 014, 015, 016 and 017 (#134 … #140) are
+accepted on a local Supabase (CI job "Accounts (local Supabase)" green on every merge); no
+hosted test yet. Part A ships **dark inside v0.5.6** (PD-089). **v0.6.0 is email-only**
+(PD-091): PLT-011 (Google) and PLT-018 are deferred by the owner to v0.6.1. Released only
+after part B's hosted smoke test (PD-087), with FIX-017 and FIX-018 merged and PM-ACC8
+(CTO-025 + CTO-024) done.
 
-It was paused on 2026-11-12 by the German pivot (PD-036). It resumed on 2026-11-15, when every
-German milestone through v0.5.0 was merged. Because A2 ships first as v0.5.0, this milestone
-is renumbered **v0.6.0**. The `v0.4.0` number is not used (PD-054). Ticket IDs don't change.
-- dev-platform starts with **PLT-010** and **PLT-015**. PLT-015 now covers caching all **130
-  German lessons** (A1 + A2) and their audio, not only Unit 1.
-- dev-lessons takes FIX-005 (P2) after #55.
-- dev-gamification takes FIX-003 first.
+**Goal:** a guest can create an account (email; Google follows in v0.6.1, PD-091) without losing progress, lessons
+finished offline sync when the device reconnects, and a learner can sign in on a second device
+and continue where they left off. Today progress is guest-only and stays on the device.
 
-The pm writes the ticket files for PLT-010 … PLT-018 before the devs start them.
+History: paused on 2026-11-12 by the German pivot (PD-036), renumbered from v0.4.0 (PD-054).
+Ticket IDs are kept; PLT-010, PLT-015, PLT-016 and PLT-017 are re-scoped (PD-087). CTO-018,
+CTO-019 and CTO-021 are done, so settings and results already have their final shape for sync.
+Already in place: schema, RLS and `migrate_guest_to_account` (`/supabase`, ADR-003), the Dexie
+sync queue that every write fills (`src/lib/offline`).
 
-| ID | Title | Owner |
-|---|---|---|
-| PLT-010 | Supabase client, email sign-up, log-in, log-out, session handling | dev-platform |
-| PLT-011 | Google sign-in | dev-platform |
-| PLT-012 | Password reset by email | dev-platform |
-| PLT-013 | "Save your progress" prompt and guest → account migration | dev-platform |
-| PLT-014 | Sync queue: idempotent upload of lesson results (no double XP) | dev-platform |
-| PLT-015 | Offline caching of Unit 1 lessons and audio, sync on reconnect | dev-platform |
-| PLT-016 | Profile screen (name, avatar, total XP, streaks, lessons, join date) | dev-platform |
-| PLT-017 | Settings screen (daily goal, sound, speaking exercises, appearance dark/light (PD-015), log out) | dev-platform |
-| PLT-018 | Onboarding "I already have an account" path | dev-platform |
+**Accounts flag (PD-087):** without the Supabase URL and anon key at build time the app stays
+guest-only with no auth UI and no request to Supabase. Part A merges into `main` dark.
+
+**Part A — local Supabase, no owner keys**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-025 | ADR-020 (auth, push / pull, account switch, log-out), accounts and Google flags, `.env.example`, local harness + `accounts` e2e project, RLS / RPC tests, settings merge rule on log-in (**merged**; PM acceptance in PM-ACC8 with CTO-024) | cto | P0 | CTO-003, CTO-018, CTO-019, CTO-021 (done) |
+| PLT-010 | Supabase client, email sign-up and log-in screens, "check your inbox", offline state, session (`useSession`) (**accepted** on local Supabase 2026-12-03, PM-ACC7, #134) | dev-platform | P0 | CTO-025 (e2e only) |
+| PLT-013 | "Save your progress" prompt (after lesson 1 and 5), guest → account migration, identity switch, nothing-lost e2e (**accepted** on local Supabase, PM-ACC7, #135; notes → FIX-018) | dev-platform | P0 | PLT-010, CTO-025 |
+| PLT-014 | Sync engine push: triggers, idempotent upload, backoff, rejected vs. retried, 401 pause, one sync per device, `useSyncStatus` (**accepted** on local Supabase, PM-ACC7, #136) | dev-platform | P0 | CTO-025, PLT-010; PLT-013 (e2e) |
+| PLT-015 | Sync engine pull and second device: paged pull, merge (union / LWW), query refresh, two-device e2e (re-scoped; caching → PLT-031) (**accepted** on local Supabase, PM-ACC7, #137) | dev-platform | P0 | PLT-014, PLT-013 |
+| PLT-017 | Log out with final sync and unsynced warning, fresh guest; Account rows in Profile settings (no appearance row) (**accepted** on local Supabase, PM-ACC7, #138; copy → FIX-017) | dev-platform | P0 | PLT-010, PLT-014, PLT-015 |
+| PLT-012 | Password reset by email (no account enumeration; local mail UI e2e) (**accepted** on local Supabase, PM-ACC7, #139) | dev-platform | P1 | PLT-010, CTO-025 |
+| PLT-016 | Profile account card: guest "Save your progress", "Signed in as …", sync line (saved / saving / offline n / paused / log in again) (**accepted** on local Supabase, PM-ACC7, #140; copy gap → FIX-017) | dev-platform | P1 | PLT-010, PLT-013, PLT-014 |
+| FIX-017 | Profile account copy: no "0 results" offline line; singular log-out warning "it'll" (**open**; gates the accounts flag, PD-091) | dev-platform | P1 | PLT-016, PLT-017 |
+| FIX-018 | App `inert` under the "Saving / Loading your progress…" overlay; axe on saving and failure states (**open**; gates the accounts flag, PD-091) | dev-platform | P2 | PLT-013, PLT-015 |
+
+**Moved out of v0.6.0 (owner deferral, PD-091) → v0.6.1 "Google sign-in and onboarding log-in"
+(planned; starts when the owner asks for Google and O3 is done):**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| PLT-011 | Google sign-in: button behind its flag, `/auth/callback`, cancel / error copy, open-redirect guard (mocked provider; live check on hosted) (**deferred**) | dev-platform | P1 | PLT-010, CTO-025, O3 |
+| PLT-018 | Onboarding "I already have an account" → log in → skip onboarding, load the account's progress (**deferred**; until then: onboard, then Profile → Log in) | dev-platform | P1 | PLT-010, PLT-013, PLT-015 |
+
+**Part B — the owner's hosted project**
+
+| ID | Title | Owner | Priority | Depends on |
+|---|---|---|---|---|
+| CTO-024 | Runbook, migrations on hosted, auth settings (email confirmation on), env in hosting, hosted smoke test incl. second device (also "onboard, then Profile → Log in", PD-091). Google is out of v0.6.0 | cto | P0 | O1, O2, O4; part A accepted (done 2026-12-03); FIX-017, FIX-018 before the flag goes on |
+
+**Owner items (PD-087; nothing in part A waits for them):**
+- **O1** Create a project at supabase.com (an EU region is suggested). Give the team the
+  **Project URL** and the **anon (public) key** only. **Never share the service-role key or the
+  database password in chat.**
+- **O2** Let the cto apply migrations without sharing secrets: add the Supabase access token,
+  project ref and database password as GitHub Actions secrets yourself, or run the runbook
+  commands from CTO-024 yourself.
+- **O3** (for Google sign-in, **not needed for v0.6.0**; Google is deferred to v0.6.1, PD-091)
+  Create an OAuth client in Google Cloud and enter its client ID and secret in the Supabase
+  dashboard yourself (Authentication → Providers → Google).
+- **O4** The URL the app is served from (preview or public), for sign-in redirects and email
+  links.
+- **O5** (before the public launch, not blocking v0.6.0) A custom email sender for auth emails.
+
+**Combined parallel build plan: v0.6.0 part A + v0.5.6 (PD-085)**
+- **Wave 0:** cto **CTO-025**, then **CTO-023** (v0.5.6) in the same run. dev-platform starts
+  **PLT-010** at once (screens, client, RTL; its e2e after CTO-025). pm verifies the CON-005
+  mapping.
+- **Wave 1 (after CTO-025):** dev-platform **PLT-013** → **PLT-014**. dev-gamification
+  **GAM-016** after CTO-023; pm writes the CON-005 data file. dev-platform adds the `/topics`
+  route file (GAM-016 criterion 16) between PLT-013 and PLT-014.
+- **Wave 2:** dev-platform **PLT-015** → **PLT-017**, then **PLT-012** and **PLT-011**.
+- **Wave 3:** dev-platform **PLT-016**, **PLT-018**. pm acceptance of part A on local Supabase.
+- **Part B (any time O1, O2, O4 are done):** cto **CTO-024**; pm re-checks the `accounts` e2e on
+  the hosted preview.
+- **Lanes:** dev-platform carries the critical path (PLT-010 → 013 → 014 → 015 → 017).
+  dev-gamification has GAM-016 only; dev-lessons has nothing in either milestone (FIX-005 or
+  v1.0.0 groundwork if capacity allows).
+- **Ready for release:** v0.5.6 when its three tickets are accepted (likely first). v0.6.0 when
+  every part A ticket is accepted on local Supabase **and** CTO-024 is accepted on the hosted
+  project. v0.7.0 starts after v0.6.0 (PD-071).
+- **Status 2026-12-03 (PM-ACC7, PD-089, PD-091):** v0.5.6 accepted; part A accepted on local
+  Supabase and released dark with v0.5.6. Next for dev-platform: **FIX-017**, **FIX-018**
+  (both before the flag goes on), then v1.0.0 groundwork while O1, O2, O4 are open. v0.6.0
+  release = CTO-024 + FIX-017 + FIX-018 + PM-ACC8 (CTO-025, CTO-024, hosted `accounts` e2e).
+
+The goal plan travels with settings as one plan per course (CTO-018); lesson results carry
+per-exercise outcomes and a review kind (CTO-019); PLT-014 uploads both unchanged. Marketing
+proposal #2 (PD-071): the public URL stays an owner item (O4).
+
+---
+
+## v0.7.0 — Habit protection (planned, PD-071)
+
+**Goal:** fewer broken streaks. Optional daily reminder (Web Push, opt-in, learner-chosen
+time; on iPhone only for the installed app) and **one free streak freeze a week**. After
+v0.6.0, because push needs a server and the freeze inventory should sync from day one.
+Doesn't block v1.0.0. Needs a cto note on push consent and GDPR wording first. Tickets are
+written after v0.6.0 starts.
 
 ---
 
@@ -456,7 +738,7 @@ The pm writes the ticket files for PLT-010 … PLT-018 before the devs start the
 | ID | Title | Owner |
 |---|---|---|
 | LES-011 | Speak exercise (optional, skippable, never costs a heart; P2) | dev-lessons |
-| LES-012 | Sound effects (correct, incorrect, lesson complete; respects setting) | dev-lessons |
+| ~~LES-012~~ | Sound effects: **pulled forward at the owner's request** (PD-074) | dev-lessons |
 | ~~LES-013~~ | Lesson tip card: **moved to v0.5.0 as P1** (PD-050) | dev-lessons |
 | LES-016 (planned) | Play prompt audio on multiple choice and `to_known` word banks (PD-055, with the TTS pipeline) | dev-lessons |
 | FIX-005 | Lumi ember on the lesson error and audio-unavailable states (P2; any time) | dev-lessons |
@@ -464,12 +746,19 @@ The pm writes the ticket files for PLT-010 … PLT-018 before the devs start the
 | PLT-020 | Draft terms and privacy pages, 13+ notice | dev-platform |
 | PLT-021 | Accessibility audit (findings become `fix/` tickets per owner). Inputs from the v0.2.0 review: is "Exercise 1 of N" announced on the first exercise (LES-002 AC13 note)? The storage notice uses non-token colours and a text "Dismiss" button (PLT-003 note) | dev-platform |
 | PLT-022 | Performance budget and Lighthouse mobile ≥ 90 | dev-platform |
-| PLT-023 | E2E suite: guest first lesson, offline → sync, sign-up migration, out of hearts | dev-platform |
+| PLT-023 | E2E suite: guest first lesson, offline → sync, sign-up migration, out of hearts. Input from PM-ACC6: assert the first Practice lesson card starts above the fold with the Review card "due" (GAM-015 AC 14) | dev-platform |
+| PLT-031 (planned) | Offline caching of all A1 + A2 German lessons and their audio (moved from PLT-015, PD-087); with the TTS pipeline, since German audio files don't exist yet | dev-platform |
+| PLT-032 (planned) | **Launch gate:** delete my account (Profile → Account, confirms, removes server data and the device data), with the privacy page PLT-020 (PD-087) | dev-platform (RPC / policy with the cto) |
+| PLT-030 (planned) | **Launch gate:** set `telc-b1-en-de` and `einbuergerung-en-de` to `hidden` in the course registry before the public URL goes live, unless the owner has cleared licence (A7) and names (A8) for that course; devices already on them keep them (as en-es, PD-030). Trigger: public URL scheduled (PD-084) | dev-platform (registry with the cto) |
+| CON-(tbd) (planned, conditional) | Rename the exam-prep courses ("German B1 Intensive", "Life in Germany: Citizenship Questions") and add the "not affiliated" line, only if A7 is cleared and A8 doesn't allow the exam names (PD-084) | pm |
 | CON-004 | Spanish Unit 1 QA, speak exercises, final audio references. **Deferred** while Spanish is hidden (PD-030); only the `u1-l2-ex07` wording fix stays, as a small content fix | pm |
 | CON-DE-SPK | German A1–A2 speak exercises and final `de-DE` audio references (with LES-011) | pm |
 | CON-DE-NR | Native-speaker review of A1 + A2 fixed (blocking for launch, PD-038). Prep: the A2 QA's scripted follow-ups (lexical token scan, word-bank permutation check) run before the reviewer starts (PM-ACC3) | pm |
 | CON-003 | UI microcopy review (kind feedback, empty/error states) | pm |
-| CTO-(tbd) | E2E in CI, TTS audio pipeline (waits on owner for the TTS licence, PRD Q7), release | cto |
+| CTO-(tbd) | E2E in CI, TTS audio pipeline (waits on owner for the TTS licence, PRD Q7), release. Recorded `de-DE` audio for every listen exercise is marketing proposal #3 (PD-071) | cto |
+| (planned) | Shareable level and streak card (Web Share API, Lumi, level, streak, app URL; "finished the A1 path", never "certified"). Trigger: public URL (PD-071) | tbd when written |
+| (planned) | Public "Life in Germany" topic landing pages from marketing copy. Trigger: public URL and domain (PD-071) | dev-platform |
+| (note) | Cookieless, consent-based analytics: cto technical note before PLT-019 (PD-071) | cto |
 
 ---
 
@@ -477,9 +766,10 @@ The pm writes the ticket files for PLT-010 … PLT-018 before the devs start the
 
 Ordered by expected impact on the PRD goals (G2 retention first):
 
-1. Streak freeze and streak repair
-2. Practice / review mode (spaced repetition of weak words) that earns hearts back
-3. Daily reminders via Web Push
+1. Streak freeze (now v0.7.0, PD-071) and streak repair
+2. ~~Practice / review mode (spaced repetition of weak words) that earns hearts back~~ now
+   v0.5.5 "Smart review" (PD-071)
+3. ~~Daily reminders via Web Push~~ now v0.7.0 (PD-071)
 4. Level checkpoints and "jump ahead" / placement tests for German (Spanish units 2–5 are
    "later" while Spanish is hidden, PD-030)
 5. Weekly XP leagues and leaderboards (Supabase Realtime), Leaderboard tab
@@ -490,11 +780,18 @@ Ordered by expected impact on the PRD goals (G2 retention first):
    diacritic tolerance, tap-to-hear word tiles
 9. Mascot animations and reactions across the lesson flow
 10. Apple sign-in
+11. Mock level checkpoint (timed, can-do report). **Deferred** (PD-071); trigger: B1 merged
+    and a go decision on paid plans
+12. "Polyglow Plus is coming" interest-test card. **Deferred** (PD-071); trigger: PLT-019
+    analytics live and the owner puts charging on the table
 
 ## Phase 3 (placeholders)
 
 Additional known languages for German (`uk-de`, `ar-de` with RTL, `tr-de`, `es-de`; PD-031,
-these need a localised UI), German electives (healthcare B1–B2, academic B2–C1), "deadline
-mode" (target level by date), stories and dialogue lessons, pronunciation scoring,
-subscription (pricing hypotheses in `market-analysis-german.md` §6), native wrappers (only
-if PWA limits block growth), teacher tools and B2B cohorts.
+these need a localised UI), German electives (healthcare B1–B2, academic B2–C1),
+~~"deadline mode" (target level by date)~~ (now v0.5.4 "Goal date"), stories and dialogue
+lessons, pronunciation scoring, subscription (only if the owner decides to charge; pricing
+position PD-072, hypotheses in `docs/marketing/pricing.md`), native wrappers (only if PWA
+limits block growth), teacher tools and B2B cohorts (marketing proposal #10, deferred: trigger
+v0.6.0 released, an organisation asks for a pilot, owner legal set-up, PD-071). AI
+conversation partner: rejected for now (PRD §7), revisit after B1.

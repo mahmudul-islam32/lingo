@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { ToastProvider } from "@/components/ui";
 import { renderWithQueryClient } from "@/lib/query/testing";
@@ -37,7 +37,22 @@ vi.mock("@/features/gamification", () => {
     GamificationTopBar: block("top-bar"),
     StreakLumi: block("streak-lumi"),
     DailyGoalRing: block("daily-goal-ring"),
+    // PLT-027: GAM-013's goal-date card and hook (no plan → `null`).
+    GoalPlanCard: (props: Record<string, unknown>) => {
+      mocks.calls.push({ name: "goal-plan-card", props });
+      return <div data-testid="goal-plan-card">goal-plan-card:{String(props.status)}</div>;
+    },
+    useGoalPlan: () => null,
     useUserProgress: () => mocks.progress,
+    // Profile (PLT-026) reads the raw results for its weekly chart; loading here.
+    useProgressInputs: () => ({
+      status: "loading",
+      results: null,
+      hearts: null,
+      goalXp: 20,
+      today: "2026-11-19",
+      now: new Date(),
+    }),
     settingsQuery: () => ({
       queryKey: ["settings"],
       queryFn: async () => mocks.settings,
@@ -69,7 +84,7 @@ const renderLearn = () =>
   );
 
 describe("LearnPage (PLT-009)", () => {
-  it("shows top bar, streak Lumi + goal ring row, then the skill path, with one h1", () => {
+  it("shows top bar, streak Lumi + goal ring row, then the skill path, with one h1", async () => {
     renderLearn();
     expect(metadata.title).toBe("Learn");
 
@@ -90,6 +105,19 @@ describe("LearnPage (PLT-009)", () => {
     const row = screen.getByTestId("learn-header");
     expect(row).toContainElement(screen.getByTestId("streak-lumi"));
     expect(row).toContainElement(screen.getByTestId("daily-goal-ring"));
+    // PLT-027 AC 10: the goal-date card sits under the ring row and above the path.
+    const card = screen.getByTestId("goal-plan-card");
+    expect(row.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      card.compareDocumentPosition(screen.getByTestId("skill-path")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // FIX-014: `undefined` (nothing) until the course is known, then the hook's status
+    // (en-de has levels).
+    const cardProps = () => mocks.calls.filter((c) => c.name === "goal-plan-card").at(-1)!.props;
+    expect(cardProps().status).toBeUndefined();
+    await waitFor(() => expect(cardProps().status).toBeNull());
+    expect(typeof cardProps().onUseSuggestedGoal).toBe("function");
     // The top bar sticks while the path scrolls (AC 9).
     expect(screen.getByTestId("top-bar")).toHaveClass("sticky", "top-0", "z-10");
   });
@@ -202,11 +230,14 @@ describe("LearnPage flash toast (PLT-009 AC 4)", () => {
 });
 
 describe("ProfilePage", () => {
-  it("renders one h1 and the empty state", () => {
-    render(<ProfilePage />);
+  it("renders one h1 and the v2 profile sections (PLT-026)", () => {
+    mocks.progress = { status: "loading", progress: null };
+    renderWithQueryClient(<ProfilePage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: "Profile" })).toBeInTheDocument();
-    expect(screen.getByText("Your profile will appear here.")).toBeInTheDocument();
+    expect(screen.getByTestId("profile-header")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "XP this week" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Settings" })).toBeInTheDocument();
     expect(profileMetadata.title).toBe("Profile");
   });
 });

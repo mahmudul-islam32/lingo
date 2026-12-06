@@ -20,6 +20,8 @@ mocks or placeholders and swap in the final answer when it arrives.
 | PRD Q7: TTS licence for pre-generated audio | Placeholder/mock audio files (or locally generated dev-only audio) not shipped to production | PRD §9 |
 | Native-speaker review of German content (A1 and A2) | pm self-review against CDS-1…13 (A2: CDS-1…19); "needs native review" lists kept in CON-DE-A1-QA and CON-DE-A2-QA | PD-038, PD-047 |
 | Legal check of mentioning exam names in marketing | No exam brand names in the app or store copy | PD-035 |
+| Hosted Supabase project and a public URL / domain. Concretely (PD-087): **O1** create a project at supabase.com and give the Project URL and the anon (public) key, never the service-role key or the database password; **O2** add the migration secrets to GitHub yourself or run the runbook; **O3** Google OAuth client entered in the Supabase dashboard yourself (not needed for v0.6.0: Google is deferred, PD-091); **O4** the app's URL; **O5** a custom email sender before the public launch | Guest mode only in production. v0.6.0 part A (accounts and sync) is built and accepted against a **local** Supabase and stays dark (accounts flag off) until O1, O2 and O4 are done; then CTO-024 | PD-054, PD-071, PD-085, PD-087 |
+| Whether to charge at all; payment provider, legal set-up (Impressum, privacy, terms, withdrawal, cancel button), VAT, price approval | Free, no ads, no payments; no paywall, entitlement or price in the app | PD-072 |
 
 ---
 
@@ -1098,3 +1100,859 @@ together._
   months later); merge B1 before v1.0.0 and launch with it (untested and unreviewed content
   at launch).
 - **Reversibility:** High.
+
+## PD-064: Learners choose a start level (onboarding, path "Start here", Profile)
+
+- **Date:** 2026-11-18
+- **Reason:** owner request of 2026-11-18: a learner can start at a later level, e.g. A2,
+  if they want to skip A1. Design agreed by the orchestrator with the cto (ADR-013, contract
+  CTO-015). Milestone **v0.5.2 "Start level and earn hearts"** (GAM-011, LES-020, PLT-025).
+- **Decision:**
+  1. **Onboarding** gets a step **"Where do you want to start?"** after the language step and
+     before the daily goal. It lists the course's levels **that have content** (today
+     "A1 · Beginner", preselected, and "A2 · Elementary"; B1 appears only once its lessons are
+     in the course). A course with one level skips the step. The choice is saved as
+     `settings.startLevel`. A missing or unknown value means the course's first level, so
+     every existing learner keeps today's path unchanged.
+  2. **Path:** every lesson of a level **before** the start level stays **playable**. It is
+     not marked completed, earns no XP for being skipped, and earns XP as normal when played.
+     The first not-completed lesson of the start level is **"up next"**; lessons after it
+     follow the normal in-order rule (GAM-008). If the whole start level is completed, the
+     normal rule continues into the next level.
+  3. Each **locked level header** on the path offers **"Start here"**, which sets the start
+     level to that level at once (no confirmation; it is reversible in Profile and nothing is
+     lost).
+  4. **Profile** shows the start level and lets the learner change it.
+  5. **Lowering** the start level applies the normal rule from the new level: earlier
+     lessons that are not completed lock again. Completed lessons always stay completed and
+     playable, and XP, streak and results never change.
+  6. The lesson route uses the same rule: a playable earlier-level lesson opens from a URL; a
+     locked one still redirects to Learn (PD-018).
+- **Rationale:** learners who studied before (US-DE-02's visa, job or study goals) drop off
+  when they must redo 60 A1 lessons to reach A2, which hurts activation and D7 retention
+  (PRD goals). Keeping earlier levels open lets them fill gaps without a separate review mode.
+  Not marking skipped lessons completed keeps "lessons completed", XP and the profile honest.
+- **Alternatives considered:**
+  - **Placement test** (adaptive quiz that decides the level): more accurate for unsure
+    learners, but needs new exercise selection and scoring logic and its own content, and
+    would take several sessions to build. A self-chosen level is enough for learners who know
+    they finished A1; a placement test stays a Phase 2 idea that can set the same
+    `startLevel`.
+  - Marking skipped lessons completed (inflates lessons completed and would raise questions
+    about XP).
+  - Unlocking every lesson in the course (removes the path's guidance).
+- **Effect on balance:** skipping a level gives no XP, streak or league advantage; it only
+  changes which lesson is up next. A learner who starts too high can lower the level in
+  Profile or simply play the open earlier lessons.
+- **Reversibility:** High (one setting; removing the step leaves stored values harmless).
+
+## PD-065: Correct answers earn hearts; practising a finished lesson is free
+
+- **Date:** 2026-11-18
+- **Reason:** owner request of 2026-11-18: correct answers earn hearts, so a learner who
+  practises doesn't have to wait for a refill. Design agreed by the orchestrator with the cto
+  (ADR-013, contract CTO-015). Milestone v0.5.2 (GAM-011, LES-020, PLT-025).
+- **Decision:**
+  1. **Each correct Check restores 1 heart**, up to the maximum of **5**. A re-queued
+     exercise answered correctly later also earns 1. A match-pairs exercise earns 1 when it
+     completes with no mismatch; with mismatches it costs 1 as today (PD-012) and earns
+     nothing. **Speak exercises never change hearts** (no loss, no gain), and skipped
+     exercises earn nothing. At 5 hearts a correct answer changes nothing.
+  2. Earned hearts show **at once** in the lesson header. This revises PD-018 only for earned
+     hearts: a heart from the timed refill during a lesson is still not added to that lesson.
+  3. **Practice:** replaying a lesson that was already completed when it started costs **no
+     hearts** (wrong answers are still re-queued and counted as mistakes) and **can start at
+     0 hearts**. Correct answers in practice still earn hearts. XP for a replay stays full
+     (PD-008). A lesson that is playable but not completed (for example a skipped
+     earlier-level lesson, PD-064) is not practice: it needs at least 1 heart and costs
+     hearts as normal.
+  4. The **out-of-hearts screens** (path dialog and lesson screen) say **"Practise a finished
+     lesson to earn hearts."** when the learner has at least one completed lesson. This
+     replaces PD-018's rule that the 0-hearts screens show nothing but the refill time.
+  5. The **4-hour refill still runs**. An earned heart does not move the next refill time;
+     at 5 hearts the refill timer stops as today.
+- **Rationale:** hearts should create stakes on **new** material, not lock out a learner who
+  wants to keep practising. Rewarding correct answers turns the out-of-hearts dead end into a
+  path back and supports daily-goal completion and streaks (PRD success metrics) and
+  US-GAM-14.
+- **Alternatives considered:**
+  - **1 heart per 3 correct answers:** slower recovery and closer to today's stakes, but it
+    needs a hidden counter that is hard to show on screen ("2 of 3") and would reset between
+    lessons. The owner asked for practice to replace waiting, and a 1:1 rule fits in one
+    sentence.
+  - A separate practice mode with its own exercises (new content and logic; Phase 2 idea).
+  - Removing hearts (loses the accuracy stake on new lessons).
+- **Effect on balance:** in a new lesson, a learner who gets at least half of the Checks
+  right ends with about as many hearts as at the start, so only frequent mistakes end a
+  lesson early; a run of wrong answers still does (5 wrong in a row from 5 hearts ends the
+  lesson). A learner at 0 hearts gets back to 5 with about 5 correct answers in a free
+  practice lesson (a few minutes), which also earns replay XP. Hearts become a pacing signal
+  on new lessons rather than a time gate. If later data shows new lessons almost never end
+  out of hearts, the fallback is the 1-per-3 rule (one constant, via a contract request).
+- **Reversibility:** High (one rule constant and a practice flag).
+
+## PD-066: Visual redesign v2 (owner design)
+
+- **Date:** 2026-11-19
+- **Reason:** the owner delivered a new visual design on 2026-11-19 (8 phone screens, brief and
+  renders in `design-ref`; copied into `docs/design/v2/` by CTO-016) and asked for every screen
+  to match it while keeping the name Polyglow and the mascot Lumi. Milestone **v0.5.3
+  "Redesign"** (CTO-016, PLT-026, GAM-012, LES-021).
+- **Decision:**
+  1. **Light theme only**, as in the design (canvas `#F6F7FB`, white surfaces). **Dark mode
+     is dropped for now**: the theme toggle and dark styles are removed; a dark palette for v2
+     is a later idea once the light look is stable.
+  2. **Fonts:** Bricolage Grotesque (700/800) for headings and numbers, DM Sans (400/500/700)
+     for body and UI. Both are OFL Google Fonts, self-hosted at build via `next/font/google`
+     (no runtime call to Google, works offline).
+  3. **Palette:** primary indigo `#4338CA` (3D edge `#312E81`), accent coral `#F2613F`
+     (current node, streak), XP gold `#F5B400`, success green `#15803D`, error red `#B91C1C`,
+     hearts `#F43F5E`; ink `#1B1D2A`. "3D" depth is a solid bottom shadow, never blur. Full
+     token list in the brief; tokens live in the CTO-016 design system.
+  4. **Navigation:** a **4-tab bottom nav: Learn, Practice, Leagues, Profile**.
+  5. **Practice** is a **real list of the learner's finished lessons** to practise. Opening one
+     starts the existing practice replay: free, allowed at 0 hearts, correct answers earn
+     hearts (PD-065). With no finished lesson it shows an empty state pointing to Learn.
+  6. **Leagues** shows an honest **"Leagues arrive with accounts"** state in the design style
+     (accounts are v0.6.0). **No fake leaderboard**, names, ranks or league tier.
+  7. **Profile** shows **only real stats**: day streak, total XP, lessons done, start level,
+     and an "XP this week" bar chart built from saved lesson results with the daily-goal line.
+     The design's "Current league", "Words learned" and **Achievements** are left out until
+     those features exist.
+  8. The design's brand name **"parla"** and its speech-bubble logo are **not used**. The app
+     stays **Polyglow** and the mascot stays **Lumi** (PD-001); Lumi may replace the trophy on
+     the results screen.
+  9. **No behaviour change:** the redesign changes the look only. Copy, flows, rules and
+     existing tests stay; new nav tabs reuse existing logic (practice flag, saved results).
+- **Rationale:** the owner owns the visual direction, and a consistent, more polished look
+  helps activation and D1/D7 retention (PRD success metrics). Keeping behaviour fixed lets the
+  team ship the redesign in one short milestone with low risk: existing unit and e2e tests act
+  as the safety net. Showing only real data keeps the product honest (PD-018 spirit) and avoids
+  screens that promise features we don't have.
+- **Alternatives considered:**
+  - **Keep dark mode and design a dark v2 palette now:** doubles the visual QA and contrast
+    checks, and the owner's design has no dark screens to follow. Deferred.
+  - **Keep the current fonts (system / previous stack):** cheaper, but the type is a large
+    part of the design's character; both fonts are free and self-hosted.
+  - **Ship the design's Leagues and Achievements with placeholder data:** matches the
+    renders more closely but shows invented data, which breaks trust. Rejected.
+  - **Hide the Leagues tab until v0.6.0 (3 tabs):** simpler, but the owner's nav has 4 tabs
+    and the honest state tells learners what is coming. Rejected.
+  - **Adopt "parla" as the name:** rejected; the owner asked to keep Polyglow and Lumi.
+  - **Redesign screen by screen across several milestones:** a mixed look for weeks; one
+    milestone with a shared design system first (CTO-016) is cleaner.
+- **Effect on balance:** none (no rule changes).
+- **Reversibility:** Medium (styling and tokens only; old styles remain in git history).
+
+## PD-067: Redesign v2 keeps existing names, copy and path titles where the design differs
+
+- **Date:** 2026-11-20 (PM-ACC4)
+- **Reason:** in v0.5.3 acceptance, some places differ on purpose from the owner's design
+  and from the wording of LES-021 / GAM-012 / PLT-026.
+- **Decision:** accepted as shipped:
+  1. The lesson close button keeps the accessible name **"Quit lesson"** (LES-021 AC 1 said
+     "Close lesson").
+  2. The feedback sheet button says **"Continue"**, not the design's "Got it" (LES-021 AC 8).
+  3. The slow-audio button's accessible name is **"Slow 0.7× speed"**, so that it contains
+     its visible text (WCAG 2.5.3), not "Play slowly" (LES-021 AC 4).
+  4. The word-bank speaker button shows **only when the prompt is in the learning
+     language**. An English prompt read by a German voice would be wrong.
+  5. **Lesson titles stay under the path nodes** ("Unit 1 · Lesson 1", title, state). The
+     design shows bare nodes.
+  6. **No Sounds / Speaking settings rows:** no feature reads those settings, so the rows
+     would do nothing.
+  7. No achievements and no "Review my mistakes" (already PD-066 §7, LES-021 out of scope).
+- **Rationale:** PD-066 §9 says no copy or behaviour change, and that rule wins over the
+  ticket wording (items 1-3). It also keeps the existing tests valid as the safety net.
+  Titles under nodes help a learner see what is next, and screen readers already read them.
+  Settings that do nothing break trust (PD-018 spirit).
+- **Alternatives considered:** rename to match the design (copy churn, many test edits, no
+  learner benefit); hide the titles (less clear); ship placeholder Sounds / Speaking rows
+  (dead controls). Rejected.
+- **Reversibility:** High (copy and layout only).
+
+## PD-068: The Leagues tab may show the learner's own weekly XP
+
+- **Date:** 2026-11-20 (PM-ACC4)
+- **Reason:** GAM-012 AC 10 said "no names, ranks, tiers or numbers". The shipped screen
+  also shows a "Your XP this week" tile from saved lesson results.
+- **Decision:** accepted, and GAM-012 AC 10 is amended to "no other people, names, ranks,
+  tiers or invented numbers". The learner's own weekly XP (Mon-Sun, from saved results, the
+  same week as Profile's chart) is allowed. The decorative shields stay without tier names.
+- **Rationale:** the number is real and about the learner only, so the screen stays honest
+  (PD-066 §6). It also shows the number that will count in leagues once accounts launch
+  (v0.6.0), which supports the weekly habit.
+- **Alternatives considered:** remove the tile (an empty screen with no useful info).
+  Rejected.
+- **Reversibility:** High.
+
+## PD-069: Profile gets a "Daily goal" settings row
+
+- **Date:** 2026-11-20 (PM-ACC4)
+- **Reason:** PLT-026 AC 14 listed "daily goal" among the settings rows, but before v0.5.3
+  the daily goal could only be chosen at onboarding. Adding "Change" is a small new
+  capability inside a "no behaviour change" milestone.
+- **Decision:** accepted. The row shows the goal ("Regular · 20 XP"). "Change" opens a
+  dialog with the same options as the onboarding goal step and saves through the existing
+  settings update. The goal ring and the weekly chart's goal line update at once. No
+  contract change and no new rule.
+- **Rationale:** learners need a way to change a goal they picked on day one. A goal that
+  is too high is a churn risk for D7 retention (PRD metrics). The row reuses existing
+  pieces, and tests cover it.
+- **Alternatives considered:** remove the row until a later milestone (it works and is
+  tested now, so removing it would be wasted work). Rejected.
+- **Reversibility:** High.
+
+## PD-070: v0.5.3 is released with the design README as a follow-up
+
+- **Date:** 2026-11-20 (PM-ACC4)
+- **Reason:** CTO-016 AC 1 FAILs: `docs/design/v2/README.md` (screen → ticket map) is
+  missing. Every other criterion of the four v0.5.3 tickets and FIX-008 … FIX-010 passes.
+- **Decision:** CTO-016 is accepted with AC 1 moved to **FIX-011** (cto, P2). v0.5.3 is
+  **ready for release** (PR #94).
+- **Rationale:** the README is a reference document for the team. It has no effect on users,
+  code or tests, and the mapping is already in each ticket's "References" line and in
+  `BRIEF.md`. Holding the release for it would delay the redesign with nothing gained.
+- **Reversibility:** n/a (process decision).
+
+## PD-071: Marketing proposals review 2026-11-21
+
+- **Date:** 2026-11-21
+- **Reason:** marketing (MKT-001) delivered `docs/marketing/` (market research, personas,
+  positioning, feature proposals, pricing). Per `ORCHESTRATOR.md` (Plan step), marketing
+  proposes and the pm decides. Constraints: brand and IP rules (CLAUDE.md, PD-001), no
+  accounts, server push or payments before v0.6.0, which needs the owner's hosted Supabase;
+  B1 merges only after v1.0.0 (PD-063); no exam names or pass promises (PD-035).
+- **Decision** (proposal numbers from `feature-proposals.md`):
+
+  | # | Proposal | Decision | Milestone / trigger |
+  |---|---|---|---|
+  | 1 | Goal date | **Accept** (free, see §1 below) | **v0.5.4 "Goal date"**: CTO-017, GAM-013, PLT-027, LES-022 |
+  | 2 | Accounts, sync, public URL | **Accept** (already planned) | v0.6.0 stays the top engineering priority the day the owner provides hosted Supabase; the public URL is an owner item. Email **and** Google stay in scope (PRD §6.1). Cookieless, consent-based analytics: the cto writes a technical note before PLT-019 (v1.0.0) |
+  | 3 | Recorded German audio | **Accept** (already planned) | v1.0.0 TTS pipeline (CTO-(tbd)); **gated on the owner's TTS licence** (PRD Q7). Copy never says "native" unless human-recorded |
+  | 4 | Smart review in Practice | **Accept** | **v0.5.5 "Smart review"** (planned; needs per-exercise results stored locally, so a contract ticket first). Free, no daily session cap (§2) |
+  | 5 | "Life in Germany" topics | **Accept in-app index; defer landing pages** | Topic index → **v0.5.6 "Life in Germany topics"** (planned; pm maps topics to lessons, topics respect path locks, PD-064). Public landing pages → v1.0.0, trigger: public URL and domain exist |
+  | 6 | Shareable level and streak card | **Defer** | v1.0.0 (planned). Reason: the card's main value is the app URL, which doesn't exist yet. Trigger: public URL. Wording "I finished the A1 path on Polyglow", never "certified" (PD-035); no personal data on the image except what the learner adds |
+  | 7 | Reminders and streak freeze | **Accept, after accounts** | **v0.7.0 "Habit protection"** (planned, after v0.6.0, doesn't block v1.0.0). Web Push needs a server and consent copy (cto note; iOS only for installed apps). The streak freeze lands in the same milestone so its inventory syncs from day one. 1 free freeze a week |
+  | 8 | Mock level checkpoint (timed, can-do report) | **Defer** | Phase 2. Reasons: a timer works against "kind feedback" (PRD §8.3) and pulls toward exam framing (PD-035); the checkpoints don't have enough items for a repeatable mock; its value is mainly as a paid feature and there are no payments (PD-072). Trigger: B1 merged **and** a go decision on paid plans. An untimed can-do summary on checkpoint results may come earlier as its own idea |
+  | 9 | Typed answers, then speaking | **Accept** (already planned) | Speak: LES-011 + CON-DE-SPK in v1.0.0. Typed answers with `ss` / umlaut handling (PD-033): B1-T2 in v1.1.0. No change |
+  | 10 | Teacher / cohort view (B2B) | **Defer** | Phase 3. Needs accounts, roles, learner consent and a data-processing agreement (owner / legal). Trigger: v0.6.0 released **and** an organisation asks for a pilot **and** the owner has the legal set-up |
+  | — | Ukrainian / Arabic / Turkish UI | Keep as planned | Phase 3 (PD-031) |
+  | — | Leagues | Keep as planned | Phase 2, after v0.6.0 and enough active learners |
+  | — | AI conversation partner | **Reject for now** | PRD §7: no AI-generated content at runtime; accuracy and cost risks. Revisit after B1 |
+  | — | B1 as the reason to pay | Noted | B1 stays v1.1.0 and merges after v1.0.0 (PD-063); the gating question is in PD-072 |
+  | — | Plus interest-test card (`pricing.md` §7) | **Defer** | It advertises a plan we haven't committed to, and a device-only click count can't be read without analytics. Trigger: PLT-019 analytics live **and** the owner says charging is on the table |
+
+  **§1 Goal date, product rules** (tickets CTO-017, GAM-013, PLT-027, LES-022):
+  1. The learner picks a **target level** (a level with content, at or after the start level)
+     and a **date** (after today, within 730 days) in **Profile**. Learn has a card (or, with
+     no plan, one text link) and the results screen has one row.
+  2. **Suggest, never auto-change:** the app shows a suggested daily goal and a one-tap "Use
+     <n> XP a day". The daily goal only changes when the learner taps it.
+  3. **Rule:** lessons left = not-completed lessons (checkpoints included) from the start
+     level through the target level; days left = target date − today (the date itself isn't
+     a study day); lessons a day = ceil(lessons left / days left); suggested goal = the
+     smallest daily-goal option ≥ lessons a day × XP per lesson, else the largest. Statuses:
+     reached, date-passed, on-track (current goal is enough), raise-goal, tight (more than
+     the largest option). The plan is based on the daily goal, not on past pace, so it never
+     judges the learner's history.
+  4. **Kind copy:** "On track", "Aim for about …", "This date is tight", "Your goal date has
+     come". Never "behind", "late", "failed", "exam", "test" or "pass"; no exam names
+     (PD-035).
+  5. **Not in onboarding** for now: an extra step costs time to first lesson (G1, ≤ 45 s).
+     Revisit when PLT-019 analytics can show whether Profile-only discovery is too low.
+  6. No weekly plan, reminders or history-based pace in v0.5.4. All of goal date is free
+     (PD-072).
+
+  **§2 Smart review is free without a cap.** Marketing suggested "1 session a day free,
+  unlimited in Plus". Rejected: "practice is never locked" is a positioning pillar and a
+  retention driver (PD-065); paid plans must add new things, not ration practice (PD-072).
+- **Rationale:** goal date scores highest of the items that need no backend, serves the
+  deadline learners (Priya, Amara; US-DE-07) and the daily-goal-hit-rate and D7 metrics, and
+  is a small local calculation on data we already have. Smart review and the topic index are
+  also local and support retention and the "German for real life" pillar. Everything that
+  needs a server, a public URL, a licence or payments waits for its owner trigger instead of
+  being built against mocks that would ship nothing.
+- **Alternatives considered:** schedule v0.6.0 before goal date (it is blocked on the owner,
+  so the team would be idle); goal date in onboarding (slower first lesson); auto-adjusting
+  the daily goal (takes control from the learner and can silently set a goal too high, a D7
+  risk); a mock checkpoint now (exam framing, no payments to justify it).
+- **Reversibility:** High. Each item is a ticket or a planned milestone; the goal plan is one
+  optional setting.
+
+## PD-072: Pricing position (on `docs/marketing/pricing.md`)
+
+- **Date:** 2026-11-21
+- **Decision:**
+  1. **Polyglow stays free, with no ads and no payments.** PRD §7 (no monetisation) stands
+     through v1.0.0. The product **does not commit to charging**: whether to charge, the
+     payment provider, legal set-up (Impressum, privacy, terms, withdrawal rules, the
+     cancellation button), VAT and prices are **owner items** (see "Waiting on owner").
+  2. **Free-tier promise, agreed as a product rule: nothing that is free becomes paid.** That
+     covers everything on `main` today (all A1 and A2 lessons, checkpoints and tips; hearts
+     that refill and are earned back; unlimited Practice; offline and install; no ads) and
+     everything we ship free before a paid plan exists, including accounts and sync (v0.6.0),
+     goal date (v0.5.4), smart review (v0.5.5), the topic index (v0.5.6) and one streak
+     freeze a week (v0.7.0). A future paid plan may only **add** things; free hearts, practice
+     and existing content are never made stricter to push upgrades. Public copy keeps "Free"
+     and doesn't say "free forever" or publish this promise until the owner approves it.
+  3. **B1 gating is open.** B1 is planned as free. If the owner wants B1 in a paid plan, that
+     must be decided **before B1 merges** (after v1.0.0, PD-063); otherwise B1 ships free and
+     rule 2 applies to it.
+  4. Marketing's model (Plus €5.99 / €39.99, Goal Pass €14.99, regional prices, B2B seats
+     about €3) is recorded as a **hypothesis**, not approved. No entitlement contract,
+     paywall, price, trial or "Plus" copy is ticketed or shown in the app. The no-charge
+     interest test is deferred (PD-071).
+  5. If the owner decides to charge, the pm then writes a pricing milestone after v0.6.0 in
+     the order of `pricing.md` §5 (accounts → entitlements contract → merchant-of-record
+     integration → plan and cancel screens → renewal reminders → a Plus feature with real
+     value on day one).
+- **Rationale:** charging needs accounts, legal terms and a VAT set-up the team can't
+  provide, and promising "free" for what exists protects trust, which is our main advantage
+  over energy-limited free tiers (positioning pillar 3).
+- **Alternatives considered:** adopt marketing's prices now (owner and legal items, nothing
+  to sell yet); ship an interest-test card now (promotes an uncommitted plan, can't be
+  measured); keep "free" undefined (marketing and future tickets need a clear line).
+- **Reversibility:** Rules 1, 3, 4 are high. Rule 2 is deliberately hard to reverse; changing
+  it needs a new PD and the owner's approval.
+
+## PD-073: telc B1 Exam Prep and Einbürgerungstest courses
+
+- **Date:** 2026-11-21 (TELC-001, owner request)
+- **Reason:** the owner asked for all the content of their telc B1 web app (exam prep and
+  naturalization test) in Polyglow, with lesson structure left to the team.
+- **Decision:** two new available courses next to German:
+  - **telc B1 Exam Prep** (`telc-b1-en-de`): exam overview → vocabulary by theme → grammar
+    (theory, quiz, sentence building) → Reading, Sprachbausteine, Listening (each part
+    with strategy and practice) → Writing (29 letters, building blocks, writing coach) →
+    Speaking (Teil 1–3 with Redemittel and every topic/case as a task) → mock exam.
+  - **Einbürgerungstest** (`einbuergerung-en-de`): one unit per topic block (overview
+    card, then the questions with full English/German explanations), then 10 fixed mock
+    tests of 33 questions (30 general + 3 NRW) that use every question.
+  - Learners pick one at onboarding and can switch any time in Profile → Course.
+- **Rationale:** the exam courses have different goals and pacing from the general course.
+  Separate paths keep each one clear.
+- **Reversibility:** High (registry visibility can hide a course).
+
+## PD-074: Sound effects in lessons and a Profile "Sound effects" row
+
+- **Date:** 2026-11-22 (LES-012, owner request)
+- **Reason:** the owner asked for correct / wrong answer sounds so lessons feel like a game.
+  LES-012 was planned for v1.0.0; PD-067 §6 left out a Sounds row because nothing read
+  `Settings.soundEffectsEnabled`.
+- **Decision:** LES-012 is pulled forward. Lessons play a correct chime, a soft wrong tone and
+  a completion fanfare, synthesised with the Web Audio API (our own sounds, no files). The
+  existing setting (default on) controls them, and Profile → Settings gets a "Sound effects"
+  On / Off row. This replaces PD-067 §6 for sound; the Speaking row stays out until a
+  feature reads `speakingExercisesEnabled`.
+- **Rationale:** sound feedback is part of the game feel; the setting already exists and now
+  has a reader, so the row is no longer a dead control.
+- **Alternatives considered:** recorded audio files (need licensing, offline caching and
+  bigger downloads); sounds without a setting (no way to mute in a quiet place). Rejected.
+- **Reversibility:** High (default the setting off, or remove the row and the player calls).
+
+## PD-075: Einbürgerungstest state questions for Niedersachsen instead of NRW
+
+- **Date:** 2026-11-22 (TELC-004, owner request)
+- **Reason:** the owner asked to replace the Nordrhein-Westfalen state questions (from the telc
+  app) with the Lower Saxony ones.
+- **Decision:** unit 13 of `einbuergerung-en-de` now holds the 10 Landesfragen for
+  **Niedersachsen** ("NDS-1" … "NDS-10"), and each of the 10 mock tests has 30 general + 3
+  Niedersachsen questions. This replaces the "3 NRW" part of PD-073.
+  - Question and option texts are verbatim from the BAMF Gesamtfragenkatalog (Teil II,
+    Niedersachsen, Stand 07.05.2025). The catalogue marks no solutions; the answers are
+    unambiguous facts (Hannover, Ammerland, 5 years, 16, schwarz-rot-gold …).
+  - The two picture questions (coat of arms, map) describe each picture in words, in the
+    catalogue's order (Bild 1–4 left to right; map areas 1–4), without naming the Land in
+    the options, so the question still tests recognition.
+  - NRW- and Dortmund-specific notes in 30 general-question explanations are rewritten for
+    Niedersachsen or made neutral. Official answer options that name NRW stay unchanged.
+  - The telc app's source data is not edited: `scripts/import-telc/land-niedersachsen.mjs`
+    is applied on import, and the build fails if a replacement no longer matches the source.
+- **Rationale:** learners take the test in the Land where they live; NRW questions are wrong
+  for anyone in Niedersachsen.
+- **Alternatives considered:** a state picker for all 16 Länder (a bigger feature for later);
+  keeping NRW alongside (two state units, confusing mock tests). Rejected for now.
+- **Reversibility:** High (drop the module from the importer and rebuild).
+- **Note:** the lesson id changes from `eb-u13-l02-nrw-1-10` to `eb-u13-l02-nds-1-10`, so a
+  learner who finished the NRW lesson sees the new one as not done.
+
+## PD-076: Einbürgerungstest picture questions show the official pictures
+
+- **Date:** 2026-11-22 (TELC-005, owner request)
+- **Reason:** the owner asked for real pictures on the questions that are answered from
+  pictures. Describing the pictures in words gave the answer away.
+- **Decision:** 7 questions show the pictures of the BAMF Gesamtfragenkatalog
+  (Stand 07.05.2025): Q21 and Q209 (coats of arms, Bild 1–4), Q55 (photo of the Bundestag
+  building), Q130 (four sample ballots), Q226 (flags, Bild 1–4), NDS-1 (coats of arms) and
+  NDS-8 (map). Where the catalogue uses "Bild 1–4" or numbered pictures, the options are those
+  labels and the correct option follows the catalogue. The explanation then names every
+  picture. This replaces PD-075's "describe each picture in words" for these questions.
+  - Q70, Q176, Q181, Q187, Q216 and Q235 also have a picture in the catalogue, but the telc
+    app's versions are answerable without it; they stay text-only.
+  - Every figure carries a credit line. The Q55 photo is credited
+    "© Deutscher Bundestag/Achim Melde" as in the catalogue.
+- **Open question for the owner:** the catalogue's photos are third-party copyright (Q55:
+  Deutscher Bundestag). Before a public or paid launch, confirm the right to reuse them, or
+  swap in a freely licensed photo. The coats of arms, flags, ballots and map are official
+  symbols or BAMF drawings.
+- **Reversibility:** High (remove an entry from `scripts/import-telc/pictures.mjs` and rebuild).
+
+## PD-077: v0.5.4 waits for FIX-014 (goal-date link on courses without levels)
+
+- **Date:** 2026-11-25 (PM-ACC5)
+- **Reason:** CTO-017, GAM-013 and LES-022 are accepted on `main` `daffaa8`. PLT-027 is
+  rejected on AC 10. On Einbürgerungstest (an available course) and en-es, Learn shows "Set a
+  goal date", but Profile has no goal-date row for a course without levels, so the link opens
+  nothing. The two exam courses arrived in the same milestone (TELC-001), after the tickets
+  were written.
+- **Decision:** v0.5.4 is **not ready for release** until **FIX-014** (dev-platform, P1) is
+  merged and accepted: Learn shows no goal-date UI on courses without levels, with RTL and
+  e2e tests. The pm re-checks only FIX-014; the other verdicts stand.
+- **Rationale:** unlike PD-070 (a team README), this is a dead link on the first screen
+  for every Einbürgerungstest learner. The draft release notes already promise "courses
+  without levels show no goal". The fix is a small guard plus tests, so holding the release
+  costs little.
+- **Alternatives considered:** release now with FIX-014 in v0.5.5 (ships a known dead link
+  and an untrue release note); hide the goal date on every course until per-course plans
+  exist (removes a working feature from German and telc learners). Rejected.
+- **Reversibility:** n/a (process decision).
+
+## PD-078: The goal plan becomes per course (v0.5.5, before v0.6.0 sync)
+
+- **Date:** 2026-11-25 (PM-ACC5, cto follow-up)
+- **Reason:** CTO-017 stores one `Settings.goalPlan` for the app. With the course switch
+  (TELC-001) it applies to whichever course is active, including telc B1. A German "A2 by
+  12 Mar" plan then counts telc's A1 / A2 lessons, and a telc "B1 by …" plan shows as set in
+  Profile on German while German's Learn says "Set a goal date". telc B1 learners are the
+  clearest deadline learners (an exam date), so the goal date matters most to them.
+- **Decision:**
+  1. **Yes, a per-course goal is needed.** Rule for learners: the goal date always belongs
+     to the course you are on. Each course has at most one plan. Changing or removing one
+     course's plan never touches another's.
+  2. **When:** milestone **v0.5.5**, contract first: **CTO-018** (shape, stored-data
+     migration, Supabase column), then GAM-014 (hook) and PLT-028 (Profile, Learn, e2e),
+     reserved now. It runs next to Smart review in the same milestone. It **must merge before
+     v0.6.0's settings sync** (PLT-010 / PLT-014), so the server column has its final shape
+     before any real account data exists.
+  3. **Migration:** an existing single plan becomes the plan of the course that was active
+     in that settings record (else the default course). No plan is lost.
+  4. **v0.5.4 ships with the single plan** (after FIX-014). For a learner on one course,
+     which is most learners, it is correct. The mismatch only affects course switchers and
+     shows wrong numbers, not lost data.
+  5. **Not now:** a date-only goal ("finish this course by …") for courses without levels
+     such as Einbürgerungstest. It needs its own rule (no levels to count by) and copy that
+     respects PD-035 next to an official test. Trigger: per-course plans are shipped **and**
+     learners ask for it, or PLT-019 analytics show Einbürgerungstest retention needs it.
+- **Rationale:** per-course plans are the honest model now that the app has several
+  courses. Doing it before sync avoids a server-side data migration later. Keeping v0.5.4
+  as built avoids reopening four accepted tickets for an edge case.
+- **Alternatives considered:** keep one plan forever and clear it on course switch (silently
+  deletes a learner's plan); store `courseId` inside the single plan and ignore it on other
+  courses (a switcher can only ever have one plan, so a German + telc learner must choose);
+  rebuild per-course plans inside v0.5.4 (reopens accepted tickets and delays the release).
+  Rejected.
+- **Reversibility:** Medium until v0.6.0 (local data migration only), low after accounts
+  exist (server data).
+
+## PD-079: Smart review product rules and ticket IDs (v0.5.5)
+
+- **Date:** 2026-11-26 (PM-012)
+- **Reason:** PD-071 #4 accepted smart review for v0.5.5 and left the IDs and rules to be
+  set when the tickets are written. Today a result stores counts only, so review needs
+  per-exercise data first.
+- **Decision:**
+  1. **IDs:** CTO-019 (per-exercise outcomes, review contracts, config), GAM-015 (selection
+     rule, progress rules for review results, Practice "Review" card), LES-023 (review in the
+     player, outcomes in every result, review results screen), PLT-029 (`/review` route,
+     storage, e2e). GAM-014 and PLT-028 stay with the per-course goal plan (PD-078).
+  2. **Only what you answered:** review uses exercises the learner already answered
+     (`correct` or `incorrect` at least once) in lessons still in the course. No new content,
+     no unseen exercises, no generated sentences.
+  3. **Unit = one exercise** (course, lesson, exercise id), not a word: exercises are what we
+     store and can replay as authored.
+  4. **Schedule (simple Leitner):** a mistake makes an exercise due at once; each first-try
+     correct answer in a row pushes it out by 1, 3, 7, 14, then 30 days
+     (`GAME_CONFIG.reviewIntervalsDays`, tunable). Due first, fewest correct-in-a-row first,
+     most overdue first.
+  5. **Session:** up to 10 exercises (`reviewSessionSize`). When fewer are due, the session is
+     topped up with the next ones to become due, so "Review anyway" always works once one
+     exercise was answered. No daily cap (PD-071 §2).
+  6. **Works like practice (PD-065):** free, costs no hearts, allowed at 0 hearts, correct
+     answers earn hearts. **XP as for a lesson** (`xpPerLesson` + perfect bonus, PD-003: XP
+     for any completed session, replays included), so review counts for the daily goal and
+     the streak. A review is never a lesson completion: it doesn't move the path, the
+     Practice list or the goal-plan count.
+  7. **Storage preference:** per-exercise outcomes ride on the existing `LessonResult`
+     (append-only, idempotent, already in the sync queue and guest migration) unless the
+     cto's ADR finds a reason for a separate table. The schedule is derived on the device,
+     never stored.
+  8. **Practice entry:** a "Review" card at the top of Practice with the number of exercises
+     ready; kind copy ("ready for review", never "weak" or "mistakes").
+- **Rationale:** the smallest version that delivers spaced repetition with data we can
+  collect now, ships in one run (one contract, three feature tickets), and keeps the
+  "practice is never locked" pillar. XP for review keeps the daily goal reachable for
+  learners who mostly review, which supports the daily-goal hit rate and D7 metrics.
+- **Alternatives considered:** per-word scheduling (needs a word index per exercise, i.e.
+  content work; rejected for now); SM-2 with ease factors (more tuning, no data to tune it
+  yet); review without XP (would make review feel like it "doesn't count" for streaks);
+  a daily cap or Plus-only unlimited review (rejected in PD-071 §2); only due exercises,
+  with an empty "come back tomorrow" state (blocks practice on day 1).
+- **Reversibility:** High for the rule and constants (pure function, config). Medium for the
+  stored shape once v0.6.0 syncs it.
+
+## PD-080: Review history starts with this release; only finished sessions count
+
+- **Date:** 2026-11-26 (PM-012)
+- **Decision:** results saved before CTO-019 have no per-exercise data and are **not**
+  backfilled (the attempts were never stored). Every learner's review starts empty and fills
+  as they finish lessons; the Practice card says so ("Answer exercises in any lesson and they
+  come back here for review."). Only **finished** sessions (lesson, practice, review) store
+  outcomes; quit and out-of-hearts sessions store nothing, as today.
+- **Rationale:** a backfill would have to guess which exercises were wrong. Storing quit
+  sessions would need a new record type outside the append-only result and could double
+  count on a later finish; the gain (a few extra items) is small.
+- **Alternatives considered:** treat every exercise of a completed lesson as "seen, correct"
+  (invents data and floods review with items the learner may never have answered correctly);
+  save attempts of quit sessions (more storage and sync rules). Rejected.
+- **Reversibility:** High (a later ticket can store quit-session outcomes).
+
+## PD-081: Which exercise types can be reviewed
+
+- **Date:** 2026-11-26 (PM-012)
+- **Decision:** reviewable: `multiple_choice`, `word_bank_translate`, `match_pairs`,
+  `listen`, `cloze`, `choice`, `listening` (`REVIEW_EXERCISE_TYPES`). Not reviewable:
+  `speak` (optional and often hidden, never costs hearts), `task` (open writing / speaking,
+  never graded), `explain` (a card, no answer). Exam-course `choice` / `listening` items
+  (telc, Einbürgerungstest) are reviewable like any other.
+- **Rationale:** review needs a right / wrong outcome to schedule; ungraded items have none.
+- **Reversibility:** High (one constant).
+
+## PD-082: Start level and daily goal stay global when goal plans become per course
+
+- **Date:** 2026-11-26 (PM-012, completing CTO-018)
+- **Decision:** only the goal plan becomes per course (PD-078). `startLevel` and
+  `dailyGoalXp` stay one value for the app. A plan for a course that is unknown, hidden or
+  has no levels is kept and not shown, never deleted.
+- **Rationale:** the daily goal is the learner's habit setting, not a course plan, and no
+  learner has asked for per-course start levels; widening CTO-018 would delay the v0.6.0
+  settings shape for no known need.
+- **Trigger to revisit:** course switchers report a wrong start level or path after a switch.
+- **Reversibility:** High until v0.6.0, medium after (server column).
+
+## PD-083: v0.5.5 is released with two non-blocking follow-ups (FIX-015, CTO-021)
+
+- **Date:** 2026-11-27 (PM-ACC6)
+- **Reason:** on `main` `6bb29a4` all eight v0.5.5 tickets pass every criterion except
+  PLT-029 AC 10. On `/review` the error state's second button says "Back to Learn" but goes
+  to `/practice`; the ticket asks for "Back". Separately, ADR-018 §5 says the deprecated
+  `SettingsPatch.goalPlan` is removed right after PLT-028 merges, and it is still in the type.
+- **Decision:**
+  1. **v0.5.5 is ready for release.** PLT-029 is accepted with AC 10 moved to **FIX-015**
+     (dev-lessons + one line by dev-platform, P2), scheduled for the next milestone.
+  2. **CTO-021** (cto, P1, planned): remove `SettingsPatch.goalPlan` and its doc comment. It
+     doesn't block v0.5.5 but **must merge before PLT-010 / PLT-014 start**, so the v0.6.0
+     sync never carries a legacy write. The schema field `Settings.goalPlan` stays until
+     the release after sync is live, as ADR-018 §5 says.
+- **Rationale:** the label is wrong only in a rare error state (the queue or every lesson
+  failed to load), the button leads to a sensible screen, and nothing is lost. That is like
+  PD-070 (a README) and unlike PD-077 (a dead link on the first screen for every
+  Einbürgerungstest learner). No feature writes `SettingsPatch.goalPlan` any more, so
+  learners can't notice it; the risk is only for future sync code, which CTO-021 removes in
+  time.
+- **Alternatives considered:** hold the release for FIX-015 (delays a working retention
+  feature for one word); fix the label inside the release PR (crosses dev lanes in a cto
+  PR); leave `SettingsPatch.goalPlan` until v0.6.0 (a sync author could use the wrong write
+  path). Rejected.
+- **Reversibility:** n/a (process decision).
+
+## PD-084: The exam-prep courses before a public launch (MKT-002)
+
+- **Date:** 2026-11-27 (PM-013, on `docs/marketing/feature-proposals.md` §11 and
+  `waiting-on-owner.md` A7 / A8)
+- **Reason:** "telc B1 Exam Prep" (`telc-b1-en-de`) and "Einbürgerungstest"
+  (`einbuergerung-en-de`) are available on `main` since v0.5.4 (PD-073, owner request).
+  - **Names:** their course titles, the level title "B1 · telc exam" and the description
+    "every part of the telc Deutsch B1 exam" name exams in in-app copy, which PD-035 forbids.
+    PD-073 was an owner-requested exception for the courses' existence, not a decision on
+    public copy.
+  - **Licences:** the telc material was imported from the owner's own web app, and nobody has
+    confirmed that it contains no exam-provider material. Einbürgerungstest uses the BAMF
+    Gesamtfragenkatalog text and pictures, including the third-party Bundestag photo on Q55
+    (PD-076 open question). Both licences are **owner items** (A7); the name check is the
+    PD-035 owner item (A8).
+  - A public URL publishes every available course, whether or not marketing mentions it.
+- **Decision:**
+  1. **Default: hide both courses at public launch.** Before the public URL goes live (v1.0.0
+     launch gate, or earlier if the owner publishes a URL sooner), both courses are set to
+     `hidden` in the course registry, the same mechanism as `en-es` (PD-030): not offered in
+     onboarding or Profile → Course. A device that already uses one of them keeps it, as for
+     Spanish guests. Planned ticket **PLT-030** (dev-platform with the cto, v1.0.0 gate).
+  2. **They come back only when both owner items are done for that course:**
+     - **A7 (licence) cleared:** the owner confirms in `OWNER-NOTES.md` that the content may be
+       published (for Einbürgerungstest including the pictures; or the Q55 photo is replaced by
+       a freely licensed one or dropped, PD-076). Without this a course stays hidden whatever
+       its name; a rename doesn't fix a licence.
+     - **A8 (names) answered:** if the owner's legal check allows the exam names, the titles
+       stay and each course gets one line on its first lesson and in Profile → Course: "Not
+       affiliated with the exam provider or any authority. Check official sources for the
+       current rules." If the check doesn't allow them, or there is no answer, the pm renames
+       them in `/content` (CON ticket at that time): working titles **"German B1 Intensive"**
+       (with level title "B1 · Intensive" and a description without exam names) and
+       **"Life in Germany: Citizenship Questions"**, with the same "not affiliated" line.
+  3. **Until launch nothing changes:** both courses stay available on today's private build
+     (the owner uses them), and v0.5.5 isn't affected. Marketing keeps them out of all public
+     copy and screenshots (`positioning.md` §5b) until point 2 is done.
+  4. PD-035 stays the rule for public copy. Any future exam-named course needs the same two
+     checks before it is public.
+- **Rationale:** both risks (trademark names, copyright in imported or official material) are
+  legal, can't be fixed by the team, and the owner may need time. Hiding is one registry flag,
+  fully reversible, keeps the owner's own use, and leaves the launch on the courses we wrote
+  ourselves (A1 + A2, PD-036). Marketing also found the citizenship-test field crowded with
+  apps using the same catalogue (`feature-proposals.md` §11), so the courses are a weak
+  acquisition hook compared with the risk.
+- **Alternatives considered:** keep them public with a disclaimer only (doesn't solve
+  licences or PD-035); rename now (rewrites the owner's course before the legal answer, and
+  still leaves the licence question); delete them (loses owner-requested content that may
+  well be cleared). Rejected.
+- **Reversibility:** High (registry flag and course titles).
+
+## PD-085: Build order: v0.6.0 part A (local Supabase) first, v0.5.6 in parallel where lanes allow
+
+- **Date:** 2026-11-28 (PM-014)
+- **Reason:** v0.5.5 is released (`main` d349f82). The owner asked whether progress carries over
+  between devices. It doesn't: progress is guest-only and stored on the device. v0.6.0 was
+  treated as blocked on the owner's hosted Supabase (PD-071), but the schema, RLS and the
+  guest-migration RPC exist and run on a **local** Supabase (`supabase/config.toml`), so most
+  of v0.6.0 can be built and tested without the owner. v0.5.6 "Life in Germany topics" is small
+  and local.
+- **Decision:**
+  1. **Priority:** v0.6.0 **part A** (CTO-025, PLT-010 … PLT-018, built and accepted against a
+     local Supabase) is the top engineering priority. **Part B** (CTO-024 on the owner's hosted
+     project) starts the day the owner items O1, O2 and O4 are done (PD-087).
+  2. **v0.5.6 runs in parallel** in the lanes v0.6.0 doesn't use: pm (CON-005), dev-gamification
+     (GAM-016). It shares two lanes, so: the **cto** does CTO-025 first and CTO-023 right after,
+     in the same run (CTO-023 is small and is the only thing dev-gamification waits for);
+     **dev-platform** adds GAM-016's one route file between two PLT tickets and never lets it
+     delay PLT-013 / PLT-014.
+  3. **Releases follow readiness, not build order.** v0.5.6 is released when CON-005, CTO-023 and
+     GAM-016 are accepted (FIX-015 is already merged, #127), most likely before v0.6.0, because
+     v0.6.0 is only released after CTO-024's hosted smoke test. v0.6.0 part A merges into
+     `main` dark (accounts flag off without the keys), so nothing changes for learners in the
+     meantime.
+  4. v0.7.0 "Habit protection" still starts after v0.6.0 (PD-071).
+- **Rationale:** accounts answer the owner's question and are the launch blocker with the
+  highest score in `feature-proposals.md` (rank 1, A3 R4 Rev5). Building part A now means the
+  owner's keys unlock a tested feature within one cto session instead of starting a long build.
+  Topics (rank 3, effort S) need no server and use other lanes, so running them in parallel
+  costs v0.6.0 nothing but a short cto ticket and one route file.
+- **Alternatives considered:** v0.5.6 first, then v0.6.0 (leaves dev-platform idle and answers
+  the owner later); v0.6.0 only, topics after (dev-gamification and the pm idle for the whole
+  milestone); wait for the owner's keys before any v0.6.0 work (the state before today, which
+  is what made the owner ask). Rejected.
+- **Reversibility:** High (scheduling only).
+
+## PD-086: Life in Germany topics: where the list goes and its product rules (v0.5.6)
+
+- **Date:** 2026-11-28 (PM-014, on PD-071 #5)
+- **Decision:**
+  1. **Place:** a **"Life in Germany" card on the Practice tab** (below the Review card) opens a
+     new screen **`/topics`**. Not a section in Learn: the path auto-scrolls to the frontier
+     (FIX-009), so a section above it is rarely seen, and a list inside the path would compete
+     with the level headers. Not a fifth tab: the 4-tab nav is the owner's design (PD-066).
+     Practice is already the tab where learners choose what to play.
+  2. **7 topics** for `en-de`: registering your address, at the doctor's, at the supermarket,
+     bus and train, your flat, work, letters and forms. Existing A1 / A2 lessons only (CON-005);
+     no new content. Other courses have no topics and show no card.
+  3. **Path state, one rule:** each lesson shows Done / Up next / Open / Locked from the same
+     `computePathNodes` result as Learn, incl. the start level. **Locked lessons stay locked**
+     (PD-064): no link, no "Start here" on this screen. A playable lesson opens the same
+     `/lesson/<id>` URL as from the path.
+  4. Topics are course data owned by the pm if the cto agrees (CTO-023, pm preference: a
+     separate file per course); limits: 3–12 lessons a topic, a lesson in at most 2 topics, no
+     checkpoints.
+  5. Not now: returning to `/topics` after a lesson, search, icons, B1 lessons (after v1.0.0),
+     public landing pages (v1.0.0, public URL).
+- **Rationale:** the smallest version that serves the "German for real life" pillar and the
+  newcomer personas (Sam, Priya) with content that already exists, in one long run: one small
+  contract, one data file, one screen.
+- **Alternatives considered:** a topic section at the top of Learn (rarely visible after
+  auto-scroll); topic filters on the path itself (changes the path, the most-used screen);
+  unlocking lessons from a topic (breaks PD-064 and the guided path). Rejected.
+- **Reversibility:** High (a card and a route; the data file can grow or shrink).
+
+## PD-087: v0.6.0 scope: local part A and hosted part B, accounts flag, merge rules, owner items
+
+- **Date:** 2026-11-28 (PM-014)
+- **Decision:**
+  1. **Split.** Part A (CTO-025, PLT-010 … PLT-018) is built, tested and accepted against a
+     local Supabase with no owner keys. Part B (CTO-024) connects the owner's hosted project,
+     applies the migrations and smoke-tests on it. **v0.6.0 is released only after part B**, so
+     the release really answers "does my progress carry over".
+  2. **Accounts flag.** Accounts are on only when the Supabase URL and anon key are set at build
+     time; otherwise the app is guest-only, shows no auth UI and sends no request to Supabase.
+     Google has its own flag. Part A can therefore merge into `main` without changing anything
+     for learners.
+  3. **Re-scoped tickets (IDs kept from the ROADMAP):**
+     - PLT-010 no longer contains log-out; log-out moves to PLT-017, which needs the sync engine
+       for its final sync and unsynced warning.
+     - PLT-014 is the push half of the sync engine; **PLT-015 becomes the pull half and the
+       second-device flow**. Its old scope, caching all German lessons and audio offline, moves
+       to **PLT-031** (planned, v1.0.0 with the TTS pipeline: lesson chunks are already
+       precached and German audio files don't exist yet).
+     - PLT-016 is an account card on the existing Profile (PLT-026), not a new Profile screen.
+     - PLT-017 drops the dark / light appearance row (light-only since PD-066).
+     - New: **CTO-025** (ADR-020, flags, local harness, merge rule), **CTO-024** (hosted project).
+  4. **Merge rules on log-in (product rules for ADR-020 and PLT-013):** lesson results are always
+     unioned, so no result is lost. On log-in a guest with no lesson results is not migrated
+     (the account's data is adopted), and a guest that never onboarded is never migrated. **No
+     goal plan or start level may be silently lost:** the cto decides the settings rule in
+     ADR-020 (pm preference: goal plans merge per course key, newer wins per key).
+  5. **Email confirmation is on** for the hosted project (prevents accounts on mistyped
+     addresses, which would also break password reset). The local stack keeps it off for fast
+     tests; the "check your inbox" state is tested as well (CTO-025 criterion 8).
+  6. **Save-your-progress prompt** after the 1st and the 5th finished lesson, then only in
+     Profile. Not in onboarding: sign-up there would slow the first lesson (PRD G1).
+  7. **Owner items** (also in "Waiting on owner"): **O1** create a Supabase project at
+     supabase.com (an EU region is suggested) and give the team only the **Project URL** and the
+     **anon (public) key**; never share the service-role key or the database password in chat.
+     **O2** add the migration secrets (access token, project ref, database password) as GitHub
+     Actions secrets yourself, or run the cto's runbook commands yourself. **O3** for Google:
+     create an OAuth client in Google Cloud and enter its ID and secret in the Supabase dashboard
+     yourself. **O4** the URL the app is served from. **O5** before the public launch only: a
+     custom email sender for auth emails.
+  8. **Account deletion** is not in v0.6.0 (the hosted project is used by the owner before
+     launch). It is planned as **PLT-032** in the v1.0.0 launch gate with the privacy page
+     (PLT-020), because learners must be able to delete their account before the public URL.
+- **Rationale:** everything that can be proven locally is proven before the owner's keys arrive;
+  the flag keeps `main` releasable; the merge rules protect the data the owner asked about.
+- **Alternatives considered:** release part A as v0.6.0 with the flag off (a release with no
+  visible change); build against mocks only (the RPC and RLS would be untested until hosted);
+  keep the ROADMAP's PLT-015 caching scope (no second-device ticket, and German audio doesn't
+  exist yet). Rejected.
+- **Reversibility:** High for scope and the flag; medium for merge rules once real accounts hold
+  data.
+
+## PD-088: How a lesson qualifies for a Life in Germany topic; final en-de mapping (CON-005)
+
+- **Date:** 2026-12-02 (CON-005)
+- **Decision:**
+  1. **Counting rule for CON-005 criterion 2.** A graded exercise counts for a topic when its
+     sentence or word pairs use the topic's **situation** (the place or task in the topic
+     description) or its **specific words** (e.g. Adresse, Formular, Termin, Gleis, Miete,
+     Bewerbung). General words that happen to appear in that situation (wohnen, a city name,
+     months, müde, Kaffee) do not count. A lesson's title, scenario or tip "names the topic" only
+     when it names the place or task, not a nearby feeling or grammar point ("Because I Was
+     Ill" does not name the doctor's).
+  2. **Task beats place.** A lesson that practises a task the description promises counts even
+     if its example place differs: `de-a1-u04-l4-what-does-it-cost` (prices, at a bakery) is in
+     the supermarket topic; `de-a2-u08-l3-moving-an-appointment` (a hairdresser's appointment)
+     is in the doctor's topic, because "move an appointment" is in its description.
+  3. **Dropped from the draft (6):** `de-a1-u02-l2-where-do-you-live`, `de-a1-u03-l5-spell-it`,
+     `de-a1-u12-l2-dates` (registering; 2, 5 and 5 of 12), `de-a2-u07-l2-how-do-you-feel`,
+     `de-a2-u08-l4-because` (doctor's; 4 and 4 of 12), `de-a1-u04-l3-id-like` (supermarket;
+     café ordering). "Registering your address" keeps 3 lessons, the minimum.
+  4. **Added beyond the draft (4):** `de-a2-u09-l1-where-is-it`, `de-a2-u09-l2-between`,
+     `de-a2-u09-l3-where-does-it-go` (your flat; furniture and rooms in 8–12 of 12; the keyword
+     scan missed them because their titles are grammar titles) and
+     `de-a2-u04-l5-office-birthday` (work; an office scenario whose tip is about German office
+     customs, the same footing as `monday-at-work`).
+  5. **Descriptions:** "Your flat" becomes one second-person sentence (criterion 5, UX note):
+     "Describe rooms and furniture, view a flat, meet the neighbours and report a repair."
+     "Work" adds "chat with colleagues" for its two office scenarios.
+  6. The final table with a reason per lesson lives in CON-005 ("Final mapping").
+- **Rationale:** a learner opening "Registering your address" expects the Bürgeramt, not
+  spelling drills or month names; a short, accurate topic is better than a padded one. A
+  written counting rule lets the B1 QA (PD-063) add lessons the same way.
+- **Alternatives considered:** keep the draft as is (3 lessons fail the ticket's own rule);
+  count any exercise in the lesson's unit (would admit grammar-only lessons); write new
+  registering lessons now (out of scope, CON-005 "Out of scope": a later CON ticket if the topic
+  turns out thin). Rejected.
+- **Reversibility:** High (one data file; no lesson, path or progress changes).
+
+## PD-089: One release, v0.5.6, ships topics with v0.6.0 part A merged dark; v0.6.0 stays for accounts on
+
+- **Date:** 2026-12-03 (PM-ACC7)
+- **Reason:** v0.6.0 part A (PLT-010, 012, 013, 014, 015, 016, 017; #134 … #140) is merged and
+  accepted on a local Supabase, with the accounts flag off in every build we ship. The v0.5.6
+  topics (CTO-023 on `main`, CON-005 #141, GAM-016 PR from `94f2c76`) are accepted and are the
+  only learner-visible change. Should these be one release or two, and which numbers?
+- **Decision:**
+  1. **One release: `v0.5.6`**, cut from `main` after GAM-016 merges. It contains the topics,
+     FIX-015 and, dark, all of part A. With `NEXT_PUBLIC_SUPABASE_URL` / `_ANON_KEY` unset
+     (production today) part A renders nothing, loads no supabase-js and sends no request, so
+     it is not a learner-facing change and gets no version of its own. The CHANGELOG lists it
+     under "Internal: merged, disabled in this build".
+  2. **`v0.6.0` stays reserved** for the release that switches accounts on: after CTO-024's
+     hosted smoke test, FIX-017 and FIX-018, and PM-ACC8 (CTO-025 + CTO-024), as PD-087 says.
+     No `v0.6.0` tag, pre-release or "part A" tag now.
+  3. **Release gate for v0.5.6:** CON-005 (#141) is on `main` before GAM-016 merges; GAM-016's
+     PR CI and the release commit run the "AC19: Practice → topic …" e2e as **passed, not
+     skipped**; `accounts-flag.spec.ts` is green on the release commit; the production build is
+     made without the Supabase variables. Nothing else must be fixed first.
+- **Rationale:** a version number tells learners and the owner what changed for them. Part A
+  is invisible, so tagging it as v0.6.0 would claim "accounts" when nobody can use them, and
+  PD-087 already rejected releasing part A with the flag off. Shipping it inside v0.5.6 keeps
+  `main` releasable and proves in production that the dark code changes nothing. The gate
+  exists because GAM-016's e2e flow skips without CON-005's file, so a green CI on the
+  GAM-016 branch alone proves nothing about the real topics.
+- **Alternatives considered:** two releases, v0.5.6 (topics) and v0.6.0 (part A, flag off)
+  (an empty v0.6.0; contradicts PD-087); hold v0.5.6 until accounts are on (delays a finished
+  feature for owner items with no date); revert part A from the release branch (needless risk
+  and work, the flag already isolates it). Rejected.
+- **Reversibility:** High (release labelling only).
+
+## PD-090: The Practice "Life in Germany" card is named by all of its visible text
+
+- **Date:** 2026-12-03 (PM-ACC7, GAM-016 AC 1)
+- **Reason:** GAM-016 AC 1 asked for the accessible name "Life in Germany, 7 topics". The card
+  also shows the line "Lessons for everyday situations". A name that leaves out visible text in
+  the middle fails axe `label-content-name-mismatch` (WCAG 2.5.3, Label in Name), which our
+  e2e helpers treat as serious. dev-gamification named the link by its visible text with
+  sr-only commas: "Life in Germany, Lessons for everyday situations, 7 topics".
+- **Decision:**
+  1. **Accepted.** GAM-016 AC 1 is amended to that name. The same holds for the lesson rows:
+     "<title>, A2 · Unit 12, Locked" with the visible capitalised state label.
+  2. **Rule for future tickets:** when a ticket specifies the accessible name of a link or
+     button whose content is several visible text parts, the name is those parts in visible
+     order (separators may be sr-only), never a shortened version. Tickets give the visible
+     parts; the name follows.
+- **Rationale:** WCAG 2.5.3 lets voice-control users say what they see; our own a11y bar
+  (CLAUDE.md DoD, axe in e2e) wins over my ticket's wording. The longer name costs a screen
+  reader user about one second.
+- **Alternatives considered:** drop the middle line from the card (loses the explanation of
+  what topics are); `aria-label` with the short name (fails axe); hide the line from assistive
+  technology (it would still be visible text missing from the name). Rejected.
+- **Reversibility:** High (copy).
+
+## PD-091: v0.6.0 is email-only; accounts flag waits for FIX-017 and FIX-018
+
+- **Date:** 2026-12-03 (PM-ACC7)
+- **Reason:** PM-ACC7 accepted all seven part A tickets on local Supabase with no FAIL, but
+  found two things a learner would see once accounts are on: the offline sync line can read
+  "0 results will sync" and the singular log-out warning says "they'll" (FIX-017), and the
+  "Saving your progress…" overlay leaves the app under it reachable by keyboard and its saving
+  and failure states had no axe run (FIX-018). The owner deferred Google sign-in (PLT-011) and
+  onboarding's "I already have an account" (PLT-018): Google comes later (relayed by the
+  orchestrator, 2026-12-03).
+- **Decision:**
+  1. **FIX-017 (P1) and FIX-018 (P2) gate switching the flag on**, i.e. they merge before
+     CTO-024 closes and before the v0.6.0 release. They don't gate v0.5.6 (flag off there).
+  2. **v0.6.0 is email-only:** email sign-up with confirmation, log-in, password reset, guest
+     migration, push / pull sync, second device, log-out, Profile account card. PLT-011 and
+     PLT-018 move to a planned **v0.6.1 "Google sign-in and onboarding log-in"**, started when
+     the owner asks for Google and has done **O3**. O3 is no longer needed for v0.6.0.
+  3. **Second device without PLT-018:** a returning learner on a new device onboards as a
+     guest, then uses Profile → "Log in". With no lesson played, the device data is replaced by
+     the account's (PD-087 #4, adopt rule); with lessons played, they are merged. CTO-024's
+     hosted smoke test includes this exact path once.
+  4. **PM-ACC8** accepts CTO-025 and CTO-024 together and re-runs the `accounts` e2e on the
+     hosted preview (PD-087); CTO-025's acceptance isn't needed for v0.5.6.
+- **Rationale:** the copy and focus issues are small, but they are exactly the moments
+  (offline, log-out, first save) where a learner decides whether to trust that progress is
+  safe; they should be right on day one. Google needs owner set-up and the owner asked to wait;
+  email covers the "does my progress carry over" question on its own.
+- **Alternatives considered:** fix both inside CTO-024 (mixes lanes in a cto PR); ship the flag
+  with them as known issues (trust risk on the first release of accounts); hold v0.6.0 until
+  Google (owner said later). Rejected.
+- **Reversibility:** High (scheduling and scope).

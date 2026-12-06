@@ -4,11 +4,13 @@
  * rules the single-file schemas cannot see. Layout (ARCHITECTURE.md §Content):
  *   content/courses/<courseId>/course.json
  *   content/courses/<courseId>/lessons/<lessonId>.json
+ *   content/courses/<courseId>/topics.json   (optional, CTO-023, ADR-021)
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CourseSchema, LessonSchema } from "../index";
+import { CourseSchema, CourseTopicsSchema, LessonSchema, courseTopicsIssues } from "../index";
+import { BUNDLED_CONTENT } from "../../lib/content/bundled-content";
 
 const COURSES_DIR = join(process.cwd(), "content", "courses");
 const PUBLIC_DIR = join(process.cwd(), "public");
@@ -48,12 +50,20 @@ describe("content/courses", () => {
     expect(duplicates(lessonPaths.map((p) => p.split(/[\\/]/).at(-1)!))).toEqual([]);
   });
 
+  // Relied on by smart review (ADR-019 §5, CTO-020): one exercise per id, so review
+  // counts by (lessonId, exerciseId) equal counts by id and sessions may key by id.
   it("exercise ids are unique across all lessons of all courses (CTO-008)", () => {
-    const ids = lessonPaths.flatMap((path) => {
+    const owners = new Map<string, string[]>();
+    for (const path of lessonPaths) {
       const lesson = LessonSchema.safeParse(readJson(path));
-      return (lesson.data?.exercises ?? []).map((e) => e.id);
-    });
-    expect(duplicates(ids)).toEqual([]);
+      for (const e of lesson.data?.exercises ?? []) {
+        owners.set(e.id, [...(owners.get(e.id) ?? []), lesson.data!.id]);
+      }
+    }
+    // Every lesson file is read; an invalid one fails its own per-course LessonSchema test.
+    expect(lessonPaths.length).toBeGreaterThan(0);
+    const repeated = [...owners].filter(([, lessons]) => lessons.length > 1);
+    expect(repeated.map(([id, lessons]) => `${id} in ${lessons.join(", ")}`)).toEqual([]);
   });
 
   it("en-de is German for English speakers with CEFR levels on every unit (ADR-008)", () => {
@@ -76,6 +86,21 @@ describe("content/courses", () => {
     const lessonFiles = existsSync(lessonsDir)
       ? readdirSync(lessonsDir).filter((f) => f.endsWith(".json"))
       : [];
+
+    // CTO-023 (ADR-021): an optional topics file, valid against the schema and this course.
+    const topicsPath = join(dir, "topics.json");
+    it("topics.json (if any) matches CourseTopicsSchema, this course and the loaders", () => {
+      const registered = Object.hasOwn(BUNDLED_CONTENT.topics ?? {}, courseDir);
+      if (!existsSync(topicsPath)) {
+        expect(registered, `BUNDLED_CONTENT.topics has "${courseDir}" but no file`).toBe(false);
+        return;
+      }
+      const topics = CourseTopicsSchema.safeParse(readJson(topicsPath));
+      expect(topics.error?.issues ?? []).toEqual([]);
+      if (topics.data && course.data)
+        expect(courseTopicsIssues(course.data, topics.data)).toEqual([]);
+      expect(registered, `add "${courseDir}" to BUNDLED_CONTENT.topics`).toBe(true);
+    });
 
     it("has exactly one lesson file per lesson in the manifest", () => {
       const manifestIds = (course.data?.units ?? []).flatMap((u) => u.lessons.map((l) => l.id));

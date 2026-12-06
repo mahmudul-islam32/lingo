@@ -146,8 +146,9 @@ describe("SkillPathView: structure (AC4)", () => {
     setup();
     for (const c of controls()) expect(c.className).toContain("min-h-12");
     const discs = screen.getAllByTestId("path-node-disc");
-    expect(discs[0]!.className).toContain("size-20"); // available is the largest
-    for (const disc of discs.slice(1)) expect(disc.className).toContain("size-16");
+    // GAM-012 (screen 2): the current node is 84 px, the others 72 px.
+    expect(discs[0]!.className).toContain("size-21"); // available is the largest
+    for (const disc of discs.slice(1)) expect(disc.className).toContain("size-18");
   });
 
   it("uses no colour literals (AC17)", () => {
@@ -172,9 +173,11 @@ describe("SkillPathView: states and accessible names (AC5, AC6)", () => {
     if (icon) {
       expect(control.querySelector(`[data-icon="${icon}"]`)).not.toBeNull();
     } else {
-      // Available: Lumi inside a glow ring.
-      expect(control.querySelector('svg[data-pose="idle"]')).not.toBeNull();
-      expect(within(control).getByTestId("path-node-disc").className).toContain("ring-8");
+      // Available (GAM-012): a white star on the coral disc with its halo.
+      expect(control.querySelector('[data-icon="star"]')).not.toBeNull();
+      expect(within(control).getByTestId("path-node-disc").className).toContain(
+        "shadow-3d-node-current",
+      );
     }
   });
 
@@ -361,41 +364,62 @@ describe("SkillPathView: activation (AC7, AC8)", () => {
 });
 
 describe("SkillPathView: 0-hearts gate (AC9, AC10)", () => {
-  it("playable nodes become buttons with 'No hearts left' and an outlined heart", () => {
+  it("not-completed playable nodes become buttons with 'No hearts left' and an outlined heart", () => {
     setup({ completed: [L[0]], canStartLesson: false });
     const [done, next, locked] = controls();
-    for (const c of [done!, next!]) {
-      expect(c.tagName).toBe("BUTTON");
-      expect(c).not.toHaveAttribute("href");
-      expect(c).not.toHaveAttribute("aria-disabled");
-      expect(c).toHaveTextContent("No hearts left");
-      expect(c.querySelector('svg[data-filled="false"]')).not.toBeNull();
-      expect(c).toHaveAccessibleDescription("No hearts left");
-    }
+    expect(next!.tagName).toBe("BUTTON");
+    expect(next).not.toHaveAttribute("href");
+    expect(next).not.toHaveAttribute("aria-disabled");
+    expect(next).toHaveTextContent("No hearts left");
+    expect(next!.querySelector('svg[data-filled="false"]')).not.toBeNull();
+    expect(next).toHaveAccessibleDescription("No hearts left");
+    // GAM-011 AC15, AC16: a completed node stays a link and says practice earns hearts.
+    expect(done!.tagName).toBe("A");
+    expect(done).toHaveAttribute("href", `/lesson/${L[0]}`);
+    expect(done).not.toHaveTextContent("No hearts left");
+    expect(done).toHaveTextContent(pathCopy.PRACTICE_EARNS_HEARTS_TEXT);
+    expect(done).toHaveAccessibleDescription("Practice: earns hearts");
     expect(locked).not.toHaveTextContent("No hearts left");
     expect(locked).not.toHaveAttribute("aria-describedby");
   });
 
-  it("hides the hint when hearts are available", () => {
+  it("hides the hints when hearts are available", () => {
     setup({ completed: [L[0]] });
     expect(screen.queryByText("No hearts left")).toBeNull();
+    expect(screen.queryByText(pathCopy.PRACTICE_EARNS_HEARTS_TEXT)).toBeNull();
+    expect(node(/^Lesson 1:/)).not.toHaveAttribute("aria-describedby");
   });
 
-  it.each([
-    ["available", /^Lesson 2:/],
-    ["completed", /^Lesson 1:/],
-  ])("activating a %s node opens the dialog, not the lesson", async (_, name) => {
+  it("activating an up-next node opens the dialog with the practice line (GAM-011 AC17)", async () => {
     const { user, onNavigate } = setup({ completed: [L[0]], canStartLesson: false });
-    await user.click(node(name));
+    await user.click(node(/^Lesson 2:/));
     expect(followed).toEqual([]);
     expect(onNavigate).not.toHaveBeenCalled();
     const dialog = screen.getByRole("dialog", { name: "You're out of hearts" });
-    expect(dialog).toHaveAccessibleDescription("Next heart in 3 h 12 min");
+    expect(dialog).toHaveAccessibleDescription(
+      "Next heart in 3 h 12 min Practise a finished lesson to earn hearts.",
+    );
     const buttons = within(dialog).getAllByRole("button");
     expect(buttons).toHaveLength(1);
     expect(buttons[0]).toHaveTextContent("OK");
     expect(buttons[0]).toHaveFocus();
-    expect(dialog).not.toHaveTextContent(/practice|buy|purchase|gems|shop/i);
+    expect(dialog).not.toHaveTextContent(/buy|purchase|gems|shop/i);
+  });
+
+  it("without a completed lesson the dialog has no practice line (GAM-011 AC17)", async () => {
+    const { user } = setup({ canStartLesson: false });
+    await user.click(node(/^Lesson 1:/));
+    const dialog = screen.getByRole("dialog", { name: "You're out of hearts" });
+    expect(dialog).toHaveAccessibleDescription("Next heart in 3 h 12 min");
+    expect(dialog).not.toHaveTextContent(/practi[cs]e/i);
+  });
+
+  it("activating a completed node at 0 hearts opens the lesson (practice, GAM-011 AC15)", async () => {
+    const { user, onNavigate } = setup({ completed: [L[0]], canStartLesson: false });
+    await user.click(node(/^Lesson 1:/));
+    expect(followed).toEqual([`/lesson/${L[0]}`]);
+    expect(onNavigate).toHaveBeenCalledWith(L[0]);
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("OK closes the dialog and returns focus to the node (keyboard)", async () => {
@@ -411,7 +435,7 @@ describe("SkillPathView: 0-hearts gate (AC9, AC10)", () => {
 
   it("Escape closes the dialog and returns focus to the node", async () => {
     const { user } = setup({ completed: [L[0]], canStartLesson: false });
-    const target = node(/^Lesson 1:/);
+    const target = node(/^Lesson 2:/);
     await user.click(target);
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -564,6 +588,90 @@ describe("SkillPathView: scroll to the next lesson (AC11, AC12, FIX-002)", () =>
   });
 });
 
+describe("SkillPathView: auto-scroll settled signal (FIX-006)", () => {
+  /** Manual animation frames. */
+  function frames() {
+    const queue: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      queue.push(cb);
+      return queue.length;
+    });
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {
+      queue.length = 0;
+    });
+    return () => queue.splice(0).forEach((cb) => cb(0));
+  }
+  const root = (container: HTMLElement) => container.querySelector("[data-auto-scroll]");
+  const originalScrollTo = window.scrollTo;
+
+  afterEach(() => {
+    Reflect.deleteProperty(document.documentElement, "scrollHeight");
+    Object.defineProperty(window, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value: originalScrollTo,
+    });
+  });
+
+  it("is settled at once when there is nothing to scroll to (no layout or no frontier)", () => {
+    frames();
+    expect(root(setup().container)).toHaveAttribute("data-auto-scroll", "settled");
+  });
+
+  it("is settled at once when everything is completed", () => {
+    frames();
+    const { container } = setup({ completed: [...L] });
+    expect(root(container)).toHaveAttribute("data-auto-scroll", "settled");
+  });
+
+  it("goes pending → settled once the window reaches the centred position", () => {
+    const frame = frames();
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      top: 900,
+      height: 80,
+      width: 176,
+      left: 0,
+      right: 176,
+      bottom: 980,
+      x: 0,
+      y: 900,
+      toJSON: () => ({}),
+    } as DOMRect);
+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(600);
+    let y = 100;
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => y);
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      configurable: true,
+      value: 3000,
+    });
+    Object.defineProperty(window, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value: vi.fn(),
+    });
+    const { container, rerender, onLockedLesson } = setup({ completed: [L[0]] });
+    expect(root(container)).toHaveAttribute("data-auto-scroll", "pending");
+    y = 400; // smooth scroll under way
+    frame();
+    y = 740; // arrived (100 + 900 - 260)
+    frame();
+    frame();
+    expect(root(container)).toHaveAttribute("data-auto-scroll", "pending");
+    frame();
+    expect(root(container)).toHaveAttribute("data-auto-scroll", "settled");
+    // A later render (new progress) keeps the signal.
+    rerender(
+      <SkillPathView
+        course={unitOneCourse}
+        nodes={computePathNodes(unitOneCourse, [L[0], L[1]], null)}
+        canStartLesson
+        onLockedLesson={onLockedLesson}
+      />,
+    );
+    expect(root(container)).toHaveAttribute("data-auto-scroll", "settled");
+  });
+});
+
 describe("SkillPathView: multiple units and empty state (AC15)", () => {
   it("renders one section per unit and numbers lessons globally", () => {
     setup({ course: twoUnitCourse, completed: ["a1", "a2"] });
@@ -653,5 +761,65 @@ describe("path copy", () => {
     );
     expect(pathCopy.lockedToastText(2)).toBe("Finish Lesson 2 to unlock this one.");
     expect(pathCopy.lockedToastText(null)).toBe("Finish the earlier lessons to unlock this one.");
+  });
+});
+
+describe("SkillPathView: redesign v2 node visuals (GAM-012 AC3, AC4, AC16)", () => {
+  const disc = (control: HTMLElement) => within(control).getByTestId("path-node-disc");
+
+  it.each<{ state: string; classes: string[]; icon: string }>([
+    { state: "completed", classes: ["bg-primary", "shadow-3d-node", "size-18"], icon: "check" },
+    {
+      state: "available",
+      classes: ["bg-accent", "shadow-3d-node-current", "size-21"],
+      icon: "star",
+    },
+    {
+      state: "in_progress",
+      classes: ["bg-accent", "shadow-3d-node-current", "size-21"],
+      icon: "half-ring",
+    },
+    { state: "locked", classes: ["bg-disabled", "shadow-3d-node-locked", "size-18"], icon: "lock" },
+  ])("$state: $classes with the $icon icon", ({ state, classes, icon }) => {
+    setup({ completed: [L[0]], active: state === "in_progress" ? L[1] : null });
+    const control = controls().find((c) => c.getAttribute("data-state") === state)!;
+    expect(disc(control)).toHaveClass(...classes);
+    expect(disc(control).querySelector(`[data-icon="${icon}"]`)).not.toBeNull();
+  });
+
+  it("only the current node has the 'Start · Lesson N' pill, hidden from the name", () => {
+    setup({ completed: [L[0], L[1]] });
+    const pills = screen.getAllByTestId("path-node-pill");
+    expect(pills).toHaveLength(1);
+    expect(pills[0]).toHaveTextContent("Start · Lesson 3");
+    expect(pills[0]).toHaveAttribute("aria-hidden", "true");
+    const current = node("Lesson 3: At the Café, up next. Start");
+    expect(current).toContainElement(pills[0]!);
+  });
+
+  it("an in-progress node's pill says 'Continue · Lesson N'", () => {
+    setup({ completed: [L[0]], active: L[1] });
+    expect(screen.getByTestId("path-node-pill")).toHaveTextContent("Continue · Lesson 2");
+  });
+
+  it("all done: no current node, no pill", () => {
+    setup({ completed: [...L] });
+    expect(screen.queryByTestId("path-node-pill")).not.toBeInTheDocument();
+  });
+
+  it("unit banner: indigo accent card with a 'Unit N' eyebrow and a display-font title (AC2)", () => {
+    setup();
+    const heading = screen.getByRole("heading", { level: 2, name: "First Steps" });
+    expect(heading).toHaveClass("font-display");
+    const banner = heading.parentElement!;
+    expect(banner).toHaveClass("bg-primary", "text-on-primary");
+    expect(banner).toHaveTextContent(/^Unit 1First Steps/);
+  });
+
+  it("out-of-hearts dialog has the heart badge in its title; name unchanged (AC12)", async () => {
+    const { user } = setup({ canStartLesson: false });
+    await user.click(node(/^Lesson 1:/));
+    const dialog = screen.getByRole("dialog", { name: "You're out of hearts" });
+    expect(within(dialog).getByTestId("out-of-hearts-badge")).toBeInTheDocument();
   });
 });

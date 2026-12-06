@@ -27,6 +27,7 @@ import {
   lessonIdsOfLevel,
   makeLevelCourse,
 } from "../../rules/__tests__/level-fixtures";
+import { HEADER_CLEARANCE } from "../scroll-to-center";
 
 const mocks = vi.hoisted(() => ({ session: null as unknown }));
 vi.mock("@/lib/offline", () => ({ getLocalSession: async () => mocks.session }));
@@ -401,6 +402,52 @@ describe("scroll to the next lesson on open (GAM-010 AC8, FIX-002)", () => {
     setup();
     expect(scroll).toHaveBeenCalledWith({ top: 740, behavior: "auto" });
   });
+
+  it("FIX-009: centres below the sticky top bar, the header card stays clear of it", () => {
+    const { scroll, rect } = mockLayout(false);
+    // As on Learn: a sticky 64 px top bar, then the path.
+    const page = document.createElement("div");
+    const bar = document.createElement("section");
+    bar.style.position = "sticky";
+    bar.style.top = "0px";
+    const host = document.createElement("div");
+    page.append(bar, host);
+    document.body.append(page);
+    const box = (top: number, height: number) =>
+      ({
+        top,
+        height,
+        bottom: top + height,
+        width: 176,
+        left: 0,
+        right: 176,
+        x: 0,
+        y: top,
+      }) as DOMRect;
+    rect.mockImplementation(function (this: HTMLElement) {
+      if (this === bar) return box(0, 64);
+      // Header cards 150 px above the node (900..980).
+      if (this.hasAttribute("data-path-header")) return box(670, 80);
+      return box(900, 80);
+    });
+    render(
+      <SkillPathView
+        {...viewProps(TWO_LEVELS, A1_IDS, null)}
+        canStartLesson
+        onLockedLesson={vi.fn()}
+      />,
+      { container: host },
+    );
+    // The current level's header and its unit card are the headers it respects.
+    expect(levelSection("A2").querySelectorAll("[data-path-header]").length).toBeGreaterThan(1);
+    // Centred in 64..600 (centre 332) the scroll would be 100 + 940 - 332 = 708, leaving
+    // the headers at 62..142, under the bar. Instead they end 12 px below it.
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({
+      top: 100 + 670 - 64 - HEADER_CLEARANCE,
+      behavior: "smooth",
+    });
+    page.remove();
+  });
 });
 
 describe("GAM-008 rules on a course with levels (GAM-010 AC10, AC12, AC13)", () => {
@@ -419,7 +466,7 @@ describe("GAM-008 rules on a course with levels (GAM-010 AC10, AC12, AC13)", () 
     const [done, next, locked] = nodeControls();
     expect(done!.querySelector("[data-icon='check']")).not.toBeNull();
     expect(within(done!).getByText(/Completed/)).toBeInTheDocument();
-    expect(next!.querySelector("[data-pose='idle']")).not.toBeNull();
+    expect(next!.querySelector("[data-icon='star']")).not.toBeNull();
     expect(locked!.querySelector("[data-icon='lock']")).not.toBeNull();
     expect(within(locked!).getByText("Locked")).toBeInTheDocument();
   });
@@ -517,5 +564,24 @@ describe("SkillPath container with the German fixture course", () => {
     expect(
       await screen.findByText("Finish Unit 1, Lesson 1 to unlock this one."),
     ).toBeInTheDocument();
+  });
+});
+
+describe("redesign v2 headers (GAM-012 AC2, AC5)", () => {
+  it("unit banners show 'Level A1 ·' before the unit, outside the heading name", () => {
+    setup();
+    const h3 = screen.getAllByRole("heading", { level: 3 })[0]!;
+    expect(h3).toHaveAccessibleName(/^Unit 1: /);
+    const banner = h3.parentElement!;
+    expect(banner).toHaveClass("bg-primary");
+    expect(banner).toHaveTextContent(/^Level A1 ·Unit 1/);
+  });
+
+  it("level headers: white card button, display-font title, progress as the eyebrow", () => {
+    setup();
+    const button = within(levelSection("A1")).getAllByRole("button")[0]!;
+    expect(button).toHaveClass("bg-surface", "shadow-3d-card", "min-h-12");
+    expect(button).toHaveAccessibleName(/^A1 · Beginner, \d+ of \d+ lessons completed$/);
+    expect(within(button).getByText("A1 · Beginner")).toHaveClass("font-display");
   });
 });

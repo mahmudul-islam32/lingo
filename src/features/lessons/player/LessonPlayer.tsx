@@ -21,7 +21,14 @@ import type {
 } from "@/contracts";
 import { VisuallyHidden } from "@/components/ui";
 import { checkAnswer } from "../checking";
+import { exerciseEyebrow } from "../exercises/eyebrows";
 import { exerciseComponents } from "../exercises/registry";
+import {
+  sharedSoundEffects,
+  silentSoundEffects,
+  type SoundEffect,
+  type SoundEffects,
+} from "../sound/sound-effects";
 import { TipCard, TipStartBar } from "../tip";
 import type {
   ExerciseComponentMap,
@@ -34,7 +41,7 @@ import { PlayerHeader } from "./PlayerHeader";
 import { QuitDialog } from "./QuitDialog";
 import { sessionStats } from "./session-reducer";
 import { createSessionStore, usePlayerState } from "./session-store";
-import { summarizeSession, type LessonSessionSummary } from "./summary";
+import { summarizeSession, type LessonSessionSummary, type ReviewSource } from "./summary";
 
 /**
  * Hearts wiring for v0.3.0 (LES-009). The player only counts down the session's
@@ -49,6 +56,21 @@ export interface LessonPlayerHearts {
   onLose: (cost: number) => void;
   /** Called once when hearts reach 0, after the learner presses "Continue". No result. */
   onOutOfHearts: (session: LessonSession) => void;
+  /**
+   * Hearts earned per correct Check (LES-020, ADR-013): non-speak, `heartCost === 0`,
+   * capped at `max`. Default 0 (no earning).
+   */
+  gainPerCorrect?: number;
+  /** Cap for earned hearts. Default `GAME_CONFIG.maxHearts`. */
+  max?: number;
+  /** Called right after a "Check" that earned hearts, with the hearts actually added. */
+  onGain?: (amount: number) => void;
+  /**
+   * Practice replay of a completed lesson (LES-020, PD-065): Checks cost no hearts,
+   * `onLose` is never called, and the lesson never ends out of hearts (it may start at
+   * 0). Mistakes are still counted and re-queued; correct Checks still earn.
+   */
+  practice?: boolean;
 }
 
 export interface LessonPlayerProps {
@@ -75,9 +97,36 @@ export interface LessonPlayerProps {
   createId?: () => Uuid;
   /** Randomness for the feedback heading, injectable for tests. */
   random?: () => number;
+  /**
+   * Play sound effects (LES-012): a chime on a correct Check, a soft low tone on a wrong
+   * one, a fanfare when the lesson is complete. Pass `Settings.soundEffectsEnabled`.
+   * Default `false` (silent).
+   */
+  soundEffectsEnabled?: boolean;
+  /** Sound player, injectable for tests. Default: the app-wide Web Audio player. */
+  sounds?: SoundEffects;
+  /**
+   * Review session (LES-023): `lesson` is the review "lesson" from `buildReviewLesson`
+   * and this maps each exercise to its source lesson, so the summary becomes a review
+   * result with per-source outcomes. Use `ReviewPlayer` rather than setting it by hand.
+   */
+  review?: ReviewSource;
 }
 
 type AnyExerciseComponent = ComponentType<ExerciseComponentProps>;
+
+/**
+ * The sound for a Check (LES-012), or `null` for none. Explain cards and open tasks are
+ * ungraded, and a skip is not an answer, so they stay silent. Match pairs only reach a
+ * Check once every pair is matched, which the player always shows as correct.
+ */
+export function checkSound(type: ExerciseType, result: AnswerCheckResult): SoundEffect | null {
+  if (type === "explain" || type === "task") return null;
+  if (type === "match_pairs") return "correct";
+  if (result.outcome === "correct") return "correct";
+  if (result.outcome === "incorrect") return "incorrect";
+  return null;
+}
 
 const defaultNow = () => new Date();
 const defaultCreateId = () => crypto.randomUUID();
@@ -144,6 +193,9 @@ export function LessonPlayer({
   now = defaultNow,
   createId = defaultCreateId,
   random,
+  soundEffectsEnabled = false,
+  sounds,
+  review: reviewSource,
 }: LessonPlayerProps) {
   const [store] = useState(() =>
     createSessionStore({
@@ -154,6 +206,9 @@ export function LessonPlayer({
       sessionId: createId(),
       heartsAtStart: hearts?.initial,
       heartsEnforced: hearts !== undefined,
+      heartsPractice: hearts?.practice ?? false,
+      heartsGainPerCorrect: hearts?.gainPerCorrect ?? 0,
+      ...(hearts?.max !== undefined ? { heartsMax: hearts.max } : {}),
     }),
   );
   // Components are fixed for the session, like the supported types.
@@ -173,7 +228,10 @@ export function LessonPlayer({
   const [quitOpen, setQuitOpen] = useState(false);
   const quitOpenRef = useLatest(quitOpen);
   const nowRef = useLatest(now);
-  const callbacks = useLatest({ onFinish, onQuit, hearts });
+  const callbacks = useLatest({ onFinish, onQuit, hearts, reviewSource });
+  const soundRef = useLatest(
+    soundEffectsEnabled ? (sounds ?? sharedSoundEffects()) : silentSoundEffects,
+  );
   const endedRef = useRef(false);
 
   // -- Session end → callbacks (exactly once) ---------------------------------------
@@ -181,15 +239,23 @@ export function LessonPlayer({
   useEffect(() => {
     if (endedRef.current || status === "in_progress") return;
     endedRef.current = true;
-    const { session, completedAt } = store.getState().state;
+    const { session, completedAt, heartsLost, heartsGained } = store.getState().state;
     if (status === "completed" && completedAt) {
-      callbacks.current.onFinish(summarizeSession(session, completedAt));
+      soundRef.current.play("complete");
+      callbacks.current.onFinish(
+        summarizeSession(
+          session,
+          completedAt,
+          { heartsLost, heartsGained },
+          callbacks.current.reviewSource,
+        ),
+      );
     } else if (status === "quit") {
       callbacks.current.onQuit();
     } else if (status === "out_of_hearts") {
       callbacks.current.hearts?.onOutOfHearts(session);
     }
-  }, [status, store, callbacks]);
+  }, [status, store, callbacks, soundRef]);
 
   // -- Actions -------------------------------------------------------------------------
   const runCheck = useCallback(
@@ -200,10 +266,20 @@ export function LessonPlayer({
       if (!exercise || exercise.type !== answer.type) return;
       const result = checkAnswer({ exercise, answer });
       dispatch({ type: "check", answer, result, now: nowRef.current() });
+      const sound = checkSound(exercise.type, result);
+      if (sound) soundRef.current.play(sound);
+      // TELC-001: an explain card has nothing to review; "Continue" moves straight on.
+      if (exercise.type === "explain") dispatch({ type: "continue", now: nowRef.current() });
       const heartsConfig = callbacks.current.hearts;
-      if (heartsConfig && result.heartCost > 0) heartsConfig.onLose(result.heartCost);
+      if (!heartsConfig) return;
+      // The reducer decides what the Check cost or earned (practice, cap, speak).
+      const next = store.getState().state;
+      const lost = next.heartsLost - current.heartsLost;
+      const gained = next.heartsGained - current.heartsGained;
+      if (lost > 0) heartsConfig.onLose(lost);
+      if (gained > 0) heartsConfig.onGain?.(gained);
     },
-    [store, dispatch, nowRef, callbacks],
+    [store, dispatch, nowRef, callbacks, soundRef],
   );
 
   const handleCheck = useCallback(() => {
@@ -284,6 +360,7 @@ export function LessonPlayer({
     return <LessonPlayerError onRetry={onRetry} onBack={onQuit} />;
   }
 
+  const noun = reviewSource ? "review" : "lesson";
   const total = stats.progressMax;
   const position = Math.min(stats.correctCount + 1, Math.max(total, 1));
   const valueText = `Exercise ${position} of ${total}`;
@@ -308,7 +385,7 @@ export function LessonPlayer({
       : null;
 
   return (
-    <div className="flex h-dvh flex-col bg-canvas text-fg">
+    <div className="flex h-dvh flex-col bg-surface text-fg">
       <PlayerHeader
         value={stats.correctCount}
         max={total}
@@ -316,6 +393,7 @@ export function LessonPlayer({
         onQuitRequest={openQuit}
         closeButtonRef={closeButtonRef}
         heartsSlot={heartsSlot}
+        noun={noun}
       />
 
       <VisuallyHidden role="status" aria-live="polite" aria-atomic="true">
@@ -340,8 +418,11 @@ export function LessonPlayer({
         {!showTip && exercise && Component && state.presentationKey && (
           <div
             key={state.presentationKey}
-            className="mx-auto w-full max-w-2xl px-4 py-4 motion-safe:animate-slide-up"
+            className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-6 pt-5 pb-6 motion-safe:animate-slide-up"
           >
+            <p data-testid="exercise-eyebrow" className="eyebrow text-eyebrow">
+              {exerciseEyebrow(exercise)}
+            </p>
             <Component
               exercise={exercise}
               presentationKey={state.presentationKey}
@@ -366,6 +447,13 @@ export function LessonPlayer({
           feedback={feedback}
           canCheck={state.pendingAnswer !== null}
           showCheck={!isMatchPairs}
+          checkLabel={
+            exercise?.type === "explain"
+              ? "Continue"
+              : exercise?.type === "task"
+                ? "Show model answer"
+                : "Check"
+          }
           learningLanguage={learningLanguage}
           knownLanguage={knownLanguage}
           onCheck={handleCheck}
@@ -379,6 +467,7 @@ export function LessonPlayer({
         onKeepLearning={keepLearning}
         onQuit={confirmQuit}
         returnFocusRef={closeButtonRef}
+        noun={noun}
       />
     </div>
   );

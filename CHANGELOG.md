@@ -16,6 +16,193 @@ the release where it becomes user-facing.
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-03
+
+Life in Germany topics: Practice has a new card with 7 everyday situations, each listing the
+A1 and A2 lessons that practise it. This build also contains accounts and sync for v0.6.0,
+merged but switched off: nothing about them is visible or sent anywhere yet.
+
+### Added
+
+- "Life in Germany" on Practice: 7 topics (registering your address, at the doctor's, at the
+  supermarket, bus and train, your flat, work, letters and forms), each listing its A1 and A2
+  lessons with the same Done / Up next / Open / Locked state as the path. Topics never unlock
+  a lesson early or change XP, and work offline [CTO-023] (#132) [CON-005] (#141) [GAM-016]
+  (#142)
+- Release acceptance for v0.5.6 and v0.6.0 part A, with the decisions on releasing accounts
+  dark and the topics card name (PD-088 to PD-091) [PM-014] (#130) [PM-ACC7] (#143)
+
+### Internal
+
+- Accounts and sync, switched off in this build: email sign-up, log-in and password reset, the
+  "Save your progress" prompt and guest-to-account migration, push and pull sync with a second
+  device, log-out, and the Profile account card. They switch on with v0.6.0; without the
+  Supabase build variables the app shows none of it and makes no request to Supabase, and the
+  Supabase library isn't downloaded or cached [CTO-025] (#131) [PLT-010] (#134) [PLT-013]
+  (#135) [PLT-014] (#136) [PLT-015] (#137) [PLT-017] (#138) [PLT-012] (#139) [PLT-016] (#140)
+- Logging in on a second device merges settings instead of replacing them: goal dates are kept
+  per course and the start level is never lost (ADR-020) [CTO-025] (#131)
+- The deprecated single goal-plan setting can no longer be written [CTO-021] (#126)
+- Formatting is checked in CI; marketing docs are left to their owner [CTO-022] (#128)
+- Team status for the 2026-11-27 run (#129)
+
+### Fixed
+
+- The review error screen's button says "Back", since it goes to Practice [FIX-015] (#127)
+- Accessibility checks in the e2e suite wait for entrance animations, ending a flaky
+  color-contrast failure [FIX-016] (#133)
+- The topics e2e fails, instead of skipping, if the topics data is missing [FIX-019] (#144)
+
+## [0.5.5] - 2026-11-27
+
+Smart review: the exercises you got wrong, or haven't seen for a while, come back in short
+review sessions from the Practice tab. Review is free, works at 0 hearts and earns XP like a
+lesson. Goal dates now belong to each course, so a plan for German no longer changes the
+numbers of telc B1.
+
+### Added
+
+- Smart review: every finished session stores how each exercise went; a "Review" card on
+  Practice offers the exercises that are due, and `/review` plays up to 10 of them with the
+  practice hearts rules. Review results count for XP, streak and daily goal but never
+  complete a lesson [CTO-019] (#115) [LES-023] (#116) [GAM-015] (#119) [PLT-029] (#120)
+- A goal date per course: Profile, Learn and the results row show the plan of the course
+  you are on; switching courses keeps each course's plan; plans saved by v0.5.4 move to
+  the course they were made for [CTO-018] (#114) [GAM-014] (#117) [PLT-028] (#118)
+- Marketing: positioning and launch kit refreshed for v0.5.4, with Smart review drafts
+  marked as not yet released (nothing published) [MKT-002] (#122)
+- Release acceptance for v0.5.5: every ticket accepted; the review error label follows as
+  FIX-015 and the removal of the old goal-plan patch field as CTO-021 (PD-083, PD-084)
+  [PM-013] (#124)
+
+### Changed
+
+- Exercise ids are documented and tested as unique across all courses, which smart review
+  relies on [CTO-020] (#123)
+- Team status for the 2026-11-26 run (#121)
+
+## [0.5.4] - 2026-11-26
+
+Goal date: a learner can pick a level and a date ("A2 by 25 March"), and Polyglow shows
+how many lessons are left, whether the daily goal covers them, and a one-tap way to raise
+it. This release also carries the owner's exam-prep work: the telc B1 Exam Prep and
+Einbürgerungstest courses with a course switch in Profile, sound effects, and system
+fonts.
+
+### Added
+
+- Goal date: a "Goal date" setting in Profile (level and date), a goal card on Learn with
+  "Use X XP a day", and a goal row on the results screen. The plan is computed on the
+  device from saved results. Courses without levels (Einbürgerungstest) show no goal on
+  Learn, in Profile or on results [CTO-017] (#101) [GAM-013] (#102) [PLT-027] (#103)
+  [LES-022] (#108) [FIX-014] (#112)
+- telc B1 Exam Prep and Einbürgerungstest courses, exam-prep exercise types (exam
+  questions, teaching cards) and a course switch in Profile [TELC-001] (#104)
+- telc course levels A1, A2 and B1 with start-level switching [TELC-003] (#104)
+- Niedersachsen state questions and pictures for picture questions [TELC-004] [TELC-005]
+  (#106)
+- Sound effects for correct, wrong and lesson complete, with an on/off setting in Profile
+  [LES-012] (#105)
+- Marketing: market research, personas, positioning, pricing proposal, launch plan and a
+  draft launch kit (nothing published) [MKT-001] (#99)
+- Product decisions on the marketing proposals (PD-071) and the pricing position: free
+  with no ads through v1.0.0, charging is the owner's decision (PD-072); v0.5.4 tickets
+  [PM-010] (#100)
+- Release acceptance for v0.5.4: every ticket accepted. CTO-017, GAM-013 and LES-022 on
+  first review; PLT-027 through FIX-014, after it was rejected on AC 10 (PD-077). The goal
+  plan becomes per course in v0.5.5, before the v0.6.0 settings sync (PD-078, CTO-018)
+  [PM-011] (#111) [PM-012] (#113)
+
+### Changed
+
+- System font stacks (SF Pro, Segoe UI, Roboto) instead of downloaded fonts [TELC-002]
+  (#104)
+- Team process: a revert guard before every squash-merge [CHORE-005] (#35) and a
+  marketing and growth agent [CHORE-006] (#98)
+
+### Fixed
+
+- The Profile sound toggle's accessible name contains its visible text (axe
+  label-content-name-mismatch) [FIX-012] (#107)
+- PWA e2e specs get a longer timeout for the larger service-worker precache [FIX-013]
+  (#109)
+- Results fit 375 × 667 with the goal row on wider system fonts [LES-022] (#108)
+- Learn no longer shows a "Set a goal date" link that opens nothing on courses without
+  levels, and Profile drops a stale `?edit=goal-date` [FIX-014] (#112)
+
+## [0.5.3] - 2026-11-20
+
+Redesign: every screen follows the owner's new visual design (PD-066). Polyglow and Lumi
+stay; the look is new: a light theme, Bricolage Grotesque and DM Sans, an indigo and coral
+palette with gold XP, and "3D" cards and buttons. The bottom navigation has four tabs:
+Learn, Practice, Leagues and Profile. Behaviour is unchanged.
+
+### Added
+
+- Practice tab: a list of the lessons you have finished, to replay for free; correct
+  answers earn hearts [GAM-012] (#88) [PLT-026] (#90)
+- Leagues tab with an honest "Leagues arrive with accounts" state and your own XP this
+  week, without invented names or ranks [GAM-012] (#88) [PLT-026] (#90)
+- Profile: real stats (day streak, total XP, lessons done, start level), an "XP this
+  week" chart with the daily-goal line, and a Daily goal setting [PLT-026] (#90)
+- Design references in `docs/design/v2` and ADR-014 [CTO-016] (#87); product decision
+  PD-066 and the v0.5.3 tickets [PM-009] (#86)
+
+### Changed
+
+- Design system v2: light theme only (dark mode dropped for now), new colour, radius and
+  3D shadow tokens, self-hosted Bricolage Grotesque and DM Sans, restyled shared
+  components and new Chip, StatTile, OptionCard and NavTab [CTO-016] (#87)
+- Learn path: course chip, streak, XP and hearts top bar, indigo unit banners and big
+  round path nodes [GAM-012] (#88)
+- Onboarding, app shell, offline and error screens, app icons and manifest colours
+  [PLT-026] (#90)
+- Lesson player, exercises, feedback sheets, tip card, out-of-hearts screen and results
+  [LES-021] (#91)
+
+### Fixed
+
+- Practice screen test no longer depends on the day it runs [FIX-008] (#89)
+- The level header is no longer left under the top bar after Learn scrolls to the next
+  lesson [FIX-009] (#92)
+- Results show "Streak started!" once, the daily-goal bar is gold, and a stalled audio
+  clip falls back to speech after 3 s [FIX-010] (#93)
+- e2e: lesson helpers wait for a listen exercise's audio to settle before answering
+  (#91)
+
+### Documentation
+
+- Design v2 reference README mapping each screen to its ticket [FIX-011] (#96); v0.5.3
+  acceptance and PD-067 … PD-070 [PM-ACC4] (#95)
+
+## [0.5.2] - 2026-11-19
+
+Choose where to start and earn hearts back: a guest can start the German course at A1 or
+A2, and every correct answer gives back a heart, so running out of hearts no longer stops
+practice. This release also ships the fill-the-gap (cloze) exercise.
+
+**Why 0.5.1 has no release of its own.** Milestone v0.5.1 (the cloze exercise contract and
+component, CTO-009 and LES-015) was merged on `main` but not released separately. It ships
+in 0.5.2 together with the start-level and earn-hearts work.
+
+### Added
+
+- Cloze (fill-the-gap) exercise contract and component, milestone v0.5.1
+  [CTO-009] (#71) [LES-015] (#72)
+- Choosing a starting level (A1 Beginner or A2 Elementary) in onboarding, in Profile and
+  with "Start here" on a locked level of the path [CTO-015] (#80) [GAM-011] (#81)
+  [PLT-025] (#82)
+- Hearts earned by correct answers (up to 5), and free practice of finished lessons that
+  never costs hearts [LES-020] (#83)
+- German B1 product plan and B1 tech plan with ADR stubs [CON-DE-B1-PLAN] (#73)
+  [CTO-010] (#77)
+
+### Fixed
+
+- Lumi shows the ember state on lesson error and audio-unavailable screens [FIX-005] (#70)
+- Stable path e2e test and one hearts warning per failed read [FIX-006] (#76)
+- Offline banner accessibility check waits for the banner to settle [FIX-007] (#78)
+
 ## [0.5.0] - 2026-11-16
 
 German A1 and A2 in one release: a guest picks German at onboarding, works through the

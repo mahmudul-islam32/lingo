@@ -18,6 +18,7 @@ export type {
   SettingsPatch,
 } from "./repositories";
 export {
+  deleteLocalData,
   getLocalSession,
   openLocalSession,
   resetLocalSession,
@@ -26,6 +27,15 @@ export {
   type StorageInfo,
 } from "./session";
 export type { SyncQueueStore } from "./sync-queue";
+export { onSyncQueueChanged } from "./queue-events";
+export { newUuid as newUuidForSync } from "./ids";
+export { CURRENT_KEY, SYNC_META_KEY, type LocalStore, type StoreTx } from "./store";
+export {
+  buildGuestMigrationPayload,
+  type AccountSwitchMode,
+  type DeviceSnapshot,
+  type LocalAccountStore,
+} from "./account";
 export type { CorruptRecordEvent, CorruptRecordReporter } from "./validation";
 export {
   loadLocalProgress,

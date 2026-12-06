@@ -1,12 +1,24 @@
 # Polyglow architecture
 
-- **Owner:** cto · **Status:** v1 (CTO-002) · **Last updated:** 2026-11-16
+- **Owner:** cto · **Status:** v1 (CTO-002) · **Last updated:** 2026-11-21
 - Decisions: [ADR-001 scaffold](adr/ADR-001-scaffold.md), [ADR-002 contracts](adr/ADR-002-contracts.md),
   [ADR-003 Supabase](adr/ADR-003-supabase.md), [ADR-004 design tokens and UI primitives](adr/ADR-004-design-tokens-ui-primitives.md),
   [ADR-005 client query cache](adr/ADR-005-client-query-cache.md),
   [ADR-006 webpack production build](adr/ADR-006-webpack-production-build-serwist.md), [ADR-007 release tagging](adr/ADR-007-release-tagging-v0.1.0-v0.2.0.md),
   [ADR-008 German course and CEFR levels](adr/ADR-008-german-course-cefr-levels.md),
-  [ADR-009 cloze exercise](adr/ADR-009-cloze-exercise.md)
+  [ADR-009 cloze exercise](adr/ADR-009-cloze-exercise.md),
+  [ADR-013 start level and earning hearts](adr/ADR-013-start-level-and-earning-hearts.md),
+  [ADR-014 design system v2](adr/ADR-014-design-system-v2.md),
+  [ADR-015 goal date](adr/ADR-015-goal-date.md),
+  [ADR-018 goal plan per course](adr/ADR-018-goal-plan-per-course.md),
+  [ADR-019 smart review outcomes](adr/ADR-019-smart-review-outcomes.md),
+  [ADR-020 accounts and sync engine](adr/ADR-020-accounts-and-sync-engine.md),
+  [ADR-021 topics](adr/ADR-021-topics.md)
+- Local Supabase harness: [local-supabase.md](local-supabase.md); hosted project runbook:
+  [hosted-supabase.md](hosted-supabase.md)
+- Proposed (B1 tech plan CTO-010): [ADR-010 typed answers](adr/ADR-010-typed-answers.md),
+  [ADR-011 reading passages](adr/ADR-011-reading-passages.md),
+  [ADR-012 grammar note card](adr/ADR-012-grammar-note-card.md)
 - Contract changes: [contract-requests.md](contract-requests.md)
 
 Every agent reads this file before starting a ticket. If code and this document
@@ -53,24 +65,24 @@ Key properties:
 
 ## 2. Module boundaries
 
-| Folder                         | Owner                                | Contains                                                                                                                                                                        |
-| ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/contracts`                | cto                                  | zod schemas, inferred types, config constants, text normalisation, API signatures                                                                                               |
-| `src/app`                      | dev-platform                         | routes, layouts, providers (Query client, stores), PWA shell, manifest                                                                                                          |
-| `src/features/lessons`         | dev-lessons                          | lesson player, exercise components, session store, `checking/` (CheckAnswer)                                                                                                    |
-| `src/features/gamification`    | dev-gamification                     | `rules/` (xp, streak, hearts, daily goal, progress), results/hearts/streak UI                                                                                                   |
-| `src/features/path`            | dev-gamification                     | skill path UI, `rules/` (ComputePathNodes)                                                                                                                                      |
-| `src/features/auth`            | dev-platform                         | sign up / in / out, Google, reset, guest → account migration                                                                                                                    |
-| `src/features/profile`         | dev-platform                         | profile and settings screens                                                                                                                                                    |
-| `src/lib/offline`              | dev-platform                         | Dexie database, repositories (ProgressRepository, ProfileRepository)                                                                                                            |
-| `src/lib/sync`                 | dev-platform                         | SyncEngine: queue drain, backoff, pull                                                                                                                                          |
-| `src/lib/content` _(proposed)_ | dev-platform                         | ContentRepository: loads bundled course/lesson JSON                                                                                                                             |
-| `src/lib/query` _(proposed)_   | cto                                  | TanStack Query client factory, shared `queryKeys`, test helpers (CTO-006, ADR-005)                                                                                              |
-| `src/lib/supabase`             | cto (schema) / dev-platform (client) | Supabase browser client, generated DB types                                                                                                                                     |
-| `src/components/ui`            | shared                               | design tokens + primitives (CTO-004, ADR-004): Button, IconButton, Card, ProgressBar, Dialog/Modal, Toast, HeartIcon, XpBadge, Skeleton, Spinner, VisuallyHidden, icons, `cn()` |
-| `content/**`                   | pm                                   | course JSON                                                                                                                                                                     |
-| `public/audio/**` _(proposed)_ | pm                                   | pre-generated TTS audio                                                                                                                                                         |
-| `supabase/**`                  | cto                                  | migrations, RLS, seed                                                                                                                                                           |
+| Folder                         | Owner                                | Contains                                                                                                                                                                                                                                                                                    |
+| ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/contracts`                | cto                                  | zod schemas, inferred types, config constants, text normalisation, API signatures                                                                                                                                                                                                           |
+| `src/app`                      | dev-platform                         | routes, layouts, providers (Query client, stores), PWA shell, manifest                                                                                                                                                                                                                      |
+| `src/features/lessons`         | dev-lessons                          | lesson player, exercise components, session store, `checking/` (CheckAnswer)                                                                                                                                                                                                                |
+| `src/features/gamification`    | dev-gamification                     | `rules/` (xp, streak, hearts, daily goal, progress), results/hearts/streak UI                                                                                                                                                                                                               |
+| `src/features/path`            | dev-gamification                     | skill path UI, `rules/` (ComputePathNodes)                                                                                                                                                                                                                                                  |
+| `src/features/auth`            | dev-platform                         | sign up / in / out, Google, reset, guest → account migration                                                                                                                                                                                                                                |
+| `src/features/profile`         | dev-platform                         | profile and settings screens                                                                                                                                                                                                                                                                |
+| `src/lib/offline`              | dev-platform                         | Dexie database, repositories (ProgressRepository, ProfileRepository)                                                                                                                                                                                                                        |
+| `src/lib/sync`                 | dev-platform                         | SyncEngine: queue drain, backoff, pull                                                                                                                                                                                                                                                      |
+| `src/lib/content` _(proposed)_ | dev-platform                         | ContentRepository: loads bundled course/lesson JSON                                                                                                                                                                                                                                         |
+| `src/lib/query` _(proposed)_   | cto                                  | TanStack Query client factory, shared `queryKeys`, test helpers (CTO-006, ADR-005)                                                                                                                                                                                                          |
+| `src/lib/supabase`             | cto (schema) / dev-platform (client) | Supabase browser client, generated DB types                                                                                                                                                                                                                                                 |
+| `src/components/ui`            | shared                               | design tokens + primitives (CTO-004, ADR-004; v2 light theme CTO-016, ADR-014, references in `docs/design/v2/`): Button, IconButton, Card, ProgressBar, Dialog/Modal, Toast, HeartIcon, XpBadge, Chip, StatTile, OptionCard, NavTab, Skeleton, Spinner, VisuallyHidden, Lumi, icons, `cn()` |
+| `content/**`                   | pm                                   | course JSON                                                                                                                                                                                                                                                                                 |
+| `public/audio/**` _(proposed)_ | pm                                   | pre-generated TTS audio                                                                                                                                                                                                                                                                     |
+| `supabase/**`                  | cto                                  | migrations, RLS, seed                                                                                                                                                                                                                                                                       |
 
 _(proposed)_ = not yet in the `CLAUDE.md` ownership table; the orchestrator should add it.
 
@@ -167,7 +179,7 @@ lesson results, after which every aggregate is recomputed.
 | Fact           | Rule                                                                                |
 | -------------- | ----------------------------------------------------------------------------------- |
 | `LessonResult` | Grow-only set keyed by client UUID. Server insert is `ON CONFLICT (id) DO NOTHING`. |
-| `Settings`     | Last-write-wins on `updatedAt` (whole record).                                      |
+| `Settings`     | Last-write-wins on `updatedAt` (whole record, `goalPlans` included; ADR-018 §6).    |
 | `Profile`      | Last-write-wins on `updatedAt` (editable fields only; `joinedAt` = earliest).       |
 | `HeartsState`  | Last-write-wins on `updatedAt`, then lazily refilled at read time.                  |
 
@@ -214,6 +226,10 @@ devices within seconds, which is acceptable for MVP.
   `updateSettings` creates it with `DEFAULT_SETTINGS` for the toggles and
   `completeOnboarding` sets `onboardedAt` (CR-002). No network call is needed, so G1 (first lesson within 2 minutes) works even
   offline. Guests play with the same rules, hearts included (PD-003 Q3).
+- **Accounts flag (ADR-020 §1).** Accounts exist only when `NEXT_PUBLIC_SUPABASE_URL` and
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set at build time; otherwise the build is guest-only
+  with no auth UI and zero Supabase requests. Push, pull, the callback route, account
+  switching and log-out: ADR-020.
 - **Accounts.** Supabase Auth with email + password, Google OAuth and password reset,
   using the browser client (`@supabase/supabase-js`, session persisted in
   localStorage). No SSR auth. Auth screens need a connection and say so when offline.
@@ -224,7 +240,8 @@ devices within seconds, which is acceptable for MVP.
   - lesson results: inserted with `ON CONFLICT DO NOTHING` (union);
   - new account (no remote rows): guest profile, settings and hearts become the
     account's, `joinedAt` kept from the guest;
-  - existing account: newer `updatedAt` wins per record;
+  - existing account: newer `updatedAt` wins per record, except settings, which merge
+    (`goalPlans` united by course, `startLevel` never dropped; ADR-020 §8);
   - on success the client rewrites `identity` to `account`, clears the guest queue
     and pulls. On failure nothing changes locally and the prompt can retry.
 - **Log out** clears the Dexie database after a final sync attempt (warns if unsynced
@@ -238,20 +255,22 @@ All constants come from `GAME_CONFIG` in `src/contracts/config.ts`. The function
 are in `src/contracts/api.ts`; implementations are owned by dev-gamification in
 `src/features/gamification/rules/` (path rules in `src/features/path/rules/`).
 
-| Rule           | Function                   | Definition                                                                                                                                                                                                                                                 |
-| -------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lesson XP      | `computeLessonXp`          | `base = xpPerLesson` (10) for every completed lesson incl. replays; `perfectBonus = perfectLessonBonusXp` (5) iff the lesson is perfect.                                                                                                                   |
-| Perfect        | (in result)                | `mistakeCount === 0 && exerciseCount − skippedCount ≥ 1` (PD-012, CR-003), counting attempts with `mistake: true` (incorrect answers, plus 1 per match pairs with a mismatch). Skipped exercises are never mistakes; an all-skipped lesson is not perfect. |
-| Accuracy       | (in result)                | `firstTryCorrectCount / (exerciseCount − skippedCount)`; 1 if the denominator is 0.                                                                                                                                                                        |
-| XP events      | `deriveXpEvents`           | One `XpEvent` per non-zero breakdown line of a result.                                                                                                                                                                                                     |
-| Total XP       | `computeUserProgress`      | Sum of `xpEarned` over all results.                                                                                                                                                                                                                        |
-| Hearts         | `loseHearts`               | −`heartsLostPerMistake` (1) per incorrect non-speak answer, clamped at 0. If hearts were full, `refillStartedAt = now`.                                                                                                                                    |
-| Heart refill   | `refillHearts`             | `n = floor((now − refillStartedAt) / 4 h)`; `current = min(5, current + n)`; `refillStartedAt += n·4 h`, or `null` when full. Applied lazily on read.                                                                                                      |
-| Hearts view    | `viewHearts`               | `nextRefillAt = refillStartedAt + 4 h`; `fullAt = refillStartedAt + (5 − current)·4 h`; `canStartLesson = current > 0`.                                                                                                                                    |
-| Daily goal     | `computeDailyGoalProgress` | Sum `xpEarned` of results with `localDate === today`; `reached = earned ≥ goalXp` (10/20/30/50).                                                                                                                                                           |
-| Streak         | `computeStreak`            | From distinct result `localDate`s: `current` = run of consecutive days ending today, or ending yesterday if nothing today yet; 0 otherwise. `longest` = longest run ever. `extendedToday` = today is in the set.                                           |
-| Path unlock    | `computePathNodes`         | Course order across units. Completed if a result exists; the first not-completed lesson is available (or `in_progress` if it is the active one); the rest are locked. Completed lessons stay replayable.                                                   |
-| Answer → heart | `checkAnswer`              | `heartCost = 1` for `incorrect` non-speak outcomes and for match pairs with `mismatchCount > 0` (at most 1 per exercise); else 0.                                                                                                                          |
+| Rule           | Function                   | Definition                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lesson XP      | `computeLessonXp`          | `base = xpPerLesson` (10) for every completed lesson incl. replays; `perfectBonus = perfectLessonBonusXp` (5) iff the lesson is perfect.                                                                                                                                                                                                                 |
+| Perfect        | (in result)                | `mistakeCount === 0 && exerciseCount − skippedCount ≥ 1` (PD-012, CR-003), counting attempts with `mistake: true` (incorrect answers, plus 1 per match pairs with a mismatch). Skipped exercises are never mistakes; an all-skipped lesson is not perfect.                                                                                               |
+| Accuracy       | (in result)                | `firstTryCorrectCount / (exerciseCount − skippedCount)`; 1 if the denominator is 0.                                                                                                                                                                                                                                                                      |
+| XP events      | `deriveXpEvents`           | One `XpEvent` per non-zero breakdown line of a result.                                                                                                                                                                                                                                                                                                   |
+| Total XP       | `computeUserProgress`      | Sum of `xpEarned` over all results.                                                                                                                                                                                                                                                                                                                      |
+| Hearts         | `loseHearts`               | −`heartsLostPerMistake` (1) per incorrect non-speak answer, clamped at 0. If hearts were full, `refillStartedAt = now`.                                                                                                                                                                                                                                  |
+| Hearts gain    | `gainHearts`               | +`heartsGainedPerCorrectAnswer` (1) per correct non-speak Check with `heartCost` 0, capped at 5; at max `refillStartedAt = null`, else the clock is kept. Practice (completed lesson) never costs hearts and may start at 0 (`practiceCostsHearts: false`, ADR-013).                                                                                     |
+| Heart refill   | `refillHearts`             | `n = floor((now − refillStartedAt) / 4 h)`; `current = min(5, current + n)`; `refillStartedAt += n·4 h`, or `null` when full. Applied lazily on read.                                                                                                                                                                                                    |
+| Hearts view    | `viewHearts`               | `nextRefillAt = refillStartedAt + 4 h`; `fullAt = refillStartedAt + (5 − current)·4 h`; `canStartLesson = current > 0`.                                                                                                                                                                                                                                  |
+| Daily goal     | `computeDailyGoalProgress` | Sum `xpEarned` of results with `localDate === today`; `reached = earned ≥ goalXp` (10/20/30/50).                                                                                                                                                                                                                                                         |
+| Streak         | `computeStreak`            | From distinct result `localDate`s: `current` = run of consecutive days ending today, or ending yesterday if nothing today yet; 0 otherwise. `longest` = longest run ever. `extendedToday` = today is in the set.                                                                                                                                         |
+| Path unlock    | `computePathNodes`         | Course order across units. Completed if a result exists; the first not-completed lesson is available (or `in_progress` if it is the active one); the rest are locked. Completed lessons stay replayable. With `Settings.startLevel` (ADR-013) lessons of earlier levels are available and the frontier starts at that level.                             |
+| Goal date      | `computeGoalPlan`          | Not-completed lessons from the effective start level through `goalPlanFor(s, c).targetLevel`; `daysLeft = targetDate − today`; `ceil` lessons a day; suggested goal = smallest option ≥ lessons a day × 10 XP, else the largest. Status `reached` > `date-passed` > `on-track` > `raise-goal` > `tight`. Computed on the device, never stored (ADR-015). |
+| Answer → heart | `checkAnswer`              | `heartCost = 1` for `incorrect` non-speak outcomes and for match pairs with `mismatchCount > 0` (at most 1 per exercise); else 0.                                                                                                                                                                                                                        |
 
 ### Streak day boundary: device local timezone
 
@@ -302,6 +321,8 @@ split words; speech (`foldDiacritics`) folds umlauts and ß → ss. Speech local
   validates every file in CI and checks cross-file rules: one lesson file per manifest
   entry, matching `courseId`/`unitId`, and (when `CONTENT_REQUIRE_AUDIO=1`, enabled
   once audio exists) that every audio path exists under `public/`.
+- Topics (ADR-021): optional `content/courses/<courseId>/topics.json` (`CourseTopicsSchema`),
+  lessons of that course only, at most 2 topics per lesson; `ContentRepository.getTopics`.
 - `src/lib/content` loads lessons with dynamic `import()` per lesson so each lesson is a
   separate chunk, precached by the service worker. Bump `course.version` on every
   content change.
@@ -390,3 +411,24 @@ Devs never edit `/src/contracts`. They add an entry to
 [contract-requests.md](contract-requests.md); the cto approves or rejects with
 reasoning, makes the change on a `chore/` branch, lists every affected feature, and
 bumps `CONTRACTS_VERSION` if a synced payload changes incompatibly.
+
+Planned contract changes for B1 (CTO-010): typed answers (CTO-011, ADR-010, v1.1.0),
+reading passages and MC `direction` (CTO-012, ADR-011, v1.1.0), grammar note card
+(CTO-013, ADR-012, v1.2.0). The offline budget for 210 lessons (CTO-014) updates §10 and
+§13 together with PLT-015.
+
+CTO-015 (ADR-013): optional `Settings.startLevel`, `GAME_CONFIG.heartsGainedPerCorrectAnswer`
+and `practiceCostsHearts`, `GainHearts`, and the optional `startLevel` argument of
+`ComputePathNodes`.
+
+CTO-017 (ADR-015): optional, nullable `Settings.goalPlan` (`null` clears),
+`GAME_CONFIG.goalPlanMaxDays` (730), `GoalPlanStatus` and `ComputeGoalPlan`.
+
+CTO-018 (ADR-018): `Settings.goalPlans` (one plan per course; `goalPlan` is legacy,
+read-only), the selector `goalPlanFor`, the migration `normalizeGoalPlans`, `withGoalPlan`
+and `SettingsPatch.goalPlanUpdate`.
+
+CTO-019 (ADR-019): `LessonResult.exerciseOutcomes` (one `ExerciseOutcome` per presented
+exercise) and `LessonResult.kind` (`"review"` uses `REVIEW_SESSION_ID`; review results
+never complete a lesson), `ReviewItem`, `ReviewSelection`, `SelectReviewItems`,
+`REVIEW_EXERCISE_TYPES`, `GAME_CONFIG.reviewSessionSize` and `reviewIntervalsDays`.

@@ -7,7 +7,15 @@ export type {
 } from "./exercises/types";
 export { exerciseComponents } from "./exercises/registry";
 export {
+  createSoundEffects,
+  sharedSoundEffects,
+  silentSoundEffects,
+  type SoundEffect,
+  type SoundEffects,
+} from "./sound/sound-effects";
+export {
   buildLessonResult,
+  exerciseOutcomesOf,
   LessonPlayer,
   LessonPlayerError,
   LessonPlayerSkeleton,
@@ -18,7 +26,15 @@ export {
   type LessonPlayerHearts,
   type LessonPlayerProps,
   type LessonSessionSummary,
+  type ReviewSource,
 } from "./player";
+export {
+  REVIEW_TITLE,
+  ReviewPlayer,
+  buildReviewLesson,
+  type ReviewLesson,
+  type ReviewPlayerProps,
+} from "./review";
 export {
   FeedbackPanel,
   correctAnswerLanguage,
@@ -40,6 +56,9 @@ export {
 export { ListenExercise, type ListenExerciseProps } from "./exercises/listen/ListenExercise";
 export {
   ResultsScreen,
+  RESULTS_HEADING,
+  REVIEW_MORE_LABEL,
+  REVIEW_RESULTS_HEADING,
   formatAccuracy,
   formatDuration,
   toLessonResult,
@@ -52,7 +71,11 @@ export {
   LessonHeartsMeter,
   OutOfHeartsScreen,
   OUT_OF_HEARTS_HEADING,
+  OUT_OF_HEARTS_PRACTICE_HINT,
   OUT_OF_HEARTS_REASSURANCE,
+  PracticeBadge,
+  PRACTICE_BADGE_LABEL,
+  heartGainAnnouncement,
   heartLossAnnouncement,
   type HeartsLessonPlayerProps,
   type LessonHeartsMeterProps,

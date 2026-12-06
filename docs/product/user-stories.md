@@ -92,4 +92,52 @@ Personas: **learner** (any user), **guest** (no account), **signed-in learner**,
 | US-DE-04 | As a learner, I want my umlauts and ß checked correctly and German audio even when a recording is missing, so that I'm never marked wrong because of a technical problem. | P0 |
 | US-DE-05 | As a learner, I want to practise both "du" and "Sie" so that I speak correctly with friends and with officials. | P0 |
 | US-DE-06 | As a learner finishing a level, I want a checkpoint that reviews the whole level so that I know I'm ready for the next one. | P1 |
-| US-DE-07 | As a learner who needs a level by a deadline, I want a daily goal that gets me there in time so that I can plan my learning (Phase 2 "deadline mode"). | P2 |
+| US-DE-07 | As a learner who needs a level by a deadline, I want a daily goal that gets me there in time so that I can plan my learning (now v0.5.4 "Goal date", US-GD-01 … 04, PD-071). | P1 |
+
+## Start level and earning hearts (added 2026-11-18, PD-064, PD-065)
+
+| ID | Story | Priority |
+|---|---|---|
+| US-SL-01 | As a learner who already knows the basics, I want to choose to start at a later level (e.g. A2) during onboarding so that I don't have to work through lessons I already know. | P1 |
+| US-SL-02 | As a learner on the path, I want a "Start here" option on a locked level so that I can jump to that level without redoing onboarding. | P1 |
+| US-SL-03 | As a learner, I want to see and change my start level in my profile so that I can go back to an earlier level if the later one is too hard. | P1 |
+| US-SL-04 | As a learner who skipped a level, I want the skipped lessons to stay open so that I can still review any of them. | P1 |
+| US-HE-01 | As a learner, I want each correct answer to give me back a heart (up to 5) so that practising well keeps me going. | P1 |
+| US-HE-02 | As a learner with no hearts, I want to replay a finished lesson without risking hearts so that I can earn hearts instead of waiting for a refill. | P1 |
+| US-HE-03 | As a learner who ran out of hearts, I want the app to tell me that practising a finished lesson earns hearts so that I know how to continue right away. | P1 |
+
+## Goal date (added 2026-11-21, PD-071)
+
+| ID | Story | Priority |
+|---|---|---|
+| US-GD-01 | As a learner with a date in mind, I want to set the level I want to finish and the date in my profile so that Polyglow can plan with me. | P1 |
+| US-GD-02 | As a learner with a goal date, I want to see how many lessons are left and how many days I have so that I know what it takes. | P1 |
+| US-GD-03 | As a learner with a goal date, I want a suggested daily goal that I can apply with one tap, and to see lessons left after each lesson, so that I stay on track without doing the maths. | P1 |
+| US-GD-04 | As a learner whose plans change, I want to change or remove my goal date at any time so that the plan never pressures me. | P1 |
+| US-GD-05 | As a learner who switches between courses, I want each course to keep its own goal date so that a plan for one course never changes the other (added 2026-11-26, PD-078). | P1 |
+
+## Smart review (added 2026-11-26, PD-079 … PD-081)
+
+| ID | Story | Priority |
+|---|---|---|
+| US-SR-01 | As a learner, I want Polyglow to remember which exercises I got right or wrong so that review can bring back the ones I need. | P1 |
+| US-SR-02 | As a learner, I want a short review of exercises I already answered, mixing lessons, so that I keep what I learned without replaying whole lessons. | P1 |
+| US-SR-03 | As a learner, I want the Practice tab to tell me how many exercises are ready for review so that I know when reviewing is worth it. | P1 |
+| US-SR-04 | As a learner, I want review to be free, possible at 0 hearts, earn hearts back and count for my daily goal so that reviewing never feels like a cost. | P1 |
+
+## Life in Germany topics (added 2026-11-28, PD-086)
+
+| ID | Story | Priority |
+|---|---|---|
+| US-TP-01 | As a newcomer to Germany, I want to browse lessons by everyday situation (registering my address, the doctor, the train …) so that I can practise what I need this week. | P1 |
+| US-TP-02 | As a learner browsing a topic, I want to see which of its lessons I've done, which I can play now and which are locked so that I know where I stand. | P1 |
+| US-TP-03 | As a learner, I want topics to respect my path so that browsing never skips me past lessons I haven't unlocked. | P1 |
+
+## Accounts and sync (added 2026-11-28, PD-087; with US-PLT-04 … 09, 15, 16)
+
+| ID | Story | Priority |
+|---|---|---|
+| US-AC-01 | As a learner with an account, I want to sign in on another device and continue exactly where I left off so that my progress isn't tied to one phone. | P0 |
+| US-AC-02 | As a signed-in learner, I want to see whether my progress is saved and synced so that I know it's safe. | P1 |
+| US-AC-03 | As a returning learner on a new device, I want to log in from the first screen and skip onboarding so that I'm back on my path in seconds. | P1 |
+| US-AC-04 | As a learner logging out with results that haven't synced, I want a clear warning so that I don't lose them by accident. | P0 |

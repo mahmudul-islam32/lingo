@@ -4,12 +4,15 @@
 language-learning app (PWA) with short game-like lessons, XP, streaks, hearts and a
 skill path. Our guide is **Lumi**, a small paper lantern whose glow grows with your streak.
 
-> Built by an autonomous team of AI agents (product, tech lead and three developers)
+> **New look (v0.5.3):** a light indigo-and-coral design with Bricolage Grotesque and DM Sans,
+> raised 3D buttons and cards, and four tabs: Learn, Practice, Leagues and Profile.
+
+> Built by an autonomous team of AI agents (product, tech lead, designer, marketing and two developers)
 > that plans, builds, reviews and merges every night. This README is refreshed by the
 > nightly run: screenshots and recordings are captured from the real app on `main`.
 
-**Last updated:** 2026-11-15 · **Version:** 0.2.0 · **Course:** English → German, A1 complete
-(12 units, 60 lessons) and A2 under way (Units 1–4 merged)
+**Last updated:** 2026-11-20 · **Version:** 0.5.3 · **Course:** English → German, A1 and A2
+complete (26 units, 130 lessons)
 
 ---
 
@@ -17,15 +20,15 @@ skill path. Our guide is **Lumi**, a small paper lantern whose glow grows with y
 
 ### First launch: onboarding
 
-Pick German and a daily goal. No account needed: progress is saved on the device.
+Pick German, where to start (A1 or A2) and a daily goal. No account needed: progress is saved on the device.
 
 <p>
   <img src="docs/media/onboarding.gif" width="270" alt="Recording: onboarding from the welcome screen to the skill path" />
 </p>
 
-| Welcome                                                                                                  | Choose a course                                                                                       | Choose a daily goal                                                                                            |
-| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/media/onboarding-1-welcome.png" width="240" alt="Welcome screen with Lumi the lantern" /> | <img src="docs/media/onboarding-2-course.png" width="240" alt="Course picker with German selected" /> | <img src="docs/media/onboarding-3-goal.png" width="240" alt="Daily goal picker with Regular 20 XP selected" /> |
+| Welcome                                                                                                                | Choose a course                                                                                       | Choose a starting level                                                                                 | Choose a daily goal                                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <img src="docs/media/onboarding-1-welcome.png" width="200" alt="Welcome screen with Lumi and the Polyglow wordmark" /> | <img src="docs/media/onboarding-2-course.png" width="200" alt="Course picker with German selected" /> | <img src="docs/media/onboarding-2b-level.png" width="200" alt="Starting level picker with A1 and A2" /> | <img src="docs/media/onboarding-3-goal.png" width="200" alt="Daily goal picker" /> |
 
 [▶ Watch in full quality (MP4)](docs/media/onboarding.mp4)
 
@@ -54,8 +57,13 @@ audio is added (waiting on a text-to-speech licence decision); skipping costs no
 
 ### Skill path, top bar and navigation
 
-The Learn tab is a skill path grouped by CEFR level and unit: finish a lesson to unlock the
-next. The top bar shows your streak, XP and hearts. The app is an installable PWA that works
+The bottom nav has four tabs. **Learn** is the skill path grouped by CEFR level and unit:
+the next lesson is a big coral star, finished lessons are indigo checks. **Practice** lists
+finished lessons to replay for hearts. **Leagues** arrive with accounts (it shows your own weekly
+XP for now). **Profile** shows your streak, XP, lessons done, starting level, an "XP this week"
+chart and settings.
+
+The top bar shows your streak, XP and hearts. The app is an installable PWA that works
 offline.
 
 | Skill path                                                                  | After Lesson 1                                                                                  | Profile                                                                        | Offline                                                                      | Page not found                                                    |
@@ -70,37 +78,52 @@ offline.
 
 [▶ Tabs (MP4)](docs/media/tabs.mp4) · [▶ Offline (MP4)](docs/media/offline.mp4)
 
+### Start where you are, earn hearts by practising
+
+- **Choose your starting level:** onboarding asks "Where do you want to start?" (A1 Beginner
+  or A2 Elementary). A2 starters go straight to A2 Unit 1; A1 lessons stay open. A locked level
+  on the path has a "Start here" button, and Profile lets you change the starting level.
+- **Earn hearts:** every correct answer gives back a heart (up to 5). With no hearts left,
+  replay any finished lesson as **Practice**: it never costs hearts and earns them back.
+
 ### The German course
 
 - **A1 (complete):** 12 units, 60 original lessons and about 700 exercises, from greetings to
   appointments, shopping, the doctor and registering an address, ending in an A1 checkpoint.
-- **A2 (in progress):** Units 1–4 are on `main` (weather, the past, holidays, invitations);
-  Units 5–14 are written and in review (see below).
+- **A2 (complete):** 14 units and 70 lessons: weather, the past, holidays, celebrations,
+  errands, clothes, health, phone calls, home and neighbours, train and hotel, work, letters
+  and offices, media and comparisons, plans for the future, ending in an A2 checkpoint. Every
+  lesson opens with a grammar tip.
+- **Listening:** listen exercises speak German with the device's German voice (normal and
+  0.7× slow) until recorded audio is added.
 - All content is original and written to our own content standard (umlauts and ß are
   real letters, both `du` and `Sie` are taught, answers accept every natural word order).
 
 ---
 
-## Coming next (written, in review)
+## Coming next
 
-- **German A2 Units 5–14** and the A2 checkpoint: errands, clothes, health, phone calls,
-  home and neighbours, train and hotel, work, letters and offices, media and comparisons,
-  plans for the future. That's 50 more lessons, followed by a full A2 QA pass.
-- **German voice fallback and long-word tiles** (LES-014).
-- Then B1 → C1, and accounts with sync (v0.4.0, paused while German ships).
+- **Fill-the-gap (cloze) exercises:** built and merged (v0.5.1); they appear once the first
+  cloze content lands.
+- **German B1** (v1.1.0): planned in full: 16 units, about 80 lessons (polite requests, life
+  stories, work, renting, the doctor, complaints, authorities, news, opinions). Writing has started.
+- **Accounts and sync** (v0.6.0): resumes once a hosted database is set up.
 
 ---
 
 ## Roadmap
 
-| Version | Goal                                                   | Status                     |
-| ------- | ------------------------------------------------------ | -------------------------- |
-| v0.1.0  | MVP foundation: app shell, PWA, guest mode, onboarding | released                   |
-| v0.2.0  | First playable lesson: lesson engine, 4 exercise types | released                   |
-| v0.3.x  | German A1: 60 lessons, CEFR skill path, tip cards      | content done, release next |
-| v0.4.0  | Accounts and sync (Supabase), profile and settings     | paused                     |
-| v0.5.0  | German A2: 70 lessons                                  | in review                  |
-| v1.x    | German B1, B2, C1                                      | planned                    |
+| Version | Goal                                                   | Status                   |
+| ------- | ------------------------------------------------------ | ------------------------ |
+| v0.1.0  | MVP foundation: app shell, PWA, guest mode, onboarding | released                 |
+| v0.2.0  | First playable lesson: lesson engine, 4 exercise types | released                 |
+| v0.3.x  | German A1: 60 lessons, CEFR skill path, tip cards      | released in v0.5.0       |
+| v0.5.0  | German A2: 70 lessons, A2 checkpoint, German voice     | released                 |
+| v0.5.1  | Fill-the-gap (cloze) exercise                          | built, awaiting content  |
+| v0.5.2  | Start level choice, hearts earned by correct answers   | merged                   |
+| v0.6.0  | Accounts and sync (Supabase), profile and settings     | paused (needs hosting)   |
+| v1.0.0  | Launch polish: audio, speaking, native review          | planned                  |
+| v1.1.0  | German B1 (then B2, C1)                                | planned, writing started |
 
 Details: [`docs/product/ROADMAP.md`](docs/product/ROADMAP.md) · Live status:
 [`docs/STATUS.md`](docs/STATUS.md)

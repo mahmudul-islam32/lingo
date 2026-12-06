@@ -13,6 +13,8 @@ import {
   ProfileSchema,
   ProfileUpdateSchema,
   SettingsSchema,
+  normalizeGoalPlans,
+  withGoalPlan,
   type HeartsState,
   type Identity,
   type LessonResult,
@@ -86,7 +88,7 @@ function validateSettings(settings: unknown): Settings {
  * Reads identity, profile and hearts, creating or repairing them as needed.
  * Corrupt records are replaced, keeping the guest id whenever it can be recovered.
  */
-async function ensureIdentity(
+export async function ensureIdentity(
   tx: StoreTx,
   deps: RepositoryDeps,
 ): Promise<{ identity: Identity; profile: Profile }> {
@@ -152,7 +154,7 @@ async function ensureIdentity(
   return { identity, profile };
 }
 
-async function readHearts(tx: StoreTx, deps: RepositoryDeps): Promise<HeartsState> {
+export async function readHearts(tx: StoreTx, deps: RepositoryDeps): Promise<HeartsState> {
   const read = readRecord(HeartsStateSchema, await tx.get("hearts", CURRENT_KEY));
   if (read.status === "ok") return read.value;
   if (read.status === "corrupt") {
@@ -163,7 +165,7 @@ async function readHearts(tx: StoreTx, deps: RepositoryDeps): Promise<HeartsStat
   return hearts;
 }
 
-async function readSettings(tx: StoreTx, deps: RepositoryDeps): Promise<Settings | null> {
+export async function readSettings(tx: StoreTx, deps: RepositoryDeps): Promise<Settings | null> {
   const read = readRecord(SettingsSchema, await tx.get("settings", CURRENT_KEY));
   if (read.status === "ok") return read.value;
   if (read.status === "corrupt") {
@@ -256,12 +258,19 @@ export function createLocalProfileRepository(
           );
           if (missing.length > 0) throw new SettingsIncompleteError(missing);
         }
-        const next = validateSettings({
+        // ADR-018 §4: normalize the stored record first (a v0.5.4 `goalPlan` belongs to
+        // the stored `courseId`, so a `courseId` change in this patch can't carry it), then
+        // spread the other patch fields, then apply the one-course `goalPlanUpdate`.
+        const { goalPlanUpdate, ...fields } = patch;
+        const merged = {
           ...DEFAULT_SETTINGS_TOGGLES,
-          ...current,
-          ...patch,
+          ...(current ? normalizeGoalPlans(current) : undefined),
+          ...fields,
           updatedAt: deps.now().toISOString(),
-        });
+        } as Settings;
+        const next = validateSettings(
+          goalPlanUpdate ? withGoalPlan(merged, goalPlanUpdate) : merged,
+        );
         await writeSettings(tx, deps, next);
         return next;
       });

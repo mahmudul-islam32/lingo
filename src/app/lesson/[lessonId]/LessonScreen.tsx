@@ -1,10 +1,12 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Course, LessonResult, Slug, Uuid } from "@/contracts";
+import type { CefrLevel, Course, LessonResult, Slug, Uuid } from "@/contracts";
 import { useToast } from "@/components/ui";
-import { useUserProgress } from "@/features/gamification";
+import { offerSaveProgress } from "@/features/auth";
+import { settingsQuery, useGoalPlan, useUserProgress } from "@/features/gamification";
 import {
   HeartsLessonPlayer,
   LessonPlayerError,
@@ -24,15 +26,35 @@ export const LEARN_PATH = "/";
 /** Toast after a locked lesson's URL was opened (PLT-009 AC 4, PD-018). */
 export const LOCKED_LESSON_TOAST = "Finish the earlier lessons first.";
 
-/** Path access of the lesson: decided once, when course and progress are known. */
+/** Path access of the lesson: decided once, when course, progress and settings are known. */
 type Access = "checking" | "open" | "locked";
 
 const NO_COMPLETED: readonly Slug[] = [];
 
-/** `locked` when the path rule (`computePathNodes`, GAM-008) locks `lessonId`. */
-function accessOf(course: Course, completed: readonly Slug[], lessonId: Slug): Access {
-  const node = computePathNodes(course, completed, null).find((n) => n.lessonId === lessonId);
+/**
+ * `locked` when the path rule (`computePathNodes`, GAM-008/GAM-011) locks `lessonId`. The
+ * learner's `startLevel` is passed as the path view passes it (ADR-013 Consequences), so
+ * an earlier-level or start-level lesson the path shows as playable is never refused.
+ */
+export function accessOf(
+  course: Course,
+  completed: readonly Slug[],
+  lessonId: Slug,
+  startLevel?: CefrLevel,
+): Access {
+  const node = computePathNodes(course, completed, null, startLevel).find(
+    (n) => n.lessonId === lessonId,
+  );
   return node?.state === "locked" ? "locked" : "open";
+}
+
+/**
+ * PLT-025 AC 13/14, PD-065 §3: a lesson is practice when it was completed before this
+ * session started. `HeartsLessonPlayer` (LES-020) applies `GAME_CONFIG.practiceCostsHearts`:
+ * while it is false, practice costs no hearts and may start at 0 hearts.
+ */
+export function isPracticeStart(completed: readonly Slug[], lessonId: Slug): boolean {
+  return completed.includes(lessonId);
 }
 
 export interface LessonScreenProps {
@@ -70,13 +92,30 @@ export function LessonScreen({
   const loadProgress = useProgressRepositoryLoader();
   const invalidateProgress = useInvalidateProgress();
   const progress = useUserProgress(courseId);
+  // PLT-027 AC 13 / LES-022: the goal-date status for the results screen. It re-derives
+  // from ["progress", courseId] once `handleSaved` invalidates it, so it includes this lesson.
+  // PLT-028 AC 7 / ADR-018: the plan of the lesson's course (each course has its own plan,
+  // so there is no "active course only" guard); courses without levels (exam courses,
+  // en-es) get `null` from `computeGoalPlan`: no row.
+  const goalPlan = useGoalPlan({ courseId });
+  const settings = useQuery(settingsQuery());
   const toast = useToast();
   const [finished, setFinished] = useState<LessonResult | null>(null);
   const [access, setAccess] = useState<Access>("checking");
-  // Decided once: finishing this lesson later changes progress, never the access.
-  if (access === "checking" && course.status === "success" && progress.status !== "loading") {
+  // PLT-025 AC 13/14: practice when completed before the start, or after a saved finish.
+  const [practice, setPractice] = useState(false);
+  const [savedHere, setSavedHere] = useState(false);
+  // Decided once: finishing this lesson later changes progress, never the access. A
+  // settings read error counts as no start level (the first level, ADR-013).
+  if (
+    access === "checking" &&
+    course.status === "success" &&
+    progress.status !== "loading" &&
+    !settings.isPending
+  ) {
     const completed = progress.progress?.completedLessonIds ?? NO_COMPLETED;
-    setAccess(accessOf(course.data, completed, lessonId));
+    setAccess(accessOf(course.data, completed, lessonId, settings.data?.startLevel));
+    setPractice(isPracticeStart(completed, lessonId));
   }
 
   // Once per mount, also under Strict Mode's double effects.
@@ -92,6 +131,10 @@ export function LessonScreen({
   const [attempt, setAttempt] = useState(0);
 
   const goToLearn = useCallback(() => router.push(LEARN_PATH), [router]);
+  // PLT-013: after the results screen's "Continue", Learn may open "Save your progress".
+  const continueToLearn = useCallback(() => {
+    void offerSaveProgress().finally(() => router.push(LEARN_PATH));
+  }, [router]);
   const retryLoad = useCallback(() => {
     void course.refetch();
     void lesson.refetch();
@@ -106,13 +149,21 @@ export function LessonScreen({
     [loadProgress],
   );
   const handleSaved = useCallback(
-    (result: LessonResult) => void invalidateProgress(result.courseId),
+    (result: LessonResult) => {
+      setSavedHere(true);
+      void invalidateProgress(result.courseId);
+    },
     [invalidateProgress],
   );
   const practiceAgain = useCallback(() => {
+    // AC 14: once this session's result is saved, the lesson is completed: a new start is practice.
+    if (savedHere) setPractice(true);
     setFinished(null);
     setAttempt((n) => n + 1);
-  }, []);
+  }, [savedHere]);
+
+  // LES-020 AC 15: the out-of-hearts screen points to practice when a lesson is finished.
+  const hasCompletedLessons = savedHere || (progress.progress?.completedLessonIds.length ?? 0) > 0;
 
   if (course.status === "error" || lesson.status === "error") {
     return <LessonPlayerError onRetry={retryLoad} onBack={goToLearn} />;
@@ -127,8 +178,9 @@ export function LessonScreen({
         result={finished}
         save={save}
         onSaved={handleSaved}
-        onContinue={goToLearn}
+        onContinue={continueToLearn}
         onRetryLesson={practiceAgain}
+        goalPlan={goalPlan}
       />
     );
   }
@@ -137,12 +189,16 @@ export function LessonScreen({
     // Keyed by lesson (and attempt, so "Practice again" re-reads hearts on a fresh start).
     <HeartsLessonPlayer
       key={`${lesson.data.id}#${attempt}`}
+      practice={practice}
+      hasCompletedLessons={hasCompletedLessons}
       lesson={lesson.data}
       learningLanguage={course.data.learningLanguage}
       knownLanguage={course.data.knownLanguage}
       onFinish={handleFinish}
       onQuit={goToLearn}
       onRetry={retryLoad}
+      // LES-012: on by default (DEFAULT_SETTINGS); Profile → Sound effects turns it off.
+      soundEffectsEnabled={settings.data?.soundEffectsEnabled ?? true}
       {...(components ? { components } : {})}
     />
   );

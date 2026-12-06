@@ -8,12 +8,15 @@ import { guestProfileStore } from "@/features/profile";
 import TabsLayout from "../../(tabs)/layout";
 import LearnPage from "../../(tabs)/page";
 import ProfilePage from "../../(tabs)/profile/page";
+import PracticePage, { metadata as practiceMetadata } from "../../(tabs)/practice/page";
+import LeaguesPage, { metadata as leaguesMetadata } from "../../(tabs)/leagues/page";
 import RootError from "../../error";
 import RootLoading from "../../loading";
 import NotFound, { metadata as notFoundMetadata } from "../../not-found";
 import OnboardingPage from "../../onboarding/page";
 import TabsError from "../../(tabs)/error";
 import TabsLoading from "../../(tabs)/loading";
+import { LEAGUES_TITLE } from "@/features/gamification";
 import { APP_NAME, TITLE_TEMPLATE } from "../app-name";
 import { SkipLink } from "../SkipLink";
 
@@ -45,7 +48,8 @@ describe("app shell", () => {
     expect(main).not.toContainElement(nav);
     expect(main.className).toContain("env(safe-area-inset-bottom)");
 
-    // PLT-009: top bar, then the skill path, then the bottom nav in the Tab order.
+    // PLT-009: top bar, then (PLT-027) the goal-date link, then the skill path, then the
+    // bottom nav in the Tab order.
     // (jsdom has no IndexedDB: progress and hearts come from the in-memory fallback.)
     // The default course (en-de, CTO-008) is pm content: nodes are found by
     // "Unit N, Lesson M:" (GAM-010); the current level's header button comes first.
@@ -57,6 +61,8 @@ describe("app shell", () => {
       ...screen.queryAllByRole("button", { name: /^Unit \d+, Lesson \d+: / }),
       // Collapsed later levels with content (A2 since CON-DE-A2-01) follow the last node.
       ...screen.queryAllByRole("button", { name: /^[ABC][12] · / }),
+      // GAM-011: a locked level's "Start here" button is a Tab stop after its header.
+      ...screen.queryAllByRole("button", { name: /^Start here/ }),
     ];
     const lastLesson = nodes
       .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
@@ -65,6 +71,9 @@ describe("app shell", () => {
     expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
     await user.tab();
     expect(hearts).toHaveFocus();
+    // PLT-027: without a goal date, GAM-013's "Set a goal date" link sits above the path.
+    await user.tab();
+    expect(await screen.findByRole("link", { name: "Set a goal date" })).toHaveFocus();
     await user.tab();
     expect(level).toHaveFocus();
     await user.tab();
@@ -76,7 +85,7 @@ describe("app shell", () => {
 
   it("Profile: one main, one h1, Profile tab active", () => {
     navigationState.pathname = "/profile";
-    render(
+    renderWithQueryClient(
       <TabsLayout>
         <ProfilePage />
       </TabsLayout>,
@@ -84,6 +93,43 @@ describe("app shell", () => {
     expectOneMainAndOneH1();
     expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute("aria-current", "page");
   });
+
+  it.each([
+    ["/practice", "Practice", "Practice", PracticePage, practiceMetadata],
+    ["/leagues", "Leagues", LEAGUES_TITLE, LeaguesPage, leaguesMetadata],
+  ] as const)(
+    "%s: one main, one h1, its tab active, nav outside main, skip link first (PLT-026)",
+    async (path, name, heading, Page, metadata) => {
+      navigationState.pathname = path;
+      const user = userEvent.setup();
+      renderWithQueryClient(
+        <ToastProvider>
+          <SkipLink />
+          <TabsLayout>
+            <Page />
+          </TabsLayout>
+        </ToastProvider>,
+      );
+      expectOneMainAndOneH1();
+      // The screen content is GAM-012's PracticeScreen / LeaguesScreen.
+      expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+      expect(metadata.title).toBe(name);
+      const nav = screen.getByRole("navigation", { name: "Main" });
+      expect(screen.getByRole("main")).not.toContainElement(nav);
+      expect(within(nav).getByRole("link", { name })).toHaveAttribute("aria-current", "page");
+      expect(
+        within(nav)
+          .getAllByRole("link")
+          .map((l) => l.textContent),
+      ).toEqual(["Learn", "Practice", "Leagues", "Profile"]);
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
+      // The page content comes before the nav in the Tab order.
+      expect(
+        screen.getByRole("main").compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    },
+  );
 
   it("onboarding: no bottom nav", () => {
     guestProfileStore.setState({ status: "ready", onboardingComplete: false });
