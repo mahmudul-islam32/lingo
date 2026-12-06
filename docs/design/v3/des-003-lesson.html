@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DES-003 · Lesson flow</title>
+<!--
+  Polyglow design v3 mock-up. Static HTML; every value mirrors src/components/ui/tokens.css.
+  Phones are 375 x 812 (PNG per phone next to this file). "Before" images are the real app
+  (audit 2026-12-06). System fonts only; Lumi is our own artwork (lumi-poses.tsx). Original
+  work: no third-party screens, assets or brand elements.
+-->
+<link rel="stylesheet" href="v3-mock.css" />
+</head>
+<body>
+<main class="doc">
+<h1>DES-003 · Lesson flow</h1>
+<p class="lead">Ten 375 × 812 screens of the lesson loop. Each block: the real app today, the target, and the exact Tailwind classes / tokens. Implementation checklist: docs/design/tickets/DES-003.md.</p>
+<section class="block" id="mc-3">
+<h2>1 · Multiple choice, 3 options (rows)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-50b-lesson-mc-selected.png" alt="Before: 1 · Multiple choice, 3 options (rows), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/mc-3.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:20%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">New word</p><h2 class="t-heading prompt">Which one means “hello”?</h2><div class="content"><div class="opt-row"><span class="badge">1</span><span class="txt">Gute Nacht!</span><span class="mk"></span></div><div class="opt-row sel"><span class="badge">2</span><span class="txt">Hallo!</span><span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="opt-row"><span class="badge">3</span><span class="txt">Tschüss!</span><span class="mk"></span></div></div></div><footer class="lfoot"><button class="btn primary">Check</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Layout rule</h3><ul>
+<li>Rows when options ≤ 3 <b>or</b> any option &gt; 14 chars (replace <code>fitsTwoColumns</code>: <code>options.length === 4 &amp;&amp; every(text.length ≤ 14)</code>).</li>
+<li>Column <code>grid grid-cols-1 gap-3</code>, 24 px under the prompt (<code>gap-6</code> on the section).</li></ul>
+<h3>Row (radio)</h3><ul>
+<li><code>flex min-h-16 items-center gap-3.5 rounded-card border-2 border-border bg-surface px-4 py-3 shadow-3d-card</code></li>
+<li>Badge 28 px <code>size-7 rounded-lg border-2 border-border text-label tabular-nums text-fg-muted</code></li>
+<li>Text <code>flex-1 text-body-lg font-semibold</code> + <code>lang</code> of the learning language.</li>
+<li>Marker right, 28 px circle, <code>border-2 border-border-muted</code>; selected: filled <code>bg-primary</code> + white check 16 px.</li>
+<li>Selected row: <code>border-primary shadow-ring-selected</code>; badge <code>border-primary bg-primary-soft text-primary-fg</code>.</li>
+<li>Select: marker <code>animate-pop</code> (duration-fast, ease-spring).</li></ul>
+<h3>Header</h3><ul>
+<li>Eyebrow <code>eyebrow text-primary-fg</code> “New word” (no violet <code>text-eyebrow</code>); h2 <code>text-heading</code> 8 px below (<code>mt-2</code>).</li>
+<li>Lesson background <code>bg-canvas</code> (was white); footer <code>bg-surface border-t border-border</code>, padding 16 / bottom 24 + safe area.</li></ul>
+<h3>A11y</h3><ul><li>Unchanged: <code>role="radiogroup"</code> labelled by the h2, roving tabindex, 1–9 keys, arrows.</li></ul></div></div>
+</section>
+<section class="block" id="mc-4">
+<h2>2 · Multiple choice, 4 short options (2 × 2)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-50-lesson-multiple_choice.png" alt="Before: 2 · Multiple choice, 4 short options (2 × 2), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/mc-4.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:30%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">New word</p><h2 class="t-heading prompt">Which one means “water”?</h2><div class="content"><div class="grid2"><div class="opt-tile"><span class="badge">1</span>Brot</div><div class="opt-tile sel"><span class="badge">2</span>Wasser<span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="opt-tile"><span class="badge">3</span>Milch</div><div class="opt-tile"><span class="badge">4</span>Kaffee</div></div></div></div><footer class="lfoot"><button class="btn primary">Check</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Grid (exactly 4 options, all ≤ 14 chars)</h3><ul>
+<li><code>grid grid-cols-2 gap-3</code></li>
+<li>Tile <code>relative flex min-h-28 items-center justify-center rounded-tile border-2 p-3 text-center</code> (112 px, text <b>vertically centred</b>, was bottom-aligned at 128 px).</li>
+<li>Text <code>font-display text-xl font-bold</code> (20 / 28 px).</li>
+<li>Badge absolute <code>top-2.5 left-2.5</code>; marker absolute <code>top-2.5 right-2.5</code>, only when selected or reviewed (no empty circle in tiles).</li>
+<li>States as rows: selected <code>border-primary shadow-ring-selected</code>; correct <code>border-success bg-success-soft text-success-fg shadow-3d-success</code>; wrong pick <code>border-danger bg-danger-tint text-danger-fg shadow-3d-danger</code> + cross.</li></ul>
+<h3>Motion</h3><ul><li>Press: <code>active:translate-y-0.5 active:shadow-3d-card-pressed</code>, <code>duration-(--duration-instant)</code>.</li></ul></div></div>
+</section>
+<section class="block" id="match">
+<h2>3 · Match pairs (one selected, one matched, one flashing)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-52b-lesson-match-selected.png" alt="Before: 3 · Match pairs (one selected, one matched, one flashing), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/match.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:50%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><h2 class="t-heading prompt">Match the pairs</h2><div class="content"><div class="pairs"><span class="tile matched">hallo</span><span class="tile matched">hello</span><span class="tile selected">danke</span><span class="tile">thank you</span><span class="tile">tschüss</span><span class="tile">goodbye</span><span class="tile flash">bitte</span><span class="tile flash">please</span><span class="tile">ja</span><span class="tile">yes</span></div></div></div><footer class="lfoot"><p class="t-caption helper">Match all pairs</p><button class="btn disabled">Check</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Tiles</h3><ul>
+<li>All tiles are <code>WordTile</code> (<code>selected</code>, <code>matched</code>, <code>status</code>), <code>w-full min-h-14</code> in <code>grid grid-cols-2 gap-3</code>; left = learning language, right = known language.</li>
+<li>No eyebrow (h2 “Match the pairs” says it).</li></ul>
+<h3>States (left to right in the mock-up)</h3><ul>
+<li>Row 1 matched: <code>matched</code> + <code>disabled</code> → <code>bg-surface-raised text-fg-muted</code>, no border, no shadow, <b>no dashes</b>.</li>
+<li>“danke” selected: <code>selected</code> → <code>border-primary bg-primary-tint text-primary-fg</code>, <code>aria-pressed="true"</code>.</li>
+<li>Row 4 just matched: <code>status="correct"</code> for 150 ms (flash), then <code>matched</code>. Colour change <code>duration-fast</code>.</li>
+<li>Wrong pair: <code>status="incorrect"</code> + <code>animate-shake</code> (300 ms), then back to default; no heart lost (as today).</li></ul>
+<h3>Footer (never empty)</h3><ul>
+<li>Caption “Match all pairs” <code>text-caption text-fg-muted text-center</code> 8 px above a disabled full-width <b>Check</b> (52 px). When all pairs are matched the lesson advances as today.</li></ul>
+<h3>A11y</h3><ul><li>Keep the live region (“Matched: hallo, hello”).</li></ul></div></div>
+</section>
+<section class="block" id="translate">
+<h2>4 · Translate with word bank (filled)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-54b-lesson-word_bank_translate-filled.png" alt="Before: 4 · Translate with word bank (filled), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/translate.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:60%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">Translate</p><h2 class="t-heading prompt">Write this in German</h2><div class="content" style="gap:20px">
+<div class="bubble-row"><div class="bubble">Good evening, Jonas!</div></div>
+<div class="answer"><span class="tile">guten</span><span class="tile">Abend</span><span class="tile">Jonas</span></div>
+<div class="tiles"><span class="tile ph">guten</span><span class="tile">Morgen</span><span class="tile">tschüss</span><span class="tile ph">Abend</span><span class="tile ph">Jonas</span><span class="tile">Tag</span></div>
+</div></div><footer class="lfoot"><button class="btn primary">Check</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Prompt bubble</h3><ul>
+<li><code>rounded-[0.25rem_1.125rem_1.125rem_1.125rem] border-2 border-border bg-surface px-4 py-3 text-body-lg font-medium</code>, max width 100 %, hugs its text.</li>
+<li>Speaker <code>IconButton</code> variant <code>soft</code> size <code>md</code> (44 px) to the left <b>only</b> when the prompt is in the learning language (PD-067). Known-language prompt (this one): no speaker.</li></ul>
+<h3>Answer line</h3><ul>
+<li>Min height 112 px = two 56 px lines: 1 px <code>border-border-muted</code> rules; tiles 4 px from the top of each line.</li>
+<li>Empty: placeholder “Tap the words” <code>text-body text-fg-muted</code> (see Listen).</li>
+<li>Placed tile: <code>WordTile</code> + <code>animate-pop</code>; tap removes it.</li></ul>
+<h3>Bank</h3><ul>
+<li><code>flex flex-wrap justify-center gap-x-2 gap-y-2.5</code>, 20 px below the answer line.</li>
+<li>Used word = <code>WordTile placeholder</code> (same size, no reflow).</li></ul>
+<h3>Eyebrow</h3><ul><li>“Translate” (was “Build the sentence”). h2 stays the content prompt.</li></ul></div></div>
+</section>
+<section class="block" id="listen">
+<h2>5 · Listen</h2>
+
+<div class="col"><span class="tag">After (v3) · des-003/listen.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:40%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">Listen</p><h2 class="t-heading prompt">Tap what you hear</h2><div class="content" style="gap:20px">
+<div style="display:flex;gap:12px;justify-content:center"><span class="speak big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></span><span class="speak" style="align-self:flex-end;width:56px;height:56px;border-radius:16px;font:700 .9375rem var(--font-num)">0.7×</span></div>
+<div class="answer"><span class="phtext">Tap the words</span></div>
+<div class="tiles"><span class="tile">gute</span><span class="tile">Aylin</span><span class="tile">Abend</span><span class="tile">Nacht</span><span class="tile">guten</span><span class="tile">Morgen</span></div>
+</div></div><footer class="lfoot"><button class="btn disabled">Check</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Audio controls</h3><ul>
+<li>Play: <code>IconButton</code> <code>soft</code>, 96 × 96 (<code>size-24 rounded-[1.5rem]</code>), speaker 40 px, label “Play audio”.</li>
+<li>Slow: 56 × 56 <code>soft</code> button “0.7×”, label “Play slowly”. Centred row, 12 px gap.</li>
+<li>While playing: speaker icon <code>animate-pulse</code> under <code>motion-safe</code> only.</li></ul>
+<h3>Tiles</h3><ul><li><b>Same <code>WordTile</code> as translate</b> (was flat with thin borders). Same answer line and bank rules.</li></ul>
+<h3>Eyebrow</h3><ul><li>“Listen” (was “Listening”).</li></ul></div></div>
+</section>
+<section class="block" id="listen-unavailable">
+<h2>6 · Listen, audio unavailable</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-53-lesson-listen.png" alt="Before: 6 · Listen, audio unavailable, current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/listen-unavailable.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:40%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">Listen</p><h2 class="t-heading prompt">Tap what you hear</h2><div class="statecard" role="status">
+<span class="halo" style="background:var(--surface-raised)"><svg width="96" height="96" viewBox="0 0 100 100" focusable="false" data-pose="ember" class="shrink-0" aria-hidden="true"><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-night-200 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-night-100 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-night-200" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-700" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><path d="M37 53q4 3 8 0M55 53q4 3 8 0" class="fill-none stroke-night-700"></path><path d="M46 64h8" class="fill-none stroke-night-700"></path></g></svg></span>
+<h3 class="t-heading" style="margin-top:8px">Can’t play audio right now</h3>
+<p class="t-body muted" style="max-width:280px">Skip this one — it won’t cost a heart.</p>
+</div></div><footer class="lfoot"><button class="btn primary">Skip</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>When</h3><ul><li>Audio and speech fallback both fail (<code>use-audio-playback</code> error), or the clip is missing offline.</li></ul>
+<h3>Layout</h3><ul>
+<li><b>Hide</b> the audio buttons, answer line and word bank (don’t just disable them).</li>
+<li>State block centred in the remaining space (<code>my-auto flex flex-col items-center gap-2 text-center</code>): Lumi <code>ember</code> <code>md</code> (96 px) on a 128 px <code>bg-surface-raised</code> circle; h3 “Can’t play audio right now” <code>text-heading</code>; body <code>text-body text-fg-muted max-w-70</code>.</li>
+<li>This is the one lesson state that is vertically centred: the footer button is the action.</li></ul>
+<h3>Footer</h3><ul><li>Primary button label <b>Skip</b>, enabled, same position and size as Check (full width, 52 px). Skipping costs no heart and does not count as wrong (as today).</li></ul>
+<h3>A11y</h3><ul><li>Wrapper <code>role="status"</code> (polite) so the change is announced once; focus stays where it was.</li></ul></div></div>
+</section>
+<section class="block" id="feedback-correct">
+<h2>7 · Feedback, correct (MC)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-50c-lesson-feedback-correct.png" alt="Before: 7 · Feedback, correct (MC), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/feedback-correct.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:40%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">New word</p><h2 class="t-heading prompt">Which one means “water”?</h2><div class="content"><div class="grid2"><div class="opt-tile"><span class="badge">1</span>Brot</div><div class="opt-tile ok"><span class="badge" style="border-color:var(--success);color:var(--success-fg)">2</span>Wasser<span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="opt-tile"><span class="badge">3</span>Milch</div><div class="opt-tile"><span class="badge">4</span>Kaffee</div></div></div></div><div class="sheet ok" role="status"><div class="top"><span class="ic" style="color:var(--success)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2 class="t-heading w8" style="color:var(--success-fg);flex:1">Nice work!</h2><svg width="48" height="48" viewBox="0 0 100 100" focusable="false" data-pose="happy" class="shrink-0" aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.3"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.45"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-100 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-300 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-100" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><path d="M37 54q4-5 8 0M55 54q4-5 8 0" class="fill-none stroke-night-900"></path><path d="M42 61q8 7 16 0" class="fill-none stroke-night-900"></path><circle cx="33" cy="61" r="3.5" class="fill-glow-500" opacity="0.6"></circle><circle cx="67" cy="61" r="3.5" class="fill-glow-500" opacity="0.6"></circle></g></svg></div>
+<button class="btn success">Continue</button></div></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Sheet</h3><ul>
+<li>Replaces the footer; <code>rounded-t-banner bg-success-soft px-4 pt-5 pb-6</code> (+ safe area), <code>animate-sheet-up</code> (220 ms, ease-out-soft; fade only under reduced motion).</li>
+<li>Row: 40 px white circle with check 24 px <code>text-success</code>; heading <code>text-heading font-extrabold text-success-fg</code> (copy from <code>headings.ts</code>); Lumi <code>happy</code> <code>sm</code> (48 px) right, decorative.</li>
+<li>MC / match: <b>no</b> “Correct answer” block (the answer is on screen).</li>
+<li>Continue: <code>Button variant="success" fullWidth</code> (52 px), 14 px below.</li></ul>
+<h3>A11y</h3><ul><li>Keep <code>role="status"</code> and focus to the heading, Enter = Continue (as today).</li></ul></div></div>
+</section>
+<section class="block" id="feedback-incorrect">
+<h2>8 · Feedback, incorrect (translate)</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-70-feedback-incorrect.png" alt="Before: 8 · Feedback, incorrect (translate), current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/feedback-incorrect.png</span><div class="phone "><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:60%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody"><p class="t-label eyebrow">Translate</p><h2 class="t-heading prompt">Write this in German</h2><div class="content" style="gap:20px">
+<div class="bubble-row"><div class="bubble">Good evening, Jonas!</div></div>
+<div class="answer"><span class="tile">guten</span><span class="tile">Morgen</span><span class="tile">Jonas</span></div>
+<div class="tiles"><span class="tile ph">guten</span><span class="tile ph">Morgen</span><span class="tile">tschüss</span><span class="tile">Abend</span><span class="tile ph">Jonas</span><span class="tile">Tag</span></div></div></div><div class="sheet bad" role="status"><div class="top"><span class="ic" style="color:var(--danger)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h2 class="t-heading w8" style="color:var(--danger-fg);flex:1">Not quite</h2><svg width="48" height="48" viewBox="0 0 100 100" focusable="false" data-pose="idle" class="shrink-0" aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.18"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.3"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-200 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-400 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-200" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><circle cx="41" cy="53" r="3" class="fill-night-900"></circle><circle cx="59" cy="53" r="3" class="fill-night-900"></circle><path d="M45 63q5 3.5 10 0" class="fill-none stroke-night-900"></path></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="t-label" style="color:var(--danger-fg)">Correct answer</span><strong class="t-body-lg w6">Guten Abend, Jonas!</strong></div>
+<button class="btn danger">Continue</button></div></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Sheet</h3><ul>
+<li><code>bg-danger-soft</code>, same structure; icon cross 22 px <code>text-danger</code>; heading <code>text-danger-fg</code>; Lumi <code>idle</code> <code>sm</code>.</li>
+<li>Translate / listen: “Correct answer” label <code>eyebrow text-danger-fg</code> (no colon), answer <code>text-body-lg font-semibold text-fg</code> with <code>lang</code>.</li>
+<li>Explanation (if any) below as today, <code>text-body</code>.</li>
+<li>Continue <code>variant="danger"</code>.</li></ul>
+<h3>Behind the sheet</h3><ul><li>Placed tiles keep their look (no colour per tile for translate); the sheet carries the verdict.</li></ul></div></div>
+</section>
+<section class="block" id="results">
+<h2>9 · Results</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-60-results.png" alt="Before: 9 · Results, current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/results.png</span><div class="phone">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 16px">
+<div style="position:relative;width:343px;height:176px;display:flex;justify-content:center;align-items:center">
+<span class="halo" style="position:absolute;width:176px;height:176px;border-radius:88px;left:83px;top:0"></span>
+<span style="position:relative"><svg width="160" height="160" viewBox="0 0 100 100" focusable="false" data-pose="celebrating" class="shrink-0" aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.42"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.6"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M20 50q-8-6-7-16M80 50q8-6 7-16" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-50 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-300 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-50" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M37 52q4-5 8 0M55 52q4-5 8 0" class="fill-none stroke-night-900"></path><path d="M40 59h20q-2 10-10 10t-10-10z" class="fill-night-900"></path><circle cx="32" cy="60" r="3.5" class="fill-glow-500" opacity="0.6"></circle><circle cx="68" cy="60" r="3.5" class="fill-glow-500" opacity="0.6"></circle></g><path data-part="sparkle" d="M12 14Q13.5 18.5 18 20Q13.5 21.5 12 26Q10.5 21.5 6 20Q10.5 18.5 12 14z" class="fill-glow-100 stroke-fg" stroke-width="1"></path><path data-part="sparkle" d="M88 11Q89.75 16.25 95 18Q89.75 19.75 88 25Q86.25 19.75 81 18Q86.25 16.25 88 11z" class="fill-glow-100 stroke-fg" stroke-width="1"></path><path data-part="sparkle" d="M90 79.5Q91.125 82.875 94.5 84Q91.125 85.125 90 88.5Q88.875 85.125 85.5 84Q88.875 82.875 90 79.5z" class="fill-glow-100 stroke-fg" stroke-width="1"></path><path data-part="sparkle" d="M10 82Q11 85 14 86Q11 87 10 90Q9 87 6 86Q9 85 10 82z" class="fill-glow-100 stroke-fg" stroke-width="1"></path></svg></span>
+<i class="burst" style="left:70px;top:20px;width:12px;height:12px;background:#f05e3c;transform:rotate(20deg)"></i><i class="burst" style="left:262px;top:30px;width:10px;height:10px;background:#f5b400;transform:rotate(0deg)"></i><i class="burst" style="left:62px;top:130px;width:9px;height:9px;background:#6366f1;transform:rotate(45deg)"></i><i class="burst" style="left:270px;top:128px;width:12px;height:12px;background:#f43f5e;transform:rotate(-15deg)"></i>
+</div>
+<h1 class="t-display" style="text-align:center">Lesson complete!</h1>
+<span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#f5b400" aria-hidden="true"><path d="M13.5 2L4.5 13.5h6L9.5 22l9-11.5h-6L13.5 2z"/></svg>Perfect lesson! +5 bonus XP</span>
+<div class="statrow">
+<div class="stat"><span class="v t-stat" style="color:var(--xp)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f5b400" aria-hidden="true"><path d="M13.5 2L4.5 13.5h6L9.5 22l9-11.5h-6L13.5 2z"/></svg>15</span><span class="t-caption muted">Total XP</span></div>
+<div class="stat"><span class="v t-stat" style="color:var(--primary-fg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>0:17</span><span class="t-caption muted">Time</span></div>
+<div class="stat"><span class="v t-stat" style="color:var(--success)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100%</span><span class="t-caption muted">Accuracy</span></div>
+</div>
+<div class="card" style="width:100%">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px"><span style="color:var(--accent)"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f05e3c" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 4.9-2.9 6.6C7.5 10.7 6 12.3 6 15a6 6 0 0012 0c0-2.4-1.1-4.2-2.3-5.6-.3 1.4-1 2.4-2.1 2.9.6-3.6-.3-7-1.6-9.8z"/></svg></span><div style="flex:1"><p class="t-body-lg w7">1-day streak!</p><p class="t-body muted">Streak started</p></div></div>
+<div style="height:1px;background:var(--border);margin:0 16px"></div>
+<div style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><span class="t-body w6">Daily goal</span><span class="t-body w7 num" style="color:var(--xp)">15 / 20 XP</span></div><div class="bar"><i style="width:75%"></i></div></div>
+</div>
+</div>
+<div style="padding:8px 16px 24px;display:flex;flex-direction:column;gap:4px"><button class="btn lg primary">Continue</button><button class="btn ghost">Practice again</button></div>
+</div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>Order and spacing</h3><ul>
+<li>Content block <code>flex-1 flex flex-col items-center justify-center gap-5</code> (20 px); actions pinned below (<code>pb-6</code> + safe area).</li>
+<li>Lumi <code>celebrating</code> <code>lg</code> (160 px) on a 176 px <code>bg-primary-tint</code> circle.</li>
+<li>h1 “Lesson complete!” <code>text-display text-center</code>.</li>
+<li>Bonus pill <code>rounded-full bg-xp-soft text-xp px-3 py-1.5 text-body font-bold</code> + bolt 16 px <code>text-xp-gold</code>. Only when there is a bonus.</li></ul>
+<h3>Stat row</h3><ul>
+<li><code>grid grid-cols-3 gap-3</code>. Tile: <code>rounded-card border-2 border-border bg-surface shadow-3d-card px-2 py-3 flex flex-col items-center</code>. Value first visually: icon 20 px + number <code>text-stat</code>; label <code>text-caption text-fg-muted</code> under it. DOM order label → value (as <code>StatTile</code>).</li>
+<li>Tones (icon + number only): XP <code>text-xp</code>/<code>text-xp-gold</code>, Time <code>text-primary-fg</code>/<code>text-primary</code>, Accuracy <code>text-success</code>. No coloured header bands.</li>
+<li>Use <code>&lt;StatTile layout="stacked" tone="gold" | "indigo" | "green" icon={…} /&gt;</code> (added on this branch); <code>as="li"</code> inside a <code>&lt;ul&gt;</code>.</li></ul>
+<h3>Streak + goal card</h3><ul>
+<li>One <code>Card</code> (default tone), <code>p-0</code>. Row 1: flame 28 px <code>text-accent</code>, “1-day streak!” <code>text-body-lg font-bold</code>, “Streak started” <code>text-body text-fg-muted</code>. Divider <code>mx-4 h-px bg-border</code>. Row 2: “Daily goal” <code>text-body font-semibold</code> + “15 / 20 XP” <code>tabular-nums font-bold text-xp</code>; <code>ProgressBar</code> 8 px tone gold, no outline.</li></ul>
+<h3>Motion</h3><ul>
+<li>Confetti: 4–6 squares (8–12 px, token colours) only inside the Lumi box (176 px tall), scale 0 → 1 → fade out over <code>--duration-celebrate</code>; never behind text.</li>
+<li>XP counts up 0 → n with <code>ease-spring</code>, ≤ 600 ms (<code>use-count-up</code>), instant under reduced motion.</li>
+<li>Tap anywhere: jump to the final state. Reduced motion: no confetti, no count-up.</li></ul>
+<h3>Actions</h3><ul><li>Continue <code>Button size="lg" fullWidth</code>; “Practice again” <code>variant="ghost"</code> 44 px, 4 px below.</li></ul></div></div>
+</section>
+<section class="block" id="tip">
+<h2>10 · Tip card</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-003/before-50-lesson-tip.png" alt="Before: 10 · Tip card, current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-003/tip.png</span><div class="phone"><header class="lhead"><span class="iconbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="pbar"><i style="width:0%"></i></div><span class="hearts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>5</span></header><div class="lbody" style="justify-content:flex-start">
+<div style="background:var(--primary-tint);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-top:24px">
+<svg width="96" height="96" viewBox="0 0 100 100" focusable="false" data-pose="idle" class="shrink-0" aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.18"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.3"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-200 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-400 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-200" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><circle cx="41" cy="53" r="3" class="fill-night-900"></circle><circle cx="59" cy="53" r="3" class="fill-night-900"></circle><path d="M45 63q5 3.5 10 0" class="fill-none stroke-night-900"></path></g></svg><p class="t-label eyebrow" style="margin-top:8px">Before you start</p><h2 class="t-heading">Tip</h2>
+<p class="t-body-lg" style="text-align:left;margin-top:4px">In German, every noun starts with a capital letter: <b lang="de">das Wasser</b>, <b lang="de">der Abend</b>. It helps you spot nouns in a sentence.</p></div>
+</div><footer class="lfoot"><button class="btn primary">Start</button></footer></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><ul>
+<li>Card <code>Card tone="tint"</code> (no border) <code>rounded-banner px-5 py-6</code>, 24 px below the header.</li>
+<li>Lumi <code>idle</code> <code>md</code>; eyebrow “Before you start” <code>eyebrow text-primary-fg</code>; h2 “Tip” <code>text-heading</code>; body <code>text-body-lg</code> left-aligned (rich text keeps <code>lang</code> on German words).</li>
+<li>“Start” is the footer primary button. Focus ring only on keyboard (<code>focus-visible:focus-ring</code>; the tip must not focus the button on load for touch users).</li></ul></div></div>
+</section>
+
+</main>
+</body>
+</html>

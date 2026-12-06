@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "./cn";
 
 export type StatTileTone = "gold" | "indigo" | "green" | "coral" | "neutral";
-export type StatTileLayout = "header" | "inline";
+export type StatTileLayout = "header" | "inline" | "stacked";
 
 export interface StatTileProps {
   /** Short label, e.g. "Total XP", "Time", "Day streak". */
@@ -14,7 +14,8 @@ export interface StatTileProps {
   /**
    * `header` (default) = coloured uppercase label strip on top and the value below
    * (lesson complete); `inline` = white tile with an optional icon, value then label
-   * (profile stats).
+   * (profile stats); `stacked` = white tile, icon + value centred over a caption label
+   * (lesson results, DES-003).
    */
   layout?: StatTileLayout;
   /** Decorative icon (bolt, flame …), rendered `aria-hidden`. */
@@ -61,6 +62,31 @@ export function StatTile({
   as: Component = "div",
   className,
 }: StatTileProps) {
+  if (layout === "stacked") {
+    return (
+      <Component
+        className={cn(
+          "flex flex-col-reverse items-center gap-0.5 rounded-card border-2 border-border bg-surface px-2 py-3 text-center shadow-3d-card",
+          className,
+        )}
+      >
+        <span className="text-caption text-fg-muted">{label}</span>
+        <span
+          className={cn(
+            "inline-flex items-center gap-1 text-stat tabular-nums",
+            HEADER[tone].value,
+          )}
+        >
+          {icon && (
+            <span aria-hidden="true" className={cn("inline-flex", ICON[tone])}>
+              {icon}
+            </span>
+          )}
+          {value}
+        </span>
+      </Component>
+    );
+  }
   if (layout === "inline") {
     return (
       <Component
