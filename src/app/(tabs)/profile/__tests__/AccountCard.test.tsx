@@ -127,6 +127,38 @@ describe("Profile account card (PLT-016)", () => {
     expect(region.textContent).toBe(before);
   });
 
+  it("FIX-017: offline lines never say 0 results", () => {
+    const offline = { ...base, status: "offline" as const };
+    expect(syncLine("signed-in", { ...offline, pendingCount: 1, pendingTotal: 1 }).text).toBe(
+      "You're offline. 1 result will sync when you're back online.",
+    );
+    expect(syncLine("signed-in", { ...offline, pendingCount: 2, pendingTotal: 3 }).text).toBe(
+      "You're offline. 2 results will sync when you're back online.",
+    );
+    const settingsOnly = syncLine("signed-in", { ...offline, pendingCount: 0, pendingTotal: 1 });
+    expect(settingsOnly).toEqual({
+      kind: "offline",
+      text: "You're offline. Your changes will sync when you're back online.",
+    });
+    expect(settingsOnly.text).not.toMatch(/0 result/);
+    expect(syncLine("signed-in", { ...offline, pendingCount: 0, pendingTotal: 0 }).text).toBe(
+      "All progress saved",
+    );
+  });
+
+  it("FIX-017 / PLT-016 AC 4: the offline text stays the same while the state does", () => {
+    account();
+    sync = { ...base, status: "offline", pendingCount: 0, pendingTotal: 1 };
+    const { rerender } = render(<AccountCard />);
+    const region = screen.getByRole("status");
+    const text = region.textContent;
+    sync = { ...base, status: "offline", pendingCount: 0, pendingTotal: 2 };
+    rerender(<AccountCard />);
+    expect(screen.getByRole("status")).toBe(region);
+    expect(region.textContent).toBe(text);
+    expect(text).toContain("Your changes will sync");
+  });
+
   it("sync line rules", () => {
     expect(offlineText(3)).toBe("You're offline. 3 results will sync when you're back online.");
     expect(syncLine("signed-in", { ...base, status: "offline" }).text).toBe("All progress saved");
