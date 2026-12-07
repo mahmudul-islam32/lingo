@@ -3,9 +3,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useId, useRef, useState } from "react";
 import type { Slug } from "@/contracts";
-import { Button, Dialog, Skeleton } from "@/components/ui";
+import { Button, Dialog } from "@/components/ui";
 import { settingsQuery } from "@/features/gamification";
-import { SettingsRow, useSetCourse } from "@/features/profile";
+import {
+  SettingsRow,
+  SettingsRowError,
+  SettingsRowSkeleton,
+  useSetCourse,
+} from "@/features/profile";
 import { listAvailableCourses } from "@/lib/content";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
 import { learnCourseId } from "../_learn/course-caption";
@@ -35,7 +40,7 @@ export function CourseRow() {
   const [failed, setFailed] = useState(false);
 
   if (settings.isPending || courses.isPending) {
-    return <Skeleton shape="rect" className="h-16 rounded-card" />;
+    return <SettingsRowSkeleton />;
   }
   const list = courses.data ?? [];
   if (list.length < 2) return null;
@@ -77,14 +82,7 @@ export function CourseRow() {
       }}
       changeRef={changeRef}
     >
-      {failed && (
-        <p
-          role="alert"
-          className="mr-2.5 mb-2 rounded-control border-2 border-danger-border bg-danger-tint px-3 py-2 font-medium text-danger-fg"
-        >
-          {COURSE_SAVE_ERROR}
-        </p>
-      )}
+      {failed && <SettingsRowError>{COURSE_SAVE_ERROR}</SettingsRowError>}
       <Dialog
         open={open}
         onClose={close}

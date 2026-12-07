@@ -19,11 +19,11 @@ test("guest card, then signed-in sync line offline and back online", async ({ pa
   await completeOnboarding(page);
   await page.goto("/profile");
   const guestCard = page.getByTestId("account-card");
-  await expect(guestCard.getByRole("heading", { name: "Save your progress" })).toBeVisible();
-  await expect(guestCard.getByRole("link", { name: "Create account" })).toHaveAttribute(
-    "href",
-    "/sign-up",
-  );
+  // DES-007: one "Save your progress" link row to sign-up, Log in as a separate link.
+  await expect(
+    guestCard.getByRole("link", { name: "Save your progress Create an account" }),
+  ).toHaveAttribute("href", "/sign-up");
+  await expect(guestCard.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/log-in");
   await expectNoSeriousA11yViolations(page);
 
   // A fresh context for the account device.

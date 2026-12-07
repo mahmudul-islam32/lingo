@@ -9,7 +9,7 @@ import {
   type ComputeGoalPlan,
   type GoalPlan,
 } from "@/contracts";
-import { Button, CloseIcon, Dialog, IconButton, Skeleton } from "@/components/ui";
+import { Button, CloseIcon, Dialog, IconButton } from "@/components/ui";
 import {
   computeGoalPlan,
   settingsQuery,
@@ -37,6 +37,7 @@ import {
   REMOVE_GOAL_DATE,
   SET_GOAL_DATE,
   SettingsRow,
+  SettingsRowSkeleton,
   useUpdateSettings,
   validateGoalDate,
   type GoalDateError,
@@ -93,7 +94,7 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
   const levelLabelId = useId();
   const dateId = useId();
   const errorId = useId();
-  const rowRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const deepLinkHandled = useRef(false);
@@ -145,7 +146,7 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, options.length]);
 
-  if (!ready) return <Skeleton shape="rect" className="h-16 rounded-card" />;
+  if (!ready) return <SettingsRowSkeleton />;
   if (!course.data || options.length === 0) return null;
 
   const { min, max } = goalDateBounds(today);
@@ -206,116 +207,116 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
   }
 
   return (
-    <div ref={rowRef} id={GOAL_DATE_ROW_ID} className="scroll-mt-4">
-      <SettingsRow
-        label={GOAL_DATE_LABEL}
-        labelId={labelId}
-        value={goalDateRowValue(saved)}
-        valueTestId="goal-date-value"
-        changeLabel={saved ? CHANGE_GOAL_DATE : SET_GOAL_DATE}
-        actionText={saved ? "Change" : "Set"}
-        onChange={openDialog}
-        changeRef={buttonRef}
+    <SettingsRow
+      id={GOAL_DATE_ROW_ID}
+      rowRef={rowRef}
+      label={GOAL_DATE_LABEL}
+      labelId={labelId}
+      value={goalDateRowValue(saved)}
+      valueTestId="goal-date-value"
+      changeLabel={saved ? CHANGE_GOAL_DATE : SET_GOAL_DATE}
+      actionText={saved ? "Change" : "Set"}
+      onChange={openDialog}
+      changeRef={buttonRef}
+    >
+      <Dialog
+        open={open}
+        onClose={close}
+        title={GOAL_DATE_DIALOG_TITLE}
+        returnFocusRef={buttonRef}
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        actions={
+          <>
+            <Button variant="secondary" onClick={close} disabled={pending !== null}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              loading={pending === "save"}
+              loadingLabel="Saving…"
+              onClick={save}
+            >
+              {pending === "save" ? "Saving…" : "Save"}
+            </Button>
+          </>
+        }
       >
-        <Dialog
-          open={open}
-          onClose={close}
-          title={GOAL_DATE_DIALOG_TITLE}
-          returnFocusRef={buttonRef}
-          className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
-          actions={
-            <>
-              <Button variant="secondary" onClick={close} disabled={pending !== null}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                loading={pending === "save"}
-                loadingLabel="Saving…"
-                onClick={save}
-              >
-                {pending === "save" ? "Saving…" : "Save"}
-              </Button>
-            </>
-          }
-        >
-          <IconButton
-            label="Close"
-            icon={<CloseIcon />}
-            size="lg"
-            className="absolute top-3 right-3"
-            onClick={close}
-          />
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <span id={levelLabelId} className="font-bold">
-                {GOAL_LEVEL_QUESTION}
-              </span>
-              <RadioCardGroup
-                labelledBy={levelLabelId}
-                options={options.map((option) => ({
-                  value: option.level,
-                  label: option.label,
-                  description: option.description,
-                }))}
-                value={chosenLevel}
-                onChange={setLevel}
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor={dateId} className="font-bold">
-                {GOAL_DATE_QUESTION}
-              </label>
-              <input
-                ref={dateRef}
-                id={dateId}
-                type="date"
-                min={min}
-                max={max}
-                value={date}
-                onChange={(event) => {
-                  setDate(event.target.value);
-                  setError(null);
-                }}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
-                className="min-h-12 w-full min-w-0 rounded-control border-2 border-border bg-surface px-3 text-base text-fg focus-visible:focus-ring aria-invalid:border-danger-border"
-              />
-              {error && (
-                <p id={errorId} className="font-medium text-danger-fg">
-                  {GOAL_DATE_ERRORS[error]}
-                </p>
-              )}
-            </div>
-            <div role="status" data-testid="goal-date-preview" className="text-fg-muted">
-              {preview.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-            {saveFailed && (
-              <p
-                role="alert"
-                className="rounded-control border-2 border-danger-border bg-danger-tint px-3 py-2 font-medium text-danger-fg"
-              >
-                {GOAL_DATE_SAVE_ERROR}
+        <IconButton
+          label="Close"
+          icon={<CloseIcon />}
+          size="lg"
+          className="absolute top-3 right-3"
+          onClick={close}
+        />
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <span id={levelLabelId} className="font-bold">
+              {GOAL_LEVEL_QUESTION}
+            </span>
+            <RadioCardGroup
+              labelledBy={levelLabelId}
+              options={options.map((option) => ({
+                value: option.level,
+                label: option.label,
+                description: option.description,
+              }))}
+              value={chosenLevel}
+              onChange={setLevel}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={dateId} className="font-bold">
+              {GOAL_DATE_QUESTION}
+            </label>
+            <input
+              ref={dateRef}
+              id={dateId}
+              type="date"
+              min={min}
+              max={max}
+              value={date}
+              onChange={(event) => {
+                setDate(event.target.value);
+                setError(null);
+              }}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? errorId : undefined}
+              className="min-h-12 w-full min-w-0 rounded-control border-2 border-border bg-surface px-3 text-base text-fg focus-visible:focus-ring aria-invalid:border-danger-border"
+            />
+            {error && (
+              <p id={errorId} className="font-medium text-danger-fg">
+                {GOAL_DATE_ERRORS[error]}
               </p>
             )}
-            {saved && (
-              <Button
-                variant="ghost"
-                className="self-start"
-                loading={pending === "remove"}
-                loadingLabel="Removing…"
-                onClick={() => {
-                  if (!pending) void write(null, "remove");
-                }}
-              >
-                {REMOVE_GOAL_DATE}
-              </Button>
-            )}
           </div>
-        </Dialog>
-      </SettingsRow>
-    </div>
+          <div role="status" data-testid="goal-date-preview" className="text-fg-muted">
+            {preview.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          {saveFailed && (
+            <p
+              role="alert"
+              className="rounded-control border-2 border-danger-border bg-danger-tint px-3 py-2 font-medium text-danger-fg"
+            >
+              {GOAL_DATE_SAVE_ERROR}
+            </p>
+          )}
+          {saved && (
+            <Button
+              variant="ghost"
+              className="self-start"
+              loading={pending === "remove"}
+              loadingLabel="Removing…"
+              onClick={() => {
+                if (!pending) void write(null, "remove");
+              }}
+            >
+              {REMOVE_GOAL_DATE}
+            </Button>
+          )}
+        </div>
+      </Dialog>
+    </SettingsRow>
   );
 }
