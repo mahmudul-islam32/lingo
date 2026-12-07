@@ -3,12 +3,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useId, useRef, useState } from "react";
 import type { CefrLevel } from "@/contracts";
-import { Button, Dialog, Skeleton } from "@/components/ui";
+import { Button, Dialog } from "@/components/ui";
 import { settingsQuery } from "@/features/gamification";
 import {
   effectiveStartLevel,
   isLowerLevel,
   SettingsRow,
+  SettingsRowError,
+  SettingsRowSkeleton,
   startLevelOptions,
   useSetStartLevel,
 } from "@/features/profile";
@@ -41,7 +43,7 @@ export function StartLevelRow() {
   const [failed, setFailed] = useState(false);
 
   if (settings.isPending || course.isPending) {
-    return <Skeleton shape="rect" className="h-16 rounded-card" />;
+    return <SettingsRowSkeleton />;
   }
   if (!course.data) return null;
   const options = startLevelOptions(course.data);
@@ -89,14 +91,7 @@ export function StartLevelRow() {
       onChange={openDialog}
       changeRef={changeRef}
     >
-      {failed && (
-        <p
-          role="alert"
-          className="mr-2.5 mb-2 rounded-control border-2 border-danger-border bg-danger-tint px-3 py-2 font-medium text-danger-fg"
-        >
-          {START_LEVEL_SAVE_ERROR}
-        </p>
-      )}
+      {failed && <SettingsRowError>{START_LEVEL_SAVE_ERROR}</SettingsRowError>}
       <Dialog
         open={open}
         onClose={close}

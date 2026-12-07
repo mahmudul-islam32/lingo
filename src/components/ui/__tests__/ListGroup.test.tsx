@@ -59,6 +59,35 @@ describe("<ListGroup /> and <ListRow /> (DES-007)", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it("lets a long value wrap instead of overflowing the row", () => {
+    render(
+      <ListGroup>
+        <ListRow
+          title="Goal date"
+          value="Finish A2 by 12 Mar 2027"
+          trailing={
+            <Button variant="ghost" size="sm" aria-label="Change goal date">
+              Change
+            </Button>
+          }
+        />
+        <ListRow title="A very long lesson title without a value" href="/lesson" />
+      </ListGroup>,
+    );
+    const value = screen.getByText("Finish A2 by 12 Mar 2027");
+    expect(value).toHaveClass("flex-1", "text-balance", "text-right");
+    expect(value).not.toHaveClass("shrink-0");
+    // Title and value split the row; neither may shrink below its longest word (no min-w-0).
+    const titleColumn = screen.getByText("Goal date").parentElement;
+    expect(titleColumn).toHaveClass("flex-1");
+    expect(titleColumn).not.toHaveClass("min-w-0");
+    // Without a value the title column takes the free space and may wrap itself.
+    expect(screen.getByText("A very long lesson title without a value").parentElement).toHaveClass(
+      "min-w-0",
+      "flex-1",
+    );
+  });
+
   it("keeps a static row with its own trailing control", () => {
     render(
       <ListGroup>
