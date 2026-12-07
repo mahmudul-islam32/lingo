@@ -43,7 +43,8 @@ WCAG AA contrast. Feature code must never contain colour literals (PLT-001 crite
    `animate-shake`, Tailwind `animate-spin/pulse`) are always applied through the
    `motion-safe:` variant, so `prefers-reduced-motion: reduce` disables them. Framer
    Motion stays allowed for features that need layout/exit animations (via `LazyMotion`
-   - `useReducedMotion`), but the primitives don't pull it into every route.
+   - `useReducedMotion`), but the primitives don't pull it into every route. (Installed as
+     the `motion` package with an import guard: ADR-022.)
 6. **Dialog is a custom accessible modal** (portal, `aria-modal`, Tab trap, Escape,
    scroll lock, focus restore) rather than native `<dialog>`, because jsdom (our unit
    test environment) doesn't implement `showModal()` reliably and we need the same

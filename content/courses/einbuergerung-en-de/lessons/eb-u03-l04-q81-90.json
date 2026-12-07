@@ -9,7 +9,7 @@
       "id": "eb-u03-l04-q81-90-ex01",
       "type": "choice",
       "title": "Frage 81 · Block 3",
-      "prompt": "Wer wählt den Bundeskanzler/die Bundeskanzlerin in Deutschland?",
+      "prompt": "Wer wählt die Bundeskanzlerin/den Bundeskanzler in Deutschland?",
       "options": [
         {
           "id": "a",
@@ -29,7 +29,7 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** der Bundestag\n\n**The Bundestag elects the Chancellor** (Art. 63 GG), the definitive fact of Germany's *parliamentary* democracy. You never vote for a Chancellor directly (C); you vote for a Bundestag, which then does.\n\nThe Bundesversammlung elects the *president* (→Q86). THE classic swap; the Bundesrat elects nobody. Tested three times (Q81, Q83, Q124-adjacent): the catalog's favorite fact. Learn the pair: **Kanzler ← Bundestag; Präsident ← Bundesversammlung.**\n\n## Auf Deutsch\n\nDen Bundeskanzler wählt der Bundestag."
+      "explanation": "**Correct answer:** der Bundestag\n\nThe Bundestag elects the Chancellor (Art. 63 GG). This is the key fact of Germany's parliamentary democracy. People never vote for the Chancellor directly (C). They vote for the Bundestag, and the Bundestag then elects the Chancellor.\n\nThe Bundesversammlung elects the president (see Q86). This is the most common mix-up. The Bundesrat does not elect the Chancellor or the President. (It does elect half of the judges of the Federal Constitutional Court and its own president.) The same fact is asked twice (Q81, Q83). Learn the pair: Kanzler - elected by the Bundestag; Präsident - elected by the Bundesversammlung.\n\n## Auf Deutsch\n\nDen Bundeskanzler wählt der Bundestag."
     },
     {
       "id": "eb-u03-l04-q81-90-ex02",
@@ -39,29 +39,29 @@
       "options": [
         {
           "id": "a",
-          "text": "der Bundestagspräsident/die Bundestagspräsidentin"
+          "text": "die Bundestagspräsidentin/der Bundestagspräsident"
         },
         {
           "id": "b",
-          "text": "der Bundespräsident/die Bundespräsidentin"
+          "text": "die Bundespräsidentin/der Bundespräsident"
         },
         {
           "id": "c",
-          "text": "der Bundeskanzler/die Bundeskanzlerin"
+          "text": "die Bundesratspräsidentin/der Bundesratspräsident"
         },
         {
           "id": "d",
-          "text": "der Bundesratspräsident/die Bundesratspräsidentin"
+          "text": "die Bundeskanzlerin/der Bundeskanzler"
         }
       ],
-      "correctOptionId": "c",
-      "explanation": "**Correct answer:** der Bundeskanzler/die Bundeskanzlerin\n\nThe cabinet (= Chancellor + federal ministers = Bundesregierung) is chaired by the **Chancellor**, who also holds **Richtlinienkompetenz**, the power to set the guidelines of policy (Art. 65 GG).\n\nThe three \"presidents\" chair their own institutions (parliament, state ceremonies, Länder chamber), none sits at the cabinet table. Four similar titles, four different chairs: the question tests whether you keep them apart.\n\n## Auf Deutsch\n\nDas Bundeskabinett leitet der Bundeskanzler / die Bundeskanzlerin."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** die Bundeskanzlerin/der Bundeskanzler\n\nThe cabinet (= Chancellor + federal ministers = Bundesregierung) is led by the Chancellor. The Chancellor also has the Richtlinienkompetenz: the power to set the main lines of policy (Art. 65 GG).\n\nThe three \"presidents\" each lead their own institution (parliament, state ceremonies, the chamber of the Länder). None of them sits at the cabinet table. There are four similar titles and four different institutions. The question tests whether you can tell them apart.\n\n## Auf Deutsch\n\nDer Bundeskanzler / die Bundeskanzlerin leitet das Bundeskabinett."
     },
     {
       "id": "eb-u03-l04-q81-90-ex03",
       "type": "choice",
       "title": "Frage 83 · Block 3",
-      "prompt": "Wer wählt den deutschen Bundeskanzler/die deutsche Bundeskanzlerin?",
+      "prompt": "Wer wählt die deutsche Bundeskanzlerin/den deutschen Bundeskanzler?",
       "options": [
         {
           "id": "a",
@@ -81,33 +81,33 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** der Bundestag\n\n→Q81 verbatim-twin. If Q81 and Q83 both appear in your 33 (it happens!), that's two free points for one memorized fact.\n\n## Auf Deutsch\n\nDie Kanzlerwahl ist Sache des Bundestages."
+      "explanation": "**Correct answer:** der Bundestag\n\nThis is the same question as Q81 (see Q81). Q81 and Q83 can both appear in the same test of 33 questions. Then one learned fact gives two points.\n\n## Auf Deutsch\n\nDer Bundestag wählt den Bundeskanzler."
     },
     {
       "id": "eb-u03-l04-q81-90-ex04",
       "type": "choice",
       "title": "Frage 84 · Block 3",
-      "prompt": "Welche Hauptaufgabe hat der deutsche Bundespräsident/die deutsche Bundespräsidentin? Er/Sie …",
+      "prompt": "Welche Hauptaufgabe hat die deutsche Bundespräsidentin/der deutsche Bundespräsident? Sie/Er …",
       "options": [
         {
           "id": "a",
-          "text": "regiert das Land"
+          "text": "regiert das Land."
         },
         {
           "id": "b",
-          "text": "entwirft die Gesetze"
+          "text": "entwirft die Gesetze."
         },
         {
           "id": "c",
-          "text": "repräsentiert das Land"
+          "text": "repräsentiert das Land."
         },
         {
           "id": "d",
-          "text": "überwacht die Einhaltung der Gesetze"
+          "text": "überwacht die Einhaltung der Gesetze."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** repräsentiert das Land\n\nOne word: **repräsentieren**. State visits, speeches to the nation's conscience, signing laws into force (with a narrow right to refuse unconstitutional ones).\n\nGoverning = Chancellor (A); drafting laws = government/parliament (B); policing compliance = executive agencies and courts (D). →Q70, Q87, the president triangle again.\n\n## Auf Deutsch\n\nDer Bundespräsident repräsentiert das Land, er regiert nicht."
+      "explanation": "**Correct answer:** repräsentiert das Land.\n\nThe key word is repräsentieren (to represent). The president makes state visits and speeches to the nation. The president also signs laws so they come into force. There is only a narrow right to refuse to sign laws that are unconstitutional.\n\nGoverning is the Chancellor's job (A). Laws are drafted by the government and parliament (B). Checking that laws are followed is the job of executive agencies and the courts (D). See Q70 and Q87: the same group of questions about the president.\n\n## Auf Deutsch\n\nDer Bundespräsident repräsentiert das Land. Er regiert nicht."
     },
     {
       "id": "eb-u03-l04-q81-90-ex05",
@@ -121,11 +121,11 @@
         },
         {
           "id": "b",
-          "text": "die Minister und Ministerinnen der Bundesregierung"
+          "text": "die Ministerinnen und Minister der Bundesregierung"
         },
         {
           "id": "c",
-          "text": "die Regierungsvertreter und Regierungsvertreterinnen der Bundesländer"
+          "text": "die Regierungsvertreter der Bundesländer"
         },
         {
           "id": "d",
@@ -133,13 +133,13 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** die Regierungsvertreter und Regierungsvertreterinnen der Bundesländer\n\nThe Bundesrat = **members of the 16 Land governments** (Ministerpräsidenten and Land ministers), with 3–6 votes per Land by population, cast en bloc. Nobody is elected *to* the Bundesrat, you get in by winning a *Land* election. Niedersachsen, with about 8 million people, holds the maximum 6 votes; its government speaks for its residents in Berlin.\n\nA describes the Bundestag; B the federal cabinet; D no organ at all.\n\n## Auf Deutsch\n\nIm Bundesrat sitzen Vertreter der Landesregierungen."
+      "explanation": "**Correct answer:** die Regierungsvertreter der Bundesländer\n\nThe Bundesrat is made up of members of the 16 Land governments (Ministerpräsidenten and Land ministers). Each Land has 3 to 6 votes, depending on its population. A Land casts all its votes together (en bloc). Nobody is elected to the Bundesrat directly. A party gets in by winning a Land election. Big Länder such as Niedersachsen (about 8 million people) have the maximum of 6 votes. The Niedersachsen government speaks for Niedersachsen in Berlin.\n\nA describes the Bundestag. B describes the federal cabinet. D is not a state organ at all.\n\n## Auf Deutsch\n\nIm Bundesrat sitzen Vertreter der Landesregierungen."
     },
     {
       "id": "eb-u03-l04-q81-90-ex06",
       "type": "choice",
       "title": "Frage 86 · Block 3",
-      "prompt": "Wer wählt in Deutschland den Bundespräsidenten/die Bundespräsidentin?",
+      "prompt": "Wer wählt in Deutschland die Bundespräsidentin/den Bundespräsidenten?",
       "options": [
         {
           "id": "a",
@@ -159,7 +159,7 @@
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Bundesversammlung\n\nThe **Bundesversammlung**, a body that exists for one afternoon every five years: all Bundestag MPs + an equal number of delegates from the Land parliaments (often including celebrities as symbolic electors). It elects the president, applauds, and dissolves.\n\nBundestag alone (C) elects the *Chancellor*, the eternal swap (→Q81); Bundesrat and court elect nobody. Next scheduled: February 2027, likely weeks before you file your application; you'll watch it with new eyes.\n\n## Auf Deutsch\n\nDen Bundespräsidenten wählt die Bundesversammlung."
+      "explanation": "**Correct answer:** die Bundesversammlung\n\nThe Bundesversammlung meets for one afternoon every five years. It is made up of all Bundestag MPs plus the same number of delegates from the Land parliaments. These delegates often include famous people as symbolic electors. The Bundesversammlung elects the president and then dissolves.\n\nThe Bundestag alone (C) elects the Chancellor, not the president. This is the most common mix-up (see Q81). The Bundesrat and the court elect nobody. The next Bundesversammlung is planned for February 2027.\n\n## Auf Deutsch\n\nDen Bundespräsidenten wählt die Bundesversammlung."
     },
     {
       "id": "eb-u03-l04-q81-90-ex07",
@@ -169,23 +169,23 @@
       "options": [
         {
           "id": "a",
-          "text": "der Bundeskanzler/die Bundeskanzlerin"
+          "text": "die Bundeskanzlerin/der Bundeskanzler"
         },
         {
           "id": "b",
-          "text": "der Bundespräsident/die Bundespräsidentin"
+          "text": "die Bundespräsidentin/der Bundespräsident"
         },
         {
           "id": "c",
-          "text": "der Bundesratspräsident/die Bundesratspräsidentin"
+          "text": "die Bundesratspräsidentin/der Bundesratspräsident"
         },
         {
           "id": "d",
-          "text": "der Bundestagspräsident/die Bundestagspräsidentin"
+          "text": "die Bundestagspräsidentin/der Bundestagspräsident"
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** der Bundespräsident/die Bundespräsidentin\n\n**Head of state = Bundespräsident** (represents); head of *government* = Kanzler (governs). Germany splits the two roles on purpose. Weimar's over-mighty president taught the lesson.\n\nA is the power side, not the state's face; C and D chair chambers. If you master one distinction from this whole file, make it this one, it anchors ~8 questions.\n\n## Auf Deutsch\n\nDas Staatsoberhaupt ist der Bundespräsident, nicht der Kanzler."
+      "explanation": "**Correct answer:** die Bundespräsidentin/der Bundespräsident\n\nHead of state = Bundespräsident (represents the country). Head of government = Kanzler (governs). Germany separates the two roles on purpose. This is a lesson from the Weimar Republic, where the president had too much power.\n\nA is the person with political power, not the representative of the state. C and D lead the two chambers. This distinction is the most important one in this file. It is needed for about 8 questions.\n\n## Auf Deutsch\n\nDer Bundespräsident ist das Staatsoberhaupt. Der Kanzler ist es nicht."
     },
     {
       "id": "eb-u03-l04-q81-90-ex08",
@@ -195,23 +195,23 @@
       "options": [
         {
           "id": "a",
-          "text": "kontrolliert die Regierung"
+          "text": "kontrolliert die Regierung."
         },
         {
           "id": "b",
-          "text": "entscheidet, wer Bundesminister/Bundesministerin wird"
+          "text": "entscheidet, wer Bundesministerin/Bundesminister wird."
         },
         {
           "id": "c",
-          "text": "bestimmt, wer im Bundesrat sitzt"
+          "text": "bestimmt, wer im Bundesrat sitzt."
         },
         {
           "id": "d",
-          "text": "schlägt die Regierungschefs/Regierungschefinnen der Länder vor"
+          "text": "schlägt die Regierungschefinnen/Regierungschefs der Länder vor."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** kontrolliert die Regierung\n\nThe opposition's job: **control the government**, parliamentary questions, debate, committees of inquiry, and constitutional-court challenges. A democracy is measured by how it treats its opposition (quote that in the interview).\n\nMinisters are picked by the Chancellor (→Q58, Q65); Bundesrat seats follow Land elections (→Q85); Land premiers are chosen by Landtage. Opposition = counter-power, not appointment power (→Q13).\n\n## Auf Deutsch\n\nDie wichtigste Aufgabe der Opposition: die Regierung kontrollieren."
+      "explanation": "**Correct answer:** kontrolliert die Regierung.\n\nThe opposition's job is to control the government. It does this with parliamentary questions, debates, committees of inquiry and challenges at the constitutional court.\n\nMinisters are chosen by the Chancellor (see Q58, Q65). Seats in the Bundesrat depend on Land elections (see Q85). The heads of the Land governments are chosen by the Landtage. The opposition is a counter-power. It has no power to appoint people (see Q13).\n\n## Auf Deutsch\n\nDie wichtigste Aufgabe der Opposition ist: die Regierung kontrollieren."
     },
     {
       "id": "eb-u03-l04-q81-90-ex09",
@@ -237,7 +237,7 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** Fraktion\n\nA **Fraktion** = one party's MPs organized as a working group (CDU/CSU-Fraktion, SPD-Fraktion …). Fraktionen structure everything: speaking time, committee seats, the \"stärkste Fraktion\" rule for the Bundestag presidency (→Q57).\n\nOpposition (D) is a *role* some Fraktionen play (→Q13); the Ältestenrat is the procedural council of elders; Verband is any association. Koalition vs. Fraktion →Q31.\n\n## Auf Deutsch\n\nDie Abgeordneten einer Partei bilden im Parlament eine Fraktion."
+      "explanation": "**Correct answer:** Fraktion\n\nA Fraktion = the MPs of one party, organized as a working group (CDU/CSU-Fraktion, SPD-Fraktion …). Fraktionen organize almost everything: speaking time, seats in committees, and the rule that the \"stärkste Fraktion\" (largest group) gets the Bundestag presidency (see Q57).\n\nOpposition (D) is a role that some Fraktionen have (see Q13). The Ältestenrat is the council of elders that deals with procedure. A Verband is any association. For Koalition vs. Fraktion, see Q31.\n\n## Auf Deutsch\n\nDie Abgeordneten einer Partei bilden im Parlament eine Fraktion."
     },
     {
       "id": "eb-u03-l04-q81-90-ex10",
@@ -247,23 +247,23 @@
       "options": [
         {
           "id": "a",
-          "text": "den Bundesrat"
+          "text": "den Bundesrat."
         },
         {
           "id": "b",
-          "text": "die Bundesversammlung"
+          "text": "die Bundesversammlung."
         },
         {
           "id": "c",
-          "text": "den Bundestag"
+          "text": "den Bundestag."
         },
         {
           "id": "d",
-          "text": "die Bundesregierung"
+          "text": "die Bundesregierung."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** den Bundesrat\n\nThe **Bundesrat** IS the Länder's lever in federal lawmaking, consent laws (Zustimmungsgesetze, anything touching Land finances/administration) can't pass against it.\n\nBundesversammlung = president-electing body only; Bundestag = the people's chamber, not the Länder's; Bundesregierung = executive. Completes the Bundesrat trio: who sits in it (Q85), what it does (Q90), which branch it belongs to (Q60).\n\n## Auf Deutsch\n\nÜber den Bundesrat wirken die Länder an der Gesetzgebung des Bundes mit."
+      "explanation": "**Correct answer:** den Bundesrat.\n\nThe Bundesrat is the way the Länder take part in federal lawmaking. Consent laws (Zustimmungsgesetze) cannot pass against the Bundesrat. These are laws that affect the finances or administration of the Länder.\n\nThe Bundesversammlung only elects the president. The Bundestag is the chamber of the people, not of the Länder. The Bundesregierung is the executive. This question completes the three Bundesrat questions: who sits in it (Q85), what it does (Q90), which branch of power it belongs to (Q60).\n\n## Auf Deutsch\n\nDie Länder wirken über den Bundesrat an der Gesetzgebung des Bundes mit."
     }
   ]
 }

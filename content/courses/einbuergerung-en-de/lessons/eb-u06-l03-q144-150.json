@@ -9,33 +9,33 @@
       "id": "eb-u06-l03-q144-150-ex01",
       "type": "choice",
       "title": "Frage 144 · Block 6",
-      "prompt": "Ein Richter/eine Richterin in Deutschland …",
+      "prompt": "Eine Richterin/ein Richter gehört in Deutschland zur …",
       "options": [
         {
           "id": "a",
-          "text": "arbeitet an einem Gericht und spricht Urteile"
+          "text": "vollziehenden Gewalt."
         },
         {
           "id": "b",
-          "text": "arbeitet in einem Ministerium und entwirft Gesetze"
+          "text": "rechtsprechenden Gewalt."
         },
         {
           "id": "c",
-          "text": "arbeitet bei der Polizei und ermittelt gegen Verdächtige"
+          "text": "planenden Gewalt."
         },
         {
           "id": "d",
-          "text": "arbeitet im Bundestag und hält Reden"
+          "text": "gesetzgebenden Gewalt."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** arbeitet an einem Gericht und spricht Urteile\n\n→Q142 restated as a job description. Each wrong option is a *different* branch's job with the right verb, drafting (executive ministries), investigating (police), debating (legislature). The test keeps asking because the separation of these roles IS the Rechtsstaat.\n\n## Auf Deutsch\n\nRichter arbeiten an Gerichten und sprechen Urteile."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** rechtsprechenden Gewalt.\n\nThis is Q143 again, in plain German words (see Q143): rechtsprechende Gewalt = Judikative (judiciary), vollziehende Gewalt (A) = Exekutive (executive), gesetzgebende Gewalt (D) = Legislative (legislature). A \"planende Gewalt\" (C) does not exist. The test asks this often because the separation of these powers is the core of the Rechtsstaat (rule of law).\n\n## Auf Deutsch\n\nRichter gehören zur rechtsprechenden Gewalt (Judikative)."
     },
     {
       "id": "eb-u06-l03-q144-150-ex02",
       "type": "choice",
       "title": "Frage 145 · Block 6",
-      "prompt": "Die Gerichte in Deutschland gehören zur …",
+      "prompt": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet eine Richterin/ein Richter? Für die …",
       "options": [
         {
           "id": "a",
@@ -47,15 +47,15 @@
         },
         {
           "id": "c",
-          "text": "Legislative"
+          "text": "Presse"
         },
         {
           "id": "d",
-          "text": "Verwaltung"
+          "text": "Legislative"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Judikative\n\nInstitutional version of Q143. \"Verwaltung\" (D) = administration = executive by another name, a paraphrase trap.\n\n## Auf Deutsch\n\nDie Gerichte bilden die Judikative."
+      "explanation": "**Correct answer:** Judikative\n\nThis is Q143 again, with the Gewaltenteilung (separation of powers) in the question (see Q143). The press (C) is listed on purpose as something that is not a branch of the state (see Q32). The press is free, but it is not state power.\n\n## Auf Deutsch\n\nRichterinnen und Richter arbeiten für die Judikative."
     },
     {
       "id": "eb-u06-l03-q144-150-ex03",
@@ -65,49 +65,49 @@
       "options": [
         {
           "id": "a",
-          "text": "Prozess"
+          "text": "Programm"
         },
         {
           "id": "b",
-          "text": "Diskussion"
+          "text": "Prozedur"
         },
         {
           "id": "c",
-          "text": "Debatte"
+          "text": "Protokoll"
         },
         {
           "id": "d",
-          "text": "Konferenz"
+          "text": "Prozess"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Prozess\n\nVocabulary point: court proceedings = **der Prozess** (also *das Verfahren*). B–D are talk without verdicts. **DE→EN:** der Prozess = trial/lawsuit; die Verhandlung = hearing.\n\n## Auf Deutsch\n\nEin Verfahren vor Gericht nennt man Prozess.\n\n**Vocabulary (Wortschatz):** der Prozess = trial/lawsuit; die Verhandlung = hearing."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Prozess\n\nVocabulary question: court proceedings = der Prozess (also: das Verfahren). A–C only sound similar: Programm = programme, Prozedur = procedure in general, Protokoll = written record. Vocabulary: der Prozess = trial or lawsuit; die Verhandlung = hearing.\n\n## Auf Deutsch\n\nEin Verfahren vor Gericht nennt man Prozess.\n\n**Vocabulary (Wortschatz):** der Prozess = trial/lawsuit; die Verhandlung = hearing."
     },
     {
       "id": "eb-u06-l03-q144-150-ex04",
       "type": "choice",
       "title": "Frage 147 · Block 6",
-      "prompt": "Wer spricht in Deutschland Recht, wer fällt die Urteile an den Gerichten?",
+      "prompt": "Was ist die Arbeit einer Richterin/eines Richters in Deutschland?",
       "options": [
         {
           "id": "a",
-          "text": "die Richter und Richterinnen"
+          "text": "Deutschland regieren"
         },
         {
           "id": "b",
-          "text": "die Polizei"
+          "text": "Recht sprechen"
         },
         {
           "id": "c",
-          "text": "die Staatsanwaltschaft"
+          "text": "Pläne erstellen"
         },
         {
           "id": "d",
-          "text": "die Regierung"
+          "text": "Gesetze erlassen"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** die Richter und Richterinnen\n\nThird pass on the judge's monopoly (→Q142, Q144): only courts judge. The prosecution *requests* a sentence, police *deliver* suspects, government *watches*, and if government dislikes a verdict, it must live with it or change the law prospectively. That last sentence is interview gold.\n\n## Auf Deutsch\n\nDie Urteile fällen die Richterinnen und Richter."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** Recht sprechen\n\nThis is the third question saying that only judges judge (see Q142, Q144). Recht sprechen means literally \"to speak law\": judges decide cases and give verdicts. Governing (A) is the job of the government, making laws (D) is the job of parliament, and making plans (C) is not a judge's job. If the government does not like a verdict, it must accept it, or change the law for the future.\n\n## Auf Deutsch\n\nRichterinnen und Richter sprechen Recht."
     },
     {
       "id": "eb-u06-l03-q144-150-ex05",
@@ -121,19 +121,19 @@
         },
         {
           "id": "b",
-          "text": "die Bürger und Bürgerinnen abzuhören"
+          "text": "die Bürgerinnen und Bürger abzuhören"
         },
         {
           "id": "c",
-          "text": "die Einhaltung von Gesetzen zu überwachen"
+          "text": "die Gesetze zu beschließen"
         },
         {
           "id": "d",
-          "text": "die Gesetze zu beschließen"
+          "text": "die Einhaltung von Gesetzen zu überwachen"
         }
       ],
-      "correctOptionId": "c",
-      "explanation": "**Correct answer:** die Einhaltung von Gesetzen zu überwachen\n\nPolice = executive: enforce law, keep public order, investigate crime.\n\nDefense (A) = Bundeswehr, the police/military separation is constitutionally serious in Germany (Nazi lesson: no domestic military deployment in normal times); mass surveillance (B) = Stasi's job description, not the Polizei's, wiretaps need a judge's warrant; making laws (D) = parliament. →Q199 for the Stasi contrast.\n\n## Auf Deutsch\n\nDie Polizei überwacht die Einhaltung der Gesetze. Urteile sprechen die Gerichte."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** die Einhaltung von Gesetzen zu überwachen\n\nThe police belong to the executive. They enforce the law, keep public order and investigate crimes.\n\nDefending the country (A) is the job of the Bundeswehr (armed forces). In Germany, the separation of police and military is an important constitutional rule. It is a lesson from the Nazi period: in normal times, the military is not used inside the country. Mass surveillance (B) was the job of the Stasi, not of the Polizei. Phone tapping needs a judge's order. Making laws (C) is the job of parliament. For the contrast with the Stasi, see Q199.\n\n## Auf Deutsch\n\nDie Polizei überwacht, dass man die Gesetze einhält. Urteile sprechen die Gerichte."
     },
     {
       "id": "eb-u06-l03-q144-150-ex06",
@@ -143,49 +143,49 @@
       "options": [
         {
           "id": "a",
-          "text": "ein jüdisches Fest zu besuchen"
+          "text": "ein jüdisches Fest besuchen"
         },
         {
           "id": "b",
-          "text": "den Holocaust zu leugnen"
+          "text": "die israelische Regierung kritisieren"
         },
         {
           "id": "c",
-          "text": "die israelische Regierung zu kritisieren"
+          "text": "den Holocaust leugnen"
         },
         {
           "id": "d",
-          "text": "ein Fußballspiel gegen eine jüdische Mannschaft zu verlieren"
+          "text": "gegen Juden Fußball spielen."
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** den Holocaust zu leugnen\n\nHolocaust denial is antisemitism in its most codified form, and a crime (→Q96).\n\nC repeats the crucial distinction from Q111: policy criticism ≠ antisemitism (though it can *become* antisemitic when it denies Israel's right to exist or applies double standards); A is participation, D is sport. Expect the antisemitism/Jewish-life cluster (Q59, 66, 96, 111, 118, 149, 288) to supply 1–2 of your 33.\n\n## Auf Deutsch\n\nDen Holocaust zu leugnen ist antisemitisch, und in Deutschland strafbar."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** den Holocaust leugnen\n\nDenying the Holocaust is the most clearly defined form of antisemitism. It is also a crime (see Q96).\n\nB repeats an important difference from Q111 (see Q111): criticising a government's policy is not antisemitism. But it can become antisemitic when it denies Israel's right to exist or uses double standards. A means taking part in Jewish life; D is just sport. Questions about antisemitism and Jewish life (Q59, 66, 96, 111, 118, 149, 288) will probably be 1–2 of the 33 test questions.\n\n## Auf Deutsch\n\nDen Holocaust zu leugnen ist antisemitisch. In Deutschland ist es auch strafbar."
     },
     {
       "id": "eb-u06-l03-q144-150-ex07",
       "type": "choice",
       "title": "Frage 150 · Block 6",
-      "prompt": "In Deutschland können Bürger und Bürgerinnen als ehrenamtliche Richter/Richterinnen an Strafprozessen teilnehmen. Wie heißen sie?",
+      "prompt": "Eine Gerichtsschöffin/ein Gerichtsschöffe in Deutschland ist …",
       "options": [
         {
           "id": "a",
-          "text": "Schöffen/Schöffinnen"
+          "text": "die Stellvertreterin/der Stellvertreter des Stadtoberhaupts."
         },
         {
           "id": "b",
-          "text": "Staatsanwälte/Staatsanwältinnen"
+          "text": "eine ehrenamtliche Richterin/ein ehrenamtlicher Richter."
         },
         {
           "id": "c",
-          "text": "Notare/Notarinnen"
+          "text": "ein Mitglied eines Gemeinderats."
         },
         {
           "id": "d",
-          "text": "Rechtspfleger/Rechtspflegerinnen"
+          "text": "eine Person, die Jura studiert hat."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Schöffen/Schöffinnen\n\n→Q140's twin from the other direction (role→name). Schöffe = **ehrenamtlicher Richter**, the phrase links this to Q132's Ehrenamt concept. Notaries certify documents; Rechtspfleger are court officials; prosecutors charge. As a citizen, you could one day be summoned as a Schöffe, the state trusting naturalized citizens to judge is not the worst thought to carry into your interview.\n\n## Auf Deutsch\n\nEhrenamtliche Richter/innen heißen Schöffen/Schöffinnen."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** eine ehrenamtliche Richterin/ein ehrenamtlicher Richter.\n\nThis is Q140 again (see Q140): here you get the name and must choose the role. Schöffe = ehrenamtlicher Richter (volunteer judge). This phrase links to the idea of Ehrenamt in Q132 (see Q132). Schöffen do not need to have studied law (D): they are ordinary citizens. They are not part of the town government or council (A, C). Naturalized citizens can also be called to serve as Schöffen: the state trusts them to judge.\n\n## Auf Deutsch\n\nEine Schöffin / ein Schöffe ist eine ehrenamtliche Richterin / ein ehrenamtlicher Richter."
     }
   ]
 }

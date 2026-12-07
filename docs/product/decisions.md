@@ -1956,3 +1956,123 @@ together._
   with them as known issues (trust risk on the first release of accounts); hold v0.6.0 until
   Google (owner said later). Rejected.
 - **Reversibility:** High (scheduling and scope).
+
+## PD-092: v0.7.0 is "Polish v3" (DES-002 … DES-007); Habit protection moves to v0.8.0
+
+- **Date:** 2026-12-06 (PM-015)
+- **Reason:** the owner added a `designer` agent (CHORE-007, #149). Its audit of the real app
+  at 375 × 812 (`docs/design/audit-2026-12-06.md`) found P1 problems every learner meets: no
+  type scale (17 font sizes, 6 page-title sizes), text inputs at 1.26:1 (fails WCAG 1.4.11,
+  which our DoD requires), exercise labels showing widget names, a confusing audio-unavailable
+  state, an empty welcome screen, one path node above the fold, and Practice hiding its only
+  action for new learners. The designer wrote DES-002 … DES-007 and ranked them. v0.7.0 was
+  reserved for "Habit protection" (PD-071), which needs accounts live and a push / GDPR note
+  first, so it can't start yet anyway.
+- **Decision:**
+  1. **v0.7.0 = "Polish v3"**: DES-002, DES-003, DES-004, DES-005 (three parts), DES-006,
+     DES-007 (two parts), in the designer's rank order, owners as in the specs (designer for
+     tokens and shared components; dev-gamification for lessons, path, Practice / Topics /
+     Review / Leagues; dev-platform for onboarding, auth, offline / 404, Profile). Work starts
+     now, in parallel with the v0.6.0 close-out; the release comes after `v0.6.0`.
+  2. **"Habit protection" (reminders + streak freeze) becomes v0.8.0**, unchanged in scope;
+     its tickets are written once v0.6.0 is released.
+  3. **FIX-005** (Lumi ember on the lesson error and listen audio-unavailable states; only an
+     e2e fix left after CTO review) moves from v1.0.0 into v0.7.0, owner dev-gamification, and
+     merges **before** DES-003, which then redesigns the audio-unavailable layout (Skip into
+     the footer). FIX-005 AC 2's "copy and Skip unchanged" holds for FIX-005 only.
+  4. **Product inputs DES-006 asks the pm for:** course badges "DE" (general German), "B1"
+     (telc B1 course), "LiD" (citizenship course) are accepted; they show no exam brand name
+     beyond today's course titles (PD-084 still applies at launch). Goal-step caption: 10 XP →
+     "About 5 minutes a day", 20 → "About 10 minutes a day", 30 → "About 15 minutes a day", 50 →
+     "About 25 minutes a day" (consistent with "five minutes a day" on Welcome). One purpose line
+     per course comes from **CON-006** (pm, planned), written before DES-006 starts; if it needs
+     a course field, the pm files a contract request for the cto.
+  5. DES-006 runs after FIX-018 and DES-007 (2) after FIX-017, because they touch the same
+     auth / Profile files; v0.6.0 fixes go first.
+- **Rationale:** G2 (retention) depends on the first session and the core lesson loop feeling
+  finished; the audit's P1s hit exactly those screens, and the input-contrast failure is a
+  breach of our own accessibility bar that accounts (going live now) make visible to every new
+  account. Polish needs no backend and no owner input, so it fills the lanes while v0.6.0 waits
+  on live checks. Reminders without synced accounts would have to be rebuilt.
+- **Alternatives considered:** keep Habit protection as v0.7.0 and spread DES tickets over
+  v1.0.0 (P1 a11y fails would ship for weeks); one big redesign ticket (too large for a
+  session, violates "keep tickets small"); polish as v0.6.x patches (mixes with the accounts
+  release and its acceptance). Rejected.
+- **Reversibility:** High (scheduling; specs and copy can change before work starts).
+
+## PD-093: Design tickets are accepted by the designer's PASS against the spec plus the pm's AC check
+
+- **Date:** 2026-12-06 (PM-015)
+- **Reason:** DES tickets live in `docs/design/tickets/` (designer-owned) and describe targets
+  as visual specs (sizes, tokens, states, screenshots) rather than the numbered checklists of
+  product tickets. Someone has to judge the look, and someone has to judge the product
+  outcome; neither alone is enough.
+- **Decision:** a DES ticket (or each part of it) is **accepted** only when both hold:
+  1. **Designer PASS:** the designer reviews the implementation against its own spec, point by
+     point, with the screenshots the spec asks for (375 × 812 and, where named, 375 × 667), and
+     records PASS / FAIL per point in the DES ticket file (designer-owned).
+  2. **pm AC check**, recorded in the milestone acceptance file (`PM-ACC9-v0.7.0-acceptance.md`,
+     pm-owned) per ticket: (a) the CLAUDE.md definition of done: typecheck, lint, unit tests,
+     build and the e2e specs the DES ticket names are green; (b) no serious or critical axe
+     violations on the touched screens; keyboard-only use works; 44 × 44 targets; (c) no
+     behaviour, XP, progress or content change beyond what the spec names; (d) all learner-
+     facing copy matches the spec or the pm's copy (PD-092 #4, CON-006) and contains no
+     invented numbers or claims; (e) brand rules (own name, Lumi, no third-party look or
+     assets); (f) the milestone success measure the ticket owns (ROADMAP v0.7.0).
+  3. A designer FAIL or a pm FAIL becomes a `fix/` ticket (pm writes it, quoting the designer's
+     point). If they disagree, the designer decides how it looks, the pm decides what it does
+     and says; an a11y failure always wins over the look (as in PD-090).
+- **Rationale:** keeps lanes clean (the pm never edits `docs/design/**`), gives the designer
+  final say on visuals as the owner intended, and keeps product acceptance objective.
+- **Alternatives considered:** pm rewrites every DES spec as a numbered PM ticket (duplicate
+  documents that drift); designer PASS only (nobody checks behaviour, copy and DoD); pm only
+  (no qualified judgement on visual fidelity). Rejected.
+- **Reversibility:** High (process).
+
+## PD-094: v0.6.0 is accepted on the live app (PM-ACC8) with owner checks; the flag going on before FIX-017 / FIX-018 is tolerated
+
+- **Date:** 2026-12-06 (PM-015)
+- **Reason:** the hosted tables are applied (9 migrations, RLS works) and the owner is turning
+  accounts on in production personally (Supabase Site URL / redirects, `NEXT_PUBLIC_SUPABASE_*`
+  on Render). PD-091 said FIX-017 / FIX-018 merge before the flag goes on; they aren't on
+  `main` yet. Some acceptance steps need a real inbox and two real devices, which agents don't
+  have.
+- **Decision:**
+  1. **PM-ACC8** is the v0.6.0 acceptance on the **live app**: CTO-025 and CTO-024 plus a
+     learner checklist (sign up, confirmation link → `/auth/callback`, guest migration, log
+     out / in, password reset, two-device sync, offline, accounts-off build). Items that need a
+     real inbox, a real phone or production settings are marked **owner check**; the owner's
+     reply relayed by the orchestrator counts as the evidence.
+  2. If the flag is already on before FIX-017 / FIX-018 are deployed, it **stays on** (no
+     rollback): both issues are copy / focus polish that don't lose data. They remain the next
+     dev-platform work and are re-checked live in PM-ACC8. `v0.6.0` is not tagged until both
+     are accepted.
+  3. Any PM-ACC8 FAIL that can lose progress or lock a learner out (migration, sync, log-in,
+     reset) blocks the tag and is P0; other FAILs become `fix/` tickets that may ship in v0.6.x.
+- **Rationale:** the owner controls production; pretending the gate still holds would make the
+  roadmap wrong. Data safety is what matters for trust on day one, and that is what blocks.
+- **Alternatives considered:** ask the owner to switch accounts off until the fixes merge
+  (churns a live setting for two copy / focus issues); accept on local Supabase only (PD-087
+  requires the hosted check). Rejected.
+- **Reversibility:** High (process; the flag can be turned off by unsetting the variables).
+
+## PD-095: Einbürgerungstest uses the official BAMF wording for all 310 questions
+
+- **Date:** 2026-12-07 (TELC-006, owner request)
+- **Reason:** a check against the BAMF Gesamtfragenkatalog (Stand 07.05.2025) found that 241 of
+  the 300 general questions imported from the telc app (TELC-001) were not the official text:
+  older wording, another option order, and from about Q98 on paraphrased questions with
+  invented distractors. The real test uses the official wording.
+- **Decision:** the telc app's `eb.json` now carries the official question and option texts
+  (Q1–Q300 from the B1 Werkstatt catalogue data, which matches the BAMF PDF; NDS-1–NDS-10 as in
+  PD-075), and the course is regenerated from it with `scripts/import-telc`.
+  - Every answer was checked against an independently written answer key (310/310) and the
+    picture answers against the catalogue page images.
+  - Explanations written for NRW were rewritten for Niedersachsen in the telc app's data.
+  - Q55 now has the official options. **Q176** (occupation zones) gets its catalogue map
+    (`public/images/eb/q176.jpg`), because the official options name the numbered zones. This
+    extends PD-076's picture list; the other photo questions still work without their picture.
+- **Rationale:** learners must see the questions in the form they meet in the test.
+- **Alternatives considered:** keep the paraphrased texts and fix only wrong answers (learners
+  would still practise wording that never appears in the test). Rejected.
+- **Reversibility:** High (regenerate from an earlier `eb.json`).

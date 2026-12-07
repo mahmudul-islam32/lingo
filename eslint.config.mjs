@@ -6,6 +6,28 @@ import prettier from "eslint-config-prettier/flat";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // ADR-022: Framer Motion is the `motion` package, used only as `LazyMotion` + `m` so the
+  // full feature set never lands in a route bundle.
+  {
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "framer-motion",
+              message: 'Import from "motion/react" (ADR-022).',
+            },
+            {
+              name: "motion/react",
+              importNames: ["motion"],
+              message: "Use `m` inside `LazyMotion features={domAnimation}` (ADR-022).",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Must stay last: turns off rules that conflict with Prettier.
   prettier,
   globalIgnores([
