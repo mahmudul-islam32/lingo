@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Card, Lumi } from "@/components/ui";
 import { Main } from "../_shell/Main";
-import { RetryButton } from "./RetryButton";
+import { WordmarkHeader } from "../_shell/WordmarkHeader";
+import { OfflineState } from "./OfflineState";
 
 export const metadata: Metadata = { title: "Offline" };
 
@@ -9,19 +9,16 @@ export const metadata: Metadata = { title: "Offline" };
 export const dynamic = "force-static";
 
 /**
- * Offline fallback (PLT-002 criterion 7). The service worker serves this page for any
- * navigation that isn't cached while the network is down. Outside the `(tabs)` group, so
- * no bottom navigation (its links might not be cached either).
+ * Offline fallback (PLT-002 criterion 7; DES-005). The service worker serves this page for
+ * any navigation that isn't cached while the network is down. Outside the `(tabs)` group,
+ * so no bottom navigation (its links might not be cached either), and the wordmark is
+ * plain text for the same reason.
  */
 export default function OfflinePage() {
   return (
-    <Main className="justify-center pb-6">
-      <Card padding="lg" className="flex flex-col items-center gap-4 text-center">
-        <Lumi pose="ember" size="md" />
-        <h1 className="font-display text-2xl leading-tight font-extrabold">You&apos;re offline</h1>
-        <p className="text-fg-muted">Check your connection and try again.</p>
-        <RetryButton />
-      </Card>
+    <Main className="pt-0 pb-6">
+      <WordmarkHeader />
+      <OfflineState />
     </Main>
   );
 }
