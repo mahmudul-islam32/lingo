@@ -13,6 +13,8 @@ export const LEAGUES_PATH = "/leagues";
 export const PROFILE_PATH = "/profile";
 /** Life in Germany topics (GAM-016, PD-086): a screen of the Practice tab, not a tab. */
 export const TOPICS_PATH = "/topics";
+/** Review session (PLT-029): its empty state shows the nav with Practice active (DES-005). */
+export const REVIEW_PATH = "/review";
 
 /** PD-066 §4: the 4-tab bottom nav of design v2, in this order. */
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -24,7 +26,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 /** Screens outside a tab's own path that still belong to it (its tab stays active). */
 const TAB_SCREENS: Readonly<Record<string, readonly string[]>> = {
-  [PRACTICE_PATH]: [TOPICS_PATH],
+  [PRACTICE_PATH]: [TOPICS_PATH, REVIEW_PATH],
 };
 
 function matches(pathname: string, path: string): boolean {
@@ -33,7 +35,7 @@ function matches(pathname: string, path: string): boolean {
 
 /**
  * `/` matches only itself; other tabs also match their sub-routes (`/profile/settings`)
- * and the screens they own: Practice is active on `/topics` (GAM-016 AC 16).
+ * and the screens they own: Practice is active on `/topics` (GAM-016 AC 16) and `/review`.
  */
 export function isActivePath(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
