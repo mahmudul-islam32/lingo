@@ -14,7 +14,7 @@ export function WordmarkHeader({ href }: { href?: string }) {
       {href ? (
         <Link
           href={href}
-          className={`${WORDMARK} -mx-1 rounded-chip px-1 focus-visible:focus-ring`}
+          className={`${WORDMARK} -mx-1 inline-flex min-h-11 items-center rounded-chip px-1 focus-visible:focus-ring`}
         >
           {APP_NAME}
         </Link>
