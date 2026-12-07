@@ -9,7 +9,7 @@ import { Button, Skeleton, cn } from "@/components/ui";
 const ITEM =
   "relative not-first:before:absolute not-first:before:top-0 not-first:before:right-0 " +
   "not-first:before:left-4 not-first:before:h-px not-first:before:bg-border";
-const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-2";
+const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3";
 
 interface SettingsRowBase {
   /** Row label, rendered as the row's heading (e.g. "Daily goal"). */
