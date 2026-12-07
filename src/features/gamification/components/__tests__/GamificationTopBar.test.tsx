@@ -72,11 +72,12 @@ describe("GamificationTopBar (GAM-007)", () => {
     expect(items).toHaveLength(4);
 
     // GAM-012 AC1: the course chip comes first, its code read as the language.
-    expect(items[0]).toHaveTextContent(/^ENCourse: English$/); // COURSE is "es-en"
+    expect(items[0]).toHaveTextContent(/^EN$/); // COURSE is "es-en"
+    expect(within(items[0]!).getByRole("img", { name: "Course: English" })).toBeInTheDocument();
     const streak = within(items[1]!).getByRole("img", { name: "Streak: 0 days" });
     expect(streak).toHaveTextContent("0");
     expect(streak.querySelector("svg")).toHaveAttribute("data-lit", "false");
-    expect(within(items[2]!).getByRole("img", { name: "Total XP: 0" })).toHaveTextContent("0 XP");
+    expect(within(items[2]!).getByRole("img", { name: "Total XP: 0" })).toHaveTextContent(/^0$/); // DES-004: no suffix
     expect(within(items[3]!).getByRole("button", { name: "Hearts: 5 of 5" })).toHaveTextContent(
       "5",
     );
@@ -213,7 +214,7 @@ describe("GamificationTopBar (GAM-007)", () => {
     session.progress.listLessonResults.mockResolvedValue([onDay(today()), onDay(today(), 10)]);
     session.progress.getHearts.mockRejectedValue(new Error("corrupt"));
     renderBar();
-    expect(await screen.findByRole("img", { name: "Total XP: 25" })).toHaveTextContent("25 XP");
+    expect(await screen.findByRole("img", { name: "Total XP: 25" })).toHaveTextContent(/^25$/);
     expect(screen.getByRole("img", { name: /^Streak: 1 day/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hearts: 5 of 5" })).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: "XP unavailable" })).not.toBeInTheDocument();
@@ -224,9 +225,9 @@ describe("GamificationTopBar (GAM-007)", () => {
   it("hearts button meets the 44 px target and has a visible focus ring (AC12)", () => {
     renderBar(seeded([]));
     const button = screen.getByRole("button", { name: /Hearts/ });
-    // min-h-11 = 44 px; min-w-14 = 56 px (also the skeleton pill width, AC10).
-    expect(button).toHaveClass("min-h-11", "min-w-14", "focus-visible:focus-ring");
-    expect(within(bar()).getByRole("list")).toHaveClass("flex", "justify-between");
+    // min-h-11 / min-w-11 = 44 px.
+    expect(button).toHaveClass("min-h-11", "min-w-11", "focus-visible:focus-ring");
+    expect(within(bar()).getByRole("list")).toHaveClass("flex", "gap-4"); // DES-004 4.01
   });
 
   it("new files contain no colour literals (AC13)", () => {

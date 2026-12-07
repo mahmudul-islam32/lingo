@@ -96,11 +96,11 @@ describe("skipped levels: 'Open' nodes (GAM-011 AC7)", () => {
     const open = screen.getByRole("link", { name: "Unit 1, Lesson 1: A1 U1 L1, open" });
     expect(open).toHaveAttribute("href", `/lesson/${lessonIdOf("A1", 1, 1)}`);
     expect(open).toHaveAttribute("data-state", "open");
-    expect(open).toHaveTextContent("Open");
-    expect(open).not.toHaveTextContent(/Completed|Start|Up next/);
+    expect(open).toHaveAccessibleName(/, open$/);
+    expect(within(open).getByTestId("path-node-title")).toHaveTextContent(/^A1 U1 L1$/);
     expect(open.querySelector('[data-icon="lock-open"]')).not.toBeNull();
     expect(
-      screen.getByRole("link", { name: "Unit 1, Lesson 2: A1 U1 L2, completed. Start again" }),
+      screen.getByRole("button", { name: "Unit 1, Lesson 2: A1 U1 L2, completed. Start again" }),
     ).toBeInTheDocument();
     expect(document.querySelector('section[data-level="A1"]')).toHaveAttribute(
       "data-level-state",
