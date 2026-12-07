@@ -41,7 +41,10 @@ export function ListGroup({ label, labelLevel = 2, children, className }: ListGr
 export interface ListRowProps {
   /** Row title (`text-body-lg` 600). Part of the accessible name of an interactive row. */
   title: ReactNode;
-  /** Current value, right-aligned (`text-body`, `fg-muted`), e.g. "20 XP / day". */
+  /**
+   * Current value, right-aligned (`text-body`, `fg-muted`), e.g. "20 XP / day". A long value
+   * ("Finish A2 by 12 Mar 2027") wraps onto balanced lines in its half of the row.
+   */
   value?: ReactNode;
   /** Secondary line under the title (`text-body`, `fg-muted`). */
   description?: ReactNode;
@@ -86,7 +89,14 @@ export function ListRow({
           {leading}
         </span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col">
+      <span
+        className={cn(
+          "flex flex-col",
+          // With a value, title and value share the row equally and both may wrap; neither
+          // shrinks below its longest word. Without one the title takes all the free space.
+          value ? "flex-1" : "min-w-0 flex-1",
+        )}
+      >
         <span className="text-body-lg font-semibold text-fg">{title}</span>
         {description && (
           <>
@@ -97,7 +107,9 @@ export function ListRow({
       </span>
       {/* Whitespace text nodes keep words apart in the accessible name; flex ignores them. */}
       {value && " "}
-      {value && <span className="shrink-0 text-right text-body text-fg-muted">{value}</span>}
+      {value && (
+        <span className="flex-1 text-right text-body text-balance text-fg-muted">{value}</span>
+      )}
       {interactive ? (
         <ChevronRightIcon size={20} className="shrink-0 text-fg-muted" />
       ) : (

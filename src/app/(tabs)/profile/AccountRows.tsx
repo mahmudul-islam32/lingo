@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { Button, Dialog } from "@/components/ui";
+import { Button, Dialog, ListGroup } from "@/components/ui";
 import { EmailText, logOut, prepareLogOut, useSession, type Unsynced } from "@/features/auth";
-import { useGuestProfile } from "@/features/profile";
+import { SettingsRow, useGuestProfile } from "@/features/profile";
 import { accountsEnabled } from "@/lib/supabase";
 
 export const ACCOUNT_HEADING = "Account";
@@ -29,12 +29,9 @@ export function unsyncedWarning({ results }: Unsynced): string {
 
 type Phase = "idle" | "syncing" | "confirm" | "warn" | "leaving";
 
-const ROW =
-  "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-card border-2 border-border bg-surface py-1.5 pr-1.5 pl-4 shadow-3d-card";
-
 /**
- * The Account group of Profile's settings (PLT-017 criteria 1–6): the read-only Email row
- * and Log out. Only for an account device with accounts enabled; a guest sees neither.
+ * The Account group of Profile (PLT-017 criteria 1–6; DES-007 `ListGroup`): the read-only
+ * Email row and Log out. Only for an account device with accounts enabled; a guest sees neither.
  * Log out first syncs (at most 10 s), then asks: a calm confirmation when everything is
  * saved, or a warning with the number of unsaved results ("Stay logged in" is the
  * default). Offline, logging out is still allowed.
@@ -47,8 +44,8 @@ export function AccountRows() {
 
 function AccountGroup() {
   const { user } = useSession();
-  const headingId = useId();
   const emailId = useId();
+  const logOutId = useId();
   const [phase, setPhase] = useState<Phase>("idle");
   const [unsynced, setUnsynced] = useState<Unsynced>({ results: 0, total: 0 });
   const logOutRef = useRef<HTMLButtonElement>(null);
@@ -74,37 +71,32 @@ function AccountGroup() {
   const warn = phase === "warn" || (phase === "leaving" && unsynced.total > 0);
 
   return (
-    <section
-      aria-labelledby={headingId}
-      className="flex flex-col gap-2.5"
-      data-testid="account-rows"
-    >
-      <h3 id={headingId} className="mt-2 font-display text-base font-extrabold">
-        {ACCOUNT_HEADING}
-      </h3>
-      <div className={`${ROW} min-h-14 pr-4`}>
-        <span id={emailId} className="font-bold">
-          {EMAIL_LABEL}
-        </span>
-        <span
-          aria-labelledby={emailId}
-          className="min-w-0 text-right text-fg-muted"
-          data-testid="account-email"
-        >
-          {user?.email ? <EmailText email={user.email} /> : "—"}
-        </span>
-      </div>
-      <div className={ROW}>
-        <span className="font-bold">{LOG_OUT}</span>
-        <Button
-          ref={logOutRef}
-          variant="ghost"
-          onClick={() => void start()}
-          aria-disabled={phase !== "idle" ? true : undefined}
-        >
-          {phase === "syncing" ? LOG_OUT_SAVING : LOG_OUT}
-        </Button>
-      </div>
+    <div data-testid="account-rows">
+      <ListGroup label={ACCOUNT_HEADING}>
+        <SettingsRow
+          label={EMAIL_LABEL}
+          labelId={emailId}
+          value={user?.email ? <EmailText email={user.email} /> : "—"}
+          valueTestId="account-email"
+          control={null}
+        />
+        <SettingsRow
+          label={LOG_OUT}
+          labelId={logOutId}
+          control={
+            <Button
+              ref={logOutRef}
+              variant="ghost"
+              size="sm"
+              className="min-h-11"
+              onClick={() => void start()}
+              aria-disabled={phase !== "idle" ? true : undefined}
+            >
+              {phase === "syncing" ? LOG_OUT_SAVING : LOG_OUT}
+            </Button>
+          }
+        />
+      </ListGroup>
       <Dialog
         open={open}
         onClose={close}
@@ -148,6 +140,6 @@ function AccountGroup() {
           )
         }
       />
-    </section>
+    </div>
   );
 }

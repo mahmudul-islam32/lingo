@@ -51,7 +51,12 @@ export {
   type ProfileStatsProps,
   type ProfileStatsValues,
 } from "./components/ProfileStats";
-export { SettingsRow, type SettingsRowProps } from "./components/SettingsRow";
+export {
+  SettingsRow,
+  SettingsRowError,
+  SettingsRowSkeleton,
+  type SettingsRowProps,
+} from "./components/SettingsRow";
 export {
   CHANGE_GOAL_DATE,
   defaultGoalLevel,
