@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { VisuallyHidden } from "@/components/ui";
+import { ListGroup, PageHeader } from "@/components/ui";
 import { settingsQuery, useProgressInputs, useUserProgress } from "@/features/gamification";
 import {
   effectiveStartLevel,
@@ -30,9 +30,11 @@ import { StartLevelRow } from "./StartLevelRow";
 export const SETTINGS_ID = "settings";
 
 /**
- * Profile (design v2 screen 8, PLT-026), real data only (PD-066 §7): header with avatar,
- * name, course and join date; 2 × 2 stat tiles; "XP this week" from the saved lesson
- * results with the daily-goal line; and the settings rows. Everything reads Dexie through
+ * Profile (design v2 screen 8, PLT-026; v3 DES-007), real data only (PD-066 §7): the
+ * "Profile" `PageHeader`; the identity row with avatar, name, course and join date; 2 × 2
+ * stat tiles; "XP this week" from the saved lesson results with the daily-goal line; the
+ * Settings `ListGroup`; then the account card ("Save your progress" for a guest) and the
+ * Account rows. Everything reads Dexie through
  * the shared query keys, so values update after a lesson without a reload. No league,
  * words learned or achievements.
  */
@@ -57,13 +59,14 @@ export function ProfileScreen() {
 
   return (
     <div className="flex flex-col gap-4.5" data-testid="profile">
-      <VisuallyHidden as="h1">Profile</VisuallyHidden>
-      <ProfileHeader
-        name={profileDisplayName(profile)}
-        initials={profileInitials(profile)}
-        subtitle={subtitle}
-        settingsHref={`#${SETTINGS_ID}`}
-      />
+      <div>
+        <PageHeader title="Profile" />
+        <ProfileHeader
+          name={profileDisplayName(profile)}
+          initials={profileInitials(profile)}
+          subtitle={subtitle}
+        />
+      </div>
       <ProfileStats
         status={status === "success" && course.isPending ? "loading" : status}
         values={
@@ -77,7 +80,6 @@ export function ProfileScreen() {
             : null
         }
       />
-      <AccountCard />
       {inputs.status === "success" && days ? (
         <WeeklyXpChart status="success" days={days} goalXp={inputs.goalXp} />
       ) : (
@@ -86,22 +88,17 @@ export function ProfileScreen() {
           goalXp={inputs.goalXp}
         />
       )}
-      <section
-        id={SETTINGS_ID}
-        aria-labelledby={`${SETTINGS_ID}-heading`}
-        tabIndex={-1}
-        className="flex scroll-mt-4 flex-col gap-2.5 outline-none"
-      >
-        <h2 id={`${SETTINGS_ID}-heading`} className="font-display text-base font-extrabold">
-          Settings
-        </h2>
-        <CourseRow />
-        <DailyGoalRow />
-        <GoalDateRow />
-        <StartLevelRow />
-        <SoundEffectsRow />
-        <AccountRows />
-      </section>
+      <div id={SETTINGS_ID} className="scroll-mt-4">
+        <ListGroup label="Settings">
+          <CourseRow />
+          <DailyGoalRow />
+          <GoalDateRow />
+          <StartLevelRow />
+          <SoundEffectsRow />
+        </ListGroup>
+      </div>
+      <AccountCard />
+      <AccountRows />
     </div>
   );
 }

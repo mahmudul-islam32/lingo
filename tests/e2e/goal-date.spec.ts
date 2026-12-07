@@ -69,7 +69,7 @@ test("set, use and remove a goal date (Profile → Learn)", async ({ page }) => 
   await expect(page.getByTestId("goal-date-value")).toHaveText("Finish A2 by 12 Mar 2027");
   await expect(page.getByRole("button", { name: "Change goal date" })).toBeFocused();
   // Suggest only: the daily goal is still 10 XP (PD-071).
-  await expect(page.getByTestId("daily-goal-value")).toHaveText("Casual · 10 XP");
+  await expect(page.getByTestId("daily-goal-value")).toHaveText("10 XP / day");
 
   // Learn shows the plan (AC 10, 18).
   await press(page, page.getByRole("link", { name: "Learn" }));
@@ -85,7 +85,7 @@ test("set, use and remove a goal date (Profile → Learn)", async ({ page }) => 
 
   // Remove in Profile → Learn shows the link again (AC 6, 18).
   await press(page, page.getByRole("link", { name: "Profile" }));
-  await expect(page.getByTestId("daily-goal-value")).toHaveText("Regular · 20 XP");
+  await expect(page.getByTestId("daily-goal-value")).toHaveText("20 XP / day");
   await press(page, page.getByRole("button", { name: "Change goal date" }));
   await press(page, dialog.getByRole("button", { name: "Remove goal date" }));
   await expect(dialog).toBeHidden();

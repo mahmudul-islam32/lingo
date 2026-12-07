@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Card, Skeleton, VisuallyHidden, cn } from "@/components/ui";
+import { Card, CheckIcon, Skeleton, VisuallyHidden, cn } from "@/components/ui";
 import { chartMax, dayXpLabel, type WeekDayXp } from "./weekly-xp";
 
 export const WEEKLY_XP_TITLE = "XP this week";
@@ -15,19 +15,32 @@ export type WeeklyXpChartProps =
   | { status: "error"; days?: undefined; goalXp: number; className?: string }
   | { status: "success"; days: readonly WeekDayXp[]; goalXp: number; className?: string };
 
-/** Height of the bar area in px (design v2 screen 8: 96 px). */
-const CHART_HEIGHT = 96;
+/** Height of the bar area in px (DES-007: bars at most 120 px). */
+export const CHART_HEIGHT = 120;
+/** Height of the `track` stub that marks a day without XP (DES-007). */
+export const EMPTY_STUB_HEIGHT = 6;
+/** Smallest bar for a day with some XP, so 1 XP is still visibly more than a stub. */
+const MIN_BAR_HEIGHT = 10;
+
+/** Bar height in px for a day's XP on a chart whose top is `max` XP. */
+export function barHeight(xp: number, max: number): number {
+  if (xp <= 0) return EMPTY_STUB_HEIGHT;
+  return Math.max(MIN_BAR_HEIGHT, Math.round((xp / max) * CHART_HEIGHT));
+}
 
 /**
- * "XP this week" (design v2 screen 8, PLT-026 AC 12–13): 7 bars Mon–Sun, today's bar in
- * coral, the others indigo, days with 0 XP as an empty track, and a dashed daily-goal
- * line. The bars are decorative; a visually hidden table lists each day's XP for screen
- * readers. Errors and loading never hide the rest of the Profile.
+ * "XP this week" (design v2 screen 8, PLT-026 AC 12–13; v3 DES-007): 7 bars Mon–Sun,
+ * 24 px wide. A day without XP is a 6 px `track` stub at the baseline (no full-height
+ * ghost track), a day with XP an indigo bar, a day that met the goal also gets a small
+ * check above it. Today is marked on the axis (bold label and a dot), not by colour; the
+ * dashed goal line sits at its real height with an inline "20 XP" label. The bars are
+ * decorative; a visually hidden table lists each day's XP for screen readers. Errors and
+ * loading never hide the rest of the Profile.
  */
 export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChartProps) {
   const titleId = useId();
   const max = days ? chartMax(days, goalXp) : 1;
-  const goalPct = Math.min(100, (goalXp / max) * 100);
+  const goalHeight = Math.round(Math.min(1, goalXp / max) * CHART_HEIGHT);
   const empty = status === "success" && days.every((d) => d.xp === 0);
 
   return (
@@ -38,10 +51,10 @@ export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChart
       data-testid="weekly-xp"
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id={titleId} className="font-display text-base font-extrabold">
+        <h2 id={titleId} className="text-body-lg font-bold text-fg">
           {WEEKLY_XP_TITLE}
         </h2>
-        <span className="text-[0.8125rem] text-fg-muted" data-testid="weekly-xp-goal">
+        <span className="text-caption text-fg-muted" data-testid="weekly-xp-goal">
           {goalLabel(goalXp)}
         </span>
       </div>
@@ -49,7 +62,7 @@ export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChart
       {status === "loading" && (
         <div role="status" className="flex flex-col gap-2">
           <VisuallyHidden>Loading this week&apos;s XP</VisuallyHidden>
-          <Skeleton shape="rect" className="h-[7.5rem] rounded-control" />
+          <Skeleton shape="rect" className="h-[9.5rem] rounded-control" />
         </div>
       )}
 
@@ -61,51 +74,63 @@ export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChart
 
       {status === "success" && (
         <>
-          <div aria-hidden="true" className="relative" data-testid="weekly-xp-bars">
-            <div
-              className="relative flex items-end justify-between gap-2"
-              style={{ height: CHART_HEIGHT }}
-            >
-              {days.map((day) => {
-                const pct = day.xp > 0 ? Math.max(8, (day.xp / max) * 100) : 0;
-                return (
-                  <div
-                    key={day.date}
-                    data-testid="weekly-xp-bar"
-                    data-today={day.isToday ? "" : undefined}
-                    data-xp={day.xp}
-                    title={dayXpLabel(day)}
-                    className="relative flex h-full max-w-7 flex-1 items-end overflow-hidden rounded-lg bg-surface-raised"
-                  >
-                    {pct > 0 && (
-                      <div
-                        data-testid="weekly-xp-fill"
-                        className={cn(
-                          "w-full rounded-lg",
-                          day.isToday ? "bg-accent" : "bg-primary",
-                        )}
-                        style={{ height: `${pct}%` }}
-                      />
-                    )}
-                  </div>
-                );
-              })}
+          <div aria-hidden="true" className="relative pt-5" data-testid="weekly-xp-bars">
+            <div className="relative" style={{ height: CHART_HEIGHT }}>
               <div
                 data-testid="weekly-xp-goal-line"
-                className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-fg-subtle"
-                style={{ bottom: `${goalPct}%` }}
-              />
+                className="pointer-events-none absolute inset-x-0 border-t border-dashed border-border-strong"
+                style={{ bottom: goalHeight }}
+              >
+                <span className="absolute right-0 bottom-0.5 text-caption text-fg-muted">
+                  {goalXp} XP
+                </span>
+              </div>
+              <div className="absolute inset-y-0 right-11 left-0 flex items-end justify-between">
+                {days.map((day) => {
+                  const met = day.xp >= goalXp && day.xp > 0;
+                  return (
+                    <div
+                      key={day.date}
+                      data-testid="weekly-xp-bar"
+                      data-today={day.isToday ? "" : undefined}
+                      data-xp={day.xp}
+                      data-goal-met={met ? "" : undefined}
+                      title={dayXpLabel(day)}
+                      className="relative flex w-6 flex-col items-center justify-end"
+                    >
+                      {met && (
+                        <CheckIcon
+                          size={14}
+                          strokeWidth={3}
+                          className="absolute -top-4.5 text-primary"
+                          data-testid="weekly-xp-check"
+                        />
+                      )}
+                      <div
+                        data-testid={day.xp > 0 ? "weekly-xp-fill" : "weekly-xp-stub"}
+                        className={cn(
+                          "w-full",
+                          day.xp > 0 ? "rounded-t-chip bg-primary" : "rounded-full bg-track",
+                        )}
+                        style={{ height: barHeight(day.xp, max) }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <div className="mt-1.5 flex justify-between gap-2">
+            <div className="mt-1.5 mr-11 flex justify-between">
               {days.map((day) => (
                 <span
                   key={day.date}
+                  data-today={day.isToday ? "" : undefined}
                   className={cn(
-                    "max-w-7 flex-1 text-center text-xs font-bold",
-                    day.isToday ? "text-accent-strong" : "text-fg-muted",
+                    "flex w-6 flex-col items-center gap-0.5 text-caption",
+                    day.isToday ? "font-bold text-fg" : "text-fg-muted",
                   )}
                 >
                   {day.initial}
+                  {day.isToday && <span className="size-1 rounded-full bg-fg" />}
                 </span>
               ))}
             </div>
@@ -132,7 +157,7 @@ export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChart
               ))}
             </tbody>
           </table>
-          {empty && <p className="text-sm text-fg-muted">{WEEKLY_XP_EMPTY}</p>}
+          {empty && <p className="text-body text-fg-muted">{WEEKLY_XP_EMPTY}</p>}
         </>
       )}
     </Card>

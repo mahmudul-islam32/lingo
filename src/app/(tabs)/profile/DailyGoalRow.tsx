@@ -3,19 +3,24 @@
 import { useQuery } from "@tanstack/react-query";
 import { useId, useRef, useState } from "react";
 import { GAME_CONFIG, type DailyGoalXp } from "@/contracts";
-import { Button, Dialog, Skeleton } from "@/components/ui";
+import { Button, Dialog } from "@/components/ui";
 import { settingsQuery } from "@/features/gamification";
-import { SettingsRow, useUpdateSettings } from "@/features/profile";
+import {
+  SettingsRow,
+  SettingsRowError,
+  SettingsRowSkeleton,
+  useUpdateSettings,
+} from "@/features/profile";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
-import { GOAL_COPY, GOAL_OPTIONS } from "../../onboarding/goal-options";
+import { GOAL_OPTIONS } from "../../onboarding/goal-options";
 
 export const DAILY_GOAL_LABEL = "Daily goal";
 export const CHANGE_DAILY_GOAL = "Change daily goal";
 export const DAILY_GOAL_SAVE_ERROR = "We couldn't save your daily goal. Try again.";
 
-/** "Regular · 20 XP". */
+/** "20 XP / day" (DES-007; the same unit as the chart's "Goal 20 XP / day"). */
 export function dailyGoalValue(goal: DailyGoalXp): string {
-  return `${GOAL_COPY[goal].label} · ${goal} XP`;
+  return `${goal} XP / day`;
 }
 
 /**
@@ -34,7 +39,7 @@ export function DailyGoalRow() {
   const [draft, setDraft] = useState<DailyGoalXp | null>(null);
   const [failed, setFailed] = useState(false);
 
-  if (settings.isPending) return <Skeleton shape="rect" className="h-16 rounded-card" />;
+  if (settings.isPending) return <SettingsRowSkeleton />;
   const current: DailyGoalXp = settings.data?.dailyGoalXp ?? GAME_CONFIG.defaultDailyGoalXp;
   const chosen = draft ?? current;
 
@@ -71,14 +76,7 @@ export function DailyGoalRow() {
       }}
       changeRef={changeRef}
     >
-      {failed && (
-        <p
-          role="alert"
-          className="mr-2.5 mb-2 rounded-control border-2 border-danger-border bg-danger-tint px-3 py-2 font-medium text-danger-fg"
-        >
-          {DAILY_GOAL_SAVE_ERROR}
-        </p>
-      )}
+      {failed && <SettingsRowError>{DAILY_GOAL_SAVE_ERROR}</SettingsRowError>}
       <Dialog
         open={open}
         onClose={close}
