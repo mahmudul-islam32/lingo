@@ -63,7 +63,10 @@ export function levelChipText({ level, completed, total }: CurrentLevelSummary):
   return `${level} · ${completed} / ${total}`;
 }
 
-/** Accessible name, "Level A1, 0 of 60 lessons. Change level" (starts with the visible level). */
-export function levelChipName({ level, completed, total }: CurrentLevelSummary): string {
-  return `Level ${level}, ${completed} of ${total} lessons. Change level`;
+/**
+ * Accessible name, "Level A1 · 0 / 60 lessons. Change level": contains the visible text
+ * (WCAG 2.5.3, axe `label-content-name-mismatch`).
+ */
+export function levelChipName(summary: CurrentLevelSummary): string {
+  return `Level ${levelChipText(summary)} lessons. Change level`;
 }

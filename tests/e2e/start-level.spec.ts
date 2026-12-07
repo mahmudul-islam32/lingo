@@ -27,7 +27,8 @@ const A2_FIRST = A2_UNIT.lessons[0]!;
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const node = (page: Page, title: string, state: "up next" | "open" | "completed" | "locked") =>
-  page.getByRole(state === "locked" ? "button" : "link", {
+  // DES-004 4.10: completed nodes are popover buttons; locked ones are buttons too.
+  page.getByRole(state === "locked" || state === "completed" ? "button" : "link", {
     name: new RegExp(`^Unit \\d+, Lesson \\d+: ${escape(title)}, ${state}(?:\\.|$)`),
   });
 
@@ -67,10 +68,14 @@ async function seedStartLevel(page: Page, startLevel: string): Promise<void> {
  * half under the sticky top bar, and the up-next node is fully visible between the bar
  * and the bottom nav.
  */
-async function expectHeaderClearOfTopBar(page: Page, level: RegExp, upNext: Locator) {
+async function expectHeaderClearOfTopBar(page: Page, level: string, upNext: Locator) {
   await expect(page.locator('[data-auto-scroll="settled"]')).toHaveCount(1);
   const bar = (await page.getByRole("region", { name: "Your progress" }).boundingBox())!;
-  const header = (await page.getByRole("button", { name: level }).boundingBox())!;
+  // DES-004: the current level has no header card; its first unit banner is the header.
+  const header = (await page
+    .locator(`section[data-level="${level}"] [data-path-header]`)
+    .first()
+    .boundingBox())!;
   const barBottom = bar.y + bar.height;
   const hidden = header.y + header.height <= barBottom + 1;
   expect(hidden || header.y >= barBottom - 1, "header straddles the top bar").toBe(true);
@@ -102,7 +107,7 @@ test.describe("GAM-011 start level and practice", () => {
     await page.keyboard.press("Enter");
     const open = node(page, A1_FIRST.title, "open");
     await expect(open).toBeVisible();
-    await expect(open).toContainText("Open");
+    await expect(open).toHaveAccessibleName(/, open$/);
     await expectNoHorizontalScroll(page);
     // AC 19: no serious or critical axe violations with a skipped level.
     await expectNoSeriousA11yViolations(page);
@@ -166,6 +171,10 @@ test.describe("GAM-011 start level and practice", () => {
     await expect(dialog).toHaveCount(0);
 
     await done.press("Enter");
+    await page
+      .getByRole("dialog", { name: A1_FIRST.title })
+      .getByRole("link", { name: "Start again" })
+      .press("Enter");
     await expect(page).toHaveURL(lessonUrl(A1_FIRST.id));
   });
 });
@@ -309,7 +318,7 @@ test.describe("start level (PLT-025) at 375 px", () => {
     await page.goto("/");
     const upNext = page.getByRole("link", { name: nodeNamePattern(A2_LESSON_1, "up next") });
     await expect(upNext).toBeVisible();
-    await expectHeaderClearOfTopBar(page, /^A2 · Elementary/, upNext);
+    await expectHeaderClearOfTopBar(page, "A2", upNext);
     await page.goto(`/lesson/${A1_LAST.id}`);
     await passTipCard(page);
     await expect(page).toHaveURL(lessonUrl(A1_LAST.id));

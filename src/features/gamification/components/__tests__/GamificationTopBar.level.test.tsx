@@ -4,7 +4,7 @@ import type { Course } from "@/contracts";
 import { queryKeys } from "@/lib/query";
 import { createTestQueryClient, renderWithQueryClient } from "@/lib/query/testing";
 import { createFullHearts } from "../../rules/hearts";
-import { LEVEL_PICKER_EVENT, currentLevelSummary } from "../../rules/current-level";
+import { LEVEL_PICKER_EVENT, currentLevelSummary, levelChipName } from "../../rules/current-level";
 import { GamificationTopBar } from "../GamificationTopBar";
 
 /** DES-004 4.01–4.04: level chip in row 2, stats group, scrolled rule. */
@@ -84,7 +84,10 @@ describe("GamificationTopBar v3 (DES-004)", () => {
 
   it("row 2: the level chip names the level and asks the path for the level picker", () => {
     renderBar();
-    const chip = screen.getByRole("button", { name: "Level A1, 0 of 5 lessons. Change level" });
+    const chip = screen.getByRole("button", {
+      name: levelChipName({ level: "A1", completed: 0, total: 5 }),
+    });
+    expect(chip).toHaveAccessibleName("Level A1 · 0 / 5 lessons. Change level");
     expect(chip).toHaveAttribute("aria-haspopup", "dialog");
     expect(chip).toHaveTextContent("A1 · 0 / 5");
     expect(chip).toHaveClass("min-h-8", "bg-primary-tint", "text-primary-fg", "text-caption");

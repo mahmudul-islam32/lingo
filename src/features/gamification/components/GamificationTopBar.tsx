@@ -116,6 +116,7 @@ function LevelChip({ courseId, summary }: { courseId: Slug; summary: CurrentLeve
       <button
         type="button"
         aria-haspopup="dialog"
+        // WCAG 2.5.3: the name contains the visible "A1 · 0 / 60".
         aria-label={levelChipName(summary)}
         data-testid="level-chip"
         onClick={(event) => {

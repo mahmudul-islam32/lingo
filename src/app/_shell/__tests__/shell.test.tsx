@@ -55,7 +55,7 @@ describe("app shell", () => {
     // "Unit N, Lesson M:" (GAM-010). DES-004: the current level has no header card; the
     // top bar's level chip (row 2) follows the hearts.
     const hearts = await screen.findByRole("button", { name: "Hearts: 5 of 5" });
-    const level = await screen.findByRole("button", { name: /^Level A1, \d+ of \d+ lessons/ });
+    const level = await screen.findByRole("button", { name: /^Level A1 · \d+ \/ \d+ lessons/ });
     const first = await screen.findByRole("link", { name: /^Unit 1, Lesson 1: .*, up next/ });
     const nodes = [
       ...screen.queryAllByRole("link", { name: /^Unit \d+, Lesson \d+: / }),

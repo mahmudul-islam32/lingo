@@ -27,16 +27,17 @@ import { OpenLockIcon } from "./OpenLockIcon";
 /**
  * Zig-zag (DES-004 4.06): `translateX` by path index, 0, 56, 80, 56, 0, -56, -80, -56 px.
  * Flow layout (no absolute positions), so a two-line title pushes the next node down.
+ * Under 360 px (e.g. 200 % zoom) the swing is smaller so titles stay on screen.
  */
 const ZIGZAG = [
   "translate-x-0",
-  "translate-x-14",
-  "translate-x-20",
-  "translate-x-14",
+  "translate-x-14 max-[359px]:translate-x-6",
+  "translate-x-20 max-[359px]:translate-x-8",
+  "translate-x-14 max-[359px]:translate-x-6",
   "translate-x-0",
-  "-translate-x-14",
-  "-translate-x-20",
-  "-translate-x-14",
+  "-translate-x-14 max-[359px]:-translate-x-6",
+  "-translate-x-20 max-[359px]:-translate-x-8",
+  "-translate-x-14 max-[359px]:-translate-x-6",
 ] as const;
 
 /**
