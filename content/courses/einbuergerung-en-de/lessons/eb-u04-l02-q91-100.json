@@ -13,23 +13,23 @@
       "options": [
         {
           "id": "a",
-          "text": "schwieriger, wenn sich dadurch die Mehrheit im Bundestag ändert"
+          "text": "schwieriger, wenn sich dadurch die Mehrheit im Bundestag ändert."
         },
         {
           "id": "b",
-          "text": "leichter, wenn dadurch neue Parteien in den Bundesrat kommen"
+          "text": "leichter, wenn dadurch neue Parteien in den Bundesrat kommen."
         },
         {
           "id": "c",
-          "text": "schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird"
+          "text": "schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird."
         },
         {
           "id": "d",
-          "text": "leichter, wenn es sich um ein reiches Bundesland handelt"
+          "text": "leichter, wenn es sich um ein reiches Bundesland handelt."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird\n\nChain of logic: Land election → new Land government → new votes in the **Bundesrat** (→Q85) → federal consent-laws may now be blocked. This is why federal politicians campaign hard in Niedersachsen's Landtagswahl, the Land's 6 Bundesrat votes can flip federal lawmaking.\n\nA is impossible. Land elections never change *Bundestag* seats; B and D have no such mechanism. Federalism as checks-and-balances, in one question.\n\n## Auf Deutsch\n\nLandtagswahlen können die Mehrheit im Bundesrat verändern. Regieren wird dann schwieriger."
+      "explanation": "**Correct answer:** schwieriger, wenn dadurch die Mehrheit im Bundesrat verändert wird.\n\nThe chain is: Land election, then a new Land government, then new votes in the Bundesrat (see Q85). Then federal consent laws may be blocked. This is why federal politicians campaign hard in Landtag elections in big Länder like Niedersachsen: its 6 Bundesrat votes can change federal lawmaking.\n\nA is impossible: Land elections never change seats in the Bundestag. B and D describe mechanisms that do not exist. This question shows federalism as a system of checks and balances.\n\n## Auf Deutsch\n\nLandtagswahlen können die Mehrheit im Bundesrat verändern. Regieren wird dann schwieriger."
     },
     {
       "id": "eb-u04-l02-q91-100-ex02",
@@ -55,33 +55,33 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** Christlich Soziale Union\n\n**C**hristlich-**S**oziale **U**nion, exists only in Bavaria; the CDU doesn't run there, and together they form one Bundestag Fraktion (\"die Union,\" →Q73). Letter-match trick again: B smuggles in \"Süddeutsche\", plausible geography, wrong name.\n\n## Auf Deutsch\n\nCSU = Christlich Soziale Union (nur in Bayern)."
+      "explanation": "**Correct answer:** Christlich Soziale Union\n\nCSU = Christlich-Soziale Union. It exists only in Bavaria. The CDU does not stand for election there. Together, CDU and CSU form one Fraktion in the Bundestag (\"die Union\", see Q73). Use the letter-matching technique again. B uses \"Süddeutsche\": it fits the region, but it is the wrong name.\n\n## Auf Deutsch\n\nCSU = Christlich Soziale Union (nur in Bayern)."
     },
     {
       "id": "eb-u04-l02-q91-100-ex03",
       "type": "choice",
       "title": "Frage 93 · Block 4",
-      "prompt": "Je mehr „Zweitstimmen\" eine Partei bei einer Bundestagswahl bekommt, desto …",
+      "prompt": "Je mehr „Zweitstimmen“ eine Partei bei einer Bundestagswahl bekommt, desto …",
       "options": [
         {
           "id": "a",
-          "text": "weniger Erststimmen kann sie erhalten"
+          "text": "weniger Erststimmen kann sie haben."
         },
         {
           "id": "b",
-          "text": "mehr Direktkandidaten der Partei ziehen in den Bundestag ein"
+          "text": "mehr Direktkandidaten der Partei ziehen ins Parlament ein."
         },
         {
           "id": "c",
-          "text": "größer ist das Risiko, eine Koalition bilden zu müssen"
+          "text": "größer ist das Risiko, eine Koalition bilden zu müssen."
         },
         {
           "id": "d",
-          "text": "mehr Sitze erhält die Partei im Parlament"
+          "text": "mehr Sitze erhält die Partei im Parlament."
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** mehr Sitze erhält die Partei im Parlament\n\nThe **Zweitstimme** determines each party's percentage of ALL Bundestag seats, it is *the* decisive vote (reinforced by the 2023 electoral reform, which made seat counts follow Zweitstimmen strictly).\n\nA invents a trade-off that doesn't exist (the two votes are independent, you may split them); B confuses the columns: Direktkandidaten enter via *Erststimmen*; C is backwards logic. **Merksatz: Erststimme wählt einen Menschen, Zweitstimme wählt die Machtverhältnisse.**\n\n## Auf Deutsch\n\nDie Zweitstimme ist die Parteistimme: mehr Zweitstimmen → mehr Sitze."
+      "explanation": "**Correct answer:** mehr Sitze erhält die Partei im Parlament.\n\nThe Zweitstimme (second vote) decides each party's share of all seats in the Bundestag. It is the decisive vote. The 2023 electoral reform made this stronger: the number of seats now follows the Zweitstimmen strictly.\n\nA describes a trade-off that does not exist. The two votes are independent, and you may give them to different parties. B mixes up the two votes: Direktkandidaten get into the Bundestag through the Erststimmen (first votes). C has the logic backwards. Merksatz (memory aid): Erststimme wählt einen Menschen, Zweitstimme wählt die Machtverhältnisse.\n\n## Auf Deutsch\n\nDie Zweitstimme ist die Stimme für eine Partei. Mehr Zweitstimmen bedeuten mehr Sitze."
     },
     {
       "id": "eb-u04-l02-q91-100-ex04",
@@ -107,7 +107,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** 18\n\nBundestag voting age: **18**.\n\n## Auf Deutsch\n\nAn der Bundestagswahl darf man ab 18 Jahren teilnehmen."
+      "explanation": "**Correct answer:** 18\n\nThe voting age for the Bundestag is 18.\n\n## Auf Deutsch\n\nAn der Bundestagswahl darf man ab 18 Jahren teilnehmen."
     },
     {
       "id": "eb-u04-l02-q91-100-ex05",
@@ -133,7 +133,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Schulpflicht\n\n**Schulpflicht**, compulsory school attendance (roughly ages 6–18 including vocational track; the exact years differ by Land). It's enforced law, not parental choice: homeschooling is essentially illegal in Germany, unlike in many countries. Relevant to you from ~2030!\n\nNo compulsory voting (→Q114), no religious duty (→Q33); Schweigepflicht is professional confidentiality (doctors, lawyers), nothing to do with children.\n\n## Auf Deutsch\n\nFür Kinder in Deutschland gilt die Schulpflicht."
+      "explanation": "**Correct answer:** Schulpflicht\n\nSchulpflicht = compulsory school attendance. It lasts roughly from age 6 to 18, including vocational school. In Niedersachsen, school is compulsory for 12 years: at least 9 years full-time, then vocational school or more full-time school. It is a law that is enforced, not a choice for parents. Homeschooling is basically illegal in Germany, unlike in many other countries.\n\nThere is no duty to vote (see Q114) and no religious duty (see Q33). Schweigepflicht is professional confidentiality (doctors, lawyers). It has nothing to do with children.\n\n## Auf Deutsch\n\nFür Kinder in Deutschland gilt die Schulpflicht."
     },
     {
       "id": "eb-u04-l02-q91-100-ex06",
@@ -143,11 +143,11 @@
       "options": [
         {
           "id": "a",
-          "text": "mit Kürzung sozialer Leistungen"
+          "text": "Kürzung sozialer Leistungen"
         },
         {
           "id": "b",
-          "text": "mit bis zu 100 Sozialstunden"
+          "text": "bis zu 100 Sozialstunden"
         },
         {
           "id": "c",
@@ -155,11 +155,11 @@
         },
         {
           "id": "d",
-          "text": "mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe"
+          "text": "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe"
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe\n\nHolocaust denial = **Volksverhetzung** (§130 StGB): up to five years' imprisonment. Germany treats this as the hard edge of its historical responsibility, free speech (→Q14, Q16) explicitly does not cover denying the murder of six million Jews.\n\nA and B are fantasy sanctions; C is the opposite of the law. Directly connected to your Loyalitätserklärung: acknowledging the NS past isn't optional decoration, it's load-bearing.\n\n## Auf Deutsch\n\nHolocaust-Leugnung ist strafbar: bis zu 5 Jahre Freiheitsstrafe oder Geldstrafe."
+      "explanation": "**Correct answer:** mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe\n\nDenying the Holocaust is Volksverhetzung (incitement to hatred, §130 StGB). The punishment is up to five years in prison. For Germany, this is a firm limit that comes from its historical responsibility. Freedom of speech (see Q14, Q16) clearly does not cover denying the murder of six million Jews.\n\nThe punishments in A and B do not exist. C is the opposite of the law. This is directly linked to the Loyalitätserklärung in the naturalization process: accepting responsibility for the Nazi past is a basic requirement.\n\n## Auf Deutsch\n\nHolocaust-Leugnung ist strafbar. Die Strafe ist bis zu 5 Jahre Freiheitsstrafe oder eine Geldstrafe."
     },
     {
       "id": "eb-u04-l02-q91-100-ex07",
@@ -185,7 +185,7 @@
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Sozialversicherung\n\nEmployment triggers automatic **Sozialversicherung** contributions, deducted before your salary arrives (→Q35).\n\nB–D are benefits you *receive* (upon application), not payments you make: Sozialhilfe for those unable to work, Kindergeld for parents (you know this one), Wohngeld for low-income renters. Direction of money flow is the whole question.\n\n## Auf Deutsch\n\nWer fest angestellt ist, zahlt automatisch Sozialversicherungsbeiträge."
+      "explanation": "**Correct answer:** Sozialversicherung\n\nA job automatically means contributions to the Sozialversicherung (social insurance). They are deducted before the salary is paid out (see Q35).\n\nB to D are benefits that people receive (after applying). They are not payments that people make. Sozialhilfe is for people who cannot work. Kindergeld is for parents. Wohngeld is for renters with a low income. The question is about the direction of the money: paying in or receiving.\n\n## Auf Deutsch\n\nWer fest angestellt ist, zahlt automatisch Beiträge zur Sozialversicherung."
     },
     {
       "id": "eb-u04-l02-q91-100-ex08",
@@ -195,23 +195,23 @@
       "options": [
         {
           "id": "a",
-          "text": "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen"
+          "text": "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen."
         },
         {
           "id": "b",
-          "text": "kann die Regierung ihre Mehrheit verlieren"
+          "text": "kann die Regierung ihre Mehrheit verlieren."
         },
         {
           "id": "c",
-          "text": "muss der Bundespräsident/die Bundespräsidentin zustimmen"
+          "text": "muss die Bundespräsidentin/der Bundespräsident zuvor ihr/sein Einverständnis geben."
         },
         {
           "id": "d",
-          "text": "dürfen die Wähler/Wählerinnen dieser Abgeordneten noch einmal wählen"
+          "text": "dürfen die Wählerinnen/Wähler dieser Abgeordneten noch einmal wählen."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** kann die Regierung ihre Mehrheit verlieren\n\nMPs hold a **freies Mandat** (Art. 38 GG): they answer to their conscience, not their party, they may defect, keep their seat, and thereby shrink the government's majority.\n\nA, no expulsion from parliament (the seat belongs to the person); C, the president has no role; D, no recall elections exist in Germany. Uncomfortable but principled: representatives are not delegates on a leash.\n\n## Auf Deutsch\n\nWechseln Abgeordnete die Fraktion, kann die Regierung ihre Mehrheit verlieren."
+      "explanation": "**Correct answer:** kann die Regierung ihre Mehrheit verlieren.\n\nMPs have a freies Mandat (free mandate, Art. 38 GG). They follow their conscience, not their party. They may change sides and keep their seat. This can make the government's majority smaller.\n\nA is wrong: nobody is expelled from parliament, because the seat belongs to the person. C is wrong: the president has no role here. D is wrong: there are no recall elections in Germany. The principle: MPs are representatives, not delegates who must follow instructions.\n\n## Auf Deutsch\n\nAbgeordnete können ihre Fraktion wechseln. Dann kann die Regierung ihre Mehrheit verlieren."
     },
     {
       "id": "eb-u04-l02-q91-100-ex09",
@@ -221,11 +221,11 @@
       "options": [
         {
           "id": "a",
-          "text": "nur Arbeitnehmer und Arbeitnehmerinnen"
+          "text": "Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer"
         },
         {
           "id": "b",
-          "text": "Arbeitgeber und Arbeitnehmer gemeinsam"
+          "text": "nur Arbeitnehmerinnen/Arbeitnehmer"
         },
         {
           "id": "c",
@@ -233,11 +233,11 @@
         },
         {
           "id": "d",
-          "text": "nur Arbeitgeber"
+          "text": "nur Arbeitgeberinnen/Arbeitgeber"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** Arbeitgeber und Arbeitnehmer gemeinsam\n\nContributions are split **roughly half-half between employer and employee**, the \"paritätische Finanzierung\" principle. Check any payslip: your share is deducted; the employer's share is invisible but real (it's why employing someone costs far more than the gross salary).\n\nA and D each take only one side; C confuses contributions with taxes, non-working citizens don't pay in.\n\n## Auf Deutsch\n\nDie Sozialversicherung zahlen Arbeitgeber und Arbeitnehmer gemeinsam, je zur Hälfte."
+      "correctOptionId": "a",
+      "explanation": "**Correct answer:** Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer\n\nEmployer and employee each pay roughly half of the contributions. This is the principle of \"paritätische Finanzierung\" (equal funding). On every payslip, the employee's share is deducted. The employer's share is not visible, but it is paid. This is why employing someone costs much more than the gross salary.\n\nB and D name only one side. C confuses contributions with taxes: citizens who do not work do not pay in.\n\n## Auf Deutsch\n\nArbeitgeber und Arbeitnehmer zahlen die Sozialversicherung gemeinsam. Jeder zahlt die Hälfte."
     },
     {
       "id": "eb-u04-l02-q91-100-ex10",
@@ -247,11 +247,11 @@
       "options": [
         {
           "id": "a",
-          "text": "die gesetzliche Rentenversicherung"
+          "text": "die Lebensversicherung"
         },
         {
           "id": "b",
-          "text": "die Lebensversicherung"
+          "text": "die gesetzliche Rentenversicherung"
         },
         {
           "id": "c",
@@ -262,8 +262,8 @@
           "text": "die Pflegeversicherung"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** die Lebensversicherung\n\n**Lebensversicherung** (life insurance) is a private contract, you choose it, a company sells it.\n\nRenten-, Arbeitslosen-, Pflegeversicherung are three of the five statutory pillars (→Q36). Test technique: see \"gesetzlich\" (statutory) in the question → eliminate anything you'd buy from an insurance salesman. Fun fact you'll appreciate: your Rentenversicherungsverlauf, one of your application documents, is the paper trail of pillar #2.\n\n## Auf Deutsch\n\nDie Lebensversicherung ist privat, keine gesetzliche Sozialversicherung."
+      "correctOptionId": "a",
+      "explanation": "**Correct answer:** die Lebensversicherung\n\nLebensversicherung (life insurance) is a private contract. People choose it themselves, and a company sells it.\n\nRentenversicherung, Arbeitslosenversicherung and Pflegeversicherung are three of the five statutory pillars (see Q36). Test technique: the question says \"gesetzlich\" (statutory). So remove every option that you would buy from an insurance salesperson. Also: the Rentenversicherungsverlauf, one of the documents for the citizenship application, is the record of pillar no. 2.\n\n## Auf Deutsch\n\nDie Lebensversicherung ist privat. Sie gehört nicht zur gesetzlichen Sozialversicherung."
     }
   ]
 }
