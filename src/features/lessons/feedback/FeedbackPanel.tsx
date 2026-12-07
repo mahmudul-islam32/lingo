@@ -74,10 +74,10 @@ export function FeedbackPanel({
   const [heading] = useState(() => (correct ? pickCorrectHeading(random) : INCORRECT_HEADING));
   const liveRef = useRef<HTMLSpanElement>(null);
 
+  // Always announced; shown only where it is not already on screen (DES-003 3.15).
+  const announcedAnswer = !correct && result.correctAnswer ? result.correctAnswer : null;
   const correctAnswer =
-    !correct && result.correctAnswer && !ANSWER_ON_SCREEN.has(exercise.type)
-      ? result.correctAnswer
-      : null;
+    announcedAnswer && !ANSWER_ON_SCREEN.has(exercise.type) ? announcedAnswer : null;
   const answerLang = correctAnswerLanguage(exercise, learningLanguage, knownLanguage);
   // Listen: the played sentence; after a wrong answer it is the "Correct answer" already.
   const heard = exercise.type === "listen" && correct ? (exercise.answers[0] ?? null) : null;
@@ -96,7 +96,7 @@ export function FeedbackPanel({
 
   const parts = [ungraded ? shownHeading : correct ? heading : sentence(heading)];
   if (completed) parts.push(sentence(completed));
-  if (correctAnswer) parts.push(`Correct answer: ${sentence(correctAnswer)}`);
+  if (announcedAnswer) parts.push(`Correct answer: ${sentence(announcedAnswer)}`);
   if (heard) parts.push(`You heard: ${sentence(heard)}`);
   if (explanation) parts.push(richTextToPlain(explanation));
   const message = parts.join(" ");

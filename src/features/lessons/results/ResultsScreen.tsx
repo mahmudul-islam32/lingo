@@ -319,7 +319,9 @@ export function ResultsScreen({
             className="min-w-0"
             value={
               <>
-                <span aria-hidden="true">{xpShown}</span>
+                <span aria-hidden="true" data-testid="xp-count">
+                  {xpShown}
+                </span>
                 <VisuallyHidden>{result.xpEarned}</VisuallyHidden>
               </>
             }
