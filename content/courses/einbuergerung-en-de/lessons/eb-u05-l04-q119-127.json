@@ -13,23 +13,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte"
+          "text": "Alle verurteilten Straftäterinnen/Straftäter dürfen nicht wählen."
         },
         {
           "id": "b",
-          "text": "Man kann frei entscheiden, wo man wählen geht"
+          "text": "Wenn ich wählen gehen möchte, muss meine Arbeitgeberin/mein Arbeitgeber mir frei geben."
         },
         {
           "id": "c",
-          "text": "Jeder kann so viele Stimmzettel ausfüllen, wie er will"
+          "text": "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte."
         },
         {
           "id": "d",
-          "text": "Alle Bürger und Bürgerinnen müssen wählen gehen"
+          "text": "Ich kann frei entscheiden, wo ich wählen gehen möchte."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte\n\n→Q5 retested: free = whether AND whom, without coercion.\n\nB, you vote in your assigned polling station (or by Briefwahl); C, one person, one ballot (that's *gleich*); D, compulsory voting again (→Q114). BAMF triple-tests the election principles; they're also prime Loyalitätserklärung material: *allgemein, unmittelbar, frei, gleich, geheim*, say them in order.\n\n## Auf Deutsch\n\nFrei = jede Person entscheidet ohne Zwang, ob und wen sie wählt."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte.\n\nQ5 is tested again here (see Q5). Free means: you decide whether you vote AND whom you vote for, without pressure.\n\nA: a criminal conviction alone does not take away the right to vote; even most prisoners can vote (see Q5). B misreads \"frei\" as time off work: \"frei\" means without pressure. By law, election day must be a Sunday or a public holiday, and in practice it is always a Sunday. D: you vote in the polling station assigned to you (or by Briefwahl, postal voting). The election principles are tested several times. They are also important for the Loyalitätserklärung (declaration of loyalty). Learn them in this order: allgemein, unmittelbar, frei, gleich, geheim.\n\n## Auf Deutsch\n\nFrei heißt: Jede Person entscheidet ohne Zwang, ob sie wählt und wen sie wählt."
     },
     {
       "id": "eb-u05-l04-q119-127-ex02",
@@ -39,49 +39,49 @@
       "options": [
         {
           "id": "a",
-          "text": "Zensuswahlrecht"
+          "text": "Zensuswahlrecht."
         },
         {
           "id": "b",
-          "text": "Dreiklassenwahlrecht"
+          "text": "Dreiklassenwahlrecht."
         },
         {
           "id": "c",
-          "text": "Mehrheits- und Verhältniswahlrecht"
+          "text": "Mehrheits- und Verhältniswahlrecht."
         },
         {
           "id": "d",
-          "text": "allgemeines Männerwahlrecht"
+          "text": "allgemeines Männerwahlrecht."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** Mehrheits- und Verhältniswahlrecht\n\nGermany mixes **Mehrheitswahl** (Erststimme: whoever wins the Wahlkreis) with **Verhältniswahl** (Zweitstimme: proportional seats), \"personalisierte Verhältniswahl.\"\n\nAll three are abolished historical franchises: **Zensuswahlrecht** = voting rights by wealth/tax; **Dreiklassenwahlrecht** = Prussia's three wealth classes (until 1918); **Männerwahlrecht** = pre-1918/19, before women's suffrage. The wrong answers are a museum of unequal voting.\n\n## Auf Deutsch\n\nDeutschland kombiniert Mehrheitswahl (Erststimme) und Verhältniswahl (Zweitstimme)."
+      "explanation": "**Correct answer:** Mehrheits- und Verhältniswahlrecht.\n\nGermany mixes Mehrheitswahl (majority vote) and Verhältniswahl (proportional vote). Erststimme: the person who wins the Wahlkreis (constituency) gets the seat. Zweitstimme: seats are given out proportionally. The system is called \"personalisierte Verhältniswahl\".\n\nAll three wrong answers are old voting systems that no longer exist. Zensuswahlrecht = voting rights depending on wealth or tax. Dreiklassenwahlrecht = Prussia's system with three wealth classes (until 1918). Männerwahlrecht = only men could vote, before 1918/19, before women got the vote. So all wrong answers are examples of unequal voting from history.\n\n## Auf Deutsch\n\nDeutschland kombiniert zwei Systeme: Mehrheitswahl (Erststimme) und Verhältniswahl (Zweitstimme)."
     },
     {
       "id": "eb-u05-l04-q119-127-ex03",
       "type": "choice",
       "title": "Frage 121 · Block 5",
-      "prompt": "Was ist die „5%-Hürde\" bei Wahlen in Deutschland?",
+      "prompt": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …",
       "options": [
         {
           "id": "a",
-          "text": "die Höchstgrenze für Wahlkampfkosten"
+          "text": "5%-Hürde."
         },
         {
           "id": "b",
-          "text": "der Mindestanteil an Wählerstimmen, um ins Parlament zu kommen"
+          "text": "Zulassungsgrenze."
         },
         {
           "id": "c",
-          "text": "der Anteil der ungültigen Stimmen bei einer Wahl"
+          "text": "Basiswert."
         },
         {
           "id": "d",
-          "text": "die Mindestbeteiligung, damit eine Wahl gültig ist"
+          "text": "Richtlinie."
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** der Mindestanteil an Wählerstimmen, um ins Parlament zu kommen\n\nDefinition question for →Q117's number. Note D carefully: German elections have **no minimum turnout**, a valid election needs no quorum; the Hürde applies to *parties*, not to participation.\n\n## Auf Deutsch\n\nDie 5%-Hürde ist der Mindestanteil an Stimmen für den Einzug ins Parlament."
+      "correctOptionId": "a",
+      "explanation": "**Correct answer:** 5%-Hürde.\n\nThis asks for the name of the rule from Q117 (see Q117). The minimum share of votes that a party needs is called 5%-Hürde (five percent threshold). B–D sound official, but none of them is the name of this rule. The Hürde (threshold) applies to parties, not to how many people vote: German elections have no minimum turnout.\n\n## Auf Deutsch\n\nDie 5%-Hürde ist der Mindestanteil an Stimmen. Diesen Anteil braucht eine Partei, um ins Parlament zu kommen."
     },
     {
       "id": "eb-u05-l04-q119-127-ex04",
@@ -91,49 +91,49 @@
       "options": [
         {
           "id": "a",
-          "text": "frei, gleich, geheim"
+          "text": "frei, gleich, geheim."
         },
         {
           "id": "b",
-          "text": "offen, sicher, frei"
+          "text": "offen, sicher, frei."
         },
         {
           "id": "c",
-          "text": "geschlossen, gleich, sicher"
+          "text": "geschlossen, gleich, sicher."
         },
         {
           "id": "d",
-          "text": "sicher, offen, freiwillig"
+          "text": "sicher, offen, freiwillig."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** frei, gleich, geheim\n\nThe option compresses the five principles to the three most cited: **frei, gleich, geheim** (full set: + allgemein, unmittelbar).\n\n\"offen\" (open) is the giveaway wrong word, open voting (raising hands, public lists) is precisely what *geheim* forbids; the DDR's pseudo-elections were \"open\" in the worst sense: voting booths existed but using them marked you as suspect.\n\n## Auf Deutsch\n\nDie Wahlgrundsätze: allgemein, unmittelbar, frei, gleich, geheim."
+      "explanation": "**Correct answer:** frei, gleich, geheim.\n\nThe answer gives only the three most common of the five principles: frei, gleich, geheim. The full list also has allgemein and unmittelbar.\n\n\"offen\" (open) is the wrong word that gives the answer away. Open voting, like raising hands or public lists, is exactly what \"geheim\" (secret) forbids. In the DDR, elections were not real elections, and they were \"open\" in a bad way: there were voting booths, but people who used them were seen as suspicious.\n\n## Auf Deutsch\n\nEs gibt fünf Wahlgrundsätze: allgemein, unmittelbar, frei, gleich, geheim."
     },
     {
       "id": "eb-u05-l04-q119-127-ex05",
       "type": "choice",
       "title": "Frage 123 · Block 5",
-      "prompt": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen bekommen. Wie nennt man das?",
+      "prompt": "Was ist in Deutschland die „5%-Hürde“?",
       "options": [
         {
           "id": "a",
-          "text": "5%-Hürde"
+          "text": "Abstimmungsregelung im Bundestag für kleine Parteien"
         },
         {
           "id": "b",
-          "text": "Zweitstimme"
+          "text": "Anwesenheitskontrolle im Bundestag für Abstimmungen"
         },
         {
           "id": "c",
-          "text": "Wahlversprechen"
+          "text": "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen"
         },
         {
           "id": "d",
-          "text": "Koalitionsvertrag"
+          "text": "Anwesenheitskontrolle im Bundesrat für Abstimmungen"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** 5%-Hürde\n\nThird pass at the threshold (→Q117 number, →Q121 definition, →Q123 name). B–D are real election vocabulary attached to the wrong definitions, the Zweitstimme is *counted against* the Hürde, a campaign promise wins votes, a coalition contract comes after.\n\n## Auf Deutsch\n\nDieser Mindestanteil heißt 5%-Hürde."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** Mindestanteil an Wählerstimmen, um ins Parlament zu kommen\n\nThis is the third question about the threshold (Q117 asks for the number, Q121 for the name, Q123 for the definition). A, B and D are about votes and attendance inside the Bundestag or the Bundesrat. The 5%-Hürde is about the election itself: a party needs at least 5% of the Zweitstimmen to get seats in the Bundestag (see Q117).\n\n## Auf Deutsch\n\nDie 5%-Hürde ist der Mindestanteil an Stimmen, den eine Partei braucht, um ins Parlament zu kommen."
     },
     {
       "id": "eb-u05-l04-q119-127-ex06",
@@ -143,23 +143,23 @@
       "options": [
         {
           "id": "a",
-          "text": "des Bundeskanzlers/der Bundeskanzlerin"
+          "text": "der Bundeskanzlerin/des Bundeskanzlers."
         },
         {
           "id": "b",
-          "text": "der Parlamente der Länder"
+          "text": "der Parlamente der Länder."
         },
         {
           "id": "c",
-          "text": "des Parlaments für Deutschland"
+          "text": "des Parlaments für Deutschland."
         },
         {
           "id": "d",
-          "text": "des Bundespräsidenten/der Bundespräsidentin"
+          "text": "der Bundespräsidentin/des Bundespräsidenten."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** des Parlaments für Deutschland\n\nYou elect **the federal parliament**, nothing else. The parliament then elects the Chancellor (→Q81); the Bundesversammlung elects the President (→Q86); Landtagswahlen elect Land parliaments (→Q62). One ballot, one institution.\n\n## Auf Deutsch\n\nDie Bundestagswahl ist die Wahl des Parlaments für ganz Deutschland."
+      "explanation": "**Correct answer:** des Parlaments für Deutschland.\n\nIn this election, people elect the federal parliament and nothing else. The parliament then elects the Chancellor (see Q81). The Bundesversammlung (Federal Convention) elects the President (see Q86). Landtagswahlen elect the parliaments of the Länder (see Q62). One ballot, one institution.\n\n## Auf Deutsch\n\nDie Bundestagswahl ist die Wahl des Parlaments für ganz Deutschland."
     },
     {
       "id": "eb-u05-l04-q119-127-ex07",
@@ -169,29 +169,29 @@
       "options": [
         {
           "id": "a",
-          "text": "die Bürger und Bürgerinnen zu politischem Gehorsam zu erziehen"
+          "text": "die Bürgerinnen und Bürger zu zwingen, ihre Stimme abzugeben."
         },
         {
           "id": "b",
-          "text": "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen"
+          "text": "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen."
         },
         {
           "id": "c",
-          "text": "dem Staat Geld über Wahlkampfspenden zu beschaffen"
+          "text": "im Land bestehende Gesetze beizubehalten."
         },
         {
           "id": "d",
-          "text": "den Menschen im Land Angst zu machen"
+          "text": "den Armen mehr Macht zu geben."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen\n\nThe deepest answer in the block: elections institutionalize the **peaceful transfer of power**. Governments can be voted OUT, that possibility, more than anything, separates democracy from autocracy (autocracies hold elections too; they just can't be lost).\n\nA describes indoctrination, C misunderstands party finance, D describes state terror. Interview-ready sentence: *\"Regelmäßige Wahlen ermöglichen den friedlichen Machtwechsel.\"*\n\n## Auf Deutsch\n\nRegelmäßige Wahlen ermöglichen den friedlichen Wechsel der Regierung."
+      "explanation": "**Correct answer:** nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen.\n\nThis is the most basic idea in this group of questions: elections make a peaceful transfer of power a fixed rule. People can vote a government out. This possibility, more than anything else, makes democracy different from autocracy. Autocracies also hold elections, but the rulers cannot lose them.\n\nA describes compulsory voting; Germany has no Wahlpflicht (see Q114). C is the opposite: elections make change possible, and a new majority can change laws. D is wrong because every vote counts the same, rich or poor (principle \"gleich\"). A useful sentence to remember: \"Regelmäßige Wahlen ermöglichen den friedlichen Machtwechsel.\"\n\n## Auf Deutsch\n\nRegelmäßige Wahlen machen einen friedlichen Wechsel der Regierung möglich."
     },
     {
       "id": "eb-u05-l04-q119-127-ex08",
       "type": "choice",
       "title": "Frage 126 · Block 5",
-      "prompt": "Was bekommen wahlberechtigte Bürger und Bürgerinnen in Deutschland vor einer Wahl?",
+      "prompt": "Was bekommen wahlberechtigte Bürgerinnen und Bürger in Deutschland vor einer Wahl?",
       "options": [
         {
           "id": "a",
@@ -199,7 +199,7 @@
         },
         {
           "id": "b",
-          "text": "eine Wahlerlaubnis vom Ordnungsamt"
+          "text": "eine Wahlerlaubnis von der Bundespräsidentin/von dem Bundespräsidenten"
         },
         {
           "id": "c",
@@ -207,37 +207,37 @@
         },
         {
           "id": "d",
-          "text": "eine Einladung des Bundespräsidenten"
+          "text": "eine Benachrichtigung vom Pfarramt"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** eine Wahlbenachrichtigung von der Gemeinde\n\nThe **Wahlbenachrichtigung**, a card from your Gemeinde telling you where and when to vote, based on the voter register (fed by your Anmeldung! →Q253). It arrives automatically; no application needed.\n\nNo \"permission\" exists, eligibility is automatic (B); the Bundesversammlung only elects the president (C); the president invites nobody to vote (D). After naturalization, this card in your mailbox will be the moment citizenship becomes tangible.\n\n## Auf Deutsch\n\nVor der Wahl schickt die Gemeinde eine Wahlbenachrichtigung."
+      "explanation": "**Correct answer:** eine Wahlbenachrichtigung von der Gemeinde\n\nThe Wahlbenachrichtigung (polling card) is a card from the Gemeinde (municipality). It says where and when you vote. It is based on the voter register, which uses the data from your Anmeldung (registration of address) (see Q253). It comes automatically. You do not need to apply.\n\nB: there is no \"permission\" to vote, because the right to vote is automatic, and the President sends nothing to voters. C: the Bundesversammlung only elects the President. D: a Pfarramt (parish office) belongs to a church; churches have no role in state elections. After naturalization, new citizens also receive the Wahlbenachrichtigung by post.\n\n## Auf Deutsch\n\nVor der Wahl schickt die Gemeinde eine Wahlbenachrichtigung."
     },
     {
       "id": "eb-u05-l04-q119-127-ex09",
       "type": "choice",
       "title": "Frage 127 · Block 5",
-      "prompt": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Sie besteht, weil …",
+      "prompt": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
       "options": [
         {
           "id": "a",
-          "text": "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben"
+          "text": "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben."
         },
         {
           "id": "b",
-          "text": "das Wahlergebnis dann übersichtlicher ist"
+          "text": "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können."
         },
         {
           "id": "c",
-          "text": "viele kleine Parteien die Regierungsbildung erschweren"
+          "text": "viele kleine Parteien die Regierungsbildung erschweren."
         },
         {
           "id": "d",
-          "text": "die kleinen Parteien nicht genug Geld für den Wahlkampf haben"
+          "text": "die kleinen Parteien nicht so viel Geld haben, um die Politikerinnen und Politiker zu bezahlen."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** viele kleine Parteien die Regierungsbildung erschweren\n\nThe Weimar lesson: parliaments splintered into a dozen mini-parties couldn't form stable governments, instability that helped the Nazis. The Hürde trades a little representation for a lot of governability.\n\nA, B, D are irrelevant or cosmetic reasons. Pairs with →Q12 and Q20 as \"Weimar-proofing\" built into the system, a strong interview theme: *the Grundgesetz learned from Weimar's death.*\n\n## Auf Deutsch\n\nDie 5%-Hürde verhindert, dass viele Kleinstparteien das Regieren unmöglich machen."
+      "explanation": "**Correct answer:** viele kleine Parteien die Regierungsbildung erschweren.\n\nThis is a lesson from the Weimar Republic. The parliament was split into about a dozen very small parties. They could not form stable governments. This instability helped the Nazis. The Hürde (threshold) gives up a little representation and gains a lot of stability in government.\n\nA, B and D give reasons that are wrong or only about appearance. This question belongs together with Q12 and Q20 (see Q12, Q20): they show how the system was built to protect against what happened in Weimar. The key idea: the Grundgesetz learned from the end of the Weimar Republic.\n\n## Auf Deutsch\n\nDie 5%-Hürde verhindert, dass viele Kleinstparteien das Regieren unmöglich machen."
     }
   ]
 }

@@ -295,6 +295,9 @@ export const GENERAL_EDITS = [
 
 /** Applies LAND and GENERAL_EDITS to the telc app's `eb.json` data (returns a copy). */
 export function withNiedersachsen(eb) {
+  // The telc app's eb.json is itself generated from this module (telcB1-web switched to
+  // Niedersachsen), so already-converted data passes through unchanged.
+  if (eb.land === LAND.name) return { ...eb, qs: eb.qs.map((q) => ({ ...q })) };
   const LAND_BLOCK = 13;
   const qs = eb.qs.map((q) => ({ ...q }));
   const general = qs.filter((q) => q.block !== LAND_BLOCK);

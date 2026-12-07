@@ -21,8 +21,10 @@ export function unsyncedWarning({ results }: Unsynced): string {
   if (results === 0) {
     return "Some changes haven't been saved to your account yet. If you log out now, they'll be lost.";
   }
-  const subject = results === 1 ? "1 result hasn't" : `${results} results haven't`;
-  return `${subject} been saved to your account yet. If you log out now, they'll be lost.`;
+  if (results === 1) {
+    return "1 result hasn't been saved to your account yet. If you log out now, it'll be lost.";
+  }
+  return `${results} results haven't been saved to your account yet. If you log out now, they'll be lost.`;
 }
 
 type Phase = "idle" | "syncing" | "confirm" | "warn" | "leaving";

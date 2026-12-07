@@ -13,11 +13,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Nordrhein-Westfalen"
+          "text": "Elsass-Lothringen"
         },
         {
           "id": "b",
-          "text": "Elsass-Lothringen"
+          "text": "Nordrhein-Westfalen"
         },
         {
           "id": "c",
@@ -28,8 +28,8 @@
           "text": "Sachsen-Anhalt"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** Elsass-Lothringen\n\n**Elsass-Lothringen** (Alsace-Lorraine) is in **France**. German-ruled 1871–1918, which is exactly why it works as a trap.\n\nNRW, Mecklenburg-Vorpommern, and Sachsen-Anhalt are all real Länder. If a name sounds historical-imperial (Elsass, Schlesien, Ostpreußen), it's a distractor, those regions are French or Polish/Russian today.\n\n## Auf Deutsch\n\nElsass-Lothringen liegt in Frankreich, kein deutsches Bundesland."
+      "correctOptionId": "a",
+      "explanation": "**Correct answer:** Elsass-Lothringen\n\nElsass-Lothringen (Alsace-Lorraine) is in France. It was ruled by Germany from 1871 to 1918. This is why it is used as a wrong answer.\n\nNRW, Mecklenburg-Vorpommern and Sachsen-Anhalt are all real Länder. If a name sounds like old imperial history (Elsass, Schlesien, Ostpreußen), it is a wrong answer. These regions are in France, Poland or Russia today.\n\n## Auf Deutsch\n\nElsass-Lothringen liegt in Frankreich. Es ist kein deutsches Bundesland."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex02",
@@ -39,7 +39,7 @@
       "options": [
         {
           "id": "a",
-          "text": "einen eigenen Außenminister/eine eigene Außenministerin"
+          "text": "eine eigene Außenministerin/einen eigenen Außenminister"
         },
         {
           "id": "b",
@@ -55,7 +55,7 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** eine eigene Regierung\n\nEvery Land has its own government (Landesregierung), parliament (Landtag), and constitution.\n\nForeign affairs, currency, and the military are **exclusively federal**, the trio the Länder conspicuously lack. →NDS-10 tests exactly this: Niedersachsen has no foreign minister. Federalism = shared power, not 16 mini-countries.\n\n## Auf Deutsch\n\nJedes Bundesland hat eine eigene Regierung, aber keinen eigenen Außenminister."
+      "explanation": "**Correct answer:** eine eigene Regierung\n\nEvery Land has its own government (Landesregierung), its own parliament (Landtag) and its own constitution.\n\nForeign affairs, currency and the military are only federal tasks. The Länder do not have these three. NDS-10 tests exactly this: Niedersachsen has no foreign minister. Federalism means shared power. It does not mean 16 small countries.\n\n## Auf Deutsch\n\nJedes Bundesland hat eine eigene Regierung. Es hat aber keinen eigenen Außenminister."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex03",
@@ -65,7 +65,7 @@
       "options": [
         {
           "id": "a",
-          "text": "weil dadurch die unterschiedlichen Meinungen der Bürger und Bürgerinnen vertreten werden"
+          "text": "weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden"
         },
         {
           "id": "b",
@@ -81,7 +81,7 @@
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** weil dadurch die unterschiedlichen Meinungen der Bürger und Bürgerinnen vertreten werden\n\n**Pluralismus**: society disagrees, so parliament must too, multiple parties translate diverse opinions into representation and real choice at elections. One-party rule (NSDAP, SED) is the negative proof: without alternatives, elections are theater (→Q159).\n\nB, C, D attach parties to the wrong goals (corruption control is done by law and courts; demonstrations are a *right*; economic competition is the market's job).\n\n## Auf Deutsch\n\nMehrere Parteien vertreten die unterschiedlichen Meinungen der Bürger."
+      "explanation": "**Correct answer:** weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden\n\nPluralismus: people in a society have different opinions, so parliament must have them too. Several parties turn these different opinions into representation. They also give voters a real choice at elections. One-party rule (NSDAP, SED) shows the opposite: without alternatives, elections are only a show (see Q159).\n\nB, C and D connect parties to the wrong goals. Corruption is controlled by law and courts. Demonstrations are a right. Economic competition is the job of the market.\n\n## Auf Deutsch\n\nMehrere Parteien vertreten die unterschiedlichen Meinungen der Bürger."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex04",
@@ -107,33 +107,33 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** das Parlament\n\nLaws are passed by **parliament** (Bundestag, with Bundesrat participation), the legislative monopoly.\n\nThe government *proposes* most bills and later *executes* them, but doesn't enact them. Courts apply and review laws (→Q3); police enforce them (→Q148). This clean assignment IS Gewaltenteilung, say it that crisply in your interview.\n\n## Auf Deutsch\n\nGesetze beschließt das Parlament, nicht die Gerichte und nicht die Regierung allein."
+      "explanation": "**Correct answer:** das Parlament\n\nLaws are passed by parliament (the Bundestag, with the Bundesrat taking part). Only parliament makes laws.\n\nThe government proposes most bills and later carries them out, but it does not pass them. Courts apply and review laws (see Q3). Police enforce them (see Q148). This clear division of tasks is Gewaltenteilung.\n\n## Auf Deutsch\n\nGesetze beschließt das Parlament. Die Gerichte machen das nicht, und die Regierung auch nicht allein."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex05",
       "type": "choice",
       "title": "Frage 57 · Block 2",
-      "prompt": "Wer wird meistens zum Präsidenten/zur Präsidentin des Deutschen Bundestages gewählt?",
+      "prompt": "Wer wird meistens zur Präsidentin/zum Präsidenten des Deutschen Bundestages gewählt?",
       "options": [
         {
           "id": "a",
-          "text": "der/die älteste Abgeordnete im Parlament"
+          "text": "die/der älteste Abgeordnete im Parlament"
         },
         {
           "id": "b",
-          "text": "der Ministerpräsident/die Ministerpräsidentin des größten Bundeslandes"
+          "text": "die Ministerpräsidentin/der Ministerpräsident des größten Bundeslandes"
         },
         {
           "id": "c",
-          "text": "ein Abgeordneter/eine Abgeordnete der stärksten Fraktion"
+          "text": "eine ehemalige Bundeskanzlerin/ein ehemaliger Bundeskanzler"
         },
         {
           "id": "d",
-          "text": "ein ehemaliger Bundeskanzler/eine ehemalige Bundeskanzlerin"
+          "text": "eine Abgeordnete/ein Abgeordneter der stärksten Fraktion"
         }
       ],
-      "correctOptionId": "c",
-      "explanation": "**Correct answer:** ein Abgeordneter/eine Abgeordnete der stärksten Fraktion\n\nBy firm convention, the Bundestagspräsident, formally the second-highest office in the state, after the Bundespräsident! comes from the **largest parliamentary group**, regardless of who governs.\n\nThe *oldest* MP merely opens the first session ceremonially (Alterspräsident); B and D confuse separate careers. ⏰-adjacent: the *person* changes; the *rule* (\"stärkste Fraktion\") is what's tested.\n\n## Auf Deutsch\n\nDer Bundestagspräsident kommt traditionell aus der stärksten Fraktion."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** eine Abgeordnete/ein Abgeordneter der stärksten Fraktion\n\nBy firm tradition, the Bundestagspräsident comes from the largest parliamentary group, no matter who governs. Formally, it is the second-highest office in the state, after the Bundespräsident.\n\nThe oldest MP only opens the first session as a ceremony (Alterspräsident). B and C mix up different careers. The person in this office changes; the question tests the rule (\"stärkste Fraktion\").\n\n## Auf Deutsch\n\nDer Bundestagspräsident kommt traditionell aus der stärksten Fraktion."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex06",
@@ -159,7 +159,7 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** vor etwa 1700 Jahren\n\nA Roman decree of **321 CE** mentioning Cologne's Jewish community is the first record, ~1,700 years of Jewish life in Germany (the 2021 anniversary year prompted this question's addition). The point BAMF wants made: Jewish history in Germany is not a footnote that begins and ends with the Holocaust, it's older than Germany itself.\n\n## Auf Deutsch\n\nJüdisches Leben in Deutschland gibt es seit etwa 1700 Jahren (seit ca. 321, Köln)."
+      "explanation": "**Correct answer:** vor etwa 1700 Jahren\n\nThe first record is a Roman decree from 321 CE. It mentions the Jewish community in Cologne. So there has been Jewish life in Germany for about 1,700 years. The anniversary year 2021 led to this question being added. BAMF wants to make this point: Jewish history in Germany does not begin and end with the Holocaust. It is older than Germany itself.\n\n## Auf Deutsch\n\nJüdisches Leben in Deutschland gibt es seit etwa 1700 Jahren (seit ca. 321, Köln)."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex07",
@@ -185,7 +185,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** die Gerichte\n\nCourts = **Judikative**, strictly separate, that's the guarantee of independent judgment (judges answer to law alone, Art. 97 GG).\n\nPolice, tax offices, ministries all *execute* law = Exekutive. Pattern: if it enforces or administers, executive; if it judges disputes, judiciary; if it makes law, legislative (→Q32, Q54, Q60).\n\n## Auf Deutsch\n\nDie Gerichte gehören zur Judikative, nicht zur Exekutive."
+      "explanation": "**Correct answer:** die Gerichte\n\nCourts are the Judikative and strictly separate. This separation guarantees independent decisions: judges are bound only by the law (Art. 97 GG).\n\nPolice, tax offices and ministries all carry out the law, so they are the Exekutive. Rule: if it enforces or administers, it is executive. If it decides disputes, it is judiciary. If it makes laws, it is legislative (see Q32, Q54, Q60).\n\n## Auf Deutsch\n\nDie Gerichte gehören zur Judikative, nicht zur Exekutive."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex08",
@@ -211,7 +211,7 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** Schulpolitik\n\n→Q49. Defense and foreign policy are exclusively federal; economic policy is shared; **schools belong to the Länder**. Triple-tested (Q49, Q67, Q68) plus NDS-10's mirror image (no Land foreign minister). BAMF is telling you what to remember about federalism.\n\n## Auf Deutsch\n\nSchulpolitik ist vor allem Aufgabe der Bundesländer."
+      "explanation": "**Correct answer:** Schulpolitik\n\nSame topic as Q49 (see Q49). Defence and foreign policy are only federal. Economic policy is shared. Schools belong to the Länder. This fact is tested three times (Q49, Q67, Q68). NDS-10 asks the mirror image: a Land has no foreign minister. This shows that BAMF sees it as a key fact about federalism.\n\n## Auf Deutsch\n\nSchulpolitik ist vor allem Aufgabe der Bundesländer."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex09",
@@ -237,7 +237,7 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** Bundestag\n\nThe **Bundestag** is Germany's parliament.\n\nThe **Bundesversammlung** exists only to elect the president (→Q86); the **Volkskammer** was the DDR's (pseudo-)parliament, a history trap; the **Bundesgerichtshof** is the supreme civil/criminal court in Karlsruhe. Four institutions, one parliament.\n\n## Auf Deutsch\n\nDas Parlament für ganz Deutschland heißt Bundestag."
+      "explanation": "**Correct answer:** Bundestag\n\nThe Bundestag is Germany's parliament.\n\nThe Bundesversammlung meets only to elect the president (see Q86). The Volkskammer was the (pseudo-)parliament of the DDR; this is a history trap. The Bundesgerichtshof is the highest court for civil and criminal cases, in Karlsruhe. Four institutions, but only one is the parliament.\n\n## Auf Deutsch\n\nDas Parlament für ganz Deutschland heißt Bundestag."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex10",
@@ -263,7 +263,7 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** Bundesverfassungsgericht\n\nThe **Bundesverfassungsgericht** in Karlsruhe, final word on what the constitution means. It can void laws, ban parties (→Q20, Q43), and hear anyone's **Verfassungsbeschwerde** (constitutional complaint), yes, any resident whose fundamental rights are violated can take the state to Karlsruhe.\n\nAmtsgericht = local trial court; Oberlandesgericht = regional appeals; Verwaltungsgericht = disputes with authorities (your visa appeals live there). Specialized court system →Q136.\n\n## Auf Deutsch\n\nÜber die Auslegung des Grundgesetzes wacht das Bundesverfassungsgericht in Karlsruhe."
+      "explanation": "**Correct answer:** Bundesverfassungsgericht\n\nThe Bundesverfassungsgericht (Federal Constitutional Court) in Karlsruhe has the final word on what the constitution means. It can cancel laws and ban parties (see Q20, Q43). It also hears a Verfassungsbeschwerde (constitutional complaint): anyone (not only Germans or residents) who claims that a public authority has violated their fundamental rights can bring one to Karlsruhe. Usually this is possible only after going through the other courts first.\n\nAmtsgericht = local trial court. Oberlandesgericht = regional court of appeal. Verwaltungsgericht = court for disputes with authorities (e.g. appeals against visa decisions go there). For the system of specialized courts, see Q136.\n\n## Auf Deutsch\n\nDas Bundesverfassungsgericht in Karlsruhe ist für die Auslegung des Grundgesetzes zuständig."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex11",
@@ -289,7 +289,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Schulpflicht\n\n**Schulpflicht**, compulsory school attendance (roughly ages 6–18 including vocational track; the exact years differ by Land). It's enforced law, not parental choice: homeschooling is essentially illegal in Germany, unlike in many countries. Relevant to you from ~2030!\n\nNo compulsory voting (→Q114), no religious duty (→Q33); Schweigepflicht is professional confidentiality (doctors, lawyers), nothing to do with children.\n\n## Auf Deutsch\n\nFür Kinder in Deutschland gilt die Schulpflicht."
+      "explanation": "**Correct answer:** Schulpflicht\n\nSchulpflicht = compulsory school attendance. It lasts roughly from age 6 to 18, including vocational school. In Niedersachsen, school is compulsory for 12 years: at least 9 years full-time, then vocational school or more full-time school. It is a law that is enforced, not a choice for parents. Homeschooling is basically illegal in Germany, unlike in many other countries.\n\nThere is no duty to vote (see Q114) and no religious duty (see Q33). Schweigepflicht is professional confidentiality (doctors, lawyers). It has nothing to do with children.\n\n## Auf Deutsch\n\nFür Kinder in Deutschland gilt die Schulpflicht."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex12",
@@ -299,23 +299,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Jugendlichen"
+          "text": "Jugendlichen."
         },
         {
           "id": "b",
-          "text": "Arbeitnehmer und Arbeitnehmerinnen"
+          "text": "Arbeitnehmerinnen und Arbeitnehmer."
         },
         {
           "id": "c",
-          "text": "Rentner und Rentnerinnen"
+          "text": "Rentnerinnen und Rentner."
         },
         {
           "id": "d",
-          "text": "Arbeitgeber und Arbeitgeberinnen"
+          "text": "Arbeitgeberinnen und Arbeitgeber."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Arbeitnehmer und Arbeitnehmerinnen\n\n**Gewerkschaften** (unions. IG Metall, ver.di …) organize **employees**: collective bargaining (Tarifverträge), strikes (a constitutional right, Art. 9(3) GG), workplace protection.\n\nEmployers (D) have their own associations (Arbeitgeberverbände), the union's negotiating *counterpart*, the classic **Sozialpartner** pair. Retested at Q135; the Betriebsrat (works council) is the related in-company body →Q286.\n\n## Auf Deutsch\n\nGewerkschaften vertreten die Interessen der Arbeitnehmer."
+      "explanation": "**Correct answer:** Arbeitnehmerinnen und Arbeitnehmer.\n\nGewerkschaften (unions, e.g. IG Metall, ver.di …) organize employees. They negotiate collective agreements (Tarifverträge), organize strikes (a constitutional right, Art. 9(3) GG) and protect workers in the workplace.\n\nEmployers (D) have their own associations (Arbeitgeberverbände). They are the unions' partner in negotiations. Together they form the classic pair of Sozialpartner (social partners). The topic comes again in Q135. The Betriebsrat (works council) is the related body inside a company (see Q286).\n\n## Auf Deutsch\n\nGewerkschaften vertreten die Interessen der Arbeitnehmer."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex13",
@@ -325,23 +325,23 @@
       "options": [
         {
           "id": "a",
-          "text": "frei, gleich, geheim"
+          "text": "frei, gleich, geheim."
         },
         {
           "id": "b",
-          "text": "offen, sicher, frei"
+          "text": "offen, sicher, frei."
         },
         {
           "id": "c",
-          "text": "geschlossen, gleich, sicher"
+          "text": "geschlossen, gleich, sicher."
         },
         {
           "id": "d",
-          "text": "sicher, offen, freiwillig"
+          "text": "sicher, offen, freiwillig."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** frei, gleich, geheim\n\nThe option compresses the five principles to the three most cited: **frei, gleich, geheim** (full set: + allgemein, unmittelbar).\n\n\"offen\" (open) is the giveaway wrong word, open voting (raising hands, public lists) is precisely what *geheim* forbids; the DDR's pseudo-elections were \"open\" in the worst sense: voting booths existed but using them marked you as suspect.\n\n## Auf Deutsch\n\nDie Wahlgrundsätze: allgemein, unmittelbar, frei, gleich, geheim."
+      "explanation": "**Correct answer:** frei, gleich, geheim.\n\nThe answer gives only the three most common of the five principles: frei, gleich, geheim. The full list also has allgemein and unmittelbar.\n\n\"offen\" (open) is the wrong word that gives the answer away. Open voting, like raising hands or public lists, is exactly what \"geheim\" (secret) forbids. In the DDR, elections were not real elections, and they were \"open\" in a bad way: there were voting booths, but people who used them were seen as suspicious.\n\n## Auf Deutsch\n\nEs gibt fünf Wahlgrundsätze: allgemein, unmittelbar, frei, gleich, geheim."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex14",
@@ -382,27 +382,27 @@
       "id": "eb-u14-l10-probetest-9-ex15",
       "type": "choice",
       "title": "Frage 155 · Block 7",
-      "prompt": "In welchem Zeitraum herrschte in Deutschland der Nationalsozialismus?",
+      "prompt": "Wann waren die Nationalsozialisten in Deutschland an der Macht?",
       "options": [
         {
           "id": "a",
-          "text": "1918–1933"
+          "text": "1888 bis 1918"
         },
         {
           "id": "b",
-          "text": "1933–1945"
+          "text": "1921 bis 1934"
         },
         {
           "id": "c",
-          "text": "1945–1949"
+          "text": "1933 bis 1945"
         },
         {
           "id": "d",
-          "text": "1949–1961"
+          "text": "1949 bis 1963"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** 1933–1945\n\n→Q152 retested. The neighboring periods have names too: 1918–33 **Weimarer Republik** (first democracy), 1945–49 **Besatzungszeit** (occupation), 1949– **Bundesrepublik**. Knowing the sequence Weimar → NS → occupation → two Germanys → unity is the skeleton of the entire history section.\n\n## Auf Deutsch\n\nDer Nationalsozialismus herrschte 1933–1945."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** 1933 bis 1945\n\nThe same fact as Q152 (see Q152). The periods before and after also have names: 1918–1933 Weimarer Republik (the first democracy), 1945–1949 Besatzungszeit (occupation), from 1949 Bundesrepublik. Learn the order: Weimar, then NS, then occupation, then two German states, then unity. This order is the basic structure of the whole history section.\n\n## Auf Deutsch\n\nDer Nationalsozialismus herrschte von 1933 bis 1945."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex16",
@@ -428,7 +428,7 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** 1933\n\n**30 January 1933**, appointed (not elected!) Reichskanzler by President Hindenburg, legally, within Weimar's rules; the dictatorship was then built *from inside* the system in months (Reichstag fire decree, Ermächtigungsgesetz).\n\n1923 was his failed Munich putsch (jail, wrote *Mein Kampf*). The lesson the Grundgesetz drew: democracies can be murdered legally, hence eternity clause, constructive no-confidence, party bans (→Q12, Q20, Q127).\n\n## Auf Deutsch\n\nHitler wurde 1933 Reichskanzler."
+      "explanation": "**Correct answer:** 1933\n\n30 January 1933: President Hindenburg appointed Hitler Reichskanzler. Hitler was appointed, not elected. This was legal, within the rules of the Weimar Republic. After that, the dictatorship was built from inside the system in a few months (Reichstag fire decree, Ermächtigungsgesetz).\n\n1923 was his failed putsch in Munich. He went to prison and wrote \"Mein Kampf\". The Grundgesetz learned a lesson from this: a democracy can be destroyed by legal means. That is why it has the eternity clause, the constructive vote of no confidence and party bans (see Q12, Q20, Q127).\n\n## Auf Deutsch\n\nHitler wurde 1933 Reichskanzler."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex17",
@@ -438,23 +438,23 @@
       "options": [
         {
           "id": "a",
-          "text": "eine Diktatur"
+          "text": "eine Diktatur."
         },
         {
           "id": "b",
-          "text": "einen demokratischen Staat"
+          "text": "einen demokratischen Staat."
         },
         {
           "id": "c",
-          "text": "eine Monarchie"
+          "text": "eine Monarchie."
         },
         {
           "id": "d",
-          "text": "einen Rechtsstaat"
+          "text": "ein Fürstentum."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** eine Diktatur\n\nWithin months: all other parties banned (→Q170), unions crushed, press centralized, political enemies in the first camps (Dachau opened March 1933). Everything a Rechtsstaat is (→Q3), inverted.\n\n## Auf Deutsch\n\n1933 errichteten die Nationalsozialisten eine Diktatur."
+      "explanation": "**Correct answer:** eine Diktatur.\n\nWithin a few months, all other parties were banned (see Q170). The unions were destroyed, and the press was put under central control. Political enemies were sent to the first camps (Dachau opened in March 1933). This was the exact opposite of everything a Rechtsstaat is (see Q3).\n\n## Auf Deutsch\n\n1933 errichteten die Nationalsozialisten eine Diktatur."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex18",
@@ -480,7 +480,7 @@
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** 1949\n\n**23 May 1949**, the Grundgesetz enters into force; the BRD exists. Not 1945: between defeat and founding lie four years of occupation with no German state at all (→Q64's option A). The DDR followed in October 1949 (→Q174), the double founding sealing the division.\n\n## Auf Deutsch\n\nDie Bundesrepublik wurde 1949 gegründet."
+      "explanation": "**Correct answer:** 1949\n\n23 May 1949: the Grundgesetz came into force, and the BRD existed. Not 1945: between the defeat and the founding there were four years of occupation with no German state at all (see Q64, option A). The DDR followed in October 1949 (see Q174). This double founding made the division final.\n\n## Auf Deutsch\n\nDie Bundesrepublik wurde 1949 gegründet."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex19",
@@ -498,21 +498,21 @@
         },
         {
           "id": "c",
-          "text": "Frankfurt am Main"
+          "text": "Dresden"
         },
         {
           "id": "d",
-          "text": "Bonn"
+          "text": "Frankfurt/Oder"
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Berlin\n\n**Berlin**, four sectors mirroring the four zones, though the city lay deep inside Soviet territory. That geographic absurdity made West Berlin the Cold War's most exposed outpost: blockaded 1948 (→Q178), walled in 1961 (→Q188), and the stage where the Cold War visibly ended in 1989.\n\n## Auf Deutsch\n\nBerlin wurde in vier Sektoren aufgeteilt."
+      "explanation": "**Correct answer:** Berlin\n\nBerlin was divided into four sectors, like the four zones, although the city lay deep inside Soviet territory. Because of this strange position, West Berlin was the most exposed place of the Cold War: blockaded in 1948 (see Q178), closed in by the Wall in 1961 (see Q188), and the place where the end of the Cold War became visible in 1989.\n\n## Auf Deutsch\n\nBerlin wurde in vier Sektoren aufgeteilt."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex20",
       "type": "choice",
       "title": "Frage 185 · Block 8",
-      "prompt": "Wofür stand der Ausdruck „Eiserner Vorhang\"? Für die Abschottung …",
+      "prompt": "Wofür stand der Ausdruck „Eiserner Vorhang“? Für die Abschottung …",
       "options": [
         {
           "id": "a",
@@ -524,15 +524,15 @@
         },
         {
           "id": "c",
-          "text": "Deutschlands gegen seine Nachbarländer"
+          "text": "Nazi-Deutschlands gegen die Alliierten"
         },
         {
           "id": "d",
-          "text": "der EU gegen Osteuropa"
+          "text": "Europas gegen die USA"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** des Warschauer Pakts gegen den Westen\n\nChurchill's 1946 image: an **Iron Curtain** \"from Stettin to Trieste\", the militarized seal between the Soviet bloc and the West. Germany's inner border was its deadliest stretch: minefields, spring-guns, shoot-to-kill orders, aimed, like the Wall, at the bloc's *own* citizens trying to leave.\n\n## Auf Deutsch\n\n„Eiserner Vorhang“ = die Abschottung des Ostblocks (Warschauer Pakt) gegen den Westen.\n\n**Vocabulary (Wortschatz):** die Abschottung = sealing-off."
+      "explanation": "**Correct answer:** des Warschauer Pakts gegen den Westen\n\nChurchill's image from 1946: an Iron Curtain \"from Stettin to Trieste\". It was the militarized border that sealed off the Soviet bloc from the West. The inner German border was its deadliest part: minefields, spring-guns and orders to shoot. Like the Wall, it was aimed at the bloc's own citizens who tried to leave.\n\n## Auf Deutsch\n\n„Eiserner Vorhang“ bedeutet: Der Ostblock (Warschauer Pakt) schottete sich gegen den Westen ab.\n\n**Vocabulary (Wortschatz):** die Abschottung = sealing-off."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex21",
@@ -550,47 +550,47 @@
         },
         {
           "id": "c",
-          "text": "Niedersachsen"
+          "text": "Bayern"
         },
         {
           "id": "d",
-          "text": "Bayern"
+          "text": "Bremen"
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Thüringen\n\n**Thüringen** (Erfurt, Weimar, yes, *that* Weimar: the 1919 constitution was written in a DDR-to-be town; history layers). Series →Q192.\n\n## Auf Deutsch\n\nThüringen gehörte zur DDR."
+      "explanation": "**Correct answer:** Thüringen\n\nThüringen (Erfurt, Weimar). This is the same Weimar where the 1919 constitution was written. The town later became part of the DDR, so history has several layers here. Series: see Q192.\n\n## Auf Deutsch\n\nThüringen gehörte zur DDR."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex22",
       "type": "choice",
       "title": "Frage 199 · Block 8",
-      "prompt": "Was bedeutete die Abkürzung „Stasi\" in der DDR?",
+      "prompt": "Mit der Abkürzung „Stasi“ meinte man in der DDR …",
       "options": [
         {
           "id": "a",
-          "text": "Ministerium für Staatssicherheit"
+          "text": "das Parlament."
         },
         {
           "id": "b",
-          "text": "Staatliche Statistik"
+          "text": "das Ministerium für Staatssicherheit."
         },
         {
           "id": "c",
-          "text": "Staatsanwaltschaft"
+          "text": "eine regierende Partei."
         },
         {
           "id": "d",
-          "text": "Städtische Sicherheit"
+          "text": "das Ministerium für Volksbildung."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Ministerium für Staatssicherheit\n\nThe **Stasi**, the DDR's secret police and intelligence service: ~91,000 staff plus ~180,000 informal informants (**IM**) spying on colleagues, friends, spouses. Its files, opened after 1990, let citizens read who betrayed them, a world-unique act of transparency. Contrast with Q148: police bound by law and judges vs. political police above it. THE Rechtsstaat lesson of this block (retested →Q208, Teil 3).\n\n## Auf Deutsch\n\nStasi = Ministerium für Staatssicherheit (Geheimpolizei der DDR)."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** das Ministerium für Staatssicherheit.\n\nThe Stasi was the DDR's secret police and intelligence service. It had about 91,000 staff and about 180,000 informal informants (IM). They spied on colleagues, friends and spouses. The Stasi files were opened after 1990. Citizens could read who had betrayed them. This act of transparency is unique in the world. Compare Q148: there, the police are bound by law and judges; a political police stands above the law. This is the main Rechtsstaat lesson of this block (tested again in Q208, Teil 3).\n\n## Auf Deutsch\n\nStasi = Ministerium für Staatssicherheit (Geheimpolizei der DDR)."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex23",
       "type": "choice",
       "title": "Frage 202 · Block 9",
-      "prompt": "Zu wem gehörte die DDR im „Kalten Krieg\"?",
+      "prompt": "Zu wem gehörte die DDR im „Kalten Krieg“?",
       "options": [
         {
           "id": "a",
@@ -610,7 +610,7 @@
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** zum Warschauer Pakt\n\nThe DDR sat in the Soviet camp: **Warschauer Pakt** (military alliance, founded 1955 as NATO's mirror) plus COMECON economically.\n\nNATO/Westmächte was the BRD's side; \"blockfrei\" (non-aligned. India, Yugoslavia) was the third way Germany's two halves never had. One Germany, two alliances, one front line between them, that WAS the Cold War (→Q185).\n\n## Auf Deutsch\n\nDie DDR gehörte im Kalten Krieg zum Warschauer Pakt."
+      "explanation": "**Correct answer:** zum Warschauer Pakt\n\nThe DDR was in the Soviet camp: in the Warschauer Pakt (a military alliance, founded in 1955 as the counterpart to NATO), and economically in COMECON.\n\nNATO and the Westmächte were the side of the BRD. \"Blockfrei\" (non-aligned, e.g. India, Yugoslavia) was a third way that neither half of Germany ever had. One Germany, two alliances, and one front line between them: that was the Cold War (see Q185).\n\n## Auf Deutsch\n\nDie DDR gehörte im Kalten Krieg zum Warschauer Pakt."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex24",
@@ -628,41 +628,41 @@
         },
         {
           "id": "c",
-          "text": "soziale Marktwirtschaft"
+          "text": "Angebot und Nachfrage"
         },
         {
           "id": "d",
-          "text": "freie Wirtschaft"
+          "text": "Kapitalismus"
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** Planwirtschaft\n\n**Planwirtschaft**: the state owned factories (VEB. Volkseigene Betriebe), set five-year plans, fixed prices and production. Result: no competition, chronic shortages (the legendary 10+-year wait for a Trabant), technological lag, a system that finally bankrupted itself.\n\nA/D describe the West generally; C is precisely the BRD's model (→Q50, Q171), the exam's most important economic contrast pair.\n\n## Auf Deutsch\n\nDas Wirtschaftssystem der DDR war die Planwirtschaft, der Staat plante alles."
+      "explanation": "**Correct answer:** Planwirtschaft\n\nPlanwirtschaft: the state owned the factories (VEB, Volkseigene Betriebe). It made five-year plans and fixed prices and production. The results: no competition, constant shortages (for example a wait of 10 years or more for a Trabant), and falling behind in technology. In the end the system went bankrupt.\n\nA, C and D all describe the market economy of the West in general: prices are set by supply and demand (Angebot und Nachfrage). The BRD's own model was the soziale Marktwirtschaft (see Q50, Q171). This is the most important economic contrast pair in the exam.\n\n## Auf Deutsch\n\nDas Wirtschaftssystem der DDR war die Planwirtschaft. Der Staat plante alles."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex25",
       "type": "choice",
       "title": "Frage 217 · Block 10",
-      "prompt": "In welchem Zeitraum gab es die Deutsche Demokratische Republik?",
+      "prompt": "In welchem Zeitraum gab es die Deutsche Demokratische Republik (DDR)?",
       "options": [
         {
           "id": "a",
-          "text": "1945–1961"
+          "text": "1919 bis 1927"
         },
         {
           "id": "b",
-          "text": "1949–1990"
+          "text": "1933 bis 1945"
         },
         {
           "id": "c",
-          "text": "1933–1945"
+          "text": "1945 bis 1961"
         },
         {
           "id": "d",
-          "text": "1961–1989"
+          "text": "1949 bis 1990"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** 1949–1990\n\n**1949–1990**: founded October '49 (→Q174), dissolved into the Federal Republic 03.10.1990 (→Q204). D is the *Wall's* lifespan (1961–89), a tempting off-by-one; the state outlived its wall by eleven months. C is the NS-Zeit; A is occupation-to-Wall.\n\n## Auf Deutsch\n\nDie DDR existierte von 1949 bis 1990."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** 1949 bis 1990\n\n1949–1990: founded in October 1949 (see Q174), dissolved into the Federal Republic on 03.10.1990 (see Q204). C is the time from the end of the war to the building of the Wall (1961), a tempting wrong answer. B is the NS-Zeit. A falls in the time of the Weimar Republic. Remember: the state existed eleven months longer than its Wall (1961–89).\n\n## Auf Deutsch\n\nDie DDR existierte von 1949 bis 1990."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex26",
@@ -672,49 +672,49 @@
       "options": [
         {
           "id": "a",
-          "text": "Luxemburg"
+          "text": "Spanien"
         },
         {
           "id": "b",
-          "text": "Slowenien"
+          "text": "Bulgarien"
         },
         {
           "id": "c",
-          "text": "Ungarn"
+          "text": "Norwegen"
         },
         {
           "id": "d",
-          "text": "Bulgarien"
+          "text": "Luxemburg"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Luxemburg\n\nRound 4: **Luxemburg**, tiny, rich, EU-founding neighbor wedged between Germany, France, Belgium; one of the EU Parliament's three work sites (→Q238). The others sit southeast beyond Austria.\n\n## Auf Deutsch\n\nLuxemburg ist ein Nachbarland (im Westen)."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Luxemburg\n\nThis is the 4th question about neighbor countries. Luxemburg is a small, rich neighbor. It was a founding member of the EU. It lies between Germany, France and Belgium. It is one of the three places where the EU Parliament works (see Q238). The other three options are far away: Spain in the southwest, Bulgaria in the southeast, Norway in the north across the sea.\n\n## Auf Deutsch\n\nLuxemburg ist ein Nachbarland von Deutschland. Es liegt im Westen."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex27",
       "type": "choice",
       "title": "Frage 239 · Block 10",
-      "prompt": "Deutschland war im Jahr 1957 Gründungsmitglied welcher Organisation?",
+      "prompt": "Durch welche Verträge schloss sich die Bundesrepublik Deutschland mit anderen Staaten zur Europäischen Wirtschaftsgemeinschaft zusammen?",
       "options": [
         {
           "id": "a",
-          "text": "der Europäischen Wirtschaftsgemeinschaft (EWG)"
+          "text": "durch die „Hamburger Verträge“"
         },
         {
           "id": "b",
-          "text": "der NATO"
+          "text": "durch die „Römischen Verträge“"
         },
         {
           "id": "c",
-          "text": "der Vereinten Nationen"
+          "text": "durch die „Pariser Verträge“"
         },
         {
           "id": "d",
-          "text": "des Europarats"
+          "text": "durch die „Londoner Verträge“"
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** der Europäischen Wirtschaftsgemeinschaft (EWG)\n\n→Q237's fact from the membership angle: **1957 + founding member = EWG.** The tempting wrongs, once more with dates: NATO. Germany *joined* 1955 (founded '49 without it); UN, joined 1973; Europarat, joined 1950/51 (founded '49). Only the EWG has Germany as a 1957 *founder*.\n\n## Auf Deutsch\n\n1957 war Deutschland Gründungsmitglied der EWG."
+      "correctOptionId": "b",
+      "explanation": "**Correct answer:** durch die „Römischen Verträge“\n\nThis is the fact from Q237, asked from the treaty side: EWG = Römische Verträge (1957), with Germany as a founding member. Paris is the real trap: the Treaty of Paris (1951) founded the coal and steel community (see Q231), and the Pariser Verträge (1954, in force 1955) ended the occupation. Neither founded the EWG. Hamburg and London have no treaties linked to the EWG.\n\n## Auf Deutsch\n\nDurch die Römischen Verträge (1957) gründete Deutschland mit anderen Staaten die EWG."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex28",
@@ -724,75 +724,75 @@
       "options": [
         {
           "id": "a",
-          "text": "Niemand darf z. B. wegen einer Behinderung benachteiligt werden"
+          "text": "Niemand darf z.B. wegen einer Behinderung benachteiligt werden."
         },
         {
           "id": "b",
-          "text": "Alle Menschen bekommen das gleiche Gehalt"
+          "text": "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen."
         },
         {
           "id": "c",
-          "text": "Alle müssen dieselbe Meinung haben"
+          "text": "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden."
         },
         {
           "id": "d",
-          "text": "Jeder muss den gleichen Beruf ausüben"
+          "text": "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Niemand darf z. B. wegen einer Behinderung benachteiligt werden\n\n**Gleichbehandlung** = no disadvantage for who you *are*: Art. 3(3) GG + the **AGG** (Allgemeines Gleichbehandlungsgesetz, 2006) covering disability, ethnic origin, sex, religion, age, sexual identity, in hiring, housing, services.\n\nB repeats Q8's trap (equal treatment ≠ equal outcomes); C/D describe forced uniformity, equality's totalitarian parody, not its meaning. The AGG anchors Q277/278/281/289, one law, five questions.\n\n## Auf Deutsch\n\nGleichbehandlung: Niemand darf z. B. wegen einer Behinderung benachteiligt werden."
+      "explanation": "**Correct answer:** Niemand darf z.B. wegen einer Behinderung benachteiligt werden.\n\nGleichbehandlung (equal treatment) means: no disadvantage because of who you are. The basis is Art. 3(3) GG and the AGG (Allgemeines Gleichbehandlungsgesetz, 2006). The AGG covers disability, ethnic origin, sex, religion, age and sexual identity, in hiring, housing and services.\n\nB is wrong: personal dislike is no reason to disadvantage someone; that is exactly what the AGG forbids. C turns it around: people who are disadvantaged can take legal action under the AGG. D: no law makes anyone donate money; equal treatment is about not discriminating, not about charity. The AGG is also behind Q277, Q278, Q281 and Q289: one law, five questions.\n\n## Auf Deutsch\n\nGleichbehandlung bedeutet: Niemand darf z. B. wegen einer Behinderung benachteiligt werden."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex29",
       "type": "choice",
       "title": "Frage 277 · Block 12",
-      "prompt": "Was ist ein Beispiel für Diskriminierung im Berufsleben?",
+      "prompt": "Eine Frau, die ein zweijähriges Kind hat, bewirbt sich in Deutschland um eine Stelle. Was ist ein Beispiel für Diskriminierung? Sie bekommt die Stelle nur deshalb nicht, weil sie …",
       "options": [
         {
           "id": "a",
-          "text": "Eine Frau bekommt eine Stelle nicht, weil sie Mutter von kleinen Kindern ist"
+          "text": "kein Englisch spricht."
         },
         {
           "id": "b",
-          "text": "Ein Bewerber bekommt die Stelle nicht, weil ihm die nötige Ausbildung fehlt"
+          "text": "zu hohe Gehaltsvorstellungen hat."
         },
         {
           "id": "c",
-          "text": "Eine Bewerberin bekommt die Stelle nicht, weil sie zu wenig Berufserfahrung hat"
+          "text": "keine Erfahrungen in diesem Beruf hat."
         },
         {
           "id": "d",
-          "text": "Ein Bewerber bekommt die Stelle nicht, weil er die Arbeitszeiten nicht akzeptiert"
+          "text": "Mutter ist."
         }
       ],
-      "correctOptionId": "a",
-      "explanation": "**Correct answer:** Eine Frau bekommt eine Stelle nicht, weil sie Mutter von kleinen Kindern ist\n\nRejecting someone for **being a mother** = discrimination by family status/sex (AGG →Q262, Mutterschutz-logic →Q104).\n\nMissing qualifications, experience, or refusing the job's actual terms are *sachliche Gründe*, legitimate, merit-based reasons (→Q250). The discrimination test: was the reason WHO SHE IS (illegal) or WHAT THE JOB NEEDS (legal)? Apply that lens to Q278/281/289.\n\n## Auf Deutsch\n\nEine Stelle wegen kleiner Kinder zu verweigern ist Diskriminierung."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** Mutter ist.\n\nRejecting someone for being a mother is discrimination by family status or sex (AGG, see Q262; same logic as Mutterschutz, see Q104).\n\nNot speaking English (where the job needs it), salary demands that are too high, or no experience in the job are sachliche Gründe: legitimate, merit-based reasons (see Q250). The test for discrimination: was the reason who she is (illegal) or what the job needs (legal)? Use the same test for Q278, Q281 and Q289.\n\n## Auf Deutsch\n\nEine Stelle wegen kleiner Kinder zu verweigern ist Diskriminierung."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex30",
       "type": "choice",
       "title": "Frage 298 · Block 12",
-      "prompt": "In der DDR lebten vor allem Migranten und Migrantinnen aus …",
+      "prompt": "In der DDR lebten vor allem Migrantinnen und Migranten aus …",
       "options": [
         {
           "id": "a",
-          "text": "Vietnam, Polen und Mosambik"
+          "text": "Vietnam, Polen, Mosambik."
         },
         {
           "id": "b",
-          "text": "der Türkei, Italien und Spanien"
+          "text": "Frankreich, Rumänien, Somalia."
         },
         {
           "id": "c",
-          "text": "Frankreich, Großbritannien und den USA"
+          "text": "Chile, Ungarn, Simbabwe."
         },
         {
           "id": "d",
-          "text": "Portugal, Griechenland und Marokko"
+          "text": "Nordkorea, Mexiko, Ägypten."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** Vietnam, Polen und Mosambik\n\nThe DDR's **Vertragsarbeiter** came from socialist brother states, **Vietnam, Polen, Mosambik** (also Kuba, Angola): segregated hostels, rotation-based contracts, little intended integration. Option B is the *West's* Gastarbeiter list, the two Germanys even migrated differently. Legacy visible today: Vietnamese communities in eastern cities.\n\n## Auf Deutsch\n\nIn der DDR: Vertragsarbeiter vor allem aus Vietnam, Polen und Mosambik."
+      "explanation": "**Correct answer:** Vietnam, Polen, Mosambik.\n\nThe DDR's Vertragsarbeiter came from socialist \"brother states\": Vietnam, Polen, Mosambik (also Kuba and Angola). They lived in separate hostels and had rotation-based contracts. Integration was hardly intended. The two German states even had different migration: the West recruited Gastarbeiter from Italy, Turkey and others (see Q300). Still visible today: Vietnamese communities in eastern cities.\n\n## Auf Deutsch\n\nIn der DDR lebten vor allem Vertragsarbeiter aus Vietnam, Polen und Mosambik."
     },
     {
       "id": "eb-u14-l10-probetest-9-ex31",
