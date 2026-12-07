@@ -266,7 +266,7 @@ describe("WordBank", () => {
         expect(placeholder.firstElementChild).toHaveClass("min-h-12");
       }
       // DES-003 3.10: two 56 px ruled lines.
-      expect(answerLine).toHaveClass("min-h-28", "border-t", "border-border-muted");
+      expect(answerLine).toHaveClass("min-h-[7.0625rem]", "border-t", "border-border-muted");
     });
 
     it("animates only through motion-safe classes (none under prefers-reduced-motion)", () => {

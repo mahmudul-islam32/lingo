@@ -44,14 +44,16 @@ type FocusTarget = { kind: "bank"; slot: number } | { kind: "answer"; index: num
  * uses the tile's `lang` to hyphenate nicely. Text is rendered exactly as authored (never
  * case-transformed: German noun capitals).
  */
-const tileClasses = "max-w-full min-w-0 wrap-anywhere hyphens-auto";
+// `py-2.5`: 48 px tiles (20 px padding + 24 px line + borders), so a tile sits 4 px under
+// each 56 px rule of the answer line.
+const tileClasses = "max-w-full min-w-0 py-2.5 wrap-anywhere hyphens-auto";
 
 /**
  * The answer line (DES-003 3.10): two 56 px lines ruled in `border-muted` (1 px at the top
- * and under each line); tiles sit 4 px below each rule.
+ * and under each line, 113 px in all); tiles sit 4 px below each rule.
  */
 const ANSWER_LINE_CLASSES =
-  "min-h-28 border-t border-border-muted pt-1 " +
+  "min-h-[7.0625rem] border-t border-border-muted pt-1 " +
   "bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_55px,var(--color-border-muted)_55px,var(--color-border-muted)_56px)]";
 
 /**

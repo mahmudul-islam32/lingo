@@ -22,6 +22,8 @@ const CARD_ROW =
   "last:rounded-b-card last:border-b-2 last:shadow-3d-card";
 const CARD_FIRST = "mt-3 rounded-t-card border-t-2 [@media(min-height:740px)]:mt-5";
 const DIVIDER = "mx-4 h-px bg-border";
+/** Rows after the first overlap it by 1 px so the side borders never show a seam. */
+const CARD_NEXT = "-mt-px";
 
 /**
  * Streak row (DES-003): flame, "<n>-day streak!" and the existing row line ("Streak
@@ -84,7 +86,7 @@ function GoalRow({ row }: { row: GoalRowView }) {
   return (
     <li
       data-celebrate={row.newlyReached ? "true" : "false"}
-      className={cn(CARD_ROW, "flex flex-col")}
+      className={cn(CARD_ROW, CARD_NEXT, "flex flex-col")}
     >
       <div aria-hidden="true" className={DIVIDER} />
       <div className="flex flex-col gap-2 px-4 pt-3 pb-4">
@@ -134,7 +136,7 @@ function GoalDateRow({ status }: { status: GoalPlanStatus | null | undefined }) 
     <li
       data-testid="goal-date-row"
       data-status={status?.status}
-      className={cn(CARD_ROW, "flex flex-col")}
+      className={cn(CARD_ROW, CARD_NEXT, "flex flex-col")}
     >
       <div aria-hidden="true" className={DIVIDER} />
       <div className="flex min-w-0 items-center gap-2 px-4 pt-2.5 pb-3">

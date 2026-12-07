@@ -309,7 +309,11 @@ export function ResultsScreen({
 
         {pillText && <CelebrationBanner text={pillText} />}
 
-        <ul aria-label={copy.statsLabel} className="grid w-full grid-cols-3 gap-x-3 gap-y-0">
+        {/* One column under 340 px (200 % zoom, DES-003 3.23), three from a phone width up. */}
+        <ul
+          aria-label={copy.statsLabel}
+          className="grid w-full grid-cols-1 gap-x-3 gap-y-3 min-[340px]:grid-cols-3 min-[340px]:gap-y-0"
+        >
           <StatTile
             as="li"
             layout="stacked"
@@ -342,7 +346,12 @@ export function ResultsScreen({
             label="Accuracy"
             icon={<CheckIcon size={20} strokeWidth={3} />}
             className="min-w-0"
-            value={formatAccuracy(result.accuracy)}
+            // A narrow no-break space keeps "100 %" on one line in a 106 px tile.
+            value={
+              <span className="whitespace-nowrap">
+                {formatAccuracy(result.accuracy).replace(" ", "\u202f")}
+              </span>
+            }
           />
           {impact && <ResultsGamificationRows impact={impact} goalPlan={goalPlan} />}
         </ul>
