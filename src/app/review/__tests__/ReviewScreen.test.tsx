@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import type { ReactNode } from "react";
@@ -25,6 +25,7 @@ import {
   PRACTICE_PATH,
   REVIEW_EMPTY_TEXT,
   REVIEW_EMPTY_TITLE,
+  REVIEW_TITLE,
   ReviewScreen,
 } from "../ReviewScreen";
 
@@ -136,8 +137,18 @@ describe("/review (PLT-029)", () => {
 
   it("8, 13: empty queue → Lumi, the copy, a focused heading and 'Go to Practice'", async () => {
     await renderReview(queueOf({ selection: selection([]) }));
-    const heading = await screen.findByRole("heading", { level: 1, name: REVIEW_EMPTY_TITLE });
+    const heading = await screen.findByRole("heading", { level: 2, name: REVIEW_EMPTY_TITLE });
     await waitFor(() => expect(heading).toHaveFocus());
+    // DES-005: PageHeader h1 with a back link to Practice; bottom nav with Practice active.
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1, name: REVIEW_TITLE })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Back" })).toHaveAttribute("href", PRACTICE_PATH);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "Practice" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(screen.getByText(REVIEW_EMPTY_TEXT)).toBeVisible();
     expect(screen.getByRole("link", { name: GO_TO_PRACTICE })).toHaveAttribute(
       "href",
@@ -150,7 +161,7 @@ describe("/review (PLT-029)", () => {
   it("8: candidates whose lessons are all gone → the empty state", async () => {
     await renderReview(queueOf({ selection: selection([{ lessonId: "gone", exerciseId: "x" }]) }));
     expect(
-      await screen.findByRole("heading", { level: 1, name: REVIEW_EMPTY_TITLE }),
+      await screen.findByRole("heading", { level: 2, name: REVIEW_EMPTY_TITLE }),
     ).toBeVisible();
   });
 
