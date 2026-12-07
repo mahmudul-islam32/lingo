@@ -8,7 +8,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { cn, VisuallyHidden } from "@/components/ui";
+import { cn, VisuallyHidden, WordTile } from "@/components/ui";
 import type { LanguageCode } from "@/contracts";
 import {
   add,
@@ -37,15 +37,22 @@ export interface WordBankProps {
 type FocusTarget = { kind: "bank"; slot: number } | { kind: "answer"; index: number } | "line";
 
 /**
- * Tile height ≥ 44 px (CTO-004 `md` control size). Long words (German compounds such as
- * "Krankenversicherungskarte") wrap inside the tile instead of widening it (LES-014):
- * `overflow-wrap: anywhere` also lowers the tile's min-content width, so a flex row can
- * shrink it to the container; `hyphens: auto` uses the tile's `lang` to hyphenate nicely.
- * Text is rendered exactly as authored (never case-transformed: German noun capitals).
+ * Extra classes on the shared `WordTile` (DES-003: one tile look for translate and listen,
+ * ≥ 48 px). Long words (German compounds such as "Krankenversicherungskarte") wrap inside
+ * the tile instead of widening it (LES-014): `overflow-wrap: anywhere` also lowers the
+ * tile's min-content width, so a flex row can shrink it to the container; `hyphens: auto`
+ * uses the tile's `lang` to hyphenate nicely. Text is rendered exactly as authored (never
+ * case-transformed: German noun capitals).
  */
-const tileClasses =
-  "inline-flex min-h-11 max-w-full min-w-0 items-center justify-center rounded-chip " +
-  "border-2 px-3.5 py-1.5 text-center text-base font-medium wrap-anywhere hyphens-auto";
+const tileClasses = "max-w-full min-w-0 wrap-anywhere hyphens-auto";
+
+/**
+ * The answer line (DES-003 3.10): two 56 px lines ruled in `border-muted` (1 px at the top
+ * and under each line); tiles sit 4 px below each rule.
+ */
+const ANSWER_LINE_CLASSES =
+  "min-h-28 border-t border-border-muted pt-1 " +
+  "bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_55px,var(--color-border-muted)_55px,var(--color-border-muted)_56px)]";
 
 /**
  * Reusable word bank (LES-005, reused by LES-007): an answer line above a bank of tiles.
@@ -150,13 +157,16 @@ export function WordBank({ tiles, tileLang, disabled, onChange, random }: WordBa
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : 0}
         onKeyDown={handleLineKeyDown}
+        data-testid="answer-line"
         className={cn(
-          "focus-visible:focus-ring flex min-h-28 w-full flex-wrap content-start items-start",
-          "gap-2 border-y-2 border-border py-3",
+          "focus-visible:focus-ring flex w-full flex-wrap content-start items-start gap-2",
+          ANSWER_LINE_CLASSES,
         )}
       >
         {answer.length === 0 && (
-          <span className="flex min-h-11 items-center px-1 text-fg-muted">Tap the words</span>
+          <span className="flex min-h-12 items-center px-1 text-body text-fg-muted">
+            Tap the words
+          </span>
         )}
         {state.placed.map((slot, index) => {
           const tile = state.slots[slot];
@@ -167,6 +177,7 @@ export function WordBank({ tiles, tileLang, disabled, onChange, random }: WordBa
               ref={(node) => trackNode(answerRefs, index, node)}
               lang={tileLang}
               label={`Remove ${tile.text}`}
+              placed
               disabled={disabled}
               onClick={(event) => removeTile(index, hasFocus(event))}
               onKeyDown={(event) => tileKeyDown(event, () => removeTile(index, true))}
@@ -180,18 +191,21 @@ export function WordBank({ tiles, tileLang, disabled, onChange, random }: WordBa
       <div
         role="group"
         aria-label="Word bank"
-        className="flex w-full min-w-0 flex-wrap justify-center gap-2 pt-1"
+        className="flex w-full min-w-0 flex-wrap justify-center gap-x-2 gap-y-2.5"
       >
         {state.slots.map((tile, slot) =>
           isPlaced(state, slot) ? (
+            // A same-size placeholder (DES-003 3.11): the bank never reflows.
             <span
               key={tile.id}
               aria-hidden="true"
               data-testid="word-bank-placeholder"
               lang={tileLang}
-              className={cn(tileClasses, "border-disabled bg-disabled")}
+              className="contents"
             >
-              <span className="invisible">{tile.text}</span>
+              <WordTile placeholder className={tileClasses}>
+                <span className="min-w-0">{tile.text}</span>
+              </WordTile>
             </span>
           ) : (
             <Tile
@@ -234,6 +248,8 @@ interface TileProps {
   ref: (node: HTMLButtonElement | null) => void;
   lang: LanguageCode;
   label: string;
+  /** On the answer line: pops in when placed (DES-003 3.10). */
+  placed?: boolean;
   disabled: boolean;
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
@@ -241,14 +257,22 @@ interface TileProps {
 }
 
 /**
- * A word tile: white 3D chip (design v2), native button in tab order, ≥ 44 px, fades in
- * (motion-safe only, 150 ms); pressed = 2 px down with a shorter edge.
+ * A word tile: the shared `WordTile` (DES-002/003), a native button in tab order, ≥ 48 px.
+ * Answer-line tiles pop in, bank tiles fade back in (motion-safe only).
  */
-function Tile({ ref, lang, label, disabled, onClick, onKeyDown, children }: TileProps) {
+function Tile({
+  ref,
+  lang,
+  label,
+  placed = false,
+  disabled,
+  onClick,
+  onKeyDown,
+  children,
+}: TileProps) {
   return (
-    <button
+    <WordTile
       ref={ref}
-      type="button"
       lang={lang}
       aria-label={label}
       disabled={disabled}
@@ -257,14 +281,10 @@ function Tile({ ref, lang, label, disabled, onClick, onKeyDown, children }: Tile
       onKeyUp={cancelSpaceKeyUp}
       className={cn(
         tileClasses,
-        "border-border bg-surface text-fg shadow-3d-card select-none",
-        "focus-visible:focus-ring motion-safe:animate-fade-in",
-        "motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-100",
-        "enabled:hover:border-primary-ring enabled:active:translate-y-0.5 enabled:active:shadow-3d-card-pressed",
-        "disabled:cursor-not-allowed disabled:text-fg-muted disabled:shadow-none",
+        placed ? "motion-safe:animate-pop" : "motion-safe:animate-fade-in",
       )}
     >
-      <span className="min-w-0">{children}</span>
-    </button>
+      {children}
+    </WordTile>
   );
 }

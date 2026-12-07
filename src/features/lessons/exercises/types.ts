@@ -9,6 +9,15 @@ import type {
 /** Why an exercise could not be played. The player moves on; it is not counted. */
 export type ExerciseSkipReason = "audio_unavailable" | "invalid_content";
 
+/**
+ * An exercise-provided footer action that replaces "Check" (DES-003: "Skip" when the listen
+ * audio can't play). Same position and size as "Check".
+ */
+export interface ExerciseFooterAction {
+  label: string;
+  onPress: () => void;
+}
+
 export interface ExerciseComponentProps<T extends ExerciseType = ExerciseType> {
   /** The exercise to show (already narrowed by `type`). */
   exercise: ExerciseOfType<T>;
@@ -47,6 +56,11 @@ export interface ExerciseComponentProps<T extends ExerciseType = ExerciseType> {
    * player runs `checkAnswer` on it; the result's `mistake` drives PD-012 scoring.
    */
   onComplete: (answer: AnswerInputOfType<T>) => void;
+  /**
+   * Replace the footer's "Check" with another primary action (or `null` to restore it).
+   * Optional: only exercises with such a state (listen, audio unavailable) call it.
+   */
+  onFooterActionChange?: (action: ExerciseFooterAction | null) => void;
 }
 
 /** Registry: one component per supported type; a missing entry = unsupported (criterion 9). */
