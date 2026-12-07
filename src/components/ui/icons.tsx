@@ -165,3 +165,21 @@ export function AlertIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** Chevron pointing left: back buttons in `PageHeader` (DES-005). */
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M15 5l-7 7 7 7" />
+    </Icon>
+  );
+}
+
+/** Chevron pointing right: rows that open another page (`ListRow`, DES-007). */
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 5l7 7-7 7" />
+    </Icon>
+  );
+}

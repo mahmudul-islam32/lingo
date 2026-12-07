@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DES-007 · Grouped lists</title>
+<!--
+  Polyglow design v3 mock-up. Static HTML; every value mirrors src/components/ui/tokens.css.
+  Phones are 375 x 812 (PNG per phone next to this file). "Before" images are the real app
+  (audit 2026-12-06). System fonts only; Lumi is our own artwork (lumi-poses.tsx). Original
+  work: no third-party screens, assets or brand elements.
+-->
+<link rel="stylesheet" href="v3-mock.css" />
+</head>
+<body>
+<main class="doc">
+<h1>DES-007 · Grouped lists</h1>
+<p class="lead">Shared ListGroup, ListRow and Switch (built, src/components/ui) and the Profile settings that adopt them. Checklist: docs/design/tickets/DES-007.md.</p>
+<section class="block" id="components">
+<h2>0 · Components: ListGroup, ListRow, Switch</h2>
+
+<div class="col"><span class="tag">After (v3) · des-007/components.png</span><div class="phone white" style="height:auto;padding:16px;gap:12px;background:var(--canvas)">
+<p class="t-label group-label" style="margin:0 4px -4px">Section label</p>
+<div class="lg"><div class="lr"><span class="icontile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 11-2.05-4.95M19 4.5V9h-4.5"/></svg></span><span class="t"><b>Link row</b><span>Whole row is one link</span></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div><div class="lr"><span class="t"><b>Value row</b></span><span class="val">20 XP / day</span><span class="textbtn">Change</span></div><div class="lr"><span class="t"><b>Switch row</b></span><span class="switch"><i></i></span></div><div class="lr"><span class="t"><b>Switch off</b></span><span class="switch off"><i></i></span></div></div>
+<div class="lg"><div class="lr focus" style="outline-offset:-4px"><span class="t"><b>Focused row</b><span>focus-visible ring inset 4 px</span></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div></div>
+</div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>ListGroup</h3><ul>
+<li><code>&lt;ListGroup label="Settings"&gt;…&lt;/ListGroup&gt;</code>: <code>&lt;section aria-labelledby&gt;</code>, label <code>h2.eyebrow text-fg-muted</code> 8 px above, then a <code>&lt;ul&gt;</code> card <code>rounded-card border-2 border-border bg-surface shadow-3d-card</code>.</li>
+<li>Dividers: 1 px <code>bg-border</code>, inset 16 px from the left (<code>not-first:before:*</code>).</li></ul>
+<h3>ListRow</h3><ul>
+<li><code>&lt;li&gt;</code>, row <code>flex min-h-14 items-center gap-3 px-4 py-3</code>.</li>
+<li>Title <code>text-body-lg font-semibold</code>; <code>description</code> under it and <code>value</code> right-aligned, both <code>text-body text-fg-muted</code>.</li>
+<li><code>href</code> → whole row is a link + chevron-right 20 px; <code>onClick</code> → whole row is a button + chevron; otherwise static with a <code>trailing</code> control (“Change” ghost button, <code>Switch</code>). Hover <code>bg-primary-tint</code>, focus ring inset.</li></ul>
+<h3>Switch</h3><ul>
+<li><code>&lt;Switch label="Sound effects" checked onCheckedChange /&gt;</code>: <code>role="switch"</code>, <code>aria-checked</code>, Space/Enter toggle. Track 51 × 31 (<code>bg-primary</code> on, <code>bg-border-input</code> off, 3.98:1), white 27 px knob moves 20 px (<code>duration-fast ease-out-soft</code>), 44 px hit area.</li></ul></div></div>
+</section>
+<section class="block" id="profile">
+<h2>1 · Profile settings</h2>
+<div class="col"><span class="tag">Before (real app)</span><img class="before" src="des-007/before-41-profile-full.png" alt="Before: 1 · Profile settings, current app at 375 px" loading="lazy" /></div>
+<div class="col"><span class="tag">After (v3) · des-007/profile.png</span><div class="phone "><div class="scroll"><header style="padding-bottom:8px"><div class="ph"><h1 class="t-title">Profile</h1></div></header><div style="display:flex;align-items:center;gap:14px;margin:4px 0 20px"><span style="width:64px;height:64px;border-radius:32px;background:var(--glow-100,#fef3c7);display:flex;align-items:center;justify-content:center"><svg width="56" height="56" viewBox="0 0 100 100" focusable="false" data-pose="happy" class="shrink-0" aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.3"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.45"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-100 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-300 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-100" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><path d="M37 54q4-5 8 0M55 54q4-5 8 0" class="fill-none stroke-night-900"></path><path d="M42 61q8 7 16 0" class="fill-none stroke-night-900"></path><circle cx="33" cy="61" r="3.5" class="fill-glow-500" opacity="0.6"></circle><circle cx="67" cy="61" r="3.5" class="fill-glow-500" opacity="0.6"></circle></g></svg></span><span><p class="t-heading">Guest learner</p><p class="t-body muted">Learning German · Joined December 2026</p></span></div>
+<p class="t-label group-label">Settings</p>
+<div class="lg">
+<div class="lr"><span class="t"><b>Course</b></span><span class="val">German</span><span class="textbtn">Change</span></div>
+<div class="lr"><span class="t"><b>Daily goal</b></span><span class="val">20 XP / day</span><span class="textbtn">Change</span></div>
+<div class="lr"><span class="t"><b>Goal date</b></span><span class="val">Not set</span><span class="textbtn">Set</span></div>
+<div class="lr"><span class="t"><b>Start level</b></span><span class="val">A1</span><span class="textbtn">Change</span></div>
+<div class="lr"><span class="t"><b>Sound effects</b></span><span class="switch"><i></i></span></div>
+</div>
+<div class="lg" style="margin-top:16px"><div class="lr"><span class="icontile" style="background:var(--glow-100,#fef3c7)"><span style="display:inline-flex"><svg width="40" height="40" viewBox="0 0 100 100" focusable="false" data-pose="idle"  aria-hidden="true"><circle cx="50" cy="52" r="46" class="fill-glow-300" opacity="0.18"></circle><circle cx="50" cy="54" r="40" class="fill-glow-400" opacity="0.3"></circle><g stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16q6-11 12 0" class="fill-none stroke-fg"></path><path d="M19 58q-7 4-6 12M81 58q7 4 6 12" class="fill-none stroke-fg"></path><path d="M50 88v6" class="stroke-fg"></path><path d="M46 94h8l-1 4h-6z" class="fill-glow-200 stroke-fg" stroke-width="2"></path><ellipse cx="50" cy="54" rx="31" ry="30" class="fill-glow-400 stroke-fg"></ellipse><ellipse cx="50" cy="58" rx="17" ry="18" class="fill-glow-200" opacity="0.55" stroke="none"></ellipse><path d="M50 24v60M35 27q-9 27 0 54M65 27q9 27 0 54" class="fill-none stroke-night-900" stroke-width="1.5" opacity="0.25"></path><rect x="38" y="16" width="24" height="9" rx="2.5" class="fill-night-700 stroke-fg"></rect><rect x="40" y="82" width="20" height="7" rx="2.5" class="fill-night-700 stroke-fg"></rect></g><g stroke-width="2.5" stroke-linecap="round"><circle cx="41" cy="53" r="3" class="fill-night-900"></circle><circle cx="59" cy="53" r="3" class="fill-night-900"></circle><path d="M45 63q5 3.5 10 0" class="fill-none stroke-night-900"></path></g></svg></span></span><span class="t"><b>Save your progress</b><span>Create an account</span></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div></div><p style="text-align:center;margin-top:4px"><span class="textbtn">Log in</span></p></div><nav class="nav"><span class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5v-5.5h-6V20H4v-9.5z"/></svg>Learn</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Practice</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v5a4.5 4.5 0 01-9 0V4z"/><path d="M7.5 6H4.5v1.5a3 3 0 003 3M16.5 6h3v1.5a3 3 0 01-3 3M12 13.5V17M8.5 20h7M10 17h4"/></svg>Leagues</span><span class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></svg>Profile</span></nav></div></div>
+<div class="col"><span class="tag">Spec</span><div class="spec"><h3>dev-platform · Profile (<code>src/app/(tabs)/profile/**</code>)</h3><ul>
+<li><code>PageHeader title="Profile"</code> visible (replaces the sr-only h1), no gear (it duplicated Settings).</li>
+<li>Identity row: avatar 64 px (guest: Lumi <code>happy</code> on <code>bg-glow-100</code>; account: initials on <code>bg-primary-soft text-primary-fg</code>), name <code>text-heading</code>, meta <code>text-body text-fg-muted</code>.</li>
+<li>Stats grid and the XP chart sit between identity and Settings as specified in DES-007 (omitted in this frame).</li>
+<li>Settings: one <code>ListGroup label="Settings"</code>: Course, Daily goal, Goal date, Start level as static <code>ListRow</code>s with <code>value</code> + trailing “Change”/“Set” (<code>Button variant="ghost" size="sm"</code>, accessible name “Change daily goal”); Sound effects with <code>&lt;Switch&gt;</code> (name from the row title via <code>aria-labelledby</code>, or <code>label</code>).</li>
+<li>Accounts on: “Save your progress” as a <code>ListGroup</code> with one link row (<code>href="/sign-up"</code>), leading Lumi <code>sm</code> 40 px tile, description “Create an account”; “Log in” is a separate ghost text link under the group (two actions never share one row).</li></ul></div></div>
+</section>
+
+</main>
+</body>
+</html>

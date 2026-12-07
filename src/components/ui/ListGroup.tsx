@@ -1,0 +1,123 @@
+import Link from "next/link";
+import { useId, type ReactNode } from "react";
+import { cn } from "./cn";
+import { ChevronRightIcon } from "./icons";
+
+export interface ListGroupProps {
+  /** Section label above the card ("Settings"), rendered as a heading. Optional. */
+  label?: ReactNode;
+  /** Heading level of the label. Default 2. */
+  labelLevel?: 2 | 3;
+  /** `ListRow`s. */
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * Grouped list card (DES-007): one white card, rows separated by 1 px dividers inset 16 px.
+ * A `<section>` labelled by its label, holding a `<ul>`. Visual spec:
+ * docs/design/v3/des-007-listgroup.html.
+ */
+export function ListGroup({ label, labelLevel = 2, children, className }: ListGroupProps) {
+  const labelId = useId();
+  const Heading = labelLevel === 3 ? "h3" : "h2";
+  return (
+    <section
+      aria-labelledby={label ? labelId : undefined}
+      className={cn("flex flex-col", className)}
+    >
+      {label && (
+        <Heading id={labelId} className="eyebrow mb-2 px-1 text-fg-muted">
+          {label}
+        </Heading>
+      )}
+      <ul className="overflow-hidden rounded-card border-2 border-border bg-surface shadow-3d-card">
+        {children}
+      </ul>
+    </section>
+  );
+}
+
+export interface ListRowProps {
+  /** Row title (`text-body-lg` 600). Part of the accessible name of an interactive row. */
+  title: ReactNode;
+  /** Current value, right-aligned (`text-body`, `fg-muted`), e.g. "20 XP / day". */
+  value?: ReactNode;
+  /** Secondary line under the title (`text-body`, `fg-muted`). */
+  description?: ReactNode;
+  /** Decorative leading visual (40 px icon tile, avatar, Lumi `sm`). Rendered `aria-hidden`. */
+  leading?: ReactNode;
+  /**
+   * Trailing control for a static row (a "Change" button, a `Switch`). Not allowed together
+   * with `href` / `onClick`: a row is either one control or holds one.
+   */
+  trailing?: ReactNode;
+  /** Whole row is a link (with a chevron). */
+  href?: string;
+  /** Whole row is a button (with a chevron). Ignored with `href`. */
+  onClick?: () => void;
+  className?: string;
+}
+
+const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left";
+const INTERACTIVE =
+  "hover:bg-primary-tint focus-visible:focus-ring focus-visible:-outline-offset-4 " +
+  "motion-safe:transition-colors motion-safe:duration-(--duration-fast)";
+const DIVIDER =
+  "relative not-first:before:absolute not-first:before:top-0 not-first:before:right-0 " +
+  "not-first:before:left-4 not-first:before:h-px not-first:before:bg-border";
+
+/** One row of a `ListGroup` (`<li>`). Min height 56 px, padding 16 px. */
+export function ListRow({
+  title,
+  value,
+  description,
+  leading,
+  trailing,
+  href,
+  onClick,
+  className,
+}: ListRowProps) {
+  const interactive = href !== undefined || onClick !== undefined;
+  const content = (
+    <>
+      {leading && (
+        <span aria-hidden="true" className="inline-flex shrink-0">
+          {leading}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-body-lg font-semibold text-fg">{title}</span>
+        {description && (
+          <>
+            {" "}
+            <span className="text-body text-fg-muted">{description}</span>
+          </>
+        )}
+      </span>
+      {/* Whitespace text nodes keep words apart in the accessible name; flex ignores them. */}
+      {value && " "}
+      {value && <span className="shrink-0 text-right text-body text-fg-muted">{value}</span>}
+      {interactive ? (
+        <ChevronRightIcon size={20} className="shrink-0 text-fg-muted" />
+      ) : (
+        trailing && <span className="flex shrink-0 items-center">{trailing}</span>
+      )}
+    </>
+  );
+  return (
+    <li className={cn(DIVIDER, className)}>
+      {href !== undefined ? (
+        <Link href={href} className={cn(ROW, INTERACTIVE)}>
+          {content}
+        </Link>
+      ) : onClick ? (
+        <button type="button" onClick={onClick} className={cn(ROW, INTERACTIVE)}>
+          {content}
+        </button>
+      ) : (
+        <div className={ROW}>{content}</div>
+      )}
+    </li>
+  );
+}

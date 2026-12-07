@@ -9,6 +9,7 @@ import { OptionCard } from "../OptionCard";
 import { ProgressBar } from "../ProgressBar";
 import { StatTile } from "../StatTile";
 import { XpBadge } from "../XpBadge";
+import { BoltIcon } from "../icons";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -134,5 +135,21 @@ describe("XpBadge and ProgressBar v2", () => {
   it("ProgressBar uses the track colour", () => {
     render(<ProgressBar value={3} max={10} label="Lesson progress" tone="accent" />);
     expect(screen.getByRole("progressbar")).toHaveClass("bg-track");
+  });
+});
+
+describe("<StatTile layout='stacked' /> (DES-003)", () => {
+  it("reads label then value, shows a white tile with a toned number and no header band", () => {
+    render(
+      <StatTile layout="stacked" tone="gold" label="Total XP" value={15} icon={<BoltIcon />} />,
+    );
+    const label = screen.getByText("Total XP");
+    const tile = label.parentElement!;
+    expect(tile).toHaveClass("bg-surface", "border-border", "flex-col-reverse", "shadow-3d-card");
+    expect(tile.firstElementChild).toBe(label);
+    expect(label).toHaveClass("text-caption", "text-fg-muted");
+    expect(screen.getByText("15")).toHaveClass("text-stat", "text-xp");
+    expect(tile.querySelector("[aria-hidden='true'] svg")).not.toBeNull();
+    expect(tile.textContent).toBe("Total XP15");
   });
 });
