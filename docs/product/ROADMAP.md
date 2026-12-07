@@ -1,6 +1,10 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-03 (release acceptance PM-ACC7: v0.5.6 "Life in
+**Owner:** pm · **Last updated:** 2026-12-06 (PM-015: team change CHORE-007 recorded, LES-
+tickets now owned by `dev-gamification`, `designer` added; v0.6.0 remaining work = FIX-017,
+FIX-018, CTO-024 close-out and PM-ACC8 on the live app, hosted tables applied; new v0.7.0
+"Polish v3" with DES-002 … DES-007 from the designer's audit; "Habit protection" renumbered
+v0.8.0; FIX-005 folded into v0.7.0; PD-092 … PD-094). Before that 2026-12-03 (release acceptance PM-ACC7: v0.5.6 "Life in
 Germany topics" accepted, CTO-023 / CON-005 / GAM-016 / FIX-015, ready for release once GAM-016
 merges on top of CON-005 with its e2e running; v0.6.0 part A PLT-010, 012 … 017 accepted on
 local Supabase and shipped dark inside v0.5.6; v0.6.0 stays reserved for accounts on, after
@@ -42,8 +46,18 @@ has been merged and accepted (`ORCHESTRATOR.md`, step 6). Tickets live in
 `docs/product/tickets/<ID>.md`. Tickets marked **(planned)** have reserved IDs but no ticket
 file yet. The pm writes them when the previous milestone is close to done.
 
-Owners: `dev-platform` (PLT-), `dev-lessons` (LES-), `dev-gamification` (GAM-), `pm` (CON-),
-`cto` (CTO-).
+Owners: `dev-platform` (PLT-), `dev-gamification` (GAM-, and LES- since 2026-12-06),
+`pm` (CON-, PM-ACC), `cto` (CTO-), `designer` (DES- specs and shared UI look).
+
+**Team change (CHORE-007, owner, PR #149, 2026-12-06).**
+- `dev-lessons` is retired. The lessons lane (`src/features/lessons/**`) and every open or
+  future **LES-** ticket (and lesson-flow FIX- tickets) go to **`dev-gamification`**. Rows of
+  shipped milestones keep `dev-lessons` as the owner of record; they are history and are not
+  rewritten. Open or planned rows below now say `dev-gamification`.
+- New **`designer`** agent: owns `docs/design/**`, the design tokens and the look of shared UI
+  components; writes **DES-NNN** specs in `docs/design/tickets/` and reviews their
+  implementation PASS / FAIL. The pm schedules DES tickets in this roadmap (first: v0.7.0).
+- The **`cto`** may implement complex features itself, besides contracts, review and releases.
 
 ---
 
@@ -340,7 +354,7 @@ Status per ticket (2026-11-15): CON-DE-A2-01 … 14 **accepted**; CON-DE-A2-QA *
 | ID | Title | Owner | Priority | Depends on |
 |---|---|---|---|---|
 | CTO-009 | Contract for a `cloze` exercise type (PD-049) | cto | P1 | CTO-008 |
-| LES-015 | Cloze exercise component | dev-lessons | P1 | CTO-009, LES-002, LES-003, LES-014 |
+| LES-015 | Cloze exercise component | dev-gamification (was dev-lessons, CHORE-007) | P1 | CTO-009, LES-002, LES-003, LES-014 |
 | CON-DE-A2-CLZ (planned) | 1–2 cloze exercises in A2 U4, U6, U9, U10 lessons, new ids only | pm | P1 | LES-015 merged |
 
 Runs in parallel with v0.6.0. It doesn't block v1.0.0. If it isn't done by then, it moves to
@@ -599,8 +613,8 @@ runs the native-review delta (CON-DE-B1-QA criterion 13).
 | CON-DE-B1-QA | B1 content QA pass over all 80 lessons, native-review delta | pm | P0 | CON-DE-B1-01 … 16, CON-DE-NR | 5 |
 | CON-DE-B1-NR (planned) | Native-speaker review of B1 fixed (blocking for v1.1.0, PD-063) | pm (owner arranges the reviewer) | P0 | CON-DE-B1-QA | 5 |
 | CTO-(tbd) B1-T2 | Typed answers with `ss` / umlaut leniency (PD-033): contract + checker | cto | P1 | — (not blocking) | any |
-| CTO-(tbd) B1-T3 | Reading passage type with reverse-direction options (PD-019) | cto, dev-lessons | P1 | — (not blocking; else v1.1.1) | any |
-| CTO-(tbd) B1-T4 | Grammar note card with tables | cto, dev-lessons | P2 | — (not blocking) | any |
+| CTO-(tbd) B1-T3 | Reading passage type with reverse-direction options (PD-019) | cto, dev-gamification | P1 | — (not blocking; else v1.1.1) | any |
+| CTO-(tbd) B1-T4 | Grammar note card with tables | cto, dev-gamification | P2 | — (not blocking) | any |
 | B1-T5 | Fit check at 375 × 667: 240-character tip, 110-character prompt with 14 tiles | pm (preview) | P1 | LES-013 | 0 |
 | CON-DE-B1-CLZ / -TYP / -RDG (planned) | Cloze, typed and reading follow-ups in B1 lessons, new ids only | pm | P2 | LES-015 / B1-T2 / B1-T3 | after 5 |
 
@@ -627,6 +641,25 @@ Tech needs list and which units benefit from each type: `curriculum-german.md` �
 ---
 
 ## v0.6.0 — Accounts and sync (formerly v0.4.0; tickets written 2026-11-28, PM-014; PD-054, PD-085, PD-087)
+
+**Status 2026-12-06 (PM-015, PD-094): accounts go on in production; what remains.** v0.5.6
+is released. On the owner's hosted Supabase project all 9 migrations are applied and RLS
+works. The owner is switching accounts on in production personally (Site URL and redirect URLs
+in Supabase, `NEXT_PUBLIC_SUPABASE_*` on Render). v0.6.0 = accounts on, **email only**
+(PD-089, PD-091). Remaining before the `v0.6.0` tag:
+
+| ID | Title | Owner | Priority | Depends on | Status |
+|---|---|---|---|---|---|
+| FIX-017 | Profile account copy: no "0 results" offline line; singular log-out warning | dev-platform | P1 | PLT-016, PLT-017 | **open** (not on `main` on 2026-12-06) |
+| FIX-018 | App `inert` under the "Saving / Loading your progress…" overlay; axe on saving and failure states | dev-platform | P2 | PLT-013, PLT-015 | **open** (not on `main` on 2026-12-06) |
+| CTO-024 | Hosted project: migrations (**done**), auth settings, env on Render, hosted smoke test, `accounts` e2e on the live URL or listed deviations, secret check | cto (+ owner for dashboard / Render settings) | P0 | O1, O2, O4 (done); FIX-017, FIX-018 | **in progress** |
+| PM-ACC8 | v0.6.0 acceptance on the live app: CTO-025 + CTO-024 + the learner checklist (sign up, email link → `/auth/callback`, guest migration, log out / in, password reset, two devices, offline, accounts off) | pm (+ **owner checks** on real inboxes and devices) | P0 | CTO-024; FIX-017, FIX-018 merged and deployed | **open** (`tickets/PM-ACC8-v0.6.0-acceptance.md`) |
+
+If the owner turns the flag on before FIX-017 / FIX-018 are deployed, nothing is rolled back
+(both are small copy / focus issues, PD-094): they stay P1 / P2, ship as soon as they merge,
+and PM-ACC8 checks them on the live app. **v0.6.0 is ready for release** when FIX-017 and
+FIX-018 are accepted, CTO-024 and CTO-025 are accepted and every PM-ACC8 item is PASS (or a
+FAIL with a `fix/` ticket the pm marks as not blocking). Then the cto cuts `v0.6.0`.
 
 **Milestone status: part A accepted on local Supabase (2026-12-03, PM-ACC7); part B waits on
 the owner's hosted project.** PLT-010, 012, 013, 014, 015, 016 and 017 (#134 … #140) are
@@ -708,7 +741,8 @@ guest-only with no auth UI and no request to Supabase. Part A merges into `main`
   v1.0.0 groundwork if capacity allows).
 - **Ready for release:** v0.5.6 when its three tickets are accepted (likely first). v0.6.0 when
   every part A ticket is accepted on local Supabase **and** CTO-024 is accepted on the hosted
-  project. v0.7.0 starts after v0.6.0 (PD-071).
+  project. v0.7.0 starts after v0.6.0 (PD-071). *(2026-12-06: v0.7.0 is now "Polish v3" and
+  starts at once in parallel; "Habit protection" is v0.8.0, PD-092.)*
 - **Status 2026-12-03 (PM-ACC7, PD-089, PD-091):** v0.5.6 accepted; part A accepted on local
   Supabase and released dark with v0.5.6. Next for dev-platform: **FIX-017**, **FIX-018**
   (both before the flag goes on), then v1.0.0 groundwork while O1, O2, O4 are open. v0.6.0
@@ -720,13 +754,76 @@ proposal #2 (PD-071): the public URL stays an owner item (O4).
 
 ---
 
-## v0.7.0 — Habit protection (planned, PD-071)
+## v0.7.0 — Polish v3 (planned 2026-12-06, PM-015, PD-092, PD-093)
+
+**Milestone status: in progress.** DES-002 is being built by the designer now; the other
+tickets wait on it. Specs: `docs/design/tickets/DES-002.md` … `DES-007.md` (designer), from the
+designer's market research (`docs/design/research.md`) and the audit of the real app at 375 ×
+812 (`docs/design/audit-2026-12-06.md`, 36 screenshots). Builds on the owner's v2 design
+(ADR-014, v0.5.3) and does not change its direction.
+
+**Goal:** every main screen reads clearly at 375 px and passes our accessibility bar: one type
+scale and one set of motion tokens, text inputs at ≥ 3:1 (WCAG 1.4.11), one word-tile look in
+every exercise, learner-facing exercise labels, a Learn path with more than one node above the
+fold, empty states with their action above the fold, a welcome screen that isn't empty, and
+grouped Profile settings. **No behaviour, content, XP or progress changes** except those a spec
+names (e.g. the audio-unavailable footer, the Practice order for new learners).
+
+**Success measures (checked in PM-ACC9):** one page-title size per page type (no arbitrary
+`text-[…]` sizes left in the screens DES-003 … DES-007 touch); every text input border ≥ 3:1;
+on Learn at 375 × 812 for a new learner the first node's top is at y ≤ 330 px; the Practice
+empty-state CTA is fully visible at 375 × 667; no serious or critical axe violations on any
+screen touched; all existing e2e green.
+
+Tickets in the designer's priority order (the "Priority" column is the designer's rank;
+all are P1 for the milestone):
+
+| Rank | ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | DES-002 | Type-scale, motion and control-contrast tokens; shared `TextField` and `WordTile`; Lumi `ember` recolour; focus ring on `:focus-visible` only | designer (cto reviews) | — | **in progress** |
+| 2 | FIX-005 | Lumi ember on the lesson error and audio-unavailable states (CTO review: only the AC 4 e2e fix is left). Folded in from v1.0.0 (PD-092) | dev-gamification (was dev-lessons) | GAM-001, LES-002, LES-007 | **open** (changes requested) |
+| 2 | DES-003 | Lesson flow polish: learner-facing eyebrows, audio-unavailable state with Skip in the footer, MC rows for ≤ 3 options, matched tiles, footer never empty, feedback sheet motion, results hierarchy, tip card, prompt bubble; adopts `WordTile` | dev-gamification (designer mock-up `v3/des-003-*` first, designer review) | DES-002, FIX-005 | open |
+| 3 | DES-004 | Learn path: one title line per node, no duplicate Start, level chip in the top bar, stronger zig-zag and visible locked nodes, top-bar stat group, scroll + pop after a lesson | dev-gamification (designer mock-up `v3/des-004-learn` first, designer review) | DES-002 | open |
+| 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | open |
+| 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Review, Leagues | dev-gamification | DES-005 (1) | open |
+| 4 | DES-005 (3) | Adopt them in `/offline`, not-found and the Profile title | dev-platform | DES-005 (1) | open |
+| 5 | CON-006 (planned) | Onboarding copy for DES-006: one purpose line per course and the goal-step minutes caption (PD-092 #4) | pm | DES-002 | planned |
+| 5 | DES-006 | Onboarding (hero welcome, step progress bar, Lumi on every step, distinct course badges, goal minutes caption) and auth layout (`PageHeader` with close, shared `TextField`, eye toggle, "Forgot password?" under the field) | dev-platform (designer mock-ups `v3/des-006-*` first, designer review) | DES-002 (`TextField`, tokens), DES-005 (1) (`PageHeader`), CON-006; after FIX-018 (same `src/features/auth` files) | open |
+| 6 | DES-007 (1) | Shared `ListGroup` / `ListRow` | designer | DES-002 | open |
+| 6 | DES-007 (2) | Profile: grouped settings list, one settings entry point, honest empty XP chart, avatar, slimmer "Save your progress" row | dev-platform | DES-007 (1), DES-005 (1); after FIX-017 (same Profile files) | open |
+| — | PM-ACC9 (planned) | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | planned |
+
+**Parallel build plan**
+- **Now:** designer finishes **DES-002**; dev-gamification finishes **FIX-005** (one e2e fix);
+  dev-platform finishes **FIX-017** and **FIX-018** (v0.6.0 comes first). The designer writes
+  the DES-003 and DES-004 mock-ups while DES-002 is in review.
+- **Wave 1 (after DES-002 merges):** dev-gamification **DES-003**; designer **DES-005 (1)**
+  then **DES-007 (1)** (small shared components); pm **CON-006**.
+- **Wave 2:** dev-gamification **DES-004**, then **DES-005 (2)**. dev-platform **DES-005 (3)**
+  as soon as DES-005 (1) merges, then **DES-006** (needs CON-006 and the mock-ups).
+- **Wave 3:** dev-platform **DES-007 (2)**. pm **PM-ACC9**.
+- **Lanes:** dev-gamification FIX-005 → DES-003 → DES-004 → DES-005 (2); dev-platform v0.6.0
+  fixes → DES-005 (3) → DES-006 → DES-007 (2); designer DES-002 → mock-ups → DES-005 (1) →
+  DES-007 (1) → reviews. The cto reviews every PR and decides on installing Framer Motion
+  (DES-002 §2 leaves it out; CSS motion tokens are enough for this milestone).
+- **Shared components:** every change to an existing `src/components/ui` component is listed
+  in the PR description (CLAUDE.md); after DES-002 the designer signs off on their look.
+- **Ready for release** when every row above is accepted under PD-093 (designer PASS against
+  the spec **and** pm AC check). Released after `v0.6.0`; work starts now and does not wait for
+  it. Doesn't block v1.0.0, but v1.0.0's accessibility audit (PLT-021) runs on top of it.
+
+**Out of scope (later):** dark theme; new Lumi poses or character animations beyond the spec
+(Phase 2 #9); Leagues content (Phase 2); any new exercise type; sound redesign.
+
+---
+
+## v0.8.0 — Habit protection (planned, PD-071; renumbered from v0.7.0 by PD-092)
 
 **Goal:** fewer broken streaks. Optional daily reminder (Web Push, opt-in, learner-chosen
 time; on iPhone only for the installed app) and **one free streak freeze a week**. After
 v0.6.0, because push needs a server and the freeze inventory should sync from day one.
 Doesn't block v1.0.0. Needs a cto note on push consent and GDPR wording first. Tickets are
-written after v0.6.0 starts.
+written when v0.6.0 is released (accounts live), so the freeze inventory syncs from day one.
 
 ---
 
@@ -737,11 +834,11 @@ written after v0.6.0 starts.
 
 | ID | Title | Owner |
 |---|---|---|
-| LES-011 | Speak exercise (optional, skippable, never costs a heart; P2) | dev-lessons |
+| LES-011 | Speak exercise (optional, skippable, never costs a heart; P2) | dev-gamification |
 | ~~LES-012~~ | Sound effects: **pulled forward at the owner's request** (PD-074) | dev-lessons |
 | ~~LES-013~~ | Lesson tip card: **moved to v0.5.0 as P1** (PD-050) | dev-lessons |
-| LES-016 (planned) | Play prompt audio on multiple choice and `to_known` word banks (PD-055, with the TTS pipeline) | dev-lessons |
-| FIX-005 | Lumi ember on the lesson error and audio-unavailable states (P2; any time) | dev-lessons |
+| LES-016 (planned) | Play prompt audio on multiple choice and `to_known` word banks (PD-055, with the TTS pipeline) | dev-gamification |
+| ~~FIX-005~~ | Lumi ember on the lesson error and audio-unavailable states: **moved to v0.7.0** (PD-092) | dev-gamification |
 | PLT-019 | Analytics events for the PRD success metrics | dev-platform |
 | PLT-020 | Draft terms and privacy pages, 13+ notice | dev-platform |
 | PLT-021 | Accessibility audit (findings become `fix/` tickets per owner). Inputs from the v0.2.0 review: is "Exercise 1 of N" announced on the first exercise (LES-002 AC13 note)? The storage notice uses non-token colours and a text "Dismiss" button (PLT-003 note) | dev-platform |
@@ -766,10 +863,10 @@ written after v0.6.0 starts.
 
 Ordered by expected impact on the PRD goals (G2 retention first):
 
-1. Streak freeze (now v0.7.0, PD-071) and streak repair
+1. Streak freeze (now v0.8.0, PD-071, PD-092) and streak repair
 2. ~~Practice / review mode (spaced repetition of weak words) that earns hearts back~~ now
    v0.5.5 "Smart review" (PD-071)
-3. ~~Daily reminders via Web Push~~ now v0.7.0 (PD-071)
+3. ~~Daily reminders via Web Push~~ now v0.8.0 (PD-071, PD-092)
 4. Level checkpoints and "jump ahead" / placement tests for German (Spanish units 2–5 are
    "later" while Spanish is hidden, PD-030)
 5. Weekly XP leagues and leaderboards (Supabase Realtime), Leaderboard tab

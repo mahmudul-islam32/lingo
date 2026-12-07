@@ -9,53 +9,53 @@
       "id": "eb-u05-l03-q110-118-ex01",
       "type": "choice",
       "title": "Frage 110 · Block 5",
-      "prompt": "Der Deutsche Bundestag wird gewählt für …",
+      "prompt": "Für wie viele Jahre wird der Bundestag in Deutschland gewählt?",
       "options": [
         {
           "id": "a",
-          "text": "drei Jahre"
+          "text": "2 Jahre"
         },
         {
           "id": "b",
-          "text": "vier Jahre"
+          "text": "3 Jahre"
         },
         {
           "id": "c",
-          "text": "fünf Jahre"
+          "text": "4 Jahre"
         },
         {
           "id": "d",
-          "text": "sechs Jahre"
+          "text": "5 Jahre"
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** vier Jahre\n\nThird phrasing of the same fact. BAMF's way of saying: know this cold. Four. Years.\n\n## Auf Deutsch\n\nDie Wahlperiode des Bundestages dauert vier Jahre."
+      "correctOptionId": "c",
+      "explanation": "**Correct answer:** 4 Jahre\n\nThis is the third question with the same fact (see Q107, Q109). BAMF asks it three times, so learn it well. Answer: four years.\n\n## Auf Deutsch\n\nDie Wahlperiode des Bundestages dauert vier Jahre."
     },
     {
       "id": "eb-u05-l03-q110-118-ex02",
       "type": "choice",
       "title": "Frage 111 · Block 5",
-      "prompt": "Welche Handlung mit Bezug auf den Staat Israel ist in Deutschland verboten?",
+      "prompt": "Welche Handlungen mit Bezug auf den Staat Israel sind in Deutschland verboten?",
       "options": [
         {
           "id": "a",
-          "text": "die Politik Israels öffentlich zu kritisieren"
+          "text": "die Politik Israels öffentlich kritisieren"
         },
         {
           "id": "b",
-          "text": "eine israelische Flagge an seinem Haus aufzuhängen"
+          "text": "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück"
         },
         {
           "id": "c",
-          "text": "eine Diskussionsveranstaltung über die Politik Israels zu besuchen"
+          "text": "eine Diskussion über die Politik Israels"
         },
         {
           "id": "d",
-          "text": "öffentlich zur Vernichtung Israels aufzurufen"
+          "text": "der öffentliche Aufruf zur Vernichtung Israels"
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** öffentlich zur Vernichtung Israels aufzurufen\n\nCalling for Israel's destruction is criminal incitement (Volksverhetzung, §130 StGB) and, since 2024 legal tightening, explicitly prosecuted.\n\nA and C are protected speech, criticizing Israeli *policy* is as legal as criticizing German policy (→Q16's pattern: states and governments may always be criticized). B is simply free expression. The line: criticism of a state = legal; calling for the annihilation of a state and its people = crime. Part of the post-2024 question block; know it well for the interview too (→Q288).\n\n## Auf Deutsch\n\nÖffentlich zur Vernichtung Israels aufzurufen, ist in Deutschland verboten und strafbar."
+      "explanation": "**Correct answer:** der öffentliche Aufruf zur Vernichtung Israels\n\nCalling for the destruction of Israel is criminal incitement (Volksverhetzung, §130 StGB). Since the stricter laws of 2024, it is explicitly prosecuted.\n\nA and C are protected speech. Criticizing Israel's policy is as legal as criticizing German policy (same pattern as Q16: states and governments may always be criticized). B is simply free expression. The line: criticizing a state is legal. Calling for the destruction of a state and its people is a crime. This question belongs to the block of questions added after 2024. The topic can also come up in the interview (see Q288).\n\n## Auf Deutsch\n\nEs ist in Deutschland verboten, öffentlich zur Vernichtung Israels aufzurufen. Das ist strafbar."
     },
     {
       "id": "eb-u05-l03-q110-118-ex03",
@@ -65,23 +65,23 @@
       "options": [
         {
           "id": "a",
-          "text": "speziell"
+          "text": "speziell."
         },
         {
           "id": "b",
-          "text": "geheim"
+          "text": "geheim."
         },
         {
           "id": "c",
-          "text": "berufsbezogen"
+          "text": "berufsbezogen."
         },
         {
           "id": "d",
-          "text": "geschlechtsabhängig"
+          "text": "geschlechtsabhängig."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** geheim\n\n**Geheim**, the voting booth and sealed envelope guarantee nobody (state, employer, spouse) can learn your vote. This protects the *frei* principle: secrecy is what makes pressure pointless (→Q5).\n\nA, C, D are non-principles; D (\"depending on sex\") describes pre-1918 Germany, when women couldn't vote, abolished with the Republic.\n\n## Auf Deutsch\n\nWahlen sind GEHEIM, niemand darf kontrollieren, was du wählst."
+      "explanation": "**Correct answer:** geheim.\n\nGeheim (secret): the voting booth and the sealed envelope make sure that nobody (the state, an employer, a spouse) can find out how a person voted. This protects the principle \"frei\" (free): because the vote is secret, pressure has no effect (see Q5).\n\nA, C and D are not election principles. D (\"depending on sex\") describes Germany before 1918, when women could not vote. This ended with the Republic.\n\n## Auf Deutsch\n\nWahlen sind geheim. Niemand darf kontrollieren, was du wählst."
     },
     {
       "id": "eb-u05-l03-q110-118-ex04",
@@ -91,23 +91,23 @@
       "options": [
         {
           "id": "a",
-          "text": "die meisten Stimmen bekommt"
+          "text": "die meisten Stimmen bekommt."
         },
         {
           "id": "b",
-          "text": "die meisten Männer hinter sich hat"
+          "text": "die meisten Männer mehrheitlich gewählt haben."
         },
         {
           "id": "c",
-          "text": "die meisten Stimmen bei den Arbeitern und Arbeiterinnen bekommt"
+          "text": "die meisten Stimmen bei den Arbeiterinnen/Arbeitern bekommen hat."
         },
         {
           "id": "d",
-          "text": "die meisten Erststimmen für ihren Kanzlerkandidaten erhält"
+          "text": "die meisten Erststimmen für ihre Kanzlerkandidatin/ihren Kanzlerkandidaten erhalten hat."
         }
       ],
       "correctOptionId": "a",
-      "explanation": "**Correct answer:** die meisten Stimmen bekommt\n\nSimple: most (Zweit-)Stimmen = strongest party. No class or gender weighting exists (B, C, the old Prussian three-class franchise died 1918).\n\n## Auf Deutsch\n\nDie Partei mit den meisten Stimmen gewinnt die Wahl."
+      "explanation": "**Correct answer:** die meisten Stimmen bekommt.\n\nMost (Zweit-)Stimmen = strongest party. Votes are not weighted by class or gender (B, C). The old Prussian three-class voting system ended in 1918.\n\n## Auf Deutsch\n\nDie Partei mit den meisten Stimmen gewinnt die Wahl."
     },
     {
       "id": "eb-u05-l03-q110-118-ex05",
@@ -117,75 +117,75 @@
       "options": [
         {
           "id": "a",
-          "text": "eine Pflicht"
+          "text": "eine Pflicht."
         },
         {
           "id": "b",
-          "text": "ein Recht"
+          "text": "ein Recht."
         },
         {
           "id": "c",
-          "text": "ein Zwang"
+          "text": "ein Zwang."
         },
         {
           "id": "d",
-          "text": "eine Last"
+          "text": "eine Last."
         }
       ],
       "correctOptionId": "b",
-      "explanation": "**Correct answer:** ein Recht\n\nVoting is a **right**, never a duty, no fine for abstaining (unlike Australia or Belgium). The freedom *not* to vote is part of *freie Wahl* (→Q5). Democracies persuade; dictatorships herd people to fake 99% turnouts, the DDR did exactly that.\n\n## Auf Deutsch\n\nWählen ist in Deutschland ein Recht, keine Pflicht."
+      "explanation": "**Correct answer:** ein Recht.\n\nVoting is a right, never a duty. There is no fine for not voting (unlike in Australia or Belgium). The freedom not to vote is part of \"freie Wahl\" (free elections, see Q5). Democracies try to persuade people to vote. Dictatorships force people to vote and show fake turnouts of 99%. The DDR did exactly that.\n\n## Auf Deutsch\n\nWählen ist in Deutschland ein Recht, keine Pflicht."
     },
     {
       "id": "eb-u05-l03-q110-118-ex06",
       "type": "choice",
       "title": "Frage 115 · Block 5",
-      "prompt": "Was bedeutet „aktives Wahlrecht\" in Deutschland?",
+      "prompt": "Was bedeutet „aktives Wahlrecht“ in Deutschland?",
       "options": [
         {
           "id": "a",
-          "text": "Man kann gewählt werden"
+          "text": "Man kann gewählt werden."
         },
         {
           "id": "b",
-          "text": "Man muss wählen gehen"
+          "text": "Man muss wählen gehen."
         },
         {
           "id": "c",
-          "text": "Man kann wählen"
+          "text": "Man kann wählen."
         },
         {
           "id": "d",
-          "text": "Man muss zur Auszählung der Stimmen gehen"
+          "text": "Man muss zur Auszählung der Stimmen gehen."
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** Man kann wählen\n\n**Aktiv** = you act = you cast a vote. **Passiv** = you stand and are chosen = the right to be elected (A describes the *passive* right, the trap). Memory hook: *aktiv – Stift in der Hand (you mark the ballot); passiv – Name auf dem Zettel (your name is on it).* B confuses right with duty (→Q114).\n\n## Auf Deutsch\n\nAktives Wahlrecht = selbst wählen dürfen."
+      "explanation": "**Correct answer:** Man kann wählen.\n\nAktiv = you act = you cast a vote. Passiv = you stand as a candidate and can be chosen = the right to be elected. Answer A describes the passive right, so it is the trap. Memory aid: \"aktiv – Stift in der Hand\" (you mark the ballot); \"passiv – Name auf dem Zettel\" (your name is on the ballot). B mixes up a right with a duty (see Q114).\n\n## Auf Deutsch\n\nAktives Wahlrecht bedeutet: Man darf selbst wählen."
     },
     {
       "id": "eb-u05-l03-q110-118-ex07",
       "type": "choice",
       "title": "Frage 116 · Block 5",
-      "prompt": "Wenn Sie in Deutschland das aktive Wahlrecht besitzen, dann dürfen Sie …",
+      "prompt": "Wenn Sie bei einer Bundestagswahl in Deutschland wählen dürfen, heißt das …",
       "options": [
         {
           "id": "a",
-          "text": "bei einer Wahl als Kandidat/Kandidatin antreten"
+          "text": "aktive Wahlkampagne."
         },
         {
           "id": "b",
-          "text": "wählen"
+          "text": "aktives Wahlverfahren."
         },
         {
           "id": "c",
-          "text": "im Wahllokal die Stimmzettel ausgeben"
+          "text": "aktiver Wahlkampf."
         },
         {
           "id": "d",
-          "text": "den Termin der Wahl bestimmen"
+          "text": "aktives Wahlrecht."
         }
       ],
-      "correctOptionId": "b",
-      "explanation": "**Correct answer:** wählen\n\n→Q115 applied. A is again the passive right; C is the Wahlhelfer's job (→Q105); D belongs to no citizen (election dates follow law). After naturalization you gain both rights at once, at 18+ you may vote *and* run for the Bundestag.\n\n## Auf Deutsch\n\nAktiv = wählen dürfen; passiv = gewählt werden können."
+      "correctOptionId": "d",
+      "explanation": "**Correct answer:** aktives Wahlrecht.\n\nThis applies Q115 (see Q115). The right to vote is called aktives Wahlrecht (D). The right to stand as a candidate is the passive right. Wahlkampagne and Wahlkampf (A, C) mean the election campaign, and Wahlverfahren (B) means the voting procedure; none of them is a right. After naturalization you get both rights at the same time: from age 18 you may vote and also stand for the Bundestag.\n\n## Auf Deutsch\n\nAktiv heißt: wählen dürfen. Passiv heißt: gewählt werden können."
     },
     {
       "id": "eb-u05-l03-q110-118-ex08",
@@ -195,29 +195,29 @@
       "options": [
         {
           "id": "a",
-          "text": "3 Prozent"
+          "text": "3%"
         },
         {
           "id": "b",
-          "text": "4 Prozent"
+          "text": "4%"
         },
         {
           "id": "c",
-          "text": "5 Prozent"
+          "text": "5%"
         },
         {
           "id": "d",
-          "text": "6 Prozent"
+          "text": "6%"
         }
       ],
       "correctOptionId": "c",
-      "explanation": "**Correct answer:** 5 Prozent\n\nThe **Fünf-Prozent-Hürde**, below 5% of Zweitstimmen, a party gets no proportional seats. (Fine print, not tested: ≥3 direct constituency wins bypass it, and national-minority parties like the SSW are exempt.) Why it exists →Q127; definition retested →Q121, Q123. One number, three questions.\n\n## Auf Deutsch\n\nParteien brauchen mindestens 5 Prozent der Zweitstimmen für den Bundestag."
+      "explanation": "**Correct answer:** 5%\n\nThis is the Fünf-Prozent-Hürde (five percent threshold). If a party gets less than 5% of the Zweitstimmen, it gets no proportional seats. Details that are not tested: a party that wins at least 3 constituencies directly does not need the 5%. Parties of national minorities, like the SSW, are also exempt. Why the rule exists: see Q127. The definition is tested again in Q121 and Q123. One number, three questions.\n\n## Auf Deutsch\n\nParteien brauchen mindestens 5 Prozent der Zweitstimmen. Dann kommen sie in den Bundestag."
     },
     {
       "id": "eb-u05-l03-q110-118-ex09",
       "type": "choice",
       "title": "Frage 118 · Block 5",
-      "prompt": "Wer darf bei den etwa 40 jüdischen Makkabi-Sportvereinen in Deutschland Mitglied werden?",
+      "prompt": "Wer darf bei den rund 40 jüdischen Makkabi-Sportvereinen Mitglied werden?",
       "options": [
         {
           "id": "a",
@@ -237,7 +237,7 @@
         }
       ],
       "correctOptionId": "d",
-      "explanation": "**Correct answer:** alle Menschen\n\n**Makkabi** clubs. Jewish sports associations, refounded after the Shoah, are open to *everyone*; most members in some clubs aren't Jewish. The question's double message: Jewish life is part of everyday German civil society (→Q59), and Vereine, the classic German institution, are open communities, not closed ethnic boxes.\n\n## Auf Deutsch\n\nBei den jüdischen Makkabi-Sportvereinen dürfen alle Menschen Mitglied werden."
+      "explanation": "**Correct answer:** alle Menschen\n\nMakkabi clubs are Jewish sports associations. They were founded again after the Shoah. They are open to everyone. In some clubs, most members are not Jewish. The question has two messages. First, Jewish life is part of normal German civil society (see Q59). Second, Vereine (clubs), a typical German institution, are open communities. They are not closed ethnic groups.\n\n## Auf Deutsch\n\nBei den jüdischen Makkabi-Sportvereinen dürfen alle Menschen Mitglied werden."
     }
   ]
 }
