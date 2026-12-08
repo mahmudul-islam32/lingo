@@ -107,6 +107,40 @@ describe("<ListGroup /> and <ListRow /> (DES-007)", () => {
   });
 });
 
+describe("<ListRow /> reflow at 200 % zoom (DES-009)", () => {
+  it("wraps title, value and trailing control onto their own lines in a narrow card", () => {
+    render(
+      <ListGroup>
+        <ListRow
+          title="Daily goal"
+          value="10 XP / day"
+          trailing={
+            <Button variant="ghost" size="sm">
+              Change
+            </Button>
+          }
+        />
+        <ListRow title="Account" value="Guest" href="/account" />
+      </ListGroup>,
+    );
+    // The card is the container the rows measure (15rem = 240 px).
+    expect(screen.getByRole("list")).toHaveClass("@container");
+    const titleColumn = screen.getByText("Daily goal").parentElement!;
+    const row = titleColumn.parentElement!;
+    expect(row).toHaveClass("@max-[15rem]:flex-wrap");
+    expect(titleColumn).toHaveClass("@max-[15rem]:basis-full");
+    const value = screen.getByText("10 XP / day");
+    // Wide: right-aligned; narrow: left-aligned under the title.
+    expect(value).toHaveClass("text-right", "@max-[15rem]:text-left");
+    const trailing = screen.getByRole("button", { name: "Change" }).parentElement!;
+    expect(trailing).toHaveClass("shrink-0", "@max-[15rem]:basis-full");
+    // A link row wraps too; its chevron stays with the value (no basis-full on it).
+    const link = screen.getByRole("link", { name: /Account/ });
+    expect(link).toHaveClass("@max-[15rem]:flex-wrap");
+    expect(link.querySelector("svg")).not.toHaveClass("@max-[15rem]:basis-full");
+  });
+});
+
 describe("<ListRow /> heading, ids and below slot (DES-008)", () => {
   it("renders the title as a heading with an id that can label the row's Switch", async () => {
     function Row() {

@@ -31,7 +31,8 @@ export function ListGroup({ label, labelLevel = 2, children, className }: ListGr
           {label}
         </Heading>
       )}
-      <ul className="overflow-hidden rounded-card border-2 border-border bg-surface shadow-3d-card">
+      {/* `@container`: rows reflow when the card is narrower than 15rem (DES-009, 200 % zoom). */}
+      <ul className="@container overflow-hidden rounded-card border-2 border-border bg-surface shadow-3d-card">
         {children}
       </ul>
     </section>
@@ -78,6 +79,15 @@ export interface ListRowProps {
 }
 
 const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left";
+/**
+ * DES-009 (WCAG 1.4.10, 200 % zoom): in a card narrower than 15rem (240 px) the row wraps:
+ * the title gets its own line, the value goes under it left-aligned, and a static row's
+ * trailing control gets its own line, so nothing overflows the card. Wider cards: unchanged.
+ */
+const NARROW_ROW = "@max-[15rem]:flex-wrap @max-[15rem]:gap-y-1";
+const NARROW_TITLE = "@max-[15rem]:basis-full";
+const NARROW_VALUE = "@max-[15rem]:text-left";
+const NARROW_TRAILING = "@max-[15rem]:basis-full @max-[15rem]:-ms-2";
 const INTERACTIVE =
   "hover:bg-primary-tint focus-visible:focus-ring focus-visible:-outline-offset-4 " +
   "motion-safe:transition-colors motion-safe:duration-(--duration-fast)";
@@ -117,7 +127,7 @@ export function ListRow({
           "flex flex-col",
           // With a value, title and value share the row equally and both may wrap; neither
           // shrinks below its longest word. Without one the title takes all the free space.
-          value ? "flex-1" : "min-w-0 flex-1",
+          value ? cn("flex-1", NARROW_TITLE) : "min-w-0 flex-1",
         )}
       >
         <Title id={titleId} className="text-body-lg font-semibold text-fg">
@@ -133,27 +143,33 @@ export function ListRow({
       {/* Whitespace text nodes keep words apart in the accessible name; flex ignores them. */}
       {value && " "}
       {value && (
-        <span className="flex-1 text-right text-body text-balance text-fg-muted">{value}</span>
+        <span
+          className={cn("flex-1 text-right text-body text-balance text-fg-muted", NARROW_VALUE)}
+        >
+          {value}
+        </span>
       )}
       {interactive ? (
         <ChevronRightIcon size={20} className="shrink-0 text-fg-muted" />
       ) : (
-        trailing && <span className="flex shrink-0 items-center">{trailing}</span>
+        trailing && (
+          <span className={cn("flex shrink-0 items-center", NARROW_TRAILING)}>{trailing}</span>
+        )
       )}
     </>
   );
   return (
     <li id={id} className={cn(DIVIDER, className)}>
       {href !== undefined ? (
-        <Link href={href} className={cn(ROW, INTERACTIVE)}>
+        <Link href={href} className={cn(ROW, NARROW_ROW, INTERACTIVE)}>
           {content}
         </Link>
       ) : onClick ? (
-        <button type="button" onClick={onClick} className={cn(ROW, INTERACTIVE)}>
+        <button type="button" onClick={onClick} className={cn(ROW, NARROW_ROW, INTERACTIVE)}>
           {content}
         </button>
       ) : (
-        <div className={ROW}>{content}</div>
+        <div className={cn(ROW, NARROW_ROW)}>{content}</div>
       )}
       {below}
     </li>
