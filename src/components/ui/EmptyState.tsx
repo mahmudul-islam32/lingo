@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, type ReactNode } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { Button } from "./Button";
 import { cn } from "./cn";
 import { linkButtonClassName } from "./linkButton";
@@ -31,6 +31,12 @@ export interface EmptyStateProps {
    * `inline` = no extra offset, inside a list or card.
    */
   placement?: EmptyStatePlacement;
+  /**
+   * Ref to the heading, to move focus to it (e.g. when the state replaces a player). With a
+   * ref the heading gets `tabIndex={-1}` and no focus ring: it is a focus target, not a
+   * control, and stays out of the Tab order.
+   */
+  headingRef?: Ref<HTMLHeadingElement>;
   /** Extra content under the body (rare: e.g. a retry hint). */
   children?: ReactNode;
   className?: string;
@@ -78,9 +84,11 @@ export function EmptyState({
   secondaryAction,
   headingLevel = 2,
   placement = "page",
+  headingRef,
   children,
   className,
 }: EmptyStateProps) {
+  const isFocusTarget = headingRef !== undefined;
   const headingId = useId();
   const Heading = headingLevel === 1 ? "h1" : headingLevel === 3 ? "h3" : "h2";
   return (
@@ -99,7 +107,12 @@ export function EmptyState({
       >
         <Lumi pose={pose} size="md" />
       </span>
-      <Heading id={headingId} className="mt-4 text-heading text-balance text-fg">
+      <Heading
+        ref={headingRef}
+        id={headingId}
+        tabIndex={isFocusTarget ? -1 : undefined}
+        className={cn("mt-4 text-heading text-balance text-fg", isFocusTarget && "outline-none")}
+      >
         {title}
       </Heading>
       {body && <p className="mt-2 max-w-70 text-body text-balance text-fg-muted">{body}</p>}

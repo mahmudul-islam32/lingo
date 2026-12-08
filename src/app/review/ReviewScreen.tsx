@@ -152,27 +152,22 @@ export function ReviewScreen({
  * the empty-state heading on load (AC 13), so screen readers hear why there is no player.
  */
 function ReviewEmpty() {
-  const stateRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // DES-008: EmptyState makes the heading a focus target (tabIndex -1, no ring) with headingRef.
   useEffect(() => {
-    const heading = stateRef.current?.querySelector<HTMLElement>("h2");
-    if (!heading) return;
-    heading.tabIndex = -1;
-    // Not an interactive control: no focus ring on the programmatic focus (as before).
-    heading.classList.add("outline-none");
-    heading.focus();
+    headingRef.current?.focus();
   }, []);
   return (
     <>
       <Main className={cn("pt-0", BOTTOM_NAV_CLEARANCE_CLASS)}>
         <PageHeader title={REVIEW_TITLE} backHref={PRACTICE_PATH} />
-        <div ref={stateRef}>
-          <EmptyState
-            pose="idle"
-            title={REVIEW_EMPTY_TITLE}
-            body={REVIEW_EMPTY_TEXT}
-            action={{ label: GO_TO_PRACTICE, href: PRACTICE_PATH }}
-          />
-        </div>
+        <EmptyState
+          headingRef={headingRef}
+          pose="idle"
+          title={REVIEW_EMPTY_TITLE}
+          body={REVIEW_EMPTY_TEXT}
+          action={{ label: GO_TO_PRACTICE, href: PRACTICE_PATH }}
+        />
       </Main>
       <BottomNav />
     </>

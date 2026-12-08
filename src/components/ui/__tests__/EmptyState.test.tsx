@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef, useEffect, useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { EmptyState, PageHeader } from "@/components/ui";
 
@@ -103,5 +104,28 @@ describe("<EmptyState /> (DES-005)", () => {
     render(<EmptyState title="Empty" />);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("exposes the heading through headingRef as a ringless focus target (DES-008)", () => {
+    function Screen() {
+      const ref = useRef<HTMLHeadingElement>(null);
+      useEffect(() => ref.current?.focus(), []);
+      return <EmptyState title="Nothing to review yet" headingRef={ref} />;
+    }
+    render(<Screen />);
+    const heading = screen.getByRole("heading", { level: 2, name: "Nothing to review yet" });
+    expect(heading).toHaveFocus();
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    expect(heading).toHaveClass("outline-none");
+  });
+
+  it("keeps the heading unfocusable without headingRef (DES-008)", () => {
+    const ref = createRef<HTMLHeadingElement>();
+    const { rerender } = render(<EmptyState title="Empty" />);
+    const heading = screen.getByRole("heading", { name: "Empty" });
+    expect(heading).not.toHaveAttribute("tabindex");
+    expect(heading).not.toHaveClass("outline-none");
+    rerender(<EmptyState title="Empty" headingRef={ref} />);
+    expect(ref.current).toBe(screen.getByRole("heading", { name: "Empty" }));
   });
 });
