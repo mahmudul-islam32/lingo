@@ -13,12 +13,13 @@ import {
   unitNamePattern,
 } from "./helpers/course";
 import { seedHearts } from "./helpers/seed";
+import { closeToday, expectCourseAndLevel, openToday } from "./learn-helpers";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
  * PLT-009: the v0.3.0 loop on Learn and in the lesson route at the mobile size
- * (375 × 667). Learn = GamificationTopBar, StreakLumi + DailyGoalRing, course caption
- * (PLT-024), SkillPath; lessons run in HeartsLessonPlayer. Since PLT-024 with the German
+ * (375 × 667). Learn = GamificationTopBar (course and level chips, Today popover with
+ * StreakLumi, DailyGoalRing and the goal plan; DES-004-FU / PD-098), SkillPath; lessons run in HeartsLessonPlayer. Since PLT-024 with the German
  * course (en-de); ids, titles and answers come from `content/courses/en-de`.
  */
 test.use({ viewport: { width: 375, height: 667 } });
@@ -137,7 +138,10 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByRole("img", { name: /^Streak: 1 day/ })).toBeVisible();
     await expect(page.getByRole("img", { name: "Total XP: 15" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Hearts: 5 of 5" })).toBeVisible();
-    await expect(page.getByRole("progressbar", { name: "Daily goal" })).toBeVisible();
+    // PD-098: the 80 px daily-goal ring is in the Today popover.
+    const today = await openToday(page);
+    await expect(today.getByRole("progressbar", { name: "Daily goal" })).toBeVisible();
+    await closeToday(page);
     // DES-004 FU-2: the daily goal is also on the top bar's Today button.
     await expect(page.getByTestId("today-button")).toHaveAccessibleName(
       "Daily goal 15 / 20 XP. Open Today",
@@ -147,7 +151,8 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
       page.getByRole("link", { name: nodeNamePattern(LESSON_2, "up next") }),
     ).toBeVisible();
     await expect(page.getByText(`1 of ${UNIT_1.lessons.length} lessons completed`)).toBeVisible();
-    await expect(page.getByTestId("course-caption")).toHaveText("German · A1");
+    // PLT-024 AC 9 per PD-098: the course and level chips replace the "German · A1" caption.
+    await expectCourseAndLevel(page, "German", "A1");
     expect(
       await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload),
     ).toBe(true);
@@ -223,7 +228,7 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     );
     await expect(lesson1(page, "up next")).toBeVisible();
 
-    // AC 1: one h1; top bar, then Lumi + ring, then the path. (The path scrolls its next
+    // AC 1: one h1; top bar, then the path (DES-004-FU). (The path scrolls its next
     // lesson into view on load; measure from the top.)
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     // FIX-006: wait for that smooth scroll to finish (the path's deterministic signal)
@@ -241,15 +246,13 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     // And the layout itself holds still across two animation frames before measuring.
     await expectLayoutStable(page);
     const bar = (await topBar(page).boundingBox())!;
-    const lumi = (await page.getByTestId("streak-lumi").boundingBox())!;
-    const ring = (await page.getByRole("progressbar").boundingBox())!;
     const unit = (await page
       .getByRole("heading", { name: unitNamePattern(UNIT_1) })
       .boundingBox())!;
-    expect(bar.y + bar.height).toBeLessThanOrEqual(lumi.y + 1);
-    expect(Math.abs(lumi.y + lumi.height / 2 - (ring.y + ring.height / 2))).toBeLessThan(40);
-    expect(lumi.x).toBeLessThan(ring.x);
-    expect(ring.y + ring.height).toBeLessThanOrEqual(unit.y);
+    // DES-004-FU: the bar is flush with the top, the unit banner follows it directly.
+    expect(Math.abs(bar.y)).toBeLessThan(1);
+    expect(bar.y + bar.height).toBeLessThanOrEqual(unit.y);
+    await expect(page.getByTestId("streak-lumi")).toHaveCount(0);
 
     // AC 9: no horizontal scrolling; the top bar stays while the path scrolls; the last
     // node clears the bottom nav.

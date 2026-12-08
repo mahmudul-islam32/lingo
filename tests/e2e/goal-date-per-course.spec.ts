@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectNoSeriousA11yViolations } from "./axe";
+import { openToday } from "./learn-helpers";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
@@ -26,6 +27,8 @@ async function expectNoHorizontalScroll(page: Page) {
 async function goTo(page: Page, tab: "Learn" | "Profile") {
   await press(page, page.getByRole("link", { name: tab }));
   await expect(page).toHaveURL(tab === "Learn" ? /\/$/ : /\/profile$/);
+  // PD-098: Learn's goal plan is in the top bar's Today popover.
+  if (tab === "Learn") await openToday(page);
 }
 
 async function switchCourse(page: Page, name: RegExp, value: string) {

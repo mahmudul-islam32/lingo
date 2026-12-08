@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { closeToday, expectCourseAndLevel, openToday } from "./learn-helpers";
 import { completeOnboarding, completeOnboardingAsSpanishGuest } from "./onboarding-helpers";
 
 /**
@@ -65,7 +66,8 @@ test("Profile → Course switches to telc B1 Exam Prep", async ({ page }) => {
   await expect(page.getByTestId("course-value")).toHaveText("telc B1 Exam Prep");
   await page.goto("/");
   // TELC-003: the course has A1, A2 and B1; with start level A1 the learner begins at A1.
-  await expect(page.getByTestId("course-caption")).toHaveText("telc B1 Exam Prep · A1");
+  // PD-098: the level chip carries the level (the course chip shows the language).
+  await expectCourseAndLevel(page, "German", "A1");
 });
 
 test("telc B1: a confident learner sets the start level to B1 in Profile", async ({ page }) => {
@@ -85,7 +87,7 @@ test("telc B1: a confident learner sets the start level to B1 in Profile", async
   await expect(page.getByTestId("start-level-value")).toHaveText("B1 · telc exam");
 
   await page.goto("/");
-  await expect(page.getByTestId("course-caption")).toHaveText("telc B1 Exam Prep · B1");
+  await expectCourseAndLevel(page, "German", "B1");
 });
 
 /**
@@ -126,11 +128,15 @@ test.describe("FIX-014: no goal-date UI on courses without levels (375 px)", () 
 
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
-    await expect(page.getByTestId("course-caption")).toHaveText("Einbürgerungstest");
+    // No levels: no level chip (PD-098).
+    await expectCourseAndLevel(page, "German", null);
     await expect(page.getByRole("link", { name: /^Lesson 2: .*, up next/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Set a goal date" })).toHaveCount(0);
-    await expect(page.getByTestId("goal-plan-empty")).toHaveCount(0);
-    await expect(page.getByTestId("goal-plan-card")).toHaveCount(0);
+    // PD-098: the Today popover still shows, without goal-date UI.
+    const today = await openToday(page);
+    await expect(today.getByRole("link", { name: "Set a goal date" })).toHaveCount(0);
+    await expect(today.getByTestId("goal-plan-empty")).toHaveCount(0);
+    await expect(today.getByTestId("goal-plan-card")).toHaveCount(0);
+    await closeToday(page);
 
     await expectProfileWithoutGoalDate(page);
   });
@@ -138,8 +144,10 @@ test.describe("FIX-014: no goal-date UI on courses without levels (375 px)", () 
   test("en-es (hidden course): no link on Learn, no Profile dialog", async ({ page }) => {
     await completeOnboardingAsSpanishGuest(page);
     await expect(page.getByRole("link", { name: /^Lesson 1: .*, up next/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Set a goal date" })).toHaveCount(0);
-    await expect(page.getByTestId("goal-plan-empty")).toHaveCount(0);
+    const today = await openToday(page);
+    await expect(today.getByRole("link", { name: "Set a goal date" })).toHaveCount(0);
+    await expect(today.getByTestId("goal-plan-empty")).toHaveCount(0);
+    await closeToday(page);
     await expectProfileWithoutGoalDate(page);
   });
 });

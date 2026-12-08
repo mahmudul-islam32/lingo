@@ -95,9 +95,7 @@ test.describe("app shell navigation", () => {
     // DES-004 FU-2: then the Today button.
     await expect(page.getByTestId("today-button")).toBeFocused();
     await page.keyboard.press("Tab");
-    // PLT-027: without a goal date, the "Set a goal date" link is the next Tab stop.
-    await expect(page.getByRole("link", { name: "Set a goal date" })).toBeFocused();
-    await page.keyboard.press("Tab");
+    // PD-098: PLT-027's "Set a goal date" link is inside the (closed) Today popover now.
     // GAM-010 puts the current level's expand/collapse button (A1) before the first
     // lesson; Tab past it when it is there.
     const levelToggle = page.getByRole("button", { name: /\bA1\b/ });
