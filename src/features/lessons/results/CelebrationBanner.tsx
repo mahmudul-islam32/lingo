@@ -12,7 +12,7 @@ export function CelebrationBanner({ text }: { text: string }) {
   return (
     <div
       data-testid="celebration-banner"
-      className="inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-xp-soft px-3 py-1.5 text-body font-bold text-xp"
+      className="inline-flex max-w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-xp-soft px-3 py-1.5 text-body font-bold text-xp"
     >
       <BoltIcon size={16} className="shrink-0 text-xp-gold" />
       <p>{text}</p>
