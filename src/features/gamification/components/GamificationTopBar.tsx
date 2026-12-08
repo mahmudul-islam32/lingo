@@ -22,6 +22,7 @@ import { STREAK_UNAVAILABLE_LABEL, streakAccessibleName } from "../rules/streak-
 import { HeartsDialog } from "./HeartsDialog";
 import { HeartsMeter } from "./HeartsMeter";
 import { StreakFlameIcon } from "./StreakFlameIcon";
+import { TodayButton } from "./TodayPopover";
 
 export const XP_UNAVAILABLE_LABEL = "XP unavailable";
 export const TOP_BAR_LABEL = "Your progress";
@@ -31,6 +32,11 @@ export interface GamificationTopBarProps extends UseProgressOptions {
   courseId: Slug;
   /** Positioning from the page, e.g. `"sticky top-0 z-10"` (PLT-009). */
   className?: string;
+  /**
+   * Extra content of the Today popover after the daily goal ring (DES-004 FU-2, PD-098),
+   * e.g. the page's `GoalPlanCard` (only on courses with levels).
+   */
+  today?: ReactNode;
 }
 
 /** Every item has the same fixed height, so loading → loaded never shifts layout (AC10). */
@@ -91,7 +97,11 @@ function Bar({
       )}
     >
       <ul className="flex min-h-14 flex-wrap items-center gap-x-4 px-4">{children}</ul>
-      {row2 && <div className="flex h-10 items-center px-4 pb-1">{row2}</div>}
+      {row2 && (
+        <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 px-4 pb-1">
+          {row2}
+        </div>
+      )}
       {after}
     </section>
   );
@@ -172,13 +182,19 @@ function useLevelSummary(courseId: Slug, completed: readonly Slug[] | null) {
 
 /**
  * Learn top bar (GAM-007, GAM-012; v3 DES-004): row 1 = the course chip left and streak,
- * XP and hearts right in a 16 px-gap group; row 2 = the level chip (courses with levels).
+ * XP and hearts right in a 16 px-gap group; row 2 = the level chip (courses with levels)
+ * and the Today button that opens streak, daily goal and the `today` slot (FU-2).
  * No heading of its own; a labelled `<section>` with a list (AC9). Hearts open the
  * "Hearts" dialog (AC6). Values follow the GAM-003/GAM-005 queries, so a finished lesson or
  * a heart refill updates them without a reload (AC8). A 1 px bottom rule appears once the
  * page has scrolled.
  */
-export function GamificationTopBar({ courseId, className, ...options }: GamificationTopBarProps) {
+export function GamificationTopBar({
+  courseId,
+  className,
+  today,
+  ...options
+}: GamificationTopBarProps) {
   const { status, progress } = useUserProgress(courseId, options);
   const streak = useStreak(courseId, options);
   const hearts = useHearts();
@@ -188,7 +204,19 @@ export function GamificationTopBar({ courseId, className, ...options }: Gamifica
     courseId,
     status === "success" && progress ? progress.completedLessonIds : null,
   );
-  const row2 = level ? <LevelChip courseId={courseId} summary={level} /> : null;
+  // Row 2 (DES-004 FU-2, PD-098): level chip left (courses with levels only), Today right.
+  const goal = status === "success" && progress ? progress.dailyGoal : null;
+  const row2 =
+    level || goal ? (
+      <>
+        {level && <LevelChip courseId={courseId} summary={level} />}
+        {goal && (
+          <span className="ms-auto inline-flex">
+            <TodayButton courseId={courseId} goal={goal} today={today} {...options} />
+          </span>
+        )}
+      </>
+    ) : null;
 
   if (status === "loading" || hearts.status === "pending") {
     return (

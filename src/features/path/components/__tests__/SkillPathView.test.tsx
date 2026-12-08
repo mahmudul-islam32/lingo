@@ -932,6 +932,10 @@ describe("SkillPathView: unit banner description (DES-004 4.05)", () => {
     const { user } = setup({ course });
     const text = screen.getByText(/A long description/);
     expect(text).toHaveClass("line-clamp-2", "text-body");
+    // DES-004 FU-3: "More" sits at the right of the eyebrow row, inside the banner.
+    const more = screen.getByRole("button", { name: "More" });
+    expect(more).toHaveClass("absolute", "right-5", "text-caption", "after:-inset-1.5");
+    expect(more.closest("[data-path-header]")).toHaveClass("relative");
     await user.click(screen.getByRole("button", { name: "More" }));
     expect(text).not.toHaveClass("line-clamp-2");
     expect(screen.queryByRole("button", { name: "More" })).toBeNull();

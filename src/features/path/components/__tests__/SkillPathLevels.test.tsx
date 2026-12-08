@@ -305,6 +305,17 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
     expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("PD-099: a visible 44 px Close keeps the level as it was", async () => {
+    const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
+    const picker = openPicker();
+    const close = within(picker).getByRole("button", { name: "Close" });
+    expect(close).toHaveClass("min-h-11");
+    await user.click(close);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(expandedOf("A2")).toBe("true");
+    expect(expandedOf("A1")).toBe("false");
+  });
+
   it("any level with content can be expanded: completed and locked ones too", async () => {
     const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
     await user.click(levelButton(/^A1 ·/));
