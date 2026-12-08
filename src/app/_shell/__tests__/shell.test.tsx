@@ -139,9 +139,14 @@ describe("app shell", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
-  it("404: message, Back to Learn link, no bottom nav", () => {
+  it("404: wordmark link, message, Back to Learn link, no bottom nav (DES-005)", () => {
     render(<NotFound />);
     expectOneMainAndOneH1();
+    const wordmark = screen.getByRole("link", { name: "Polyglow" });
+    expect(wordmark).toHaveAttribute("href", "/");
+    // DES-005 5.11: a 44 px target (jsdom has no layout, so assert the classes).
+    expect(wordmark).toHaveClass("inline-flex", "min-h-11", "items-center");
+    expect(screen.getByRole("region", { name: "We couldn't find that page" })).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "We couldn't find that page" }),
     ).toBeInTheDocument();

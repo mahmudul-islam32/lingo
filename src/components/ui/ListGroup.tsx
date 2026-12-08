@@ -31,7 +31,8 @@ export function ListGroup({ label, labelLevel = 2, children, className }: ListGr
           {label}
         </Heading>
       )}
-      <ul className="overflow-hidden rounded-card border-2 border-border bg-surface shadow-3d-card">
+      {/* `@container`: rows reflow when the card is narrower than 15rem (DES-009, 200 % zoom). */}
+      <ul className="@container overflow-hidden rounded-card border-2 border-border bg-surface shadow-3d-card">
         {children}
       </ul>
     </section>
@@ -46,6 +47,21 @@ export interface ListRowProps {
    * ("Finish A2 by 12 Mar 2027") wraps onto balanced lines in its half of the row.
    */
   value?: ReactNode;
+  /**
+   * Element of the title. Default `span`; `h3` (or `h2`) makes the title a heading, e.g. so
+   * screen-reader users can jump between settings. Static and link rows only: a button row
+   * always uses `span` (a `<button>` may not hold a heading).
+   */
+  titleAs?: "span" | "h2" | "h3";
+  /** `id` of the title element, e.g. to label the row's `Switch` with `aria-labelledby`. */
+  titleId?: string;
+  /** `id` of the `<li>` (a deep-link or scroll target). */
+  id?: string;
+  /**
+   * Content inside the `<li>` under the row, outside the row's control: an inline error
+   * (`role="alert"`), a hint. Keep it short; it is not part of the row's accessible name.
+   */
+  below?: ReactNode;
   /** Secondary line under the title (`text-body`, `fg-muted`). */
   description?: ReactNode;
   /** Decorative leading visual (40 px icon tile, avatar, Lumi `sm`). Rendered `aria-hidden`. */
@@ -63,6 +79,16 @@ export interface ListRowProps {
 }
 
 const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left";
+/**
+ * DES-009 (WCAG 1.4.10, 200 % zoom): in a card narrower than 15rem (240 px) the row wraps:
+ * the title gets its own line, the value goes under it left-aligned, and a static row's
+ * trailing control gets its own line, so nothing overflows the card. Wider cards: unchanged.
+ * (No negative margin on the control: a `Switch`'s focus ring must keep clear of the card.)
+ */
+const NARROW_ROW = "@max-[15rem]:flex-wrap @max-[15rem]:gap-y-1";
+const NARROW_TITLE = "@max-[15rem]:basis-full";
+const NARROW_VALUE = "@max-[15rem]:text-left";
+const NARROW_TRAILING = "@max-[15rem]:basis-full";
 const INTERACTIVE =
   "hover:bg-primary-tint focus-visible:focus-ring focus-visible:-outline-offset-4 " +
   "motion-safe:transition-colors motion-safe:duration-(--duration-fast)";
@@ -73,6 +99,10 @@ const DIVIDER =
 /** One row of a `ListGroup` (`<li>`). Min height 56 px, padding 16 px. */
 export function ListRow({
   title,
+  titleAs = "span",
+  titleId,
+  id,
+  below,
   value,
   description,
   leading,
@@ -82,6 +112,10 @@ export function ListRow({
   className,
 }: ListRowProps) {
   const interactive = href !== undefined || onClick !== undefined;
+  const isButton = href === undefined && onClick !== undefined;
+  const Title = isButton ? "span" : titleAs;
+  // A heading may not sit in a <span>; outside a <button> the column can be a <div>.
+  const Column = Title === "span" ? "span" : "div";
   const content = (
     <>
       {leading && (
@@ -89,47 +123,56 @@ export function ListRow({
           {leading}
         </span>
       )}
-      <span
+      <Column
         className={cn(
           "flex flex-col",
           // With a value, title and value share the row equally and both may wrap; neither
           // shrinks below its longest word. Without one the title takes all the free space.
-          value ? "flex-1" : "min-w-0 flex-1",
+          value ? cn("flex-1", NARROW_TITLE) : "min-w-0 flex-1",
         )}
       >
-        <span className="text-body-lg font-semibold text-fg">{title}</span>
+        <Title id={titleId} className="text-body-lg font-semibold text-fg">
+          {title}
+        </Title>
         {description && (
           <>
             {" "}
             <span className="text-body text-fg-muted">{description}</span>
           </>
         )}
-      </span>
+      </Column>
       {/* Whitespace text nodes keep words apart in the accessible name; flex ignores them. */}
       {value && " "}
       {value && (
-        <span className="flex-1 text-right text-body text-balance text-fg-muted">{value}</span>
+        <span
+          className={cn("flex-1 text-right text-body text-balance text-fg-muted", NARROW_VALUE)}
+        >
+          {value}
+        </span>
       )}
       {interactive ? (
         <ChevronRightIcon size={20} className="shrink-0 text-fg-muted" />
       ) : (
-        trailing && <span className="flex shrink-0 items-center">{trailing}</span>
+        trailing && (
+          <span className={cn("flex shrink-0 items-center", NARROW_TRAILING)}>{trailing}</span>
+        )
       )}
     </>
   );
   return (
-    <li className={cn(DIVIDER, className)}>
+    <li id={id} className={cn(DIVIDER, className)}>
       {href !== undefined ? (
-        <Link href={href} className={cn(ROW, INTERACTIVE)}>
+        <Link href={href} className={cn(ROW, NARROW_ROW, INTERACTIVE)}>
           {content}
         </Link>
       ) : onClick ? (
-        <button type="button" onClick={onClick} className={cn(ROW, INTERACTIVE)}>
+        <button type="button" onClick={onClick} className={cn(ROW, NARROW_ROW, INTERACTIVE)}>
           {content}
         </button>
       ) : (
-        <div className={ROW}>{content}</div>
+        <div className={cn(ROW, NARROW_ROW)}>{content}</div>
       )}
+      {below}
     </li>
   );
 }

@@ -179,6 +179,9 @@ test.describe("app shell navigation", () => {
       page.getByRole("heading", { level: 1, name: "We couldn't find that page" }),
     ).toBeVisible();
     await expect(nav(page)).toHaveCount(0);
+    // DES-005 5.11: the wordmark link is a 44 px touch target.
+    const wordmark = await page.getByRole("link", { name: "Polyglow" }).boundingBox();
+    expect(wordmark?.height).toBeGreaterThanOrEqual(44);
     await page.getByRole("link", { name: "Back to Learn" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();

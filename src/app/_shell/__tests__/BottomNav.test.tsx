@@ -36,6 +36,7 @@ describe("BottomNav (PLT-026, PD-066 §4)", () => {
     ["/profile", "Profile"],
     ["/profile/settings", "Profile"],
     ["/topics", "Practice"],
+    ["/review", "Practice"],
   ])("on %s only %s has aria-current, is indigo and has the indicator bar", (path, active) => {
     navigationState.pathname = path;
     render(<BottomNav />);
@@ -68,7 +69,7 @@ describe("BottomNav (PLT-026, PD-066 §4)", () => {
     render(<BottomNav />);
     for (const link of screen.getAllByRole("link")) {
       expect(link.className).toContain("min-h-12");
-      expect(link.className).toContain("min-w-16");
+      expect(link.className).toContain("min-w-0");
     }
     expect(screen.getByRole("navigation").className).toContain("pb-[env(safe-area-inset-bottom)]");
   });
@@ -83,6 +84,13 @@ describe("isActivePath", () => {
     }
     expect(isActivePath("/topicsx", "/practice")).toBe(false);
     expect(isActivePath("/practice", "/topics")).toBe(false);
+  });
+
+  it("highlights Practice on /review (DES-005: the review empty state shows the nav)", () => {
+    expect(
+      NAV_ITEMS.filter((item) => isActivePath("/review", item.href)).map((i) => i.label),
+    ).toEqual(["Practice"]);
+    expect(isActivePath("/reviewer", "/practice")).toBe(false);
   });
 
   it("matches / only exactly and other tabs by prefix", () => {
