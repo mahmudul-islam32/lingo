@@ -23,6 +23,8 @@ export function todayButtonName(goal: Pick<DailyGoalProgress, "earnedXp" | "goal
   return `Daily goal ${goalValueText(goal)}. Open ${TODAY_TITLE}`;
 }
 
+/** Space kept free for the bottom navigation under the popover. */
+const BOTTOM_NAV_CLEARANCE = 88;
 /** Minimum distance from the viewport edges. */
 const EDGE = 16;
 
@@ -52,6 +54,7 @@ export interface TodayButtonProps extends UseProgressOptions {
 export function TodayButton({ courseId, goal, today, ...options }: TodayButtonProps) {
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState<number | null>(null);
+  const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined);
   const titleId = useId();
   const dialogId = useId();
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -77,6 +80,9 @@ export function TodayButton({ courseId, goal, today, ...options }: TodayButtonPr
     const desired = box.right - width;
     const clamped = Math.min(Math.max(desired, EDGE), Math.max(EDGE, viewport - EDGE - width));
     setLeft(clamped - box.left);
+    // Never under the bottom navigation: scroll inside instead (200 % zoom, short screens).
+    const top = box.bottom + 8;
+    setMaxHeight(Math.max(120, window.innerHeight - top - BOTTOM_NAV_CLEARANCE));
   }, [open]);
 
   useEffect(() => {
@@ -160,9 +166,10 @@ export function TodayButton({ courseId, goal, today, ...options }: TodayButtonPr
           tabIndex={-1}
           data-testid="today-popover"
           onKeyDown={onPopoverKeyDown}
-          style={left === null ? { visibility: "hidden", left: 0 } : { left }}
+          style={left === null ? { visibility: "hidden", left: 0 } : { left, maxHeight }}
           className={cn(
             "absolute top-full z-30 mt-2 flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-4",
+            "overflow-y-auto",
             "rounded-card border-2 border-border bg-surface p-4 text-left focus:outline-none",
             // The one blur shadow in the app: overlays only (DES-004).
             "shadow-[0_3px_0_var(--color-border),0_12px_32px_rgb(15_23_42/0.16)]",

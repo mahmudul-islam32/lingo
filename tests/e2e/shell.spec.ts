@@ -92,6 +92,9 @@ test.describe("app shell navigation", () => {
     await page.keyboard.press("Tab");
     await expect(page.getByTestId("level-chip")).toBeFocused();
     await page.keyboard.press("Tab");
+    // DES-004 FU-2: then the Today button.
+    await expect(page.getByTestId("today-button")).toBeFocused();
+    await page.keyboard.press("Tab");
     // PLT-027: without a goal date, the "Set a goal date" link is the next Tab stop.
     await expect(page.getByRole("link", { name: "Set a goal date" })).toBeFocused();
     await page.keyboard.press("Tab");

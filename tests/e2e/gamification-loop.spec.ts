@@ -138,7 +138,10 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByRole("img", { name: "Total XP: 15" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Hearts: 5 of 5" })).toBeVisible();
     await expect(page.getByRole("progressbar", { name: "Daily goal" })).toBeVisible();
-    await expect(page.getByText("15 / 20 XP")).toBeVisible();
+    // DES-004 FU-2: the daily goal is also on the top bar's Today button.
+    await expect(page.getByTestId("today-button")).toHaveAccessibleName(
+      "Daily goal 15 / 20 XP. Open Today",
+    );
     await expect(lesson1(page, "completed")).toBeVisible();
     await expect(
       page.getByRole("link", { name: nodeNamePattern(LESSON_2, "up next") }),
@@ -214,7 +217,10 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByRole("img", { name: "Streak: 0 days" })).toBeVisible();
     await expect(page.getByRole("img", { name: "Total XP: 0" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Hearts: 5 of 5" })).toBeVisible();
-    await expect(page.getByText("0 / 20 XP")).toBeVisible();
+    // DES-004 FU-2: the daily goal is also on the top bar's Today button.
+    await expect(page.getByTestId("today-button")).toHaveAccessibleName(
+      "Daily goal 0 / 20 XP. Open Today",
+    );
     await expect(lesson1(page, "up next")).toBeVisible();
 
     // AC 1: one h1; top bar, then Lumi + ring, then the path. (The path scrolls its next
