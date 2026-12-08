@@ -32,17 +32,25 @@ test("a new learner opening /review sees the empty state (AC 8, 13, 14, 16)", as
   await page.clock.setFixedTime(new Date("2026-11-21T12:00:00"));
   await completeOnboarding(page);
   await page.goto("/review");
-  const heading = page.getByRole("heading", { level: 1, name: "Nothing to review yet." });
+  // DES-005: PageHeader "Review" (the one h1) with a back link, EmptyState, bottom nav.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Review" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back" })).toHaveAttribute("href", "/practice");
+  const heading = page.getByRole("heading", { level: 2, name: "Nothing to review yet" });
   await expect(heading).toBeVisible();
   await expect(heading).toBeFocused();
   await expect(
-    page.getByText("Answer exercises in any lesson and they come back here."),
+    page.getByText("Answers you miss in lessons show up here, so you can practise them again."),
   ).toBeVisible();
-  // No bottom navigation, no player.
-  await expect(page.getByRole("navigation", { name: /main|tabs/i })).toHaveCount(0);
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link", { name: "Practice" })).toHaveAttribute("aria-current", "page");
+  // No player.
   await expect(page.getByRole("button", { name: "Check" })).toHaveCount(0);
   const link = page.getByRole("link", { name: "Go to Practice" });
-  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  const box = (await link.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(48);
+  // Above the fold and above the bottom nav at 375 × 667.
+  expect(box.y + box.height).toBeLessThanOrEqual((await nav.boundingBox())!.y);
   await expectNoHorizontalScroll(page);
   await expectNoSeriousA11yViolations(page);
   await link.focus();

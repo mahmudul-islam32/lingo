@@ -94,7 +94,6 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
   const levelLabelId = useId();
   const dateId = useId();
   const errorId = useId();
-  const rowRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const deepLinkHandled = useRef(false);
@@ -138,7 +137,7 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
     }
     const frame = requestAnimationFrame(() => {
       deepLinkHandled.current = true;
-      rowRef.current?.scrollIntoView?.({ block: "center" });
+      document.getElementById(GOAL_DATE_ROW_ID)?.scrollIntoView?.({ block: "center" });
       openDialog();
     });
     return () => cancelAnimationFrame(frame);
@@ -209,7 +208,6 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
   return (
     <SettingsRow
       id={GOAL_DATE_ROW_ID}
-      rowRef={rowRef}
       label={GOAL_DATE_LABEL}
       labelId={labelId}
       value={goalDateRowValue(saved)}
