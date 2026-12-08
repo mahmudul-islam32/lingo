@@ -135,28 +135,31 @@ export function WeeklyXpChart({ status, days, goalXp, className }: WeeklyXpChart
               ))}
             </div>
           </div>
-          <table className="sr-only">
-            <caption>
-              {WEEKLY_XP_TITLE}, {goalLabel(goalXp)}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">XP</th>
-              </tr>
-            </thead>
-            <tbody>
-              {days.map((day) => (
-                <tr key={day.date}>
-                  <th scope="row">
-                    {day.name}
-                    {day.isToday ? " (today)" : ""}
-                  </th>
-                  <td>{day.xp} XP</td>
+          {/* DES-009: a table ignores `width: 1px`, so sr-only goes on a wrapper (no overflow at 200 % zoom). */}
+          <div className="sr-only">
+            <table>
+              <caption>
+                {WEEKLY_XP_TITLE}, {goalLabel(goalXp)}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">XP</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {days.map((day) => (
+                  <tr key={day.date}>
+                    <th scope="row">
+                      {day.name}
+                      {day.isToday ? " (today)" : ""}
+                    </th>
+                    <td>{day.xp} XP</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {empty && <p className="text-body text-fg-muted">{WEEKLY_XP_EMPTY}</p>}
         </>
       )}
