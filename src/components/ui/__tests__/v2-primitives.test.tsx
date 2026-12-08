@@ -110,6 +110,24 @@ describe("OptionCard", () => {
     await user.click(card);
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  it("reflows a row card under 240 px and breaks long words (DES-009)", () => {
+    render(
+      <OptionCard
+        role="radio"
+        selected
+        title="Einbürgerungstest"
+        description="for English speakers"
+        leading={<span>DE</span>}
+      />,
+    );
+    const card = screen.getByRole("radio", { name: /Einbürgerungstest/ });
+    expect(card).toHaveClass("max-[239px]:flex-wrap");
+    const title = screen.getByText("Einbürgerungstest");
+    expect(title).toHaveClass("wrap-break-word", "hyphens-auto");
+    expect(title.parentElement).toHaveClass("max-[239px]:basis-full");
+    expect(screen.getByTestId("check-icon")).toHaveClass("max-[239px]:absolute");
+  });
 });
 
 describe("NavTab", () => {
