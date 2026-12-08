@@ -1,15 +1,12 @@
 import type { ReactNode, Ref } from "react";
-import { Button, Skeleton, cn } from "@/components/ui";
+import { Button, ListRow, Skeleton, cn } from "@/components/ui";
 
 /*
- * Mirrors `ListRow` (DES-007): same 56 px row, 16 px side padding and 1 px divider inset
- * 16 px. Unlike `ListRow`, the value may wrap ("Finish A2 by 12 Mar 2027" does not fit on
- * one line at 375 px) and the row can hold an inline error under it. Use in a `ListGroup`.
+ * Divider of a `ListRow` (inset 16 px), for the skeleton row, which is not a `ListRow`.
  */
 const ITEM =
   "relative not-first:before:absolute not-first:before:top-0 not-first:before:right-0 " +
   "not-first:before:left-4 not-first:before:h-px not-first:before:bg-border";
-const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3";
 
 interface SettingsRowBase {
   /** Row label, rendered as the row's heading (e.g. "Daily goal"). */
@@ -18,9 +15,11 @@ interface SettingsRowBase {
   /** Current value, e.g. "20 XP / day". */
   value?: ReactNode;
   valueTestId?: string;
-  /** `id` of the `<li>` (a deep-link or scroll target). */
+  /**
+   * `id` of the `<li>` (a deep-link or scroll target). To scroll to the row, use
+   * `document.getElementById(id)`.
+   */
   id?: string;
-  rowRef?: Ref<HTMLLIElement>;
   /** Inline error under the row; dialogs (portals) can go here too. */
   children?: ReactNode;
 }
@@ -47,9 +46,11 @@ interface SettingsRowWithControl extends SettingsRowBase {
 export type SettingsRowProps = SettingsRowWithAction | SettingsRowWithControl;
 
 /**
- * One row of Profile's Settings `ListGroup` (DES-007): the label as an `h3`, the value
- * right-aligned in `fg-muted`, and a ghost "Change" / "Set" button whose name includes
- * the setting, or the row's own control (a `Switch`). The dialog it opens is the caller's.
+ * One row of Profile's Settings `ListGroup` (DES-007, DES-008): a static `ListRow` with the
+ * label as an `h3` (`titleId` names a `Switch`), the value right-aligned in `fg-muted`, and
+ * a ghost "Change" / "Set" button whose name includes the setting, or the row's own control.
+ * With the 44 px button the row is 68 px, as in the mock-up. The dialog it opens is the
+ * caller's; `children` (inline error, dialog) render under the row via `below`.
  */
 export function SettingsRow({
   label,
@@ -57,7 +58,6 @@ export function SettingsRow({
   value,
   valueTestId,
   id,
-  rowRef,
   children,
   control,
   changeLabel,
@@ -66,20 +66,15 @@ export function SettingsRow({
   changeRef,
 }: SettingsRowProps) {
   return (
-    <li ref={rowRef} id={id} className={cn(ITEM, id && "scroll-mt-4")}>
-      <div className={ROW}>
-        <h3 id={labelId} className="shrink-0 grow text-body-lg font-semibold text-fg">
-          {label}
-        </h3>
-        {value !== undefined && (
-          <span
-            data-testid={valueTestId}
-            className="min-w-0 text-right text-body text-balance text-fg-muted"
-          >
-            {value}
-          </span>
-        )}
-        <span className="-mr-2 flex shrink-0 items-center">
+    <ListRow
+      id={id}
+      className={cn(id && "scroll-mt-4")}
+      title={label}
+      titleAs="h3"
+      titleId={labelId}
+      value={value !== undefined ? <span data-testid={valueTestId}>{value}</span> : undefined}
+      trailing={
+        <span className="-mr-2 flex items-center">
           {control !== undefined ? (
             control
           ) : (
@@ -95,9 +90,9 @@ export function SettingsRow({
             </Button>
           )}
         </span>
-      </div>
-      {children}
-    </li>
+      }
+      below={children}
+    />
   );
 }
 
