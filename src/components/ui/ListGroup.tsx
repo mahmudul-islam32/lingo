@@ -83,11 +83,12 @@ const ROW = "flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left";
  * DES-009 (WCAG 1.4.10, 200 % zoom): in a card narrower than 15rem (240 px) the row wraps:
  * the title gets its own line, the value goes under it left-aligned, and a static row's
  * trailing control gets its own line, so nothing overflows the card. Wider cards: unchanged.
+ * (No negative margin on the control: a `Switch`'s focus ring must keep clear of the card.)
  */
 const NARROW_ROW = "@max-[15rem]:flex-wrap @max-[15rem]:gap-y-1";
 const NARROW_TITLE = "@max-[15rem]:basis-full";
 const NARROW_VALUE = "@max-[15rem]:text-left";
-const NARROW_TRAILING = "@max-[15rem]:basis-full @max-[15rem]:-ms-2";
+const NARROW_TRAILING = "@max-[15rem]:basis-full";
 const INTERACTIVE =
   "hover:bg-primary-tint focus-visible:focus-ring focus-visible:-outline-offset-4 " +
   "motion-safe:transition-colors motion-safe:duration-(--duration-fast)";

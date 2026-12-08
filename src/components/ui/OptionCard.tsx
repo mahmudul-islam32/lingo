@@ -73,7 +73,12 @@ export function OptionCard({
         "motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-(--duration-fast)",
         "disabled:cursor-not-allowed",
         layout === "row"
-          ? "flex min-h-16 items-center gap-3.5 rounded-card px-4 py-3"
+          ? cn(
+              "flex min-h-16 items-center gap-3.5 rounded-card px-4 py-3",
+              // DES-009 (200 % zoom): under 240 px the text takes the full width under the
+              // leading visual and the marker moves to the top-right corner.
+              "max-[239px]:flex-wrap max-[239px]:gap-y-2",
+            )
           : "flex min-h-32 flex-col items-start gap-1.5 rounded-tile p-3.5",
         frame,
         className,
@@ -81,10 +86,13 @@ export function OptionCard({
       {...rest}
     >
       {leading}
-      <span className={cn("flex min-w-0 flex-col", layout === "row" && "flex-1")}>
+      <span
+        className={cn("flex min-w-0 flex-col", layout === "row" && "flex-1 max-[239px]:basis-full")}
+      >
         <span
           className={cn(
-            "font-bold",
+            // Long single words ("Einbürgerungstest") break instead of overflowing.
+            "font-bold wrap-break-word hyphens-auto",
             layout === "tile" ? "mt-auto font-display text-xl" : "text-body-lg",
           )}
         >
@@ -104,6 +112,7 @@ export function OptionCard({
           className={cn(
             "flex size-7 shrink-0 items-center justify-center rounded-full border-2",
             layout === "tile" && "absolute top-3 right-3",
+            layout === "row" && "max-[239px]:absolute max-[239px]:top-3 max-[239px]:right-3",
             mark === "check" && !status && "border-primary bg-primary text-on-primary",
             status === "correct" && "border-success bg-success text-on-success",
             status === "incorrect" && "border-danger bg-danger text-on-danger",
