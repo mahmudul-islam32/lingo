@@ -46,6 +46,21 @@ export interface ListRowProps {
    * ("Finish A2 by 12 Mar 2027") wraps onto balanced lines in its half of the row.
    */
   value?: ReactNode;
+  /**
+   * Element of the title. Default `span`; `h3` (or `h2`) makes the title a heading, e.g. so
+   * screen-reader users can jump between settings. Static and link rows only: a button row
+   * always uses `span` (a `<button>` may not hold a heading).
+   */
+  titleAs?: "span" | "h2" | "h3";
+  /** `id` of the title element, e.g. to label the row's `Switch` with `aria-labelledby`. */
+  titleId?: string;
+  /** `id` of the `<li>` (a deep-link or scroll target). */
+  id?: string;
+  /**
+   * Content inside the `<li>` under the row, outside the row's control: an inline error
+   * (`role="alert"`), a hint. Keep it short; it is not part of the row's accessible name.
+   */
+  below?: ReactNode;
   /** Secondary line under the title (`text-body`, `fg-muted`). */
   description?: ReactNode;
   /** Decorative leading visual (40 px icon tile, avatar, Lumi `sm`). Rendered `aria-hidden`. */
@@ -73,6 +88,10 @@ const DIVIDER =
 /** One row of a `ListGroup` (`<li>`). Min height 56 px, padding 16 px. */
 export function ListRow({
   title,
+  titleAs = "span",
+  titleId,
+  id,
+  below,
   value,
   description,
   leading,
@@ -82,6 +101,10 @@ export function ListRow({
   className,
 }: ListRowProps) {
   const interactive = href !== undefined || onClick !== undefined;
+  const isButton = href === undefined && onClick !== undefined;
+  const Title = isButton ? "span" : titleAs;
+  // A heading may not sit in a <span>; outside a <button> the column can be a <div>.
+  const Column = Title === "span" ? "span" : "div";
   const content = (
     <>
       {leading && (
@@ -89,7 +112,7 @@ export function ListRow({
           {leading}
         </span>
       )}
-      <span
+      <Column
         className={cn(
           "flex flex-col",
           // With a value, title and value share the row equally and both may wrap; neither
@@ -97,14 +120,16 @@ export function ListRow({
           value ? "flex-1" : "min-w-0 flex-1",
         )}
       >
-        <span className="text-body-lg font-semibold text-fg">{title}</span>
+        <Title id={titleId} className="text-body-lg font-semibold text-fg">
+          {title}
+        </Title>
         {description && (
           <>
             {" "}
             <span className="text-body text-fg-muted">{description}</span>
           </>
         )}
-      </span>
+      </Column>
       {/* Whitespace text nodes keep words apart in the accessible name; flex ignores them. */}
       {value && " "}
       {value && (
@@ -118,7 +143,7 @@ export function ListRow({
     </>
   );
   return (
-    <li className={cn(DIVIDER, className)}>
+    <li id={id} className={cn(DIVIDER, className)}>
       {href !== undefined ? (
         <Link href={href} className={cn(ROW, INTERACTIVE)}>
           {content}
@@ -130,6 +155,7 @@ export function ListRow({
       ) : (
         <div className={ROW}>{content}</div>
       )}
+      {below}
     </li>
   );
 }
