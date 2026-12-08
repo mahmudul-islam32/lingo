@@ -34,7 +34,7 @@ export interface GamificationTopBarProps extends UseProgressOptions {
 }
 
 /** Every item has the same fixed height, so loading → loaded never shifts layout (AC10). */
-const ITEM = "flex h-11 min-w-0 items-center justify-center";
+const ITEM = "flex h-11 shrink-0 items-center justify-center";
 /** DES-004 4.01: icon 20 px + a 17 px rounded bold number. */
 const STAT = "inline-flex items-center gap-1 text-body-lg font-bold leading-none tabular-nums";
 /** Skeleton widths of the three stats. */
@@ -90,7 +90,7 @@ function Bar({
         className,
       )}
     >
-      <ul className="flex h-14 items-center gap-4 px-4">{children}</ul>
+      <ul className="flex min-h-14 flex-wrap items-center gap-x-4 px-4">{children}</ul>
       {row2 && <div className="flex h-10 items-center px-4 pb-1">{row2}</div>}
       {after}
     </section>

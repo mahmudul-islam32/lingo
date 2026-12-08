@@ -436,7 +436,7 @@ function ComingSoonLevel({ section, idPrefix, withLumi }: ComingSoonLevelProps) 
     >
       {withLumi && <Lumi pose="idle" size="sm" />}
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-        <h2 id={headingId} className="font-display text-lg font-bold break-words text-fg">
+        <h2 id={headingId} className="font-display text-lg font-bold wrap-anywhere text-fg">
           {level.title}
         </h2>
         <p className="eyebrow text-fg-muted">{COMING_SOON_TEXT}</p>

@@ -69,7 +69,9 @@ describe("GamificationTopBar v3 (DES-004)", () => {
   it("row 1: course chip, then streak / XP / hearts in a 16 px group with 17 px numbers", () => {
     renderBar();
     const list = within(screen.getByRole("region", { name: "Your progress" })).getByRole("list");
-    expect(list).toHaveClass("h-14", "gap-4", "px-4");
+    // DES-004 4.01: wraps instead of overlapping at 200 % zoom (WCAG 1.4.10).
+    expect(list).toHaveClass("min-h-14", "flex-wrap", "gap-x-4", "px-4");
+    for (const item of within(list).getAllByRole("listitem")) expect(item).toHaveClass("shrink-0");
     const [chip, streak, xp] = within(list).getAllByRole("listitem");
     expect(chip).toHaveClass("me-auto");
     expect(within(chip!).getByRole("img", { name: "Course: German" })).toHaveClass("size-9");

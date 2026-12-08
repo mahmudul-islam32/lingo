@@ -227,7 +227,7 @@ describe("GamificationTopBar (GAM-007)", () => {
     const button = screen.getByRole("button", { name: /Hearts/ });
     // min-h-11 / min-w-11 = 44 px.
     expect(button).toHaveClass("min-h-11", "min-w-11", "focus-visible:focus-ring");
-    expect(within(bar()).getByRole("list")).toHaveClass("flex", "gap-4"); // DES-004 4.01
+    expect(within(bar()).getByRole("list")).toHaveClass("flex", "gap-x-4"); // DES-004 4.01
   });
 
   it("new files contain no colour literals (AC13)", () => {

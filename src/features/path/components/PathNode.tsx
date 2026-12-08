@@ -27,17 +27,18 @@ import { OpenLockIcon } from "./OpenLockIcon";
 /**
  * Zig-zag (DES-004 4.06): `translateX` by path index, 0, 56, 80, 56, 0, -56, -80, -56 px.
  * Flow layout (no absolute positions), so a two-line title pushes the next node down.
- * Under 360 px (e.g. 200 % zoom) the swing is smaller so titles stay on screen.
+ * Under 360 px the swing is smaller and under 240 px (200 % zoom) there is none, so
+ * titles stay on screen (WCAG 1.4.10).
  */
 const ZIGZAG = [
   "translate-x-0",
-  "translate-x-14 max-[359px]:translate-x-6",
-  "translate-x-20 max-[359px]:translate-x-8",
-  "translate-x-14 max-[359px]:translate-x-6",
+  "translate-x-14 max-[359px]:translate-x-6 max-[239px]:translate-x-0",
+  "translate-x-20 max-[359px]:translate-x-8 max-[239px]:translate-x-0",
+  "translate-x-14 max-[359px]:translate-x-6 max-[239px]:translate-x-0",
   "translate-x-0",
-  "-translate-x-14 max-[359px]:-translate-x-6",
-  "-translate-x-20 max-[359px]:-translate-x-8",
-  "-translate-x-14 max-[359px]:-translate-x-6",
+  "-translate-x-14 max-[359px]:-translate-x-6 max-[239px]:translate-x-0",
+  "-translate-x-20 max-[359px]:-translate-x-8 max-[239px]:translate-x-0",
+  "-translate-x-14 max-[359px]:-translate-x-6 max-[239px]:translate-x-0",
 ] as const;
 
 /**
