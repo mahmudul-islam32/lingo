@@ -1,11 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LessonResult, ReviewItem, Uuid } from "@/contracts";
-import { Card, Lumi } from "@/components/ui";
+import { EmptyState, PageHeader, cn } from "@/components/ui";
 import { settingsQuery, useActiveCourseId } from "@/features/gamification";
 import {
   LessonPlayerError,
@@ -17,13 +16,17 @@ import {
 } from "@/features/lessons";
 import { useContentRepository, useCourse } from "@/lib/content";
 import { useInvalidateProgress, useProgressRepositoryLoader } from "@/lib/offline";
-import { buttonClassNames } from "../_shell/link-styles";
+import { BottomNav } from "../_shell/BottomNav";
+import { Main } from "../_shell/Main";
+import { BOTTOM_NAV_CLEARANCE_CLASS } from "../_shell/main-landmark";
 import { loadReviewItems, type LoadReviewItemsResult } from "./load-review-items";
 import { useActiveReviewQueue, type UseReviewQueue } from "./review-deps";
 
 export const PRACTICE_PATH = "/practice";
-export const REVIEW_EMPTY_TITLE = "Nothing to review yet.";
-export const REVIEW_EMPTY_TEXT = "Answer exercises in any lesson and they come back here.";
+export const REVIEW_TITLE = "Review";
+export const REVIEW_EMPTY_TITLE = "Nothing to review yet";
+export const REVIEW_EMPTY_TEXT =
+  "Answers you miss in lessons show up here, so you can practise them again.";
 export const GO_TO_PRACTICE = "Go to Practice";
 
 export interface ReviewScreenProps {
@@ -40,7 +43,7 @@ type Items = { status: "loading" } | LoadReviewItemsResult;
 
 /**
  * `/review` (PLT-029, ADR-019, PD-079): outside the `(tabs)` group like `/lesson/<id>`, so
- * there is no bottom navigation during play. Reads the active course's ranked review
+ * there is no bottom navigation during play (the empty state shows it, DES-005). Reads the active course's ranked review
  * queue, loads the lessons of the candidates in order until it has
  * `GAME_CONFIG.reviewSessionSize` items, then plays them in LES-023's `ReviewPlayer` and
  * shows `ResultsScreen` (review mode by the result's kind). Never runs the path-lock check
@@ -143,36 +146,35 @@ export function ReviewScreen({
   );
 }
 
-/** AC 8: nothing to review. Focus moves to the heading on load (AC 13). */
+/**
+ * AC 8: nothing to review. DES-005: `PageHeader` "Review" with a back link to Practice,
+ * a top-aligned `EmptyState` and the bottom navigation (Practice active). Focus moves to
+ * the empty-state heading on load (AC 13), so screen readers hear why there is no player.
+ */
 function ReviewEmpty() {
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const stateRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    headingRef.current?.focus();
+    const heading = stateRef.current?.querySelector<HTMLElement>("h2");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    // Not an interactive control: no focus ring on the programmatic focus (as before).
+    heading.classList.add("outline-none");
+    heading.focus();
   }, []);
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-4 text-fg">
-      <Card
-        tone="default"
-        padding="lg"
-        className="flex w-full max-w-sm flex-col items-center gap-5 text-center"
-      >
-        <span className="flex size-28 items-center justify-center rounded-full bg-primary-tint">
-          <Lumi pose="idle" size="md" />
-        </span>
-        <div className="flex flex-col gap-2">
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="font-display text-[1.375rem] leading-tight font-bold focus:outline-none"
-          >
-            {REVIEW_EMPTY_TITLE}
-          </h1>
-          <p className="text-fg-muted">{REVIEW_EMPTY_TEXT}</p>
+    <>
+      <Main className={cn("pt-0", BOTTOM_NAV_CLEARANCE_CLASS)}>
+        <PageHeader title={REVIEW_TITLE} backHref={PRACTICE_PATH} />
+        <div ref={stateRef}>
+          <EmptyState
+            pose="idle"
+            title={REVIEW_EMPTY_TITLE}
+            body={REVIEW_EMPTY_TEXT}
+            action={{ label: GO_TO_PRACTICE, href: PRACTICE_PATH }}
+          />
         </div>
-        <Link href={PRACTICE_PATH} className={`${buttonClassNames} w-full`}>
-          {GO_TO_PRACTICE}
-        </Link>
-      </Card>
-    </main>
+      </Main>
+      <BottomNav />
+    </>
   );
 }
