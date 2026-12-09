@@ -13,7 +13,11 @@ import {
 } from "react";
 import { GAME_CONFIG, type CefrLevel, type Course, type PathNode, type Slug } from "@/contracts";
 import { Button, Card, Dialog, HeartIcon, Lumi, cn } from "@/components/ui";
-import { LEVEL_PICKER_EVENT, type LevelPickerEventDetail } from "@/features/gamification";
+import {
+  LEVEL_PICKER_EVENT,
+  courseEyebrowPrefix,
+  type LevelPickerEventDetail,
+} from "@/features/gamification";
 import {
   buildPathSections,
   defaultExpandedLevel,
@@ -99,6 +103,8 @@ interface NodeContext {
   onStartHere?: (level: CefrLevel) => void;
   /** Number lessons within their unit and name the unit (courses with levels, GAM-010). */
   unitNumbers: boolean;
+  /** GAM-017: the course title before "Unit n" on special courses, else `null`. */
+  coursePrefix: string | null;
   onBlockedActivate: (lessonId: Slug, element: HTMLElement) => void;
   onNavigate?: (lessonId: Slug) => void;
   /** The up-next node was unlocked since the path was last shown (DES-004 4.12). */
@@ -203,6 +209,29 @@ function UnitDescription({ text }: { text: string }) {
   );
 }
 
+/**
+ * Unit banner eyebrow: "Unit 1", or on special courses (GAM-017, PD-100) "telc B1 Exam
+ * Prep · Unit 1" on the same row. The course part is `aria-hidden` (the heading's name stays
+ * "Unit 1: …") and is the only part that truncates; "Unit n" never shrinks, and the row
+ * keeps clear of the "More" button at its right end (FU-3).
+ */
+function UnitEyebrow({ prefix, number }: { prefix: string | null; number: number }) {
+  if (!prefix) {
+    return <span className="block eyebrow text-night-200">{unitNumberText(number)}</span>;
+  }
+  return (
+    <span className="flex min-w-0 pe-14 eyebrow text-night-200" data-testid="unit-eyebrow">
+      <span aria-hidden="true" className="min-w-0 truncate" data-testid="unit-eyebrow-course">
+        {prefix}
+      </span>
+      <span aria-hidden="true" className="shrink-0 whitespace-pre">
+        {" · "}
+      </span>
+      <span className="shrink-0 whitespace-nowrap">{unitNumberText(number)}</span>
+    </span>
+  );
+}
+
 /** One unit: header card, then its nodes (or the empty state, GAM-008 AC15). */
 const UnitBlock = memo(function UnitBlock({
   section,
@@ -227,8 +256,8 @@ const UnitBlock = memo(function UnitBlock({
       >
         {headingLevel === 2 ? (
           <>
-            <p aria-hidden="true" className="eyebrow text-night-200">
-              {unitNumberText(section.number)}
+            <p aria-hidden="true">
+              <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} />
             </p>
             <h2 id={headingId} className="mt-1 font-display text-heading break-words">
               {unit.title}
@@ -236,7 +265,7 @@ const UnitBlock = memo(function UnitBlock({
           </>
         ) : (
           <h3 id={headingId}>
-            <span className="block eyebrow text-night-200">{unitNumberText(section.number)}</span>
+            <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} />
             <span className="sr-only">:</span>{" "}
             <span className="mt-1 block font-display text-heading break-words">{unit.title}</span>
           </h3>
@@ -481,6 +510,7 @@ export function SkillPathView({
     [course, nodes, startLevel],
   );
   const unitNumbers = course.levels !== undefined;
+  const coursePrefix = courseEyebrowPrefix(course);
   const startIndex = startLessonIndex(course, startLevel);
   const frontierId = findFrontier(nodes, startIndex)?.lessonId ?? null;
   const frontierRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
@@ -630,6 +660,7 @@ export function SkillPathView({
       pendingStart,
       onStartHere: hasStartHere ? startHere : undefined,
       unitNumbers,
+      coursePrefix,
       onBlockedActivate,
       onNavigate,
       frontierJustUnlocked,
@@ -642,6 +673,7 @@ export function SkillPathView({
       hasStartHere,
       startHere,
       unitNumbers,
+      coursePrefix,
       onBlockedActivate,
       onNavigate,
     ],
