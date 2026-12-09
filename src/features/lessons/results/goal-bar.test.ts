@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
- * FIX-010: the daily-goal bar uses the XP gold fill and still meets WCAG 1.4.11
- * (3:1 non-text contrast) against the track and the card, thanks to its dark-gold edge.
+ * FIX-010 / DES-003: the daily-goal bar uses the XP gold fill without an outline; its value
+ * is always given as text (`xp`, AA on the white card) right above it.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,20 +29,16 @@ function contrast(a: string, b: string): number {
   return (hi! + 0.05) / (lo! + 0.05);
 }
 
-describe("daily-goal bar colours (FIX-010)", () => {
-  it("fills with xp-gold (#F5B400) and edges it with xp", () => {
+describe("daily-goal bar colours (FIX-010, DES-003 3.18)", () => {
+  it("fills with xp-gold (#F5B400), no outline (DES-003: 8 px, no outline)", () => {
     expect(color("xp-gold").toLowerCase()).toBe("#f5b400");
     expect(GOAL_BAR_FILL_CLASS).toContain("bg-xp-gold");
-    expect(GOAL_BAR_FILL_CLASS).toContain("var(--color-xp)");
+    expect(GOAL_BAR_FILL_CLASS).not.toContain("shadow");
   });
 
-  it("needs the edge: gold and the xp-edge token alone are under 3:1 on the track", () => {
+  it("gold is under 3:1 on the track, so the value is always also given as text", () => {
+    // WCAG 1.4.11 does not apply: the row shows "15 / 20 XP" in `xp` text next to the bar.
     expect(contrast(color("xp-gold"), color("track"))).toBeLessThan(3);
-    expect(contrast(color("xp-edge"), color("track"))).toBeLessThan(3);
-  });
-
-  it("the xp edge is at least 3:1 against the track and the white card", () => {
-    expect(contrast(color("xp"), color("track"))).toBeGreaterThanOrEqual(3);
-    expect(contrast(color("xp"), color("surface"))).toBeGreaterThanOrEqual(3);
+    expect(contrast(color("xp"), color("surface"))).toBeGreaterThanOrEqual(4.5);
   });
 });

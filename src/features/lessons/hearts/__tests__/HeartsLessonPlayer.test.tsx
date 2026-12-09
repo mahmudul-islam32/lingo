@@ -359,7 +359,10 @@ describe("HeartsLessonPlayer", () => {
     await answerWrong(user);
     // AC 11: the feedback still shows the correct answer first.
     const panel = screen.getByTestId("feedback-panel");
-    expect(within(panel).getByText("Hola")).toBeInTheDocument();
+    // (DES-003: an MC answer is marked on screen and announced by the sheet.)
+    expect(within(panel).getByTestId("feedback-announcement")).toHaveTextContent(
+      "Correct answer: Hola.",
+    );
     expect(lessonMeter()).toHaveAccessibleName("Hearts: 0 of 5");
     expect(screen.queryByText(OUT_OF_HEARTS_HEADING)).not.toBeInTheDocument();
 
