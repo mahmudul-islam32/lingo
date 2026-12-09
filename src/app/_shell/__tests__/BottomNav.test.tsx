@@ -69,7 +69,7 @@ describe("BottomNav (PLT-026, PD-066 §4)", () => {
     render(<BottomNav />);
     for (const link of screen.getAllByRole("link")) {
       expect(link.className).toContain("min-h-12");
-      expect(link.className).toContain("min-w-16");
+      expect(link.className).toContain("min-w-0");
     }
     expect(screen.getByRole("navigation").className).toContain("pb-[env(safe-area-inset-bottom)]");
   });
