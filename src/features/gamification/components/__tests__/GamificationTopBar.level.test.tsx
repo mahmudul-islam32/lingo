@@ -102,15 +102,27 @@ describe("GamificationTopBar v3 (DES-004)", () => {
     expect(event.detail).toEqual({ courseId: COURSE_ID, trigger: chip });
   });
 
-  it("4.04: 1 px bottom rule only once the page has scrolled", () => {
+  it("4.04: 1 px bottom rule (a shadow, no height) only once the page has scrolled", () => {
     renderBar();
     const region = screen.getByRole("region", { name: "Your progress" });
-    expect(region).toHaveClass("border-transparent");
+    const rule = "shadow-[0_1px_0_var(--color-border)]";
+    expect(region).not.toHaveClass(rule);
+    expect(region.className).not.toMatch(/(^|\s)border-b(\s|$)/);
     Object.defineProperty(window, "scrollY", { value: 120, configurable: true });
     fireEvent.scroll(window);
-    expect(region).toHaveClass("border-border");
+    expect(region).toHaveClass(rule);
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
     fireEvent.scroll(window);
-    expect(region).toHaveClass("border-transparent");
+    expect(region).not.toHaveClass(rule);
+  });
+
+  it("4.11: rows are exactly 56 + 40 px; the chips keep a 44 px hit area without padding", () => {
+    renderBar();
+    const region = screen.getByRole("region", { name: "Your progress" });
+    expect(within(region).getByRole("list")).toHaveClass("min-h-14");
+    const chip = screen.getByTestId("level-chip");
+    expect(chip.parentElement).not.toHaveClass("py-1.5");
+    expect(chip.parentElement!.parentElement).toHaveClass("min-h-10", "pb-1");
+    expect(chip).toHaveClass("min-h-8", "after:-inset-y-1.5");
   });
 });

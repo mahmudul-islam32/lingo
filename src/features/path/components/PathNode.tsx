@@ -59,7 +59,7 @@ const DISC: Record<PathNodeDisplay, string> = {
 };
 
 const CONTROL =
-  "group flex w-40 max-w-full flex-col items-center rounded-card p-1 text-center " +
+  "group flex w-40 max-w-full flex-col items-center rounded-card px-1 pb-1 text-center " +
   "focus-visible:focus-ring";
 
 function StateIcon({ state }: { state: PathNodeDisplay }) {
