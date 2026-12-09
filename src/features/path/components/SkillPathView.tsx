@@ -245,7 +245,7 @@ function UnitEyebrow({
       className={cn("flex min-w-0 eyebrow text-night-200", withMore && "pe-14")}
       data-testid="unit-eyebrow"
     >
-      <span aria-hidden="true" className="min-w-0 truncate" data-testid="unit-eyebrow-course">
+      <span aria-hidden="true" className="min-w-[2ch] truncate" data-testid="unit-eyebrow-course">
         {prefix}
       </span>
       <span aria-hidden="true" className="shrink-0 whitespace-pre">

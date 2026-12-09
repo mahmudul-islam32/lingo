@@ -968,7 +968,8 @@ describe("SkillPathView: course name in the unit eyebrow (GAM-017, PD-100)", () 
       expect(eyebrow).not.toHaveClass("pe-14");
       const part = within(eyebrow).getByTestId("unit-eyebrow-course");
       expect(part).toHaveAttribute("aria-hidden", "true");
-      expect(part).toHaveClass("truncate", "min-w-0");
+      // 2ch minimum: at 200 % zoom the course part keeps room for its "…" (AC 5).
+      expect(part).toHaveClass("truncate", "min-w-[2ch]");
       expect(eyebrow.lastElementChild).toHaveTextContent(`Unit ${i + 1}`);
       expect(eyebrow.lastElementChild).toHaveClass("shrink-0", "whitespace-pre");
     });
