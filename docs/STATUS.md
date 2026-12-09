@@ -1,56 +1,71 @@
 # Project status
 
-**Last update:** 2026-11-27 ~04:05 Europe/Berlin (scheduled 01:00 run)
-**Version on `main`:** **0.5.5** (#125: smart review) · **Course:** German A1 + A2 on `main`;
-B1 Units 1–13 written (unmerged by plan, PD-063)
+**Last update:** 2026-12-09 ~01:20 Europe/Berlin (scheduled 01:00 run)
+**Version on `main`:** **0.5.6** (#145: Life in Germany topics) · **Course:** German A1 + A2 on `main`;
+B1 Units 1–13 written (unmerged by plan, PD-063) · **Current milestone:** v0.7.0 "Polish v3" (PD-092),
+in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
 
 ## Where things stand
-- **v0.5.5 "Smart review" released (#125, `c23df26`).** A Review card in Practice and a `/review`
-  session replay the exercises you answered, spaced at 1/3/7/14/30 days. Each session has up to 10
-  exercises, is free and works at 0 hearts. It counts for XP and streak but never completes a
-  lesson. The goal date is now per course. #116–#120 and #123, pm acceptance PM-ACC6 (#124). Full
-  e2e 164/164 on a production build.
-- After the release: CTO-021 (#126) removed the deprecated `SettingsPatch.goalPlan`, and FIX-015
-  (#127) changed the review error button to "Back".
-- **Marketing:** MKT-002 (#122) refreshed the positioning and kit for v0.5.4, and added Smart
-  review drafts that can be posted now that v0.5.5 is out.
-- **Exam courses (PD-084):** telc B1 and Einbürgerungstest will be hidden before the public URL
-  goes live (PLT-030, a v1.0.0 gate) until the owner clears their licences and exam names.
+- **Team (CHORE-007, #149):** new `designer` agent (owns `docs/design/**`, tokens, look of shared UI);
+  `dev-lessons` retired, its lane moved to `dev-gamification`; the `cto` may build complex features.
+- **Accounts:** hosted Supabase migrations applied 2026-12-05 (workflow "Hosted Supabase migrations",
+  run 47512571824; 9/9 migrations, RLS refuses anon). `main` still has exactly those 9 migrations
+  (PM-ACC8 P4). The owner switches accounts on in production (Supabase URL config + Render env vars).
+  FIX-017 (#147) and FIX-018 (#150) are on `main`. v0.6.0 is tagged only after PM-ACC8 passes (PD-094).
+- **v0.7.0 "Polish v3" (design v3):** DES-001 research/audit (#151), DES-002 tokens/TextField/WordTile
+  (#155), `motion` dependency (CTO-026, #152), DES-005 PageHeader/EmptyState (#158, #161),
+  DES-006 auth fields (#159), DES-007 Profile (#160), DES-008 ListRow/EmptyState props and
+  SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-- **#128 CTO-022** (open): adds `docs/marketing` to `.prettierignore`. Update it on main, run CI and
-  merge. Then the pm formats 2 A1 lesson files, and the cto adds `format:check` to CI.
-- **v0.5.6 "Life in Germany topics"** (PD-071): the pm writes the tickets, then the build follows
-  the usual flow.
-- **Marketing:** check the Smart review drafts against the v0.5.5 CHANGELOG (checklist in social
-  post #13). Capture new screenshots for the shot list: the goal card, the goal dialog, the
-  results goal row and the Review card. Refresh the README for v0.5.4 and v0.5.5 (orchestrator).
-- **dev-platform:** precache lesson files per course instead of all 1,614 at install.
-- **B1 Wave 4:** Units 14–16 (with the B1 checkpoint) go on `docs/con-de-b1-units-13-16`, then
-  CON-DE-B1-QA. Merge after v1.0.0 (PD-063).
-- **v0.6.0 accounts and sync** waits for the owner's hosted Supabase. Its prerequisites CTO-018,
-  CTO-019 and CTO-021 are merged.
-- **v1.0.0:** PLT-030 (hide the exam courses), recorded audio (TTS licence), speaking, native review.
+Resume in this order (designer PASS + green CI before every merge, PD-093):
+1. **#163 DES-003 lesson polish** (`feature/des-003-lesson-polish`, 3391913): designer merge-ready,
+   CI green. cto: merge.
+2. **#166 DES-009 200% zoom reflow** (`fix/des-009-zoom-reflow`, 8ff4ac8): designer merge-ready, CI green.
+   Contains the designer's ListRow/OptionCard commits (`feature/des-009-listrow-reflow` needs no PR).
+3. **`fix/pd-096-translate-heading-fallback`** (40a1410) and **`fix/des-003-countup-clamp`** (09c5faa):
+   small DES-003 follow-ups, merge after #163.
+4. **DES-004 Learn path** (`feature/des-004-learn-path`, 315892a): designer merge-ready (4.01 PASS).
+   The cto had 5 unpushed local commits in `/home/user/lingo-cto5` (merging main). It edits
+   dev-platform's `shell.test.tsx` (selectors only).
+5. **DES-004-FU** chain: `feature/des-004-fu-today-popover` (9b0cacb, dev-gamification: Today popover,
+   "More" move, level sheet Close, PD-098/099) → `feature/des-004-fu-learn-layout` (22c47e5,
+   dev-platform FU-1: LearnScreen layout, Learn reflow test un-fixme'd; contains DES-009).
+   Open: **4.11** first node 351 px at 375×812 (target ≤340) and load-time scroll 174 px.
+   dev-gamification has **uncommitted** work for it in `/home/user/lingo-des004`
+   (branch `feature/des-004-fu-411`: top bar row 2 height, "More" in eyebrow row, scroll-to-centre).
+   Then the designer reviews the FU chain; merge as one PR from the FU-1 branch.
+6. **pm question (PM-017, `docs/pm-017-learn-course-name`, empty):** after FU-1 the Learn screen no
+   longer shows the exam course's own name (telc B1, Einbürgerungstest); the course chip says
+   "Course: German". pm decides whether the chip shows a short course name.
+7. **Rest of v0.7.0:** DES-006 remainder (auth header with close, eye button, onboarding hero,
+   course badges, CON-006 copy) for dev-platform; tabs `pt-0` (DES-007 follow-up) after DES-004 lands;
+   PM-ACC9 acceptance; then the v0.7.0 release PR (after v0.6.0, PD-092).
+8. Older items still open: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0,
+   PD-063), v1.0.0 PLT-030, README/screenshot refresh (orchestrator), marketing kit refresh for
+   v0.5.6/v0.6.0.
 
 ## Blockers
-- Usage limits end most runs early; agents are resumed after each reset.
-- Disk is tight (~3 GB free): delete `.next` and `test-results` in worktrees after use.
+- Usage limits end most runs after about an hour; agents are resumed after each reset.
+- GitHub re-adds a "Generated by Claude Code" footer to every PR body; removing it doesn't stick.
+- The Render app URL and the hosted Supabase dashboard can't be reached from the container, so live
+  checks (PM-ACC8 A5, I1) are owner checks.
 
 ## Waiting on owner (non-blocking)
-- Tags and GitHub releases: `9d885c9` as `v0.5.0`, `3627efc` as `v0.5.2`, `11b5d2d` as
-  `v0.5.3`, `6a84047` as `v0.5.4`, `c23df26` as `v0.5.5` (and `v0.1.0` / `v0.2.0`). Agents don't
-  create tags or releases.
+- **v0.6.0 live checks (PM-ACC8):** sign up on https://lingo-sw35.onrender.com, confirm the email
+  link signs you in, guest progress moves over, log out/in, password reset, two devices sync, and
+  with two test accounts each sees only their own data. Supabase: Site URL and the two
+  `/auth/callback` redirect URLs set; Render: `NEXT_PUBLIC_SUPABASE_URL` and
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` set. Free Supabase projects pause after ~a week idle.
+- Tags and GitHub releases: `9d885c9` v0.5.0, `3627efc` v0.5.2, `11b5d2d` v0.5.3, `6a84047` v0.5.4,
+  `c23df26` v0.5.5, `a1a031d` v0.5.6. Agents don't create tags or releases.
 - Go-ahead to delete merged branches (agents are blocked from deleting branches).
-- **Exam courses (marketing A7/A8, PD-084):** confirm the source and licence of the telc B1
-  content and the Einbürgerungstest catalogue, including the Q55 Bundestag photo. Also decide
-  whether the exam names may be used publicly. Until then these courses are hidden at public launch.
-- **Launch gate (marketing A1–A4):** a public URL, a domain and trademark check for "Polyglow",
-  an Impressum and privacy policy, and a feedback inbox. Exact steps are in
-  `docs/marketing/waiting-on-owner.md`.
-- Native-speaker review of German content: the lists are in each ticket's
-  "Uncertainties / needs native review".
-- Hosted Supabase project and keys (v0.4.0, paused).
-- TTS provider licence (PRD Q7): German audio falls back to "Audio isn't available" + Skip.
+- The unused cloud environment "lingo" can be deleted.
+- **Exam courses (marketing A7/A8, PD-084):** confirm the source and licence of the telc B1 content
+  and the Einbürgerungstest catalogue, and whether the exam names may be used publicly.
+- **Launch gate (marketing A1–A4):** domain and trademark check for "Polyglow", Impressum and
+  privacy policy, feedback inbox (`docs/marketing/waiting-on-owner.md`).
+- Native-speaker review of German content; TTS provider licence (PRD Q7).
 
 ## Run log
 - 2026-11-06 … 11-11: Phase 0–1, v0.1.0 and v0.2.0 built and merged (#2–#50).
@@ -70,3 +85,8 @@ B1 Units 1–13 written (unmerged by plan, PD-063)
 - 2026-11-25 (owner "resume run"): v0.5.4 integrated, FIX-012/013 fixed owner-merge breakages, PM-011 rejected PLT-027 → FIX-014.
 - 2026-11-26 01:00 run: #111–#117 merged; **v0.5.4 released**; v0.5.5 contracts, LES-023 and GAM-014 merged; PLT-028/GAM-015/PLT-029 open (#118–#120).
 - 2026-11-27 01:00 run: PLT-028 CI fixed, #118–#127 merged; **v0.5.5 released**; MKT-002 kit refresh; PD-083/084; CTO-022 open (#128).
+- 2026-11-28 … 12-03: accounts (PLT-010…017, CTO-022…025), topics (CON-005, GAM-016), FIX-016…019 merged; **v0.5.6 released** (#145); hosted Supabase runbook and migrations workflow (#146).
+- 2026-12-05 (owner request): hosted Supabase migrations applied; designer agent added, dev-lessons retired (#149).
+- 2026-12-06 01:00 run: DES-001 research and audit, DES-002, PM-015, CTO-026 motion; DES-005/006/007 built. Cut short by the usage limit.
+- 2026-12-07 01:00 run: #158–#162 merged; DES-003, DES-004 built and design-reviewed; PM-016. Cut short by the usage limit.
+- 2026-12-08 01:00 run: #164, #165 merged; DES-009 zoom reflow, DES-003 results fit, count-up clamp, PD-096 fallback, DES-004 4.01 and FU-1/FU-2 built. Cut short by the usage limit.
