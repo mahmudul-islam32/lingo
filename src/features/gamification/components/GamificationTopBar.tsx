@@ -91,8 +91,9 @@ function Bar({
       aria-label={TOP_BAR_LABEL}
       data-scrolled={scrolled ? "true" : "false"}
       className={cn(
-        "border-b bg-canvas",
-        scrolled ? "border-border" : "border-transparent",
+        // The 1 px rule is a shadow so it takes no space: the bar is exactly 56 + 40 px.
+        "bg-canvas",
+        scrolled && "shadow-[0_1px_0_var(--color-border)]",
         className,
       )}
     >
@@ -122,7 +123,7 @@ function Unavailable({ label, className }: { label: string; className?: string }
  */
 function LevelChip({ courseId, summary }: { courseId: Slug; summary: CurrentLevelSummary }) {
   return (
-    <span className="inline-flex py-1.5">
+    <span className="inline-flex">
       <button
         type="button"
         aria-haspopup="dialog"

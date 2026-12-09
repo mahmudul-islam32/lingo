@@ -134,7 +134,7 @@ export function TodayButton({ courseId, goal, today, ...options }: TodayButtonPr
   }
 
   return (
-    <span ref={wrapperRef} className="relative inline-flex py-1.5">
+    <span ref={wrapperRef} className="relative inline-flex">
       <button
         ref={buttonRef}
         type="button"

@@ -540,7 +540,11 @@ export function SkillPathView({
     // half under it.
     const headers = root ? Array.from(root.querySelectorAll("[data-path-header]")) : [];
     const scroll = target
-      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", { headers })
+      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", {
+          headers,
+          // DES-004 4.11: a node already in view (new learner) keeps the page at the top.
+          onlyIfHidden: true,
+        })
       : null;
     if (!scroll) {
       settle();
