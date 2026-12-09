@@ -2206,3 +2206,53 @@ together._
 - **Alternatives considered:** leave it for a later polish pass (ships a sheet that looks
   like a trap on phones). Rejected.
 - **Reversibility:** High.
+
+## PD-100: Learn names the course on special courses: unit-banner eyebrow + course chip name (GAM-017)
+
+- **Date:** 2026-12-09 (PM-017, question from dev-platform after building DES-004-FU (1))
+- **Reason:** PD-098 replaced the "German · A1" caption with the top-bar chips. The course
+  chip shows the language code ("DE") and is named "Course: German", which is the same for
+  all three German courses (`en-de`, `telc-b1-en-de`, `einbuergerung-en-de`). So on Learn a
+  learner of "telc B1 Exam Prep" or "Einbürgerungstest" no longer sees, or hears, which
+  course they are on. Unintended: PD-098 meant the chips to carry course **and** level, and
+  for these courses they don't. Learners who switch between German and an exam course (Profile
+  → Course) need to tell them apart at a glance.
+- **Decision:** (ticket **GAM-017**, dev-gamification, v0.7.0, P1)
+  1. **"Special course" rule (data-driven, no hard-coded IDs):** a course is special when its
+     `title` differs from the English name of its `learningLanguage` (the same `languageName`
+     the course chip uses). Today: `en-de` "German" and `en-es` "Spanish" are general;
+     "telc B1 Exam Prep" and "Einbürgerungstest" are special. No contract change (`title`
+     already exists on `Course`).
+  2. **Visible: the unit-banner eyebrow carries the course title on special courses.** Every
+     unit banner's eyebrow reads "<course title> · Unit <n>" (rendered uppercase by the
+     `eyebrow` style, e.g. "TELC B1 EXAM PREP · UNIT 1", "EINBÜRGERUNGSTEST · UNIT 3"). General
+     courses keep "Unit <n>" exactly as DES-004 specifies. It uses the slot the "Level A1 ·"
+     prefix had before DES-004 moved the level to the chip: same row, same style, the course
+     prefix `aria-hidden`; the unit heading's accessible name stays as today ("Unit 1: …").
+     "More" (DES-004-FU FU-3) stays on the same row. If the row is too narrow, only the
+     course-title part truncates with an ellipsis; "Unit <n>" and "More" are never cut.
+     **No new row** on Learn and no change in banner height at 375 px / 100 %.
+  3. **Accessible: the course chip is named by the course title.** Its accessible name becomes
+     "Course: <course title>" ("Course: telc B1 Exam Prep", "Course: Einbürgerungstest";
+     general courses unchanged, "Course: German"). Until the course data is available (first
+     paint, course load error) it falls back to today's "Course: <language>". The chip's
+     visible code ("DE"), size (36 × 36) and tone are unchanged.
+  4. **Not used:** the Today popover (hidden behind a tap; it is about today, not the course)
+     and a course-specific visible chip code. The onboarding badges "B1" / "LiD" (PD-092 #4)
+     stay onboarding-only: on Learn a "B1" chip next to the level chip "A1 · 0 / 60" would
+     read as the learner's level.
+  5. The PD-098 #6 measure is unchanged (first node top ≤ 340 px at `scrollY` 0, new guest,
+     375 × 812); GAM-017 adds the check that the telc and Einbürgerungstest banners have the
+     same height as the `en-de` banner at 375 px.
+- **Rationale:** the eyebrow is the one place on Learn that is visible on first load and
+  repeated for every unit while scrolling, and it already held a prefix before DES-004, so the
+  layout keeps its measured height. The chip is always on screen, so naming the course there
+  fixes it for screen-reader users, who skip the decorative eyebrow prefix. Deriving
+  "special" from the title keeps future exam courses working without code changes.
+- **Alternatives considered:** keep as is (exam learners lose the course name); course chip
+  shows a short name ("telc B1", "Leben in DE") — does not fit the 36 × 36 chip beside three
+  stats at 375 px, breaks at 200 % zoom and invents names to maintain; course name in the
+  Today popover only (not visible without a tap); a new `shortTitle` course field (contract
+  change for a problem the existing `title` solves; can come later if titles grow long).
+  Rejected.
+- **Reversibility:** High (copy and one accessible name in one lane).
