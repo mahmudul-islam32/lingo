@@ -952,3 +952,46 @@ describe("SkillPathView: unit banner description (DES-004 4.05)", () => {
     expect(screen.queryByRole("button", { name: "More" })).toBeNull();
   });
 });
+
+describe("SkillPathView: course name in the unit eyebrow (GAM-017, PD-100)", () => {
+  it("special course: '<course title> · Unit n'; course part aria-hidden and the only part that truncates", () => {
+    const course: Course = { ...twoUnitCourse, title: "telc B1 Exam Prep" };
+    setup({ course });
+    const eyebrows = screen.getAllByTestId("unit-eyebrow");
+    expect(eyebrows).toHaveLength(2);
+    eyebrows.forEach((eyebrow, i) => {
+      expect(eyebrow).toHaveTextContent(`telc B1 Exam Prep · Unit ${i + 1}`, {
+        normalizeWhitespace: true,
+      });
+      expect(eyebrow).toHaveClass("eyebrow", "text-night-200", "flex", "min-w-0");
+      // No "More" on these banners: no reserved space (DES-004 note for GAM-017).
+      expect(eyebrow).not.toHaveClass("pe-14");
+      const part = within(eyebrow).getByTestId("unit-eyebrow-course");
+      expect(part).toHaveAttribute("aria-hidden", "true");
+      expect(part).toHaveClass("truncate", "min-w-0");
+      expect(eyebrow.lastElementChild).toHaveTextContent(`Unit ${i + 1}`);
+      expect(eyebrow.lastElementChild).toHaveClass("shrink-0", "whitespace-pre");
+    });
+    // Same single eyebrow row: the heading name is unchanged.
+    expect(screen.getByRole("heading", { level: 2, name: "First Steps" })).toBeInTheDocument();
+  });
+
+  it("keeps clear of 'More' (pe-14) when the banner has it", () => {
+    const course: Course = CourseSchema.parse({
+      ...unitOneCourse,
+      title: "telc B1 Exam Prep",
+      units: [{ ...unitOneCourse.units[0]!, description: "A long description. ".repeat(12) }],
+    });
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(120);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(44);
+    setup({ course });
+    expect(screen.getByRole("button", { name: "More" })).toBeInTheDocument();
+    expect(screen.getByTestId("unit-eyebrow")).toHaveClass("pe-14");
+  });
+
+  it("general course: exactly 'Unit n' (DES-004)", () => {
+    setup({ course: twoUnitCourse });
+    expect(screen.queryByTestId("unit-eyebrow")).toBeNull();
+    expect(screen.getAllByText(/^Unit [12]$/)).toHaveLength(2);
+  });
+});

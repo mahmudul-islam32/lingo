@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { closeToday, expectCourseAndLevel, openToday } from "./learn-helpers";
+import { expectNoSeriousA11yViolations } from "./axe";
 import { completeOnboarding, completeOnboardingAsSpanishGuest } from "./onboarding-helpers";
 
 /**
@@ -66,8 +67,17 @@ test("Profile → Course switches to telc B1 Exam Prep", async ({ page }) => {
   await expect(page.getByTestId("course-value")).toHaveText("telc B1 Exam Prep");
   await page.goto("/");
   // TELC-003: the course has A1, A2 and B1; with start level A1 the learner begins at A1.
-  // PD-098: the level chip carries the level (the course chip shows the language).
-  await expectCourseAndLevel(page, "German", "A1");
+  // PD-098: the level chip carries the level. GAM-017 (PD-100): the course chip is named by
+  // the course title, and every unit eyebrow starts with it.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expectCourseAndLevel(page, "telc B1 Exam Prep", "A1");
+  const eyebrow = page.getByTestId("unit-eyebrow").first();
+  await expect(eyebrow).toHaveText(/^telc B1 Exam Prep\s·\sUnit 1$/);
+  // One line, and the unit heading's name is unchanged (the course part is aria-hidden).
+  const box = (await eyebrow.boundingBox())!;
+  expect(box.height).toBeLessThanOrEqual(20);
+  await expect(page.getByRole("heading", { level: 3, name: /^Unit 1 ?: / }).first()).toBeVisible();
+  await expectNoSeriousA11yViolations(page);
 });
 
 test("telc B1: a confident learner sets the start level to B1 in Profile", async ({ page }) => {
@@ -87,7 +97,7 @@ test("telc B1: a confident learner sets the start level to B1 in Profile", async
   await expect(page.getByTestId("start-level-value")).toHaveText("B1 · telc exam");
 
   await page.goto("/");
-  await expectCourseAndLevel(page, "German", "B1");
+  await expectCourseAndLevel(page, "telc B1 Exam Prep", "B1");
 });
 
 /**
@@ -129,7 +139,7 @@ test.describe("FIX-014: no goal-date UI on courses without levels (375 px)", () 
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
     // No levels: no level chip (PD-098).
-    await expectCourseAndLevel(page, "German", null);
+    await expectCourseAndLevel(page, "Einbürgerungstest", null);
     await expect(page.getByRole("link", { name: /^Lesson 2: .*, up next/ })).toBeVisible();
     // PD-098: the Today popover still shows, without goal-date UI.
     const today = await openToday(page);

@@ -175,7 +175,14 @@ interface UnitBlockProps {
  * sits at the right end of the eyebrow row (positioned against the banner, which is
  * `relative`), saving a line; in the DOM it still follows the description it expands.
  */
-function UnitDescription({ text }: { text: string }) {
+function UnitDescription({
+  text,
+  onMore,
+}: {
+  text: string;
+  /** Tells the banner whether "More" is shown (its eyebrow keeps clear of it). */
+  onMore?: (shown: boolean) => void;
+}) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [clamped, setClamped] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -184,6 +191,9 @@ function UnitDescription({ text }: { text: string }) {
     if (!el || expanded) return;
     setClamped(el.scrollHeight > el.clientHeight + 1);
   }, [text, expanded]);
+  useLayoutEffect(() => {
+    onMore?.(clamped && !expanded);
+  }, [clamped, expanded, onMore]);
   return (
     <div className="mt-1">
       <p ref={ref} className={cn("text-body text-night-100", !expanded && "line-clamp-2")}>
@@ -215,19 +225,33 @@ function UnitDescription({ text }: { text: string }) {
  * "Unit 1: …") and is the only part that truncates; "Unit n" never shrinks, and the row
  * keeps clear of the "More" button at its right end (FU-3).
  */
-function UnitEyebrow({ prefix, number }: { prefix: string | null; number: number }) {
+function UnitEyebrow({
+  prefix,
+  number,
+  withMore,
+}: {
+  prefix: string | null;
+  number: number;
+  /** A "More" button sits at the row's right end: keep clear of it (`pe-14`). */
+  withMore: boolean;
+}) {
   if (!prefix) {
     return <span className="block eyebrow text-night-200">{unitNumberText(number)}</span>;
   }
+  // DES-004 design note for GAM-017. The " · " is its own aria-hidden span so the heading's
+  // name stays "Unit 1: …" (AC 4); visually it is one label in one style.
   return (
-    <span className="flex min-w-0 pe-14 eyebrow text-night-200" data-testid="unit-eyebrow">
+    <span
+      className={cn("flex min-w-0 eyebrow text-night-200", withMore && "pe-14")}
+      data-testid="unit-eyebrow"
+    >
       <span aria-hidden="true" className="min-w-0 truncate" data-testid="unit-eyebrow-course">
         {prefix}
       </span>
       <span aria-hidden="true" className="shrink-0 whitespace-pre">
         {" · "}
       </span>
-      <span className="shrink-0 whitespace-nowrap">{unitNumberText(number)}</span>
+      <span className="shrink-0 whitespace-pre">{unitNumberText(number)}</span>
     </span>
   );
 }
@@ -241,6 +265,7 @@ const UnitBlock = memo(function UnitBlock({
 }: UnitBlockProps) {
   const { unit, lessons, completed, total } = section;
   const headingId = `${idPrefix}-${unit.id}-title`;
+  const [hasMore, setHasMore] = useState(false);
 
   return (
     <section aria-labelledby={headingId} data-unit={unit.id} className="flex flex-col gap-4">
@@ -257,7 +282,7 @@ const UnitBlock = memo(function UnitBlock({
         {headingLevel === 2 ? (
           <>
             <p aria-hidden="true">
-              <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} />
+              <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} withMore={hasMore} />
             </p>
             <h2 id={headingId} className="mt-1 font-display text-heading break-words">
               {unit.title}
@@ -265,12 +290,12 @@ const UnitBlock = memo(function UnitBlock({
           </>
         ) : (
           <h3 id={headingId}>
-            <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} />
+            <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} withMore={hasMore} />
             <span className="sr-only">:</span>{" "}
             <span className="mt-1 block font-display text-heading break-words">{unit.title}</span>
           </h3>
         )}
-        {unit.description && <UnitDescription text={unit.description} />}
+        {unit.description && <UnitDescription text={unit.description} onMore={setHasMore} />}
         {total > 0 && (
           <div className="mt-3 flex items-center gap-3">
             <span

@@ -643,3 +643,16 @@ describe("redesign v2 headers (GAM-012 AC2, AC5)", () => {
     expect(within(button).getByText("A2 · Elementary")).toHaveClass("font-display");
   });
 });
+
+describe("course name in the unit eyebrow on a course with levels (GAM-017)", () => {
+  it("h3 name stays 'Unit 1: <title>'; the course part is hidden from it", () => {
+    const course = { ...makeLevelCourse({ A1: 2 }), title: "telc B1 Exam Prep" };
+    setup({ course });
+    const h3s = screen.getAllByRole("heading", { level: 3 });
+    expect(h3s[0]).toHaveAccessibleName("Unit 1: A1 Unit 1");
+    expect(within(h3s[0]!).getByTestId("unit-eyebrow")).toHaveTextContent(
+      "telc B1 Exam Prep · Unit 1",
+      { normalizeWhitespace: true },
+    );
+  });
+});
