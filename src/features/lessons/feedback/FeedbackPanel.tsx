@@ -9,8 +9,7 @@ import {
   isUngradedExerciseType,
   richTextToPlain,
 } from "@/contracts";
-import { Button, CheckIcon, CrossIcon, Lumi, RichText, cn } from "@/components/ui";
-import { focusForModality } from "../player/focus-modality";
+import { Button, CheckIcon, CrossIcon, RichText, cn } from "@/components/ui";
 import { INCORRECT_HEADING, pickCorrectHeading } from "./headings";
 
 export interface FeedbackPanelProps {
@@ -38,16 +37,6 @@ export function correctAnswerLanguage(
   return learningLanguage;
 }
 
-/**
- * DES-003 3.15: choice exercises mark the right option on screen, so the sheet shows no
- * "Correct answer" block for them (match pairs never reach an incorrect sheet).
- */
-const ANSWER_ON_SCREEN: ReadonlySet<Exercise["type"]> = new Set([
-  "multiple_choice",
-  "choice",
-  "match_pairs",
-]);
-
 function sentence(text: string): string {
   const trimmed = text.trim();
   return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`;
@@ -74,13 +63,9 @@ export function FeedbackPanel({
   const [heading] = useState(() => (correct ? pickCorrectHeading(random) : INCORRECT_HEADING));
   const liveRef = useRef<HTMLSpanElement>(null);
 
-  // Always announced; shown only where it is not already on screen (DES-003 3.15).
-  const announcedAnswer = !correct && result.correctAnswer ? result.correctAnswer : null;
-  const correctAnswer =
-    announcedAnswer && !ANSWER_ON_SCREEN.has(exercise.type) ? announcedAnswer : null;
+  const correctAnswer = !correct && result.correctAnswer ? result.correctAnswer : null;
   const answerLang = correctAnswerLanguage(exercise, learningLanguage, knownLanguage);
-  // Listen: the played sentence; after a wrong answer it is the "Correct answer" already.
-  const heard = exercise.type === "listen" && correct ? (exercise.answers[0] ?? null) : null;
+  const heard = exercise.type === "listen" ? (exercise.answers[0] ?? null) : null;
   // LES-015 AC 4: a correct cloze still shows the full sentence it completed.
   const completed =
     correct && exercise.type === "cloze"
@@ -96,21 +81,18 @@ export function FeedbackPanel({
 
   const parts = [ungraded ? shownHeading : correct ? heading : sentence(heading)];
   if (completed) parts.push(sentence(completed));
-  if (announcedAnswer) parts.push(`Correct answer: ${sentence(announcedAnswer)}`);
+  if (correctAnswer) parts.push(`Correct answer: ${sentence(correctAnswer)}`);
   if (heard) parts.push(`You heard: ${sentence(heard)}`);
   if (explanation) parts.push(richTextToPlain(explanation));
   const message = parts.join(" ");
 
   useEffect(() => {
-    // DES-003: no focus ring when the Check was tapped; keyboard users still see it.
-    focusForModality(continueRef.current);
+    continueRef.current?.focus();
     // Written after mount (not rendered with the region) so screen readers announce it.
     if (liveRef.current) liveRef.current.textContent = message;
     // The panel remounts for every check; announce once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const tone = correct ? "text-success-fg" : "text-danger-fg";
 
   return (
     <section
@@ -119,10 +101,11 @@ export function FeedbackPanel({
       data-outcome={correct ? "correct" : "incorrect"}
       className={cn(
         modelAnswer || transcript || explanation ? "max-h-[70dvh]" : "max-h-[50dvh]",
-        "overflow-y-auto rounded-t-banner px-4 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-fg sm:px-6",
-        // DES-003 3.14: slides up in 220 ms; the token turns it into a fade under reduced motion.
-        "animate-sheet-up",
-        correct ? "bg-success-soft" : "bg-danger-soft",
+        "overflow-y-auto border-t-2 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6",
+        "motion-safe:animate-slide-up",
+        correct
+          ? "border-success-border bg-success-soft text-success-fg"
+          : "border-danger-border bg-danger-soft text-danger-fg",
       )}
     >
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-3.5">
@@ -135,19 +118,17 @@ export function FeedbackPanel({
               correct ? "text-success" : "text-danger",
             )}
           >
-            {correct ? (
-              <CheckIcon size={24} strokeWidth={3} />
+            {ungraded ? (
+              <CheckIcon size={22} strokeWidth={3} />
+            ) : correct ? (
+              <CheckIcon size={22} strokeWidth={3} />
             ) : (
               <CrossIcon size={22} strokeWidth={3} />
             )}
           </span>
-          <h2
-            id={headingId}
-            className={cn("min-w-0 flex-1 font-display text-heading font-extrabold", tone)}
-          >
+          <h2 id={headingId} className="font-display text-[1.375rem] leading-tight font-extrabold">
             {shownHeading}
           </h2>
-          <Lumi pose={correct ? "happy" : "idle"} size="sm" />
         </div>
 
         {completed && (
@@ -160,18 +141,22 @@ export function FeedbackPanel({
         )}
 
         {correctAnswer && (
-          <p className="flex flex-col gap-0.5 break-words">
-            <span className={cn("eyebrow", tone)}>Correct answer</span>{" "}
-            <strong lang={answerLang} className="text-body-lg font-semibold text-fg hyphens-auto">
+          <p className="flex flex-col gap-1 break-words">
+            <span className={cn("eyebrow", correct ? "text-success" : "text-danger")}>
+              Correct answer:
+            </span>{" "}
+            <strong lang={answerLang} className="text-[1.0625rem] font-bold text-fg hyphens-auto">
               {correctAnswer}
             </strong>
           </p>
         )}
 
         {heard && (
-          <p className="flex flex-col gap-0.5 break-words">
-            <span className={cn("eyebrow", tone)}>You heard</span>{" "}
-            <span lang={learningLanguage} className="text-body-lg font-semibold text-fg">
+          <p className="flex flex-col gap-1 break-words">
+            <span className={cn("eyebrow", correct ? "text-success" : "text-danger")}>
+              You heard:
+            </span>{" "}
+            <span lang={learningLanguage} className="text-[1.0625rem] font-semibold text-fg">
               {heard}
             </span>
           </p>
@@ -187,7 +172,9 @@ export function FeedbackPanel({
 
         {transcript && (
           <div className="flex flex-col gap-1">
-            <span className={cn("eyebrow", tone)}>Transcript</span>
+            <span className={cn("eyebrow", correct ? "text-success" : "text-danger")}>
+              Transcript:
+            </span>
             <RichText
               text={transcript}
               lang={learningLanguage}
@@ -198,8 +185,10 @@ export function FeedbackPanel({
 
         {explanation && (
           <div className="flex flex-col gap-1" data-testid="feedback-explanation">
-            <span className={cn("eyebrow", tone)}>Explanation</span>
-            <RichText text={explanation} lang={knownLanguage} className="text-body text-fg" />
+            <span className={cn("eyebrow", correct ? "text-success" : "text-danger")}>
+              Explanation:
+            </span>
+            <RichText text={explanation} lang={knownLanguage} className="text-fg" />
           </div>
         )}
 
@@ -219,6 +208,7 @@ export function FeedbackPanel({
           size="lg"
           fullWidth
           onClick={onContinue}
+          className="mt-1"
         >
           Continue
         </Button>

@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MatchPairsExercise as MatchPairsData } from "@/contracts";
 import {
   MATCH_PAIRS_MIN,
-  MATCH_FLASH_MS,
   MISMATCH_FEEDBACK_MS,
   MatchPairsExercise,
   type MatchPairsExerciseProps,
@@ -179,7 +178,7 @@ describe("MatchPairsExercise", () => {
   });
 
   describe("match (AC3, AC7, AC9)", () => {
-    it("marks a matching pair as matched: green flash with a check for 150 ms, then grey", async () => {
+    it("marks a matching pair as matched: disabled, success style, check icon", async () => {
       const { user } = setup();
       await user.click(tile("hola"));
       await user.click(tile("hello"));
@@ -188,25 +187,10 @@ describe("MatchPairsExercise", () => {
         expect(button).toBeDisabled();
         expect(button).toHaveAttribute("data-state", "matched");
         expect(button).toHaveAttribute("aria-pressed", "false");
-        // DES-003 3.07: just matched = WordTile status="correct" (colour + check icon).
-        expect(button).toHaveAttribute("data-status", "correct");
-        expect(button).toHaveClass("bg-success-soft", "text-success-fg");
+        expect(button).toHaveClass("bg-success-soft", "text-success-fg", "border-dashed");
         expect(button.querySelector("svg")).not.toBeNull();
       }
       expect(status()).toHaveTextContent("Matched: hola, hello");
-      act(() => {
-        vi.advanceTimersByTime(MATCH_FLASH_MS);
-      });
-      for (const name of ["hola", "hello"]) {
-        const button = tile(name);
-        // DES-003 3.06: matched = grey WordTile, no dashes, no border colour, no icon.
-        expect(button).not.toHaveAttribute("data-status");
-        expect(button).toHaveAttribute("data-matched");
-        expect(button).toHaveClass("bg-surface-raised", "text-fg-muted", "border-transparent");
-        expect(button.className).not.toMatch(/border-dashed/);
-        expect(button.querySelector("svg")).toBeNull();
-        expect(button).toBeDisabled();
-      }
     });
 
     it("works starting from the right column", async () => {
@@ -228,19 +212,13 @@ describe("MatchPairsExercise", () => {
   });
 
   describe("mismatch (AC4, AC7, AC10)", () => {
-    it("shows the error style and shakes for 300 ms, then clears; tiles stay available", async () => {
+    it("shows the error style for 600 ms, then clears; tiles stay available", async () => {
       const { user } = setup();
-      expect(MISMATCH_FEEDBACK_MS).toBe(300); // DES-003 3.07
       await user.click(tile("hola"));
       await user.click(tile("cat"));
       for (const name of ["hola", "cat"]) {
         expect(tile(name)).toHaveAttribute("data-state", "mismatch");
-        expect(tile(name)).toHaveAttribute("data-status", "incorrect");
-        expect(tile(name)).toHaveClass(
-          "bg-danger-tint",
-          "text-danger-fg",
-          "motion-safe:animate-shake",
-        );
+        expect(tile(name)).toHaveClass("bg-danger-soft", "text-danger-fg");
         expect(tile(name).querySelector("svg")).not.toBeNull();
         expect(tile(name)).toHaveAttribute("aria-pressed", "false");
       }

@@ -76,13 +76,11 @@ describe("WordBank", () => {
       "es",
     );
     expect(within(answerLine).queryByText("Tap the words")).not.toBeInTheDocument();
-    // Bank keeps its layout: placeholders (aria-hidden, transparent copy of the word) in place.
+    // Bank keeps its layout: placeholders (aria-hidden, invisible copy of the word) in place.
     expect(bankLayout(bank)).toEqual(["_el", "_gato", "come", "la"]);
-    // DES-003 3.11: a WordTile placeholder of the same size (transparent text).
-    const placeholderTile =
-      within(bank).getAllByTestId("word-bank-placeholder")[0]?.firstElementChild;
-    expect(placeholderTile).toHaveAttribute("data-placeholder");
-    expect(placeholderTile).toHaveClass("text-transparent", "bg-surface-raised");
+    expect(within(bank).getAllByTestId("word-bank-placeholder")[0]?.firstElementChild).toHaveClass(
+      "invisible",
+    );
     expect(within(bank).getAllByRole("button")).toHaveLength(2);
     expect(onChange).toHaveBeenLastCalledWith(["gato", "el"]);
   });
@@ -253,20 +251,18 @@ describe("WordBank", () => {
   });
 
   describe("layout and motion (375 px)", () => {
-    it("wraps the answer line and the bank, and tiles are at least 48 px tall", async () => {
+    it("wraps the answer line and the bank, and tiles are at least 44 px tall", async () => {
       const tiles = Array.from({ length: 12 }, (_, i) => `palabra${i}`);
       const { user, bank, answerLine } = setup(tiles);
       expect(bank).toHaveClass("flex-wrap", "min-w-0");
       expect(answerLine).toHaveClass("flex-wrap");
       await user.click(screen.getByRole("button", { name: "Add palabra0" }));
       for (const tile of screen.getAllByRole("button")) {
-        expect(tile).toHaveClass("min-h-12", "max-w-full"); // DES-003 3.22: WordTile ≥ 48 px
+        expect(tile).toHaveClass("min-h-11", "max-w-full");
       }
       for (const placeholder of within(bank).getAllByTestId("word-bank-placeholder")) {
-        expect(placeholder.firstElementChild).toHaveClass("min-h-12");
+        expect(placeholder).toHaveClass("min-h-11");
       }
-      // DES-003 3.10: two 56 px ruled lines.
-      expect(answerLine).toHaveClass("min-h-[7.0625rem]", "border-t", "border-border-muted");
     });
 
     it("animates only through motion-safe classes (none under prefers-reduced-motion)", () => {

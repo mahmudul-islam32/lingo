@@ -81,7 +81,6 @@ function StubListen({
   disabled,
   onAnswerChange,
   onSkip,
-  onFooterActionChange,
 }: ExerciseComponentProps<"listen">) {
   return (
     <div data-testid="stub-exercise">
@@ -104,15 +103,6 @@ function StubListen({
       </button>
       <button type="button" disabled={disabled} onClick={() => onSkip("audio_unavailable")}>
         Audio unavailable
-      </button>
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() =>
-          onFooterActionChange?.({ label: "Skip", onPress: () => onSkip("audio_unavailable") })
-        }
-      >
-        Lose audio
       </button>
     </div>
   );

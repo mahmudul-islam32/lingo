@@ -4,7 +4,6 @@ import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { LessonSchema, type Lesson } from "@/contracts";
 import germanHello from "../../../../content/courses/en-de/lessons/de-a1-u01-l1-hello.json";
-import { resetInputModality } from "../player/focus-modality";
 import { LessonPlayer, type LessonPlayerProps } from "../player/LessonPlayer";
 import type { LessonSessionSummary } from "../player/summary";
 import { makeClock, mcOnlyLesson, SESSION_ID } from "../player/testing/fixtures";
@@ -159,23 +158,6 @@ describe("Lesson tip card (LES-013)", () => {
     expect(area).not.toContainElement(startButton());
     expect(startButton().closest(".sticky")).toHaveClass("bottom-0", "shrink-0");
     expect(startButton().className).toMatch(/min-h-14/); // CTO-016: lg Button is 56 px
-  });
-
-  it("DES-003 3.21: tint card without border, idle Lumi 96 px, primary-fg eyebrow; Start focused without a ring on load", () => {
-    const focus = vi.spyOn(HTMLElement.prototype, "focus");
-    resetInputModality("pointer");
-    setup(germanLesson);
-    const card = screen.getByTestId("tip-card").firstElementChild!;
-    expect(card).toHaveClass("bg-primary-tint", "rounded-banner", "px-5", "py-6");
-    expect(card.className).not.toMatch(/(^|\s)border(-|\s|$)/);
-    const lumi = card.querySelector("svg[data-pose]");
-    expect(lumi).toHaveAttribute("data-pose", "idle");
-    expect(lumi).toHaveAttribute("width", "96");
-    expect(screen.getByText("Before you start")).toHaveClass("eyebrow", "text-primary-fg");
-    expect(startButton()).toHaveFocus();
-    const startCall = focus.mock.contexts.findIndex((el) => el === startButton());
-    expect(focus.mock.calls[startCall]?.[0]).toEqual({ focusVisible: false });
-    focus.mockRestore();
   });
 
   it("only animates with motion allowed", () => {

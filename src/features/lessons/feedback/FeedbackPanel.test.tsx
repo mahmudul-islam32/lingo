@@ -62,26 +62,10 @@ describe("FeedbackPanel", () => {
     expect(screen.getByTestId("feedback-panel").className).toMatch(/bg-success-soft/);
   });
 
-  it("incorrect MC: 'Not quite', the answer is announced but not repeated (DES-003 3.15)", () => {
+  it("incorrect state: 'Not quite', bold answer in lang=es, live-region text", () => {
     renderPanel(result("incorrect", "Buenos días"));
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Not quite");
-    expect(screen.queryByText("Correct answer")).not.toBeInTheDocument();
-    expect(screen.queryByText("Buenos días")).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Not quite. Correct answer: Buenos días.");
-  });
-
-  it("incorrect translate: 'Correct answer' eyebrow (no colon), bold answer in lang=es", () => {
-    const translate: Exercise = {
-      id: "wb-es",
-      type: "word_bank_translate",
-      direction: "to_learning",
-      prompt: "Good morning",
-      tiles: ["Buenos", "días", "noches"],
-      answers: ["Buenos días"],
-    };
-    renderPanel(result("incorrect", "Buenos días"), translate);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Not quite");
-    expect(screen.getByText("Correct answer")).toHaveClass("eyebrow", "text-danger-fg");
+    expect(screen.getByText("Correct answer:")).toBeInTheDocument();
     const answer = screen.getByText("Buenos días");
     expect(answer.tagName).toBe("STRONG");
     expect(answer).toHaveAttribute("lang", "es");
@@ -99,20 +83,18 @@ describe("FeedbackPanel", () => {
     expect(onContinue).toHaveBeenCalledTimes(2);
   });
 
-  it("listen correct shows the sentence that was played", () => {
+  it("listen variant shows the sentence that was played, in both states", () => {
     renderPanel(result("correct", "Hola, ¿qué tal?"), listen);
-    expect(screen.getByText("You heard")).toBeInTheDocument();
+    expect(screen.getByText("You heard:")).toBeInTheDocument();
     expect(screen.getByText("Hola, ¿qué tal?")).toHaveAttribute("lang", "es");
     expect(screen.getByRole("status")).toHaveTextContent("You heard: Hola, ¿qué tal?");
   });
 
-  it("listen incorrect shows the sentence once, as the correct answer (DES-003)", () => {
+  it("listen incorrect shows both the answer and the sentence", () => {
     renderPanel(result("incorrect", "Hola, ¿qué tal?"), listen);
-    expect(screen.getAllByText("Hola, ¿qué tal?")).toHaveLength(1);
-    expect(screen.getByText("Correct answer")).toBeInTheDocument();
-    expect(screen.queryByText("You heard")).not.toBeInTheDocument();
+    expect(screen.getAllByText("Hola, ¿qué tal?")).toHaveLength(2);
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Not quite. Correct answer: Hola, ¿qué tal?",
+      "Not quite. Correct answer: Hola, ¿qué tal? You heard: Hola, ¿qué tal?",
     );
   });
 

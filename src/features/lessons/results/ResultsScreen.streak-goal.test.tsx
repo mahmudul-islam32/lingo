@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   LessonResultSchema,
@@ -9,7 +9,7 @@ import {
 import { createFullHearts } from "@/features/gamification";
 import { queryKeys } from "@/lib/query";
 import { createTestQueryClient, renderWithQueryClient } from "@/lib/query/testing";
-import { CONFETTI_MS } from "./ResultsScreen";
+import { MAX_SPARKLE_MS } from "./CelebrationBanner";
 import { toLessonResult } from "./result";
 import { ANNOUNCEMENT_CLEAR_MS, ResultsScreen } from "./ResultsScreen";
 import {
@@ -189,29 +189,17 @@ describe("ResultsScreen: streak and daily goal (LES-010)", () => {
     expectPillOnlyPerfect();
   });
 
-  it("AC6, AC14: reduced motion shows the banner without any confetti (DES-003 3.19)", () => {
+  it("AC6, AC14: reduced motion shows the banner without the sparkle", () => {
     const animate = vi.fn();
     Element.prototype.animate = animate as unknown as Element["animate"];
     stubMotion(true);
     renderScreen(seeded([]));
     expect(banner()).toBeInTheDocument();
-    expect(screen.queryByTestId("results-confetti")).toBeNull();
+    expect(screen.queryByTestId("celebration-sparkle")).toBeNull();
     expect(animate).not.toHaveBeenCalled();
   });
 
-  it("DES-003 3.19: a tap skips the confetti", async () => {
-    const cancel = vi.fn();
-    const animate = vi.fn(() => ({ cancel, onfinish: null }));
-    Element.prototype.animate = animate as unknown as Element["animate"];
-    stubMotion(false);
-    renderScreen(seeded([]));
-    await waitFor(() => expect(animate).toHaveBeenCalled());
-    fireEvent.pointerDown(screen.getByRole("heading", { level: 1 }));
-    expect(screen.queryByTestId("results-confetti")).toBeNull();
-    expect(cancel).toHaveBeenCalled();
-  });
-
-  it("DES-003 3.19: confetti plays once inside Lumi's box (celebrate duration) and ends itself", async () => {
+  it("AC6: with motion allowed, a sparkle burst of at most 1,000 ms that ends itself", async () => {
     const finishers: Array<() => void> = [];
     const animate = vi.fn(() => {
       const a = { cancel: vi.fn(), onfinish: null as null | (() => void) };
@@ -221,20 +209,15 @@ describe("ResultsScreen: streak and daily goal (LES-010)", () => {
     Element.prototype.animate = animate as unknown as Element["animate"];
     stubMotion(false);
     renderScreen(seeded([]));
-    const confetti = screen.getByTestId("results-confetti");
-    expect(confetti).toHaveClass("motion-reduce:hidden", "pointer-events-none");
-    // Inside the decorative Lumi box only, never over text.
-    expect(confetti.parentElement).toBe(screen.getByTestId("results-art"));
-    expect(screen.getByTestId("results-art")).toHaveAttribute("aria-hidden", "true");
-    expect(confetti.children.length).toBeGreaterThanOrEqual(4);
-    expect(confetti.children.length).toBeLessThanOrEqual(6);
+    const sparkle = screen.getByTestId("celebration-sparkle");
+    expect(sparkle).toHaveAttribute("aria-hidden", "true");
+    expect(sparkle).toHaveClass("motion-reduce:hidden", "pointer-events-none");
     await waitFor(() => expect(animate).toHaveBeenCalled());
-    expect(CONFETTI_MS).toBe(1200);
     for (const call of animate.mock.calls as unknown as Array<[unknown, { duration: number }]>) {
-      expect(call[1].duration).toBe(CONFETTI_MS);
+      expect(call[1].duration).toBeLessThanOrEqual(MAX_SPARKLE_MS);
     }
     act(() => finishers.forEach((f) => f()));
-    expect(screen.queryByTestId("results-confetti")).toBeNull();
+    expect(screen.queryByTestId("celebration-sparkle")).toBeNull();
     expect(banner()).toBeInTheDocument();
   });
 

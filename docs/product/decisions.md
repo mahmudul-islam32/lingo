@@ -2194,7 +2194,13 @@ together._
   screens a visible close (DES-006 `PageHeader` with close).
 - **Decision:** add it in **DES-004-FU** (dev-gamification, same lane, small; the designer's
   suggested "later pass" is brought forward):
-  1. A 44 × 44 close `IconButton` in the sheet's top-right corner, accessible name "Close".
+  1. ~~A 44 × 44 close `IconButton` in the sheet's top-right corner, accessible name
+     "Close".~~ **Amended 2026-12-09 (PM-017, designer's DES-004-FU review; placement
+     only):** a full-width secondary `Button` with the visible text "Close" at the bottom
+     of the sheet, below the level list (in thumb reach, a word rather than an icon, the same
+     pattern as the done-node popover). Its accessible name is its text, "Close", and it is
+     at least 44 px tall. Items 2–4 are unchanged; under item 3 it now comes after the level
+     list in the Tab order.
   2. Activating it closes the sheet without changing the level and returns focus to the level
      chip (same as Escape).
   3. It is in the sheet's Tab order (after the title, before or after the level list as the

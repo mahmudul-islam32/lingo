@@ -26,6 +26,6 @@ export {
   type StreakEvent,
   type StreakRowView,
 } from "./lesson-impact";
-export { CelebrationBanner } from "./CelebrationBanner";
+export { CelebrationBanner, MAX_SPARKLE_MS } from "./CelebrationBanner";
 export { ResultsGamificationRows } from "./ResultsGamificationRows";
 export { goalDateRowView, lessonsLeftText, type GoalDateRowView } from "./goal-date-row";
