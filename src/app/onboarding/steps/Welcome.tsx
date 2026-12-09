@@ -58,7 +58,7 @@ export function Welcome({
         </Button>
       }
       hero={
-        <div className="flex items-center gap-2.5" data-testid="wordmark">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2" data-testid="wordmark">
           <Lumi pose="happy" size="sm" />
           <span className="font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.02em]">
             {APP_NAME}
