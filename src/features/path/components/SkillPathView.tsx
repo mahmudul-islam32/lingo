@@ -49,7 +49,7 @@ import {
   unitProgressText,
   LEVEL_PICKER_TITLE,
   CLOSE_TEXT,
-  levelPickerRowName,
+  levelPickerCaption,
 } from "./copy";
 import { LockIcon } from "./LockIcon";
 import { PathNodeItem } from "./PathNode";
@@ -451,7 +451,11 @@ const LevelSection = memo(function LevelSection({
       <div id={panelId} className={expanded ? "flex flex-col gap-8" : "hidden"}>
         {expanded && (
           <>
-            {level.description && <p className="px-1 text-fg-muted">{level.description}</p>}
+            {/* GAM-017 design decision: a headerless (current) level's description lives in
+                the level sheet, not above its first banner. */}
+            {level.description && !headerHidden && (
+              <p className="px-1 text-fg-muted">{level.description}</p>
+            )}
             {section.units.map((unit) => (
               <UnitBlock
                 key={unit.unit.id}
@@ -824,37 +828,58 @@ export function SkillPathView({
               const stateText = LEVEL_STATE_TEXT[section.state];
               const isOpen = open.has(lvl.level);
               return (
-                <li key={lvl.level}>
+                // The card is the <li>; the button covers it (stretched with `after:`), and
+                // the level description sits under it outside the button, so the button's
+                // name and visible text stay "A1 · Beginner, 0 of 60 …" (WCAG 2.5.3) and the
+                // description is read as its description (GAM-017 design decision).
+                <li
+                  key={lvl.level}
+                  className={cn(
+                    "relative flex min-h-14 flex-col justify-center rounded-card border-2 px-4 py-2.5",
+                    "has-[:focus-visible]:focus-ring",
+                    isOpen
+                      ? "border-primary bg-primary-tint"
+                      : comingSoon
+                        ? "border-border bg-surface"
+                        : "border-border bg-surface hover:border-primary-ring",
+                  )}
+                >
                   <button
                     type="button"
                     disabled={comingSoon}
                     aria-current={isOpen ? "true" : undefined}
-                    aria-label={
-                      comingSoon
-                        ? `${lvl.title}, ${stateText}`
-                        : levelPickerRowName(lvl, section.completed, section.total, stateText)
+                    aria-describedby={
+                      lvl.description ? `${baseId}-picker-${lvl.level}-desc` : undefined
                     }
                     onClick={() => chooseLevel(lvl.level)}
                     className={cn(
-                      "flex min-h-14 w-full items-center gap-3 rounded-card border-2 px-4 py-2.5 text-left",
-                      "focus-visible:focus-ring disabled:cursor-not-allowed",
-                      isOpen
-                        ? "border-primary bg-primary-tint"
-                        : "border-border bg-surface enabled:hover:border-primary-ring",
+                      "flex w-full items-center gap-3 text-left focus-visible:outline-none",
+                      "after:absolute after:inset-0 after:rounded-card after:content-['']",
+                      "disabled:cursor-not-allowed",
                     )}
                   >
-                    <span aria-hidden="true" className="flex min-w-0 flex-1 flex-col">
+                    {/* Name = the visible text (WCAG 2.5.3): "A1 · Beginner, 0 of 60 · current". */}
+                    <span className="flex min-w-0 flex-1 flex-col">
                       <span className="text-body-lg font-bold text-fg">{lvl.title}</span>
+                      <span className="sr-only">,</span>{" "}
                       <span className="text-caption text-fg-muted">
                         {comingSoon
                           ? COMING_SOON_TEXT
-                          : `${unitProgressShortText(section.completed, section.total)} · ${stateText}`}
+                          : levelPickerCaption(section.completed, section.total, stateText)}
                       </span>
                     </span>
                     {section.state === "locked" && (
                       <LockIcon size={20} className="shrink-0 text-fg-muted" />
                     )}
                   </button>
+                  {lvl.description && (
+                    <p
+                      id={`${baseId}-picker-${lvl.level}-desc`}
+                      className="mt-0.5 line-clamp-2 text-caption text-fg-muted"
+                    >
+                      {lvl.description}
+                    </p>
+                  )}
                 </li>
               );
             })}
