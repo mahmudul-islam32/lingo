@@ -432,7 +432,8 @@ describe("Results: three stat tiles and the streak banner (AC12-15)", () => {
     expect(art).toHaveAttribute("aria-hidden", "true");
     const lumi = art.querySelector('svg[data-pose="celebrating"]');
     expect(lumi).toHaveAttribute("width", "160");
-    expect(art.querySelector(".bg-primary-tint")).toHaveClass("[@media(min-height:740px)]:size-44");
+    expect(art.querySelector(".bg-primary-tint")).toHaveClass("max-h-44", "aspect-square");
+    expect(art).toHaveClass("basis-44", "shrink", "min-h-16");
     expect(screen.queryByText(/Review my mistakes/i)).toBeNull();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Lesson saved."));
     expect(await seriousViolations(container)).toEqual([]);

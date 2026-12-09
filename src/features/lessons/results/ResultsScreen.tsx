@@ -165,17 +165,15 @@ function CelebrationArt({ confetti, onDone }: { confetti: boolean; onDone: () =>
   }, [confetti, onDone]);
 
   return (
+    // The only flexible block: 176 px when there is room, shrinking (down to 64 px) so the
+    // stats, rows and Continue always fit without scrolling (LES-022 AC 8).
     <div
       aria-hidden="true"
       data-testid="results-art"
-      className="relative flex h-28 w-full shrink-0 items-center justify-center [@media(min-height:740px)]:h-44"
+      className="relative flex min-h-16 w-full shrink basis-44 items-center justify-center"
     >
-      <span className="absolute size-28 rounded-full bg-primary-tint [@media(min-height:740px)]:size-44" />
-      <Lumi
-        pose="celebrating"
-        size="lg"
-        className="relative size-24 [@media(min-height:740px)]:size-40"
-      />
+      <span className="absolute aspect-square h-full max-h-44 rounded-full bg-primary-tint" />
+      <Lumi pose="celebrating" size="lg" className="relative h-[91%] max-h-40 w-auto" />
       {confetti && (
         <span
           ref={layerRef}
@@ -293,16 +291,16 @@ export function ResultsScreen({
     <section
       aria-labelledby={headingId}
       onPointerDown={skipCelebration}
-      className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-canvas px-4 pt-[max(1rem,env(safe-area-inset-top))] text-fg [@media(min-height:740px)]:pt-[max(1.5rem,env(safe-area-inset-top))]"
+      className="mx-auto flex h-dvh w-full max-w-md flex-col bg-canvas px-4 pt-[max(1rem,env(safe-area-inset-top))] text-fg [@media(min-height:740px)]:pt-[max(1.5rem,env(safe-area-inset-top))]"
     >
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center [@media(min-height:740px)]:gap-5">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-3 text-center [@media(min-height:740px)]:gap-5">
         <CelebrationArt confetti={celebrating && !skipped} onDone={endCelebration} />
 
         <h1
           ref={headingRef}
           id={headingId}
           tabIndex={-1}
-          className="font-display text-display text-center focus:outline-none"
+          className="shrink-0 font-display text-display text-center focus:outline-none"
         >
           {copy.heading}
         </h1>
@@ -312,7 +310,7 @@ export function ResultsScreen({
         {/* One column under 340 px (200 % zoom, DES-003 3.23), three from a phone width up. */}
         <ul
           aria-label={copy.statsLabel}
-          className="grid w-full grid-cols-1 gap-x-3 gap-y-3 min-[340px]:grid-cols-3 min-[340px]:gap-y-0"
+          className="grid w-full shrink-0 grid-cols-1 gap-x-3 gap-y-3 min-[340px]:grid-cols-3 min-[340px]:gap-y-0"
         >
           <StatTile
             as="li"
@@ -359,7 +357,7 @@ export function ResultsScreen({
         {status === "error" && (
           <div
             role="alert"
-            className="flex w-full flex-col items-center gap-2 rounded-card border-2 border-danger-border bg-danger-tint p-3 text-danger-fg"
+            className="flex w-full shrink-0 flex-col items-center gap-2 rounded-card border-2 border-danger-border bg-danger-tint p-3 text-danger-fg"
           >
             <p className="font-bold">{copy.saveError}</p>
             <Button variant="secondary" size="md" onClick={retry}>
@@ -373,7 +371,7 @@ export function ResultsScreen({
         </VisuallyHidden>
       </div>
 
-      <div className="flex flex-col gap-1 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] [@media(min-height:740px)]:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="flex shrink-0 flex-col gap-1 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] [@media(min-height:740px)]:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Button variant="primary" size="lg" fullWidth onClick={onContinue}>
           Continue
         </Button>

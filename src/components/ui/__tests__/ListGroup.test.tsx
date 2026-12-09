@@ -107,6 +107,84 @@ describe("<ListGroup /> and <ListRow /> (DES-007)", () => {
   });
 });
 
+describe("<ListRow /> heading, ids and below slot (DES-008)", () => {
+  it("renders the title as a heading with an id that can label the row's Switch", async () => {
+    function Row() {
+      const [on, setOn] = useState(true);
+      return (
+        <ListGroup label="Settings">
+          <ListRow
+            id="sound"
+            title="Sound effects"
+            titleAs="h3"
+            titleId="sound-title"
+            trailing={<Switch aria-labelledby="sound-title" checked={on} onCheckedChange={setOn} />}
+          />
+        </ListGroup>
+      );
+    }
+    render(<Row />);
+    const heading = screen.getByRole("heading", { level: 3, name: "Sound effects" });
+    expect(heading).toHaveAttribute("id", "sound-title");
+    expect(heading).toHaveClass("text-body-lg", "font-semibold");
+    expect(heading.parentElement!.tagName).toBe("DIV");
+    expect(screen.getByRole("listitem")).toHaveAttribute("id", "sound");
+    const sw = screen.getByRole("switch", { name: "Sound effects" });
+    await userEvent.click(sw);
+    expect(sw).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("keeps a link row's title heading inside the link", () => {
+    render(
+      <ListGroup>
+        <ListRow title="Review" titleAs="h3" description="3 to review" href="/review" />
+      </ListGroup>,
+    );
+    const link = screen.getByRole("link", { name: "Review 3 to review" });
+    expect(link.querySelector("h3")).toHaveTextContent("Review");
+  });
+
+  it("never puts a heading inside a button row", () => {
+    render(
+      <ListGroup>
+        <ListRow title="Start level" titleAs="h3" titleId="lvl" onClick={() => {}} />
+      </ListGroup>,
+    );
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    const button = screen.getByRole("button", { name: "Start level" });
+    expect(button.querySelector("#lvl")!.tagName).toBe("SPAN");
+    expect(button.querySelector("div")).toBeNull();
+  });
+
+  it("renders below content inside the item, outside the row's control", () => {
+    render(
+      <ListGroup>
+        <ListRow
+          title="Daily goal"
+          value="20 XP / day"
+          href="/goal"
+          below={<p role="alert">Could not save. Try again.</p>}
+        />
+      </ListGroup>,
+    );
+    const alert = screen.getByRole("alert");
+    expect(screen.getByRole("listitem")).toContainElement(alert);
+    expect(screen.getByRole("link")).not.toContainElement(alert);
+    expect(screen.getByRole("link", { name: "Daily goal 20 XP / day" })).toBeInTheDocument();
+  });
+
+  it("renders a plain span title and no id by default", () => {
+    render(
+      <ListGroup>
+        <ListRow title="Email" />
+      </ListGroup>,
+    );
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    expect(screen.getByText("Email").tagName).toBe("SPAN");
+    expect(screen.getByRole("listitem")).not.toHaveAttribute("id");
+  });
+});
+
 describe("<Switch /> (DES-007)", () => {
   function Harness({ onChange }: { onChange?: (v: boolean) => void }) {
     const [on, setOn] = useState(true);
