@@ -74,7 +74,7 @@ export function SettingsRow({
       titleId={labelId}
       value={value !== undefined ? <span data-testid={valueTestId}>{value}</span> : undefined}
       trailing={
-        <span className="-mr-2 flex items-center">
+        <span className={cn("flex items-center", control === undefined && "-mr-2")}>
           {control !== undefined ? (
             control
           ) : (
