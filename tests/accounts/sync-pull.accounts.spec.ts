@@ -71,7 +71,7 @@ test("a second device carries on where the first left off", async ({ browser }) 
   });
   expect(xpOnB).toBeGreaterThan(xpBefore);
   await expect(
-    a.getByRole("link", { name: nodeNamePattern(GERMAN_LESSONS[next]!, "completed") }),
+    a.getByRole("button", { name: nodeNamePattern(GERMAN_LESSONS[next]!, "completed") }),
   ).toBeVisible();
 });
 
@@ -100,7 +100,7 @@ test("an existing account and a guest: Learn shows A, B and C done (PLT-013 AC 1
   expect(await learnTotalXp(page)).toBe(10 + 15 + 10 + 15);
   for (const i of [0, 1, 2]) {
     await expect(
-      page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSONS[i]!, "completed") }),
+      page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSONS[i]!, "completed") }),
     ).toBeVisible();
   }
 });
