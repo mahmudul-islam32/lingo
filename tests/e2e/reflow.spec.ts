@@ -24,9 +24,54 @@ test("welcome step has no horizontal overflow at 188 × 406 (9.7)", async ({ pag
   expect((await wordmark.boundingBox())!.width).toBeLessThanOrEqual(188);
 });
 
+test("DES-006 6.O15: every onboarding step reflows at 188 × 406", async ({ page }) => {
+  await page.goto("/onboarding");
+  await expect(page.getByTestId("welcome-hero")).toBeVisible();
+  // The 192 px halo shrinks to 128 px under 240 px.
+  const halo = page.getByTestId("welcome-hero").locator("> div");
+  expect((await halo.boundingBox())!.width).toBe(128);
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Get started" }).click();
+  await expect(page.getByRole("radio", { name: "German" })).toBeVisible();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  const back = (await page.getByRole("button", { name: "Back" }).boundingBox())!;
+  expect(back.width).toBe(44);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("radio", { name: "A1 · Beginner" })).toBeVisible();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("radio", { name: "Regular 20 XP" }).click();
+  await expect(page.getByTestId("goal-minutes")).toHaveText("About 10 minutes a day");
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  // The footer button is reachable by scrolling.
+  await page.getByRole("button", { name: "Start learning" }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Start learning" })).toBeInViewport();
+});
+
 test.describe("after onboarding at 188 px", () => {
   test.beforeEach(async ({ page }) => {
     await completeOnboarding(page);
+  });
+
+  test("goal-date dialog: the close button never covers the title (DES-006)", async ({ page }) => {
+    await page.goto("/profile?edit=goal-date");
+    const dialog = page.getByRole("dialog", { name: "Your goal date" });
+    await expect(dialog).toBeVisible();
+    // The text itself (the span's box includes the room reserved for the button).
+    const title = await dialog.getByTestId("goal-date-dialog-title").evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    });
+    const close = (await dialog.getByRole("button", { name: "Close" }).boundingBox())!;
+    const overlaps =
+      title.x < close.x + close.width &&
+      close.x < title.x + title.width &&
+      title.y < close.y + close.height &&
+      close.y < title.y + title.height;
+    expect(overlaps).toBe(false);
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 
   for (const [name, path] of [

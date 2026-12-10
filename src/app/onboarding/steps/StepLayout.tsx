@@ -127,7 +127,7 @@ export function StepLayout({
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="mt-4 font-display text-title text-balance outline-none"
+        className="mt-4 font-display text-title outline-none"
       >
         {title}
       </h1>

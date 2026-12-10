@@ -78,7 +78,7 @@ export function Welcome({
           id={headingId}
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-display text-balance outline-none"
+          className="font-display text-display outline-none"
         >
           {title}
         </h1>
