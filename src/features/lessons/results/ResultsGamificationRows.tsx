@@ -12,9 +12,23 @@ export function streakTitle(days: number): string {
 }
 
 /**
- * Coral-tint streak banner (design v2): flame, "<n>-day streak!" and the existing row
- * line ("Streak extended!" / "Streak started!"). Screen readers read the same text as
- * before ("Streak extended! 2 days"): the big title is a visual restatement.
+ * DES-003 3.18: the streak, daily-goal and goal-date rows form ONE white card (they stay
+ * separate `<li>`s of the "Lesson stats" list, AC 9): the first row opens the card 20 px
+ * (12 px on short screens) under the stat tiles, the following rows sit under a 1 px
+ * divider inset 16 px, and the last row closes it with the 3D edge.
+ */
+const CARD_ROW =
+  "col-span-full min-w-0 border-x-2 border-border bg-surface text-left " +
+  "last:rounded-b-card last:border-b-2 last:shadow-3d-card";
+const CARD_FIRST = "mt-3 rounded-t-card border-t-2 [@media(min-height:740px)]:mt-5";
+const DIVIDER = "mx-4 h-px bg-border";
+/** Rows after the first overlap it by 1 px so the side borders never show a seam. */
+const CARD_NEXT = "-mt-px";
+
+/**
+ * Streak row (DES-003): flame, "<n>-day streak!" and the existing row line ("Streak
+ * extended!" / "Streak started!"). Screen readers read the same text as before ("Streak
+ * extended! 2 days"): the big title is a visual restatement.
  */
 function StreakRow({ row }: { row: StreakRowView }) {
   const celebrate = row.event !== null;
@@ -23,22 +37,22 @@ function StreakRow({ row }: { row: StreakRowView }) {
     <li
       data-celebrate={celebrate ? "true" : "false"}
       data-testid="streak-row"
-      className="col-span-full flex min-w-0 items-center gap-3.5 rounded-tile bg-accent-tint px-4 py-2.5 text-left"
+      className={cn(CARD_ROW, CARD_FIRST, "flex items-center gap-3 px-4 py-3.5")}
     >
       <FlameIcon
-        size={32}
+        size={28}
         className={cn("shrink-0", unavailable ? "text-fg-subtle" : "text-accent")}
       />
-      <div className="flex min-w-0 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-col">
         {row.days !== null && (
-          <span aria-hidden="true" className="text-[1.0625rem] font-extrabold text-accent-fg">
+          <span aria-hidden="true" className="text-body-lg font-bold text-fg">
             {streakTitle(row.days)}
           </span>
         )}
         <span
           className={cn(
-            "text-sm",
-            unavailable ? "font-bold text-accent-fg" : "text-accent-fg",
+            "text-body",
+            unavailable ? "font-bold text-fg" : "text-fg-muted",
             // "Streak" alone repeats the title, so it is only read, not shown.
             !celebrate && !unavailable && "sr-only",
           )}
@@ -46,7 +60,7 @@ function StreakRow({ row }: { row: StreakRowView }) {
           {row.label}
         </span>
         {unavailable && (
-          <span aria-hidden="true" className="text-sm font-bold text-accent-fg">
+          <span aria-hidden="true" className="text-body text-fg-muted">
             {row.value}
           </span>
         )}
@@ -57,15 +71,14 @@ function StreakRow({ row }: { row: StreakRowView }) {
 }
 
 /**
- * Daily-goal bar look (FIX-010, design v2): the XP gold fill (`xp-gold`, #F5B400) instead
- * of the shared `xp` tone (dark gold). Gold on the `track` is only ~1.5:1 and the darker
- * `xp-edge` ~1.9:1, both under the 3:1 non-text minimum, so the fill gets a 2px inset
- * edge in `xp` (#8A6200, ~4.4:1 on the track and ~5.6:1 on the white card); see
- * `goal-bar.test.ts`. Styled from here through child selectors so the shared
- * `ProgressBar` stays unchanged.
+ * Daily-goal bar look: the XP gold fill (`xp-gold`, #F5B400) instead of the shared `xp`
+ * tone (dark gold), 8 px, no outline (DES-003 3.18; FIX-010 had a 2 px `xp` edge). Gold
+ * on the track is under 3:1, so the bar is decorative support only: the same value is
+ * always given as text right above it ("15 / 20 XP", WCAG 1.4.11 does not apply to a
+ * graphic whose information is also in adjacent text); see `goal-bar.test.ts`. Styled
+ * from here through a child selector so the shared `ProgressBar` stays unchanged.
  */
-export const GOAL_BAR_FILL_CLASS =
-  "[&>div]:bg-xp-gold [&>div]:shadow-[inset_0_0_0_2px_var(--color-xp)]";
+export const GOAL_BAR_FILL_CLASS = "[&>div]:bg-xp-gold";
 
 function GoalRow({ row }: { row: GoalRowView }) {
   const labelId = useId();
@@ -73,37 +86,37 @@ function GoalRow({ row }: { row: GoalRowView }) {
   return (
     <li
       data-celebrate={row.newlyReached ? "true" : "false"}
-      className="col-span-full flex min-w-0 flex-col gap-2 rounded-tile border-2 border-border bg-surface px-4 py-2 text-left shadow-3d-card"
+      className={cn(CARD_ROW, CARD_NEXT, "flex flex-col")}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span
-          id={labelId}
-          className={cn("text-sm font-bold", row.newlyReached ? "text-fg" : "text-fg-muted")}
-        >
-          {row.label}
-        </span>
-        <span className="inline-flex items-center gap-1 font-display text-lg font-bold text-xp tabular-nums">
-          {showCheck && (
-            <span className="text-success" data-testid="goal-check">
-              <CheckIcon size={18} />
-            </span>
-          )}
-          <span aria-hidden="true">{row.value}</span>
-          <VisuallyHidden>
-            {row.srValue}
-            {showCheck ? ", reached" : ""}
-          </VisuallyHidden>
-        </span>
+      <div aria-hidden="true" className={DIVIDER} />
+      <div className="flex flex-col gap-2 px-4 pt-3 pb-4">
+        <div className="flex items-center justify-between gap-2">
+          <span id={labelId} className="text-body font-semibold text-fg">
+            {row.label}
+          </span>
+          <span className="inline-flex items-center gap-1 text-body font-bold text-xp tabular-nums">
+            {showCheck && (
+              <span className="text-success" data-testid="goal-check">
+                <CheckIcon size={18} />
+              </span>
+            )}
+            <span aria-hidden="true">{row.value}</span>
+            <VisuallyHidden>
+              {row.srValue}
+              {showCheck ? ", reached" : ""}
+            </VisuallyHidden>
+          </span>
+        </div>
+        <ProgressBar
+          value={row.goal.earnedXp}
+          max={row.goal.goalXp}
+          labelledBy={labelId}
+          valueText={row.srValue}
+          size="sm"
+          tone="xp"
+          className={GOAL_BAR_FILL_CLASS}
+        />
       </div>
-      <ProgressBar
-        value={row.goal.earnedXp}
-        max={row.goal.goalXp}
-        labelledBy={labelId}
-        valueText={row.srValue}
-        size="md"
-        tone="xp"
-        className={GOAL_BAR_FILL_CLASS}
-      />
     </li>
   );
 }
@@ -123,21 +136,26 @@ function GoalDateRow({ status }: { status: GoalPlanStatus | null | undefined }) 
     <li
       data-testid="goal-date-row"
       data-status={status?.status}
-      className="col-span-full flex min-w-0 items-center gap-2 rounded-tile border-2 border-border bg-surface px-4 py-2 text-left shadow-3d-card"
+      className={cn(CARD_ROW, CARD_NEXT, "flex flex-col")}
     >
-      {view.kind === "reached" ? (
-        <>
-          <CheckIcon size={18} className="shrink-0 text-success" data-testid="goal-date-check" />
-          <span className="min-w-0 text-sm font-bold break-words text-success-fg">{view.text}</span>
-        </>
-      ) : (
-        <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2">
-          <span className="text-sm font-bold break-words text-fg-muted">{view.label}</span>{" "}
-          <span className="text-sm font-bold whitespace-nowrap text-fg tabular-nums">
-            {view.value}
+      <div aria-hidden="true" className={DIVIDER} />
+      <div className="flex min-w-0 items-center gap-2 px-4 pt-2.5 pb-3">
+        {view.kind === "reached" ? (
+          <>
+            <CheckIcon size={18} className="shrink-0 text-success" data-testid="goal-date-check" />
+            <span className="min-w-0 text-body font-bold break-words text-success-fg">
+              {view.text}
+            </span>
+          </>
+        ) : (
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2">
+            <span className="text-body font-semibold break-words text-fg-muted">{view.label}</span>{" "}
+            <span className="text-body font-bold whitespace-nowrap text-fg tabular-nums">
+              {view.value}
+            </span>
           </span>
-        </span>
-      )}
+        )}
+      </div>
     </li>
   );
 }

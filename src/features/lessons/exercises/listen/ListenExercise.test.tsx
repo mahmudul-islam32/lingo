@@ -18,8 +18,8 @@ import {
   stubSpeechSynthesis,
   type MediaPlayBehaviour,
 } from "../../test-utils/speech-synthesis";
-import type { ExerciseComponentProps } from "../types";
-import { ListenExercise } from "./ListenExercise";
+import type { ExerciseComponentProps, ExerciseFooterAction } from "../types";
+import { AUDIO_UNAVAILABLE_BODY, AUDIO_UNAVAILABLE_TITLE, ListenExercise } from "./ListenExercise";
 
 const exercise: ListenData = ListenExerciseSchema.parse({
   id: "ex-listen",
@@ -88,6 +88,7 @@ function setup(
     onAnswerChange: vi.fn<(answer: AnswerInputOfType<"listen"> | null) => void>(),
     onSkip: vi.fn(),
     onComplete: vi.fn(),
+    onFooterActionChange: vi.fn<(action: ExerciseFooterAction | null) => void>(),
   };
   const user = userEvent.setup();
   const view = render(<ListenExercise {...props} audio={audio} random={() => 0.999} />);
@@ -96,7 +97,16 @@ function setup(
 }
 
 const playButton = () => screen.getByRole("button", { name: "Play audio" });
-const slowButton = () => screen.getByRole("button", { name: "Slow 0.7× speed" });
+const slowButton = () => screen.getByRole("button", { name: "Play slowly 0.7×" });
+
+/** DES-003 3.13: "Skip" lives in the player's footer; the exercise hands it over. */
+async function pressFooterSkip(props: ExerciseComponentProps<"listen">) {
+  const report = vi.mocked(props.onFooterActionChange!);
+  await waitFor(() => expect(report).toHaveBeenCalled());
+  const action = report.mock.lastCall?.[0];
+  expect(action?.label).toBe("Skip");
+  act(() => action?.onPress());
+}
 
 afterEach(() => {
   cleanup(); // unmount (stops audio) while the media stubs are still installed
@@ -112,7 +122,7 @@ describe("ListenExercise", () => {
     expect(heading).toHaveAttribute("id", "exercise-heading");
     expect(heading).toHaveAttribute("tabindex", "-1");
     expect(playButton()).toBeInTheDocument();
-    const slowText = `Slow ${CONTENT_RULES.slowPlaybackRate}×`;
+    const slowText = `${CONTENT_RULES.slowPlaybackRate}×`;
     expect(slowButton()).toHaveTextContent(slowText);
     // WCAG 2.5.3 (LES-014 AC 9): the accessible name contains the visible text.
     expect(slowButton().getAttribute("aria-label")).toContain(slowText);
@@ -147,7 +157,7 @@ describe("ListenExercise", () => {
     const { playSpy, user } = setup(() => mode);
     await waitFor(() => expect(playSpy).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(playButton()).not.toHaveAttribute("aria-busy"));
-    expect(screen.queryByText("Audio isn't available right now.")).not.toBeInTheDocument();
+    expect(screen.queryByText(AUDIO_UNAVAILABLE_TITLE)).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(speech.speak).not.toHaveBeenCalled();
 
@@ -207,7 +217,7 @@ describe("ListenExercise", () => {
     expect(first?.lang).toBe("es-MX");
     expect(first?.voice?.lang).toBe("es-MX");
     expect(first?.rate).toBe(1);
-    expect(screen.queryByText("Audio isn't available right now.")).not.toBeInTheDocument();
+    expect(screen.queryByText(AUDIO_UNAVAILABLE_TITLE)).not.toBeInTheDocument();
     expect(playButton()).not.toHaveAttribute("aria-busy");
 
     await user.click(slowButton());
@@ -260,41 +270,44 @@ describe("ListenExercise", () => {
     async ({ learningLanguage, data, voices }) => {
       const speech = stubSpeechSynthesis(voices.map((lang) => fakeVoice(lang)));
       const { props, user } = setup("error", { data, learningLanguage, voiceTimeoutMs: 0 });
-      expect(await screen.findByText("Audio isn't available right now.")).toBeInTheDocument();
+      expect(await screen.findByText(AUDIO_UNAVAILABLE_TITLE)).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Play audio" })).not.toBeInTheDocument();
       expect(speech.speak).not.toHaveBeenCalled();
-      // Check stays disabled: the answer is cleared and the tiles are locked.
+      // DES-003 3.13: the answer is cleared; Slow, answer line and bank are hidden.
       await waitFor(() => expect(props.onAnswerChange).toHaveBeenLastCalledWith(null));
-      for (const tile of within(screen.getByRole("group", { name: "Word bank" })).getAllByRole(
-        "button",
-      )) {
-        expect(tile).toBeDisabled();
-      }
-      await user.click(screen.getByRole("button", { name: "Skip" }));
+      expect(screen.queryByRole("button", { name: "Play slowly 0.7×" })).toBeNull();
+      expect(screen.queryByRole("group", { name: "Word bank" })).toBeNull();
+      expect(screen.queryByRole("group", { name: "Your answer" })).toBeNull();
+      expect(screen.getByText(AUDIO_UNAVAILABLE_BODY)).toBeInTheDocument();
+      void user;
+      await pressFooterSkip(props);
       expect(props.onSkip).toHaveBeenCalledWith("audio_unavailable");
     },
   );
 
   it("treats a browser without speech synthesis like no voice", async () => {
     stubNoSpeechSynthesis();
-    const { props, user } = setup("error", { voiceTimeoutMs: 0 });
-    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    const { props } = setup("error", { voiceTimeoutMs: 0 });
+    await screen.findByText(AUDIO_UNAVAILABLE_TITLE);
+    await pressFooterSkip(props);
     expect(props.onSkip).toHaveBeenCalledWith("audio_unavailable");
   });
 
-  it("shows a small decorative Lumi ember beside the unavailable message (FIX-005)", async () => {
+  it("shows a centred state: ember Lumi 96 px on a 128 px circle, h3 and body (DES-003 3.13)", async () => {
     stubNoSpeechSynthesis();
     setup("error", { voiceTimeoutMs: 0 });
-    const message = await screen.findByText("Audio isn't available right now.");
-    const status = message.closest('[role="status"]') as HTMLElement;
+    const title = await screen.findByRole("heading", { level: 3, name: AUDIO_UNAVAILABLE_TITLE });
+    const status = title.closest('[role="status"]') as HTMLElement;
     expect(status).not.toBeNull();
+    expect(status).toHaveClass("my-auto", "items-center", "text-center");
+    expect(within(status).getByText(AUDIO_UNAVAILABLE_BODY)).toBeInTheDocument();
     const lumi = status.querySelector("svg[data-pose]");
     expect(lumi).toHaveAttribute("data-pose", "ember");
-    expect(lumi).toHaveAttribute("width", "48");
+    expect(lumi).toHaveAttribute("width", "96");
     expect(lumi).toHaveAttribute("aria-hidden", "true");
-    // Beside the message (same row), Skip below.
-    expect(lumi!.parentElement).toBe(message.parentElement);
-    expect(within(status).getByRole("button", { name: "Skip" })).toBeInTheDocument();
+    expect(lumi!.parentElement).toHaveClass("size-32", "rounded-full", "bg-surface-raised");
+    // The action is the footer's "Skip", not a button inside the state.
+    expect(within(status).queryByRole("button")).toBeNull();
   });
 
   it("reports the ordered tiles as a listen answer", async () => {
@@ -332,10 +345,10 @@ describe("ListenExercise", () => {
   it("Play and Slow are at least 48 px and side by side", () => {
     stubSpeechSynthesis([fakeVoice("es-ES")]);
     setup("pending");
-    expect(playButton()).toHaveClass("min-h-14", "size-24"); // LES-021: 96 px speaker
-    expect(slowButton()).toHaveClass("min-h-14", "min-w-12", "size-16"); // LES-021: 64 px
+    expect(playButton()).toHaveClass("size-24"); // DES-003 3.12: 96 px speaker
+    expect(slowButton()).toHaveClass("size-14", "min-w-14"); // DES-003 3.12: 56 px
     expect(playButton().parentElement).toBe(slowButton().parentElement);
-    expect(playButton().parentElement).toHaveClass("flex", "items-center");
+    expect(playButton().parentElement).toHaveClass("flex", "items-end", "gap-3");
   });
 
   it("locks Play, Slow and tiles when disabled", async () => {
@@ -391,7 +404,7 @@ describe("ListenExercise in German (LES-014, PD-034)", () => {
       fakeVoice("en-DE"),
     ]);
     setup("error", { data: german, learningLanguage: "de", voiceTimeoutMs: 0 });
-    expect(await screen.findByText("Audio isn't available right now.")).toBeInTheDocument();
+    expect(await screen.findByText(AUDIO_UNAVAILABLE_TITLE)).toBeInTheDocument();
     expect(speech.speak).not.toHaveBeenCalled();
   });
 
