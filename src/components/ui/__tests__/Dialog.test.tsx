@@ -110,4 +110,20 @@ describe("Dialog", () => {
     unmount();
     expect(document.body.style.overflow).toBe("");
   });
+
+  it("never grows taller than the screen: a tall dialog scrolls inside (DES-009 9.9)", () => {
+    render(
+      <Dialog open onClose={() => {}} title="Choose a level">
+        <ul>
+          {Array.from({ length: 20 }, (_, i) => (
+            <li key={i}>Level {i}</li>
+          ))}
+        </ul>
+      </Dialog>,
+    );
+    const panel = screen.getByRole("dialog", { name: "Choose a level" });
+    // The panel is capped by its fixed, 16 px-padded frame and scrolls its own content.
+    expect(panel).toHaveClass("max-h-full", "overflow-y-auto", "overscroll-contain");
+    expect(panel.parentElement).toHaveClass("fixed", "inset-0", "p-4");
+  });
 });
