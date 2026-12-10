@@ -298,6 +298,25 @@ describe("ResultsScreen", () => {
       expect(frames.pending()).toBe(0);
     });
 
+    it("never shows more XP than earned on any frame (clamped spring)", () => {
+      stubMotion(false);
+      const frames = stubFrames();
+      setup();
+      frames.frame(1000);
+      const seen: number[] = [];
+      for (let ms = 10; ms <= MAX_COUNT_UP_MS; ms += 10) {
+        frames.frame(1000 + ms);
+        seen.push(Number(visibleXp()));
+      }
+      // The unclamped spring overshoots 15 (it showed 16 in the browser).
+      expect(
+        Math.max(...Array.from({ length: 60 }, (_, i) => 15 * easeSpring(i / 60))),
+      ).toBeGreaterThan(15.5);
+      expect(Math.max(...seen)).toBe(15);
+      expect(seen.every((v) => v <= 15)).toBe(true);
+      expect(seen.at(-1)).toBe(15);
+    });
+
     it("a tap anywhere jumps to the final value (DES-003 3.19)", () => {
       stubMotion(false);
       const frames = stubFrames();
