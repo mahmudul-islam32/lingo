@@ -6,7 +6,7 @@ import type { LanguageCode } from "@/contracts";
 import { getDefaultListenAudio } from "../../audio/listen-audio";
 import type { SpeechFallback } from "../../audio/speech-fallback";
 import { usePromptSpeech } from "../../audio/use-prompt-speech";
-import { languageName } from "../language-name";
+import { readableLanguageName } from "../language-name";
 import type { ExerciseComponentProps } from "../types";
 import { WordBank } from "../word-bank/WordBank";
 
@@ -17,9 +17,16 @@ export type WordBankTranslateExerciseProps = ExerciseComponentProps<"word_bank_t
   speech?: SpeechFallback;
 };
 
-/** "Write this in German" (DES-003 mock-up): the target language of the answer. */
+/** Heading when the answer language has no readable name (PD-096 §3). */
+export const TRANSLATE_HEADING_FALLBACK = "Translate this sentence";
+
+/**
+ * "Write this in German" (DES-003 mock-up, PD-096): the target language of the answer. A raw
+ * code never shows: without a readable name it is "Translate this sentence".
+ */
 export function translateHeading(answerLang: LanguageCode): string {
-  return `Write this in ${languageName(answerLang)}`;
+  const name = readableLanguageName(answerLang);
+  return name ? `Write this in ${name}` : TRANSLATE_HEADING_FALLBACK;
 }
 
 /** Accessible name of the prompt speaker button. */
