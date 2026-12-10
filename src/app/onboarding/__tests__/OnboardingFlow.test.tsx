@@ -629,8 +629,16 @@ describe("DES-006 onboarding v3", () => {
     const caption = screen.getByTestId("goal-minutes");
     expect(caption.tagName).toBe("P");
     expect(caption).toHaveAttribute("aria-live", "polite");
-    // No goal yet: empty, no icon.
+    // No goal yet: empty, no icon; the line is reserved.
     expect(caption).toBeEmptyDOMElement();
+    expect(caption).toHaveClass("min-h-[1.375rem]", "justify-center");
+    // In the footer, directly above "Start learning" (DES-006 6.O13 fix).
+    const start = screen.getByRole("button", { name: "Start learning" });
+    expect(caption.parentElement).toBe(start.parentElement);
+    expect(caption.nextElementSibling).toBe(start);
+    expect(screen.getByRole("radiogroup", { name: "Choose a daily goal" })).not.toContainElement(
+      caption,
+    );
     await user.click(screen.getByRole("radio", { name: "Regular 20 XP" }));
     expect(screen.getByTestId("goal-minutes")).toBe(caption);
     expect(caption).toHaveTextContent("About 10 minutes a day");

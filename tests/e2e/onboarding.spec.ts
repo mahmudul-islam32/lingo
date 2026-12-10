@@ -235,5 +235,14 @@ test.describe("onboarding at 375 × 667 (criterion 13)", () => {
     await expect(h1(page)).toHaveText(GOAL);
     await expect(page.getByRole("radio")).toHaveCount(4);
     await expectStepFits(page, "Start learning");
+    // DES-006 6.O13: the minutes caption sits above the button, visible without scrolling.
+    await page.getByRole("radio", { name: "Regular 20 XP" }).click();
+    const caption = page.getByTestId("goal-minutes");
+    await expect(caption).toHaveText("About 10 minutes a day");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(caption).toBeInViewport({ ratio: 1 });
+    const button = (await page.getByRole("button", { name: "Start learning" }).boundingBox())!;
+    const line = (await caption.boundingBox())!;
+    expect(line.y + line.height).toBeLessThanOrEqual(button.y);
   });
 });

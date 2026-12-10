@@ -55,6 +55,21 @@ export function GoalStep({
       eyebrow={GOAL_EYEBROW}
       footer={
         <>
+          {/* DES-006 6.O13: first in the footer, right above "Start learning", so it is
+              visible without scrolling (375 × 667). In the DOM from the first render, so
+              every change is announced; `min-h` keeps the line while it is empty. */}
+          <p
+            aria-live="polite"
+            data-testid="goal-minutes"
+            className="flex min-h-[1.375rem] items-center justify-center gap-2 text-body text-fg-muted"
+          >
+            {selected !== null && (
+              <>
+                <ClockIcon />
+                <span>{GOAL_COPY[selected].minutes}</span>
+              </>
+            )}
+          </p>
           {saveFailed && (
             <p
               role="alert"
@@ -88,19 +103,6 @@ export function GoalStep({
         value={selected}
         onChange={onSelect}
       />
-      {/* DES-006 6.O13: in the DOM from the first render, so every change is announced. */}
-      <p
-        aria-live="polite"
-        data-testid="goal-minutes"
-        className="mt-4 flex items-center gap-2 text-body text-fg-muted"
-      >
-        {selected !== null && (
-          <>
-            <ClockIcon />
-            <span>{GOAL_COPY[selected].minutes}</span>
-          </>
-        )}
-      </p>
     </StepLayout>
   );
 }
