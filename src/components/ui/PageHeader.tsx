@@ -80,7 +80,9 @@ export function PageHeader({
       data-size={resolvedSize}
       className={cn("bg-canvas pb-2", sticky && "sticky top-0 z-10", className)}
     >
-      <div className="flex min-h-14 items-center gap-2">
+      {/* DES-009 9.10: py-1.5 keeps a wrapped title (200 % zoom) off the top edge; a
+          one-line row is still 56 px (44 px controls + 12 px fit within min-h-14). */}
+      <div className="flex min-h-14 items-center gap-2 py-1.5">
         {back}
         <Heading
           id={headingId}
