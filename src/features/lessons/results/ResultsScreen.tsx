@@ -1,14 +1,24 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { isReviewResult, type GoalPlanStatus, type LessonResult } from "@/contracts";
-import { BoltIcon, Button, Lumi, StatTile, VisuallyHidden } from "@/components/ui";
+import {
+  BoltIcon,
+  Button,
+  CheckIcon,
+  Lumi,
+  MOTION,
+  StatTile,
+  VisuallyHidden,
+  type IconProps,
+} from "@/components/ui";
 import { useProgressInputs } from "@/features/gamification";
 import { CelebrationBanner } from "./CelebrationBanner";
 import { formatAccuracy, formatDuration } from "./format";
 import { computeLessonImpact } from "./lesson-impact";
-import { ResultsGamificationRows, hasGoalDateRow } from "./ResultsGamificationRows";
-import { useCountUp } from "./use-count-up";
+import { focusForModality } from "../player/focus-modality";
+import { ResultsGamificationRows } from "./ResultsGamificationRows";
+import { canAnimateCountUp, useCountUp } from "./use-count-up";
 import { useSaveResult, type SaveLessonResult } from "./use-save-result";
 
 export interface ResultsScreenProps {
@@ -78,26 +88,112 @@ const REVIEW_COPY: ResultsCopy = {
 /** How long the celebration stays in the live region before it is emptied (FIX-010). */
 export const ANNOUNCEMENT_CLEAR_MS = 1000;
 
-/** Decorative confetti around Lumi's circle (design v2 screen 6): static, no motion. */
+/** Confetti length (DES-003 3.19: `--duration-celebrate`, once, skippable). */
+export const CONFETTI_MS = MOTION.duration.celebrate;
+
+/**
+ * 4–6 token-coloured squares (8–12 px) inside Lumi's box only, never behind text
+ * (DES-003 3.19). Positions are percentages of the box (343 × 176 at 375 px).
+ */
 const CONFETTI = [
-  { className: "top-2.5 left-1.5 size-3.5 rotate-[20deg] rounded-[4px] bg-accent" },
-  { className: "top-7 right-1 size-3 rounded-full bg-xp-gold" },
-  { className: "bottom-[1.125rem] left-0 size-2.5 rounded-full bg-night-500" },
-  { className: "right-[1.375rem] bottom-1.5 size-3.5 -rotate-[15deg] rounded-[4px] bg-pink-400" },
+  { left: "20%", top: "11%", size: 12, rotate: 20, color: "bg-accent" },
+  { left: "76%", top: "17%", size: 10, rotate: 0, color: "bg-xp-gold" },
+  { left: "18%", top: "74%", size: 9, rotate: 45, color: "bg-night-500" },
+  { left: "79%", top: "73%", size: 12, rotate: -15, color: "bg-pink-400" },
+  { left: "9%", top: "42%", size: 8, rotate: 30, color: "bg-success" },
+  { left: "88%", top: "45%", size: 9, rotate: -30, color: "bg-accent" },
 ] as const;
 
-function CelebrationArt({ compact = false }: { compact?: boolean }) {
+/** Whether the confetti may play: Web Animations API and no reduced motion. */
+export function canPlayConfetti(): boolean {
+  if (!canAnimateCountUp()) return false;
+  return typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
+}
+
+/** Clock for the "Time" tile (decorative; the label says "Time"). */
+function ClockIcon({ size = 20, ...props }: IconProps) {
   return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
+
+/**
+ * Lumi `celebrating` (160 px) on a 176 px indigo-tint circle; on short screens (< 740 px)
+ * 96 px on 112 px so everything fits 375 × 667. The confetti plays once inside this box.
+ */
+function CelebrationArt({ confetti, onDone }: { confetti: boolean; onDone: () => void }) {
+  const layerRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!confetti || !layerRef.current) return;
+    const pieces = Array.from(layerRef.current.children) as HTMLElement[];
+    const animations = pieces.map((piece, i) => {
+      const rotate = CONFETTI[i]?.rotate ?? 0;
+      return piece.animate(
+        [
+          { opacity: 0, transform: `rotate(${rotate}deg) scale(0)` },
+          { opacity: 1, transform: `rotate(${rotate}deg) scale(1)`, offset: 0.25 },
+          { opacity: 1, transform: `rotate(${rotate + 20}deg) scale(1)`, offset: 0.7 },
+          { opacity: 0, transform: `rotate(${rotate + 30}deg) scale(0.8)` },
+        ],
+        {
+          duration: CONFETTI_MS,
+          delay: i * 40,
+          easing: `cubic-bezier(${MOTION.ease.outSoft.join(",")})`,
+          fill: "forwards",
+        },
+      );
+    });
+    const last = animations[animations.length - 1];
+    if (last) last.onfinish = onDone;
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [confetti, onDone]);
+
+  return (
+    // The only flexible block: 176 px when there is room, shrinking (down to 64 px) so the
+    // stats, rows and Continue always fit without scrolling (LES-022 AC 8).
     <div
       aria-hidden="true"
       data-testid="results-art"
-      className={`relative flex ${compact ? "size-[6.5rem]" : "size-28"} shrink-0 items-center justify-center [@media(min-height:740px)]:size-40`}
+      className="relative flex min-h-16 w-full shrink basis-44 items-center justify-center"
     >
-      <span className="absolute inset-0 rounded-full bg-primary-tint" />
-      {CONFETTI.map((dot) => (
-        <span key={dot.className} className={`absolute ${dot.className}`} />
-      ))}
-      <Lumi pose="celebrating" size="md" className="relative" />
+      <span className="absolute aspect-square h-full max-h-44 rounded-full bg-primary-tint" />
+      <Lumi pose="celebrating" size="lg" className="relative h-[91%] max-h-40 w-auto" />
+      {confetti && (
+        <span
+          ref={layerRef}
+          data-testid="results-confetti"
+          className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+        >
+          {CONFETTI.map((piece) => (
+            <span
+              key={`${piece.left}-${piece.top}`}
+              className={`absolute rounded-[2px] opacity-0 ${piece.color}`}
+              style={{
+                left: piece.left,
+                top: piece.top,
+                width: piece.size,
+                height: piece.size,
+              }}
+            />
+          ))}
+        </span>
+      )}
     </div>
   );
 }
@@ -115,9 +211,11 @@ export function perfectReviewText(bonus: number): string {
 /**
  * LES-008 results screen. Presentational: the route (PLT-007) builds the result and
  * passes the repository's save function. Fits 375 × 667 without scrolling.
- * Design v2 (LES-021, screen 6): Lumi in a light indigo circle with confetti, three
- * coloured StatTiles (Total XP gold, Time indigo, Accuracy green), the coral streak
- * banner and the daily-goal row, then Continue and the optional "Practice again".
+ * Design v3 (DES-003): a centred block with 20 px gaps (12 px under 740 px height):
+ * Lumi on a 176 px tint circle with one-off confetti, the heading, the bonus pill, three
+ * white `StatTile layout="stacked"` tiles, one card with the streak and daily-goal rows,
+ * then Continue and the optional "Practice again". XP counts up with a spring; a tap
+ * anywhere skips both; reduced motion has neither.
  * Each line is shown once (FIX-010): the gold pill only for the perfect-lesson bonus;
  * the streak and goal events live in their rows (and the polite announcement, AC 7).
  *
@@ -139,7 +237,15 @@ export function ResultsScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const headingId = useId();
   const { status, retry } = useSaveResult(result, save, onSaved);
-  const xpShown = useCountUp(result.xpEarned);
+  // DES-003 3.19/3.20: confetti once, XP count-up; a tap anywhere jumps to the end state.
+  const [celebrating, setCelebrating] = useState(canPlayConfetti);
+  const [skipped, setSkipped] = useState(false);
+  const xpShown = useCountUp(result.xpEarned, undefined, skipped);
+  const endCelebration = useCallback(() => setCelebrating(false), []);
+  const skipCelebration = useCallback(() => {
+    setSkipped(true);
+    setCelebrating(false);
+  }, []);
   const perfectBonus = result.xp.perfectBonus;
 
   // LES-010: streak and daily goal before/after this lesson. The query is normally warm
@@ -148,13 +254,9 @@ export function ResultsScreen({
   const impact = computeLessonImpact(result, useProgressInputs(result.courseId));
   const celebration = impact?.celebration ?? null;
   const pillText = perfectBonus > 0 ? copy.perfect(perfectBonus) : null;
-  // LES-022 AC 8: the goal-date row is the sixth row; on short screens the gaps tighten
-  // by 2px so everything, Continue included, still fits 375 × 667. Without the row the
-  // classes are exactly as before (AC 1).
-  const compact = impact !== null && hasGoalDateRow(goalPlan);
-
   useEffect(() => {
-    headingRef.current?.focus();
+    // Page load: no focus ring for touch users (the heading has no ring anyway).
+    focusForModality(headingRef.current);
   }, []);
 
   // AC 7: announce the celebration once per result, after the heading focus has run.
@@ -184,48 +286,42 @@ export function ResultsScreen({
   }, [announcement]);
 
   return (
+    // A tap anywhere skips the celebration (not a control: keyboard users get no motion
+    // that needs skipping beyond 1.2 s, and reduced motion has none at all).
     <section
       aria-labelledby={headingId}
-      className={`mx-auto flex min-h-dvh w-full max-w-md flex-col bg-surface px-6 ${
-        // LES-022 AC 8: with the goal-date row, short screens (< 740 px) get 12 px less top
-        // padding and a slightly smaller hero, so six rows and Continue fit with wider
-        // fallback fonts too (TELC-002 system font stacks, e.g. DejaVu Sans on Linux).
-        compact
-          ? "pt-[max(0.75rem,env(safe-area-inset-top))] [@media(min-height:740px)]:pt-[max(1.5rem,env(safe-area-inset-top))]"
-          : "pt-[max(1.5rem,env(safe-area-inset-top))]"
-      } pb-[max(1rem,env(safe-area-inset-bottom))] text-fg`}
+      onPointerDown={skipCelebration}
+      className="mx-auto flex h-dvh w-full max-w-md flex-col bg-canvas px-4 pt-[max(1rem,env(safe-area-inset-top))] text-fg [@media(min-height:740px)]:pt-[max(1.5rem,env(safe-area-inset-top))]"
     >
-      <div
-        className={`flex flex-1 flex-col items-center ${compact ? "gap-2" : "gap-2.5"} text-center [@media(min-height:740px)]:gap-4`}
-      >
-        <CelebrationArt compact={compact} />
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-3 text-center [@media(min-height:740px)]:gap-5">
+        <CelebrationArt confetti={celebrating && !skipped} onDone={endCelebration} />
 
-        <div className="flex flex-col items-center gap-1">
-          <h1
-            ref={headingRef}
-            id={headingId}
-            tabIndex={-1}
-            className="font-display text-[2rem] leading-tight font-extrabold tracking-[-0.02em] focus:outline-none"
-          >
-            {copy.heading}
-          </h1>
-        </div>
+        <h1
+          ref={headingRef}
+          id={headingId}
+          tabIndex={-1}
+          className="shrink-0 font-display text-display text-center focus:outline-none"
+        >
+          {copy.heading}
+        </h1>
 
         {pillText && <CelebrationBanner text={pillText} />}
 
+        {/* One column under 340 px (200 % zoom, DES-003 3.23), three from a phone width up. */}
         <ul
           aria-label={copy.statsLabel}
-          className={`grid w-full grid-cols-1 ${compact ? "gap-2" : "gap-2.5"} min-[340px]:grid-cols-3`}
+          className="grid w-full shrink-0 grid-cols-1 gap-x-3 gap-y-3 min-[340px]:grid-cols-3 min-[340px]:gap-y-0"
         >
           <StatTile
             as="li"
+            layout="stacked"
             tone="gold"
             label="Total XP"
+            icon={<BoltIcon size={20} />}
             className="min-w-0"
             value={
               <>
-                <span aria-hidden="true" className="inline-flex items-center gap-1">
-                  <BoltIcon size={18} className="text-xp-gold" />
+                <span aria-hidden="true" data-testid="xp-count">
                   {xpShown}
                 </span>
                 <VisuallyHidden>{result.xpEarned}</VisuallyHidden>
@@ -234,17 +330,26 @@ export function ResultsScreen({
           />
           <StatTile
             as="li"
+            layout="stacked"
             tone="indigo"
             label="Time"
+            icon={<ClockIcon size={20} />}
             className="min-w-0"
             value={formatDuration(result.durationMs)}
           />
           <StatTile
             as="li"
+            layout="stacked"
             tone="green"
             label="Accuracy"
+            icon={<CheckIcon size={20} strokeWidth={3} />}
             className="min-w-0"
-            value={formatAccuracy(result.accuracy)}
+            // A narrow no-break space keeps "100 %" on one line in a 106 px tile.
+            value={
+              <span className="whitespace-nowrap">
+                {formatAccuracy(result.accuracy).replace(" ", "\u202f")}
+              </span>
+            }
           />
           {impact && <ResultsGamificationRows impact={impact} goalPlan={goalPlan} />}
         </ul>
@@ -252,7 +357,7 @@ export function ResultsScreen({
         {status === "error" && (
           <div
             role="alert"
-            className="flex w-full flex-col items-center gap-2 rounded-card border-2 border-danger-border bg-danger-tint p-3 text-danger-fg"
+            className="flex w-full shrink-0 flex-col items-center gap-2 rounded-card border-2 border-danger-border bg-danger-tint p-3 text-danger-fg"
           >
             <p className="font-bold">{copy.saveError}</p>
             <Button variant="secondary" size="md" onClick={retry}>
@@ -266,7 +371,7 @@ export function ResultsScreen({
         </VisuallyHidden>
       </div>
 
-      <div className="flex flex-col gap-1 pt-3">
+      <div className="flex shrink-0 flex-col gap-1 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] [@media(min-height:740px)]:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Button variant="primary" size="lg" fullWidth onClick={onContinue}>
           Continue
         </Button>
