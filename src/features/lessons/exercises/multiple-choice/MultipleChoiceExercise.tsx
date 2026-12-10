@@ -22,11 +22,10 @@ function isPlayable(options: readonly Option[], correctOptionId: string): boolea
 }
 
 /**
- * Multiple-choice exercise (LES-004, design v2 LES-021, v3 DES-003): a prompt and 3–4
- * shuffled text options in a `radiogroup`: a 2 x 2 grid of 112 px numbered tiles for four
- * short options, else a column of 64 px rows (badge left, marker right). Arrow keys move
- * and select (wrapping), digits 1–4 select. Reports the selected option via
- * `onAnswerChange`; never checks the answer itself.
+ * Multiple-choice exercise (LES-004, design v2 LES-021): a prompt and 3–4 shuffled text
+ * options in a `radiogroup`, shown as a 2 x 2 grid of numbered tiles (one column of rows
+ * when an option is too long for a tile at 375 px). Arrow keys move and select (wrapping), digits 1–4 select. Reports the
+ * selected option via `onAnswerChange`; never checks the answer itself.
  */
 export function MultipleChoiceExercise({
   exercise,
@@ -103,7 +102,7 @@ export function MultipleChoiceExercise({
         id={headingId}
         tabIndex={-1}
         lang={knownLanguage}
-        className="font-display text-heading text-fg break-words focus:outline-none"
+        className="font-display text-[1.625rem] leading-tight font-bold text-fg break-words focus:outline-none"
       >
         {exercise.prompt}
       </h2>
@@ -120,7 +119,6 @@ export function MultipleChoiceExercise({
           const selected = option.id === selectedId;
           const isCorrect = review !== null && option.id === exercise.correctOptionId;
           const isWrongPick = review !== null && selected && !isCorrect;
-          const reviewed = isCorrect || isWrongPick;
           return (
             <button
               key={option.id}
@@ -135,11 +133,11 @@ export function MultipleChoiceExercise({
               data-state={isCorrect ? "correct" : isWrongPick ? "incorrect" : undefined}
               onClick={() => select(index, false)}
               className={cn(
-                "relative flex w-full min-w-0 border-2 bg-surface text-fg",
+                "relative flex w-full min-w-0 border-2 bg-surface text-left text-fg",
                 grid
-                  ? "min-h-28 items-center justify-center rounded-tile p-3 text-center"
-                  : "min-h-16 items-center gap-3.5 rounded-card px-4 py-3 text-left",
-                "focus-visible:focus-ring motion-safe:transition-[border-color,background-color,box-shadow,transform] motion-safe:duration-(--duration-fast)",
+                  ? "min-h-32 flex-col items-start gap-3 rounded-tile p-3.5"
+                  : "min-h-16 items-center gap-3.5 rounded-card px-4 py-3",
+                "focus-visible:focus-ring motion-safe:transition-[border-color,box-shadow,transform] motion-safe:duration-100",
                 isCorrect
                   ? "border-success bg-success-soft text-success-fg shadow-3d-success"
                   : isWrongPick
@@ -149,22 +147,17 @@ export function MultipleChoiceExercise({
                       : "border-border shadow-3d-card",
                 !locked &&
                   !selected &&
-                  "hover:border-primary-ring active:translate-y-0.5 active:shadow-3d-card-pressed active:duration-(--duration-instant)",
+                  "hover:border-primary-ring active:translate-y-0.5 active:shadow-3d-card-pressed",
                 locked && "cursor-default",
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-lg border-2 text-label tabular-nums",
-                  grid && "absolute top-2.5 left-2.5",
-                  isCorrect
-                    ? "border-success text-success-fg"
-                    : isWrongPick
-                      ? "border-danger text-danger-fg"
-                      : selected
-                        ? "border-primary bg-primary-soft text-primary-fg"
-                        : "border-border text-fg-muted",
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-lg border-2 text-[0.8125rem] font-bold tabular-nums",
+                  selected && !review
+                    ? "border-primary bg-primary-soft text-primary-fg"
+                    : "border-border text-fg-muted",
                 )}
               >
                 {index + 1}
@@ -172,24 +165,18 @@ export function MultipleChoiceExercise({
               <span
                 lang={learningLanguage}
                 className={cn(
-                  "min-w-0 break-words hyphens-auto",
-                  // Grid: a wrapped second line stays below the corner badge and marker
-                  // (10 px inset + 28 px); one line still centres in the 112 px tile.
-                  grid
-                    ? "px-1 py-[1.625rem] font-display text-xl font-bold"
-                    : "flex-1 text-body-lg font-semibold",
+                  "min-w-0 font-bold break-words hyphens-auto",
+                  grid ? "mt-auto font-display text-xl leading-snug" : "flex-1 text-[1.0625rem]",
                 )}
               >
                 {option.text}
               </span>
-              {(!grid || selected || reviewed) && (
-                <Marker
-                  selected={selected}
-                  isCorrect={isCorrect}
-                  isWrongPick={isWrongPick}
-                  className={grid ? "absolute top-2.5 right-2.5" : undefined}
-                />
-              )}
+              <Marker
+                selected={selected}
+                isCorrect={isCorrect}
+                isWrongPick={isWrongPick}
+                className={grid ? "absolute top-3.5 right-3.5" : undefined}
+              />
             </button>
           );
         })}
@@ -199,17 +186,17 @@ export function MultipleChoiceExercise({
 }
 
 /**
- * DES-003 layout rule: the 2 x 2 tile grid only for exactly four options that are all
- * short (≤ 14 characters, one line in a 112 px tile at 375 px). Anything else (three
- * options, or one long option) is a column of rows, so the grid never has a hole.
+ * The 2 x 2 tile grid needs every option to fit a tile at 375 px (about 11 characters
+ * per line in the 20 px display font, two lines at most); else one column of rows.
  */
-export const GRID_OPTION_COUNT = 4;
-export const GRID_MAX_OPTION_CHARS = 14;
+export const GRID_MAX_OPTION_CHARS = 22;
+export const GRID_MAX_WORD_CHARS = 11;
 
-export function fitsTwoColumns(options: readonly { text: string }[]): boolean {
-  return (
-    options.length === GRID_OPTION_COUNT &&
-    options.every((option) => option.text.length <= GRID_MAX_OPTION_CHARS)
+function fitsTwoColumns(options: readonly Option[]): boolean {
+  return options.every(
+    (option) =>
+      option.text.length <= GRID_MAX_OPTION_CHARS &&
+      option.text.split(/\s+/).every((word) => word.length <= GRID_MAX_WORD_CHARS),
   );
 }
 
@@ -255,15 +242,11 @@ function Marker({
   }
   return (
     <span
-      // Remount on select so the pop plays each time (DES-003 3.05).
-      key={selected ? "selected" : "none"}
       aria-hidden="true"
       data-marker={selected ? "selected" : "none"}
       className={cn(
         "flex size-7 shrink-0 items-center justify-center rounded-full border-2",
-        selected
-          ? "border-primary bg-primary text-on-primary motion-safe:animate-pop"
-          : "border-border-muted",
+        selected ? "border-primary bg-primary text-on-primary" : "border-transparent",
         className,
       )}
     >

@@ -286,8 +286,8 @@ describe("Long German words wrap inside 375 px (AC 7)", () => {
     renderExercise(exercise);
     const text = screen.getByText(longPair);
     expect(text.closest("[lang]")).toHaveAttribute("lang", "de");
-    expect(text).toHaveClass("min-w-0");
-    expect(text.closest("button")).toHaveClass("hyphens-auto", "break-words", "min-w-0");
+    expect(text).toHaveClass("min-w-0", "break-words");
+    expect(text.closest("button")).toHaveClass("hyphens-auto", "break-words");
     expect(screen.getByText("ich")).toBeInTheDocument();
   });
 });

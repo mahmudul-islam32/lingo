@@ -18,32 +18,22 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
+Updated 2026-12-10 01:15 Europe/Berlin. Since 12-09: #163 DES-003, #166 DES-009, #169 PD-096 merged.
 Resume in this order (designer PASS + green CI before every merge, PD-093):
-1. **#163 DES-003 lesson polish** (`feature/des-003-lesson-polish`, 3391913): designer merge-ready,
-   CI green. cto: merge.
-2. **#166 DES-009 200% zoom reflow** (`fix/des-009-zoom-reflow`, 8ff4ac8): designer merge-ready, CI green.
-   Contains the designer's ListRow/OptionCard commits (`feature/des-009-listrow-reflow` needs no PR).
-3. **`fix/pd-096-translate-heading-fallback`** (40a1410) and **`fix/des-003-countup-clamp`** (09c5faa):
-   small DES-003 follow-ups, merge after #163.
-4. **DES-004 Learn path** (`feature/des-004-learn-path`, 315892a): designer merge-ready (4.01 PASS).
-   The cto had 5 unpushed local commits in `/home/user/lingo-cto5` (merging main). It edits
-   dev-platform's `shell.test.tsx` (selectors only).
-5. **DES-004-FU** chain: `feature/des-004-fu-today-popover` (9b0cacb, dev-gamification: Today popover,
-   "More" move, level sheet Close, PD-098/099) → `feature/des-004-fu-learn-layout` (22c47e5,
-   dev-platform FU-1: LearnScreen layout, Learn reflow test un-fixme'd; contains DES-009).
-   Open: **4.11** first node 351 px at 375×812 (target ≤340) and load-time scroll 174 px.
-   dev-gamification has **uncommitted** work for it in `/home/user/lingo-des004`
-   (branch `feature/des-004-fu-411`: top bar row 2 height, "More" in eyebrow row, scroll-to-centre).
-   Then the designer reviews the FU chain; merge as one PR from the FU-1 branch.
-6. **pm question (PM-017, `docs/pm-017-learn-course-name`, empty):** after FU-1 the Learn screen no
-   longer shows the exam course's own name (telc B1, Einbürgerungstest); the course chip says
-   "Course: German". pm decides whether the chip shows a short course name.
-7. **Rest of v0.7.0:** DES-006 remainder (auth header with close, eye button, onboarding hero,
-   course badges, CON-006 copy) for dev-platform; tabs `pt-0` (DES-007 follow-up) after DES-004 lands;
-   PM-ACC9 acceptance; then the v0.7.0 release PR (after v0.6.0, PD-092).
-8. Older items still open: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0,
-   PD-063), v1.0.0 PLT-030, README/screenshot refresh (orchestrator), marketing kit refresh for
-   v0.5.6/v0.6.0.
+1. **cto merge queue:** #170 count-up clamp → #168 PM-017 (PD-100, GAM-017, PD-099 amendment) →
+   #171 DES-004 Learn path → #167 this STATUS → one PR from `feature/des-004-fu-411` (47bda7b,
+   designer merge-ready: Today popover, LearnScreen FU-1, level sheet Close; first node 338 px).
+2. **GAM-017** (`feature/gam-017-course-name`, 0046fe5, stacked on the FU branch): course name on
+   Learn for exam courses, level descriptions moved into the level sheet. Designer re-review pending:
+   AC 5 fix, two axe-forced markup deviations, and whether telc's 366 px first node (two-line unit
+   title) is acceptable since the ≤340 px target was measured on en-de.
+3. **Small follow-ups:** sticky top bar `max-[239px]:static` on Learn (dev-platform); tabs `pt-0`
+   (DES-007 follow-up, dev-platform) now that DES-004 is landing.
+4. **Rest of v0.7.0:** DES-006 remainder (auth header with close, eye button, onboarding hero,
+   course badges, CON-006 copy) for dev-platform; PM-ACC9 acceptance; v0.7.0 release PR after
+   v0.6.0 (PD-092).
+5. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
+   v1.0.0 PLT-030, README/screenshot refresh (orchestrator), marketing kit refresh.
 
 ## Blockers
 - Usage limits end most runs after about an hour; agents are resumed after each reset.

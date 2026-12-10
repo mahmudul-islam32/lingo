@@ -136,7 +136,7 @@ export function ClozeExercise({
         id={headingId}
         tabIndex={-1}
         lang={knownLanguage}
-        className="font-display text-heading text-fg break-words focus:outline-none"
+        className="font-display text-[1.625rem] leading-tight font-bold text-fg break-words focus:outline-none"
       >
         {gapCount > 1 ? "Fill in the blanks" : "Fill in the blank"}
       </h2>

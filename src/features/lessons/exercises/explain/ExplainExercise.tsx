@@ -25,7 +25,7 @@ export function ExplainExercise({
       <h2
         id={headingId}
         tabIndex={-1}
-        className="font-display text-heading break-words text-fg focus:outline-none"
+        className="font-display text-[1.625rem] leading-tight font-bold break-words text-fg focus:outline-none"
       >
         {exercise.title}
       </h2>

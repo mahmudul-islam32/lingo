@@ -33,11 +33,9 @@ import { TipCard, TipStartBar } from "../tip";
 import type {
   ExerciseComponentMap,
   ExerciseComponentProps,
-  ExerciseFooterAction,
   ExerciseSkipReason,
 } from "../exercises/types";
 import { ActionBar } from "./ActionBar";
-import { focusForModality, trackInputModality } from "./focus-modality";
 import { LessonPlayerError } from "./PlayerError";
 import { PlayerHeader } from "./PlayerHeader";
 import { QuitDialog } from "./QuitDialog";
@@ -129,9 +127,6 @@ export function checkSound(type: ExerciseType, result: AnswerCheckResult): Sound
   if (result.outcome === "incorrect") return "incorrect";
   return null;
 }
-
-/** Footer caption over the disabled Check while a match-pairs board is played (DES-003 3.08). */
-export const MATCH_PAIRS_CAPTION = "Match all pairs";
 
 const defaultNow = () => new Date();
 const defaultCreateId = () => crypto.randomUUID();
@@ -238,14 +233,6 @@ export function LessonPlayer({
     soundEffectsEnabled ? (sounds ?? sharedSoundEffects()) : silentSoundEffects,
   );
   const endedRef = useRef(false);
-  // DES-003 3.13: an exercise may swap "Check" for its own action ("Skip"), per presentation.
-  const [footerAction, setFooterAction] = useState<{
-    key: string;
-    action: ExerciseFooterAction;
-  } | null>(null);
-
-  // DES-003: programmatic focus shows a ring only after keyboard input.
-  useEffect(() => trackInputModality(), []);
 
   // -- Session end → callbacks (exactly once) ---------------------------------------
   const { status } = state.session;
@@ -309,14 +296,6 @@ export function LessonPlayer({
     [dispatch],
   );
 
-  const handleFooterActionChange = useCallback(
-    (action: ExerciseFooterAction | null) => {
-      const key = store.getState().state.presentationKey;
-      setFooterAction(action && key ? { key, action } : null);
-    },
-    [store],
-  );
-
   const handleSkip = useCallback(
     (reason: ExerciseSkipReason) => dispatch({ type: "skip", reason, now: nowRef.current() }),
     [dispatch, nowRef],
@@ -365,12 +344,13 @@ export function LessonPlayer({
   const { presentationKey } = state;
   useEffect(() => {
     if (showTip) {
-      focusForModality(startButtonRef.current);
+      startButtonRef.current?.focus();
       return;
     }
     if (!presentationKey) return;
     const heading = document.getElementById(headingId);
-    focusForModality(heading ?? exerciseAreaRef.current);
+    if (heading) heading.focus();
+    else exerciseAreaRef.current?.focus();
   }, [presentationKey, headingId, showTip]);
 
   // -- Render --------------------------------------------------------------------------
@@ -390,7 +370,6 @@ export function LessonPlayer({
     ? (componentMap[exercise.type] as AnyExerciseComponent | undefined)
     : undefined;
   const isMatchPairs = exercise?.type === "match_pairs";
-  const eyebrow = exercise ? exerciseEyebrow(exercise) : null;
   const review: AnswerCheckResult | null = state.phase === "feedback" ? state.review : null;
 
   const feedback =
@@ -406,7 +385,7 @@ export function LessonPlayer({
       : null;
 
   return (
-    <div className="flex h-dvh flex-col bg-canvas text-fg">
+    <div className="flex h-dvh flex-col bg-surface text-fg">
       <PlayerHeader
         value={stats.correctCount}
         max={total}
@@ -439,13 +418,11 @@ export function LessonPlayer({
         {!showTip && exercise && Component && state.presentationKey && (
           <div
             key={state.presentationKey}
-            className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-2 px-4 pt-4 pb-6 motion-safe:animate-slide-up sm:px-6"
+            className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-6 pt-5 pb-6 motion-safe:animate-slide-up"
           >
-            {eyebrow && (
-              <p data-testid="exercise-eyebrow" className="eyebrow text-primary-fg">
-                {eyebrow}
-              </p>
-            )}
+            <p data-testid="exercise-eyebrow" className="eyebrow text-eyebrow">
+              {exerciseEyebrow(exercise)}
+            </p>
             <Component
               exercise={exercise}
               presentationKey={state.presentationKey}
@@ -457,7 +434,6 @@ export function LessonPlayer({
               onAnswerChange={handleAnswerChange}
               onSkip={handleSkip}
               onComplete={runCheck}
-              onFooterActionChange={handleFooterActionChange}
             />
           </div>
         )}
@@ -470,10 +446,7 @@ export function LessonPlayer({
         <ActionBar
           feedback={feedback}
           canCheck={state.pendingAnswer !== null}
-          caption={isMatchPairs ? MATCH_PAIRS_CAPTION : undefined}
-          footerAction={
-            footerAction && footerAction.key === state.presentationKey ? footerAction.action : null
-          }
+          showCheck={!isMatchPairs}
           checkLabel={
             exercise?.type === "explain"
               ? "Continue"

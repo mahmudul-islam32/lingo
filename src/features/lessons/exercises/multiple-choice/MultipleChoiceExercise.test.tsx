@@ -72,16 +72,9 @@ describe("MultipleChoiceExercise", () => {
       }
     });
 
-    it("supports 3 options, as 64 px rows with a badge left and an empty marker right (DES-003 3.03)", () => {
+    it("supports 3 options", () => {
       setup({ exercise: { ...exercise, options: exercise.options.slice(0, 3) } });
       expect(radios()).toHaveLength(3);
-      expect(screen.getByRole("radiogroup")).toHaveAttribute("data-layout", "list");
-      for (const radio of radios()) {
-        expect(radio).toHaveClass("min-h-16", "rounded-card");
-        expect(radio.firstElementChild).toHaveClass("size-7"); // badge first
-        expect(radio.lastElementChild).toHaveAttribute("data-marker", "none");
-        expect(radio.lastElementChild).toHaveClass("size-7", "border-border-muted");
-      }
     });
 
     it("marks the prompt with the known language and options with the learning language", () => {
@@ -96,7 +89,7 @@ describe("MultipleChoiceExercise", () => {
     it("renders full-width options at least 48px tall that wrap long text", () => {
       setup();
       for (const radio of radios()) {
-        expect(radio).toHaveClass("w-full", "min-h-28"); // DES-003 3.04: 112 px grid tiles
+        expect(radio).toHaveClass("w-full", "min-h-32"); // LES-021: 128 px grid tiles
         expect(radio.querySelector(".break-words")).not.toBeNull();
       }
     });
@@ -163,12 +156,10 @@ describe("MultipleChoiceExercise", () => {
     it("shows a check marker and a stronger border on the selected option", async () => {
       const { user } = setup();
       const pan = screen.getByRole("radio", { name: "pan" });
-      // Grid tiles show no empty marker (DES-003 3.04); it appears, popping, on select.
-      expect(pan.querySelector("[data-marker]")).toBeNull();
+      expect(pan.querySelector('[data-marker="none"]')).not.toBeNull();
       await user.click(pan);
       const marker = pan.querySelector('[data-marker="selected"]');
       expect(marker).not.toBeNull();
-      expect(marker).toHaveClass("motion-safe:animate-pop", "bg-primary");
       expect(marker?.querySelector("svg")).not.toBeNull();
       expect(pan).toHaveClass("border-primary");
       expect(screen.getByRole("radio", { name: "agua" })).not.toHaveClass("border-primary");
