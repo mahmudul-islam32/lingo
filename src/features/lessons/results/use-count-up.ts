@@ -86,7 +86,9 @@ export function useCountUp(
     const tick = (now: number) => {
       start ??= now;
       const t = duration === 0 ? 1 : Math.min(1, (now - start) / duration);
-      setValue(Math.round(target * easeSpring(t)));
+      // Clamped: the digits never show more XP than earned (DES-003 decision); the spring
+      // shapes the pace only.
+      setValue(Math.min(target, Math.round(target * easeSpring(t))));
       if (t < 1) frame = window.requestAnimationFrame(tick);
     };
     frame = window.requestAnimationFrame(tick);
