@@ -1,6 +1,7 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-09 (PM-017: Learn names the course on the telc B1
+**Owner:** pm · **Last updated:** 2026-12-10 (CON-006 written: onboarding and auth copy for
+DES-006; PD-101). Before that 2026-12-09 (PM-017: Learn names the course on the telc B1
 and Einbürgerungstest courses after the caption removal, GAM-017 added to v0.7.0; PD-100).
 Before that 2026-12-07 (PM-016: v0.7.0 review copy / product calls from
 DES-003 and DES-004: translate heading names the answer language, "Streak started!" kept,
@@ -802,7 +803,7 @@ all are P1 for the milestone):
 | 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | open |
 | 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Review, Leagues | dev-gamification | DES-005 (1) | open |
 | 4 | DES-005 (3) | Adopt them in `/offline`, not-found and the Profile title | dev-platform | DES-005 (1) | open |
-| 5 | CON-006 (planned) | Onboarding copy for DES-006: one purpose line per course and the goal-step minutes caption (PD-092 #4) | pm | DES-002 | planned |
+| 5 | CON-006 | Onboarding and auth copy for DES-006: welcome subline, step bubbles, progress-bar name, one purpose line + badge per course, goal minutes caption, auth close / eye / "Forgot password?" names (PD-092 #4, PD-101) | pm | DES-002 | **written** (2026-12-10, `docs/product/tickets/CON-006.md`); dev-platform implements it in DES-006 |
 | 5 | DES-006 | Onboarding (hero welcome, step progress bar, Lumi on every step, distinct course badges, goal minutes caption) and auth layout (`PageHeader` with close, shared `TextField`, eye toggle, "Forgot password?" under the field) | dev-platform (designer mock-ups `v3/des-006-*` first, designer review) | DES-002 (`TextField`, tokens), DES-005 (1) (`PageHeader`), CON-006; after FIX-018 (same `src/features/auth` files) | open |
 | 6 | DES-007 (1) | Shared `ListGroup` / `ListRow` | designer | DES-002 | open |
 | 6 | DES-007 (2) | Profile: grouped settings list, one settings entry point, honest empty XP chart, avatar, slimmer "Save your progress" row | dev-platform | DES-007 (1), DES-005 (1); after FIX-017 (same Profile files) | open |
