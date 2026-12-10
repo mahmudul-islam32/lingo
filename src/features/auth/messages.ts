@@ -42,7 +42,7 @@ export const AUTH_COPY = {
   newPasswordTitle: "Set a new password",
   newPassword: "New password",
   confirmPassword: "Confirm password",
-  showConfirmPassword: "Show confirm password",
+  showConfirmPassword: "Show password confirmation",
   saveNewPassword: "Save new password",
   saving: "Saving…",
   passwordsDontMatch: "The passwords don't match.",

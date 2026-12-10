@@ -39,7 +39,7 @@ export function LogInScreen({ load }: LogInScreenProps) {
         next={next}
         onSignedIn={signIn.finish}
         extra={
-          <Link href="/reset-password" className={`${LINK_CLASSES} self-start`}>
+          <Link href="/reset-password" className={`${LINK_CLASSES} -mr-1 self-end`}>
             {AUTH_COPY.forgotPassword}
           </Link>
         }

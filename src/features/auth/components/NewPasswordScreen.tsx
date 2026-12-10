@@ -197,6 +197,7 @@ export function NewPasswordScreen({ load, onChanged }: NewPasswordScreenProps) {
           variant="primary"
           size="lg"
           fullWidth
+          className="mt-2"
           disabled={saving || !online}
           aria-disabled={saving || !online ? true : undefined}
         >
