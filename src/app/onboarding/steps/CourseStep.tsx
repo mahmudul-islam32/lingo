@@ -1,14 +1,31 @@
 import type { Ref } from "react";
 import type { Course, Slug } from "@/contracts";
-import { Button, Chip, Skeleton, VisuallyHidden } from "@/components/ui";
+import { Button, Skeleton, VisuallyHidden, cn } from "@/components/ui";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
-import { courseChipTone, courseCode, courseSubtitle } from "../course-labels";
+import { badgeToneClasses, courseLabel, speakersCaption } from "../course-labels";
 import { StepLayout } from "./StepLayout";
 
 export const COURSE_HEADING = "What do you want to learn?";
 export const NO_COURSES_TEXT = "No courses are available right now.";
 export const MORE_LANGUAGES_TEXT = "More languages coming soon";
 export const COURSE_EYEBROW = "I want to learn";
+export const COURSE_BUBBLE = "Which course?";
+
+/** 40 × 40 course badge (DES-006 6.O9): decorative, mixed case kept ("LiD"). */
+function CourseBadge({ course }: { course: Course }) {
+  const label = courseLabel(course);
+  return (
+    <span
+      data-testid="course-badge"
+      className={cn(
+        "inline-flex size-10 shrink-0 items-center justify-center rounded-chip text-label font-extrabold normal-case",
+        badgeToneClasses(label.tone),
+      )}
+    >
+      {label.badge}
+    </span>
+  );
+}
 
 export type CoursesState =
   { status: "loading" } | { status: "ready"; courses: Course[] } | { status: "error" };
@@ -23,12 +40,15 @@ export interface CourseStepProps {
   onBack: () => void;
   /** Number of steps in this run (PLT-025: 4 with the start level step). */
   total: number;
+  /** Reached with Continue / Get started (its progress segment grows in). */
+  forward?: boolean;
   onContinue: () => void;
 }
 
 /**
- * Step 2 (design v2 screen 1): "I want to learn" and one OptionCard per available course
- * with its code chip ("DE"), language name and a one-line subtitle (no flags).
+ * Step 2 (DES-006 6.O8–6.O10, CON-006 §3): "I want to learn", "For English speakers" once,
+ * and one OptionCard per available course with its badge ("DE", "B1", "LiD"), title (the
+ * radio's name) and purpose line (its description; none for a course without copy).
  */
 export function CourseStep({
   headingId,
@@ -39,6 +59,7 @@ export function CourseStep({
   onRetry,
   onBack,
   total,
+  forward = false,
   onContinue,
 }: CourseStepProps) {
   const available = courses.status === "ready" ? courses.courses : [];
@@ -51,8 +72,11 @@ export function CourseStep({
       title={COURSE_HEADING}
       step={2}
       total={total}
+      forward={forward}
       onBack={onBack}
+      bubble={COURSE_BUBBLE}
       eyebrow={COURSE_EYEBROW}
+      caption={available[0] ? speakersCaption(available[0].knownLanguage) : undefined}
       footer={
         <Button variant="primary" size="lg" fullWidth disabled={!canContinue} onClick={onContinue}>
           Continue
@@ -75,15 +99,18 @@ export function CourseStep({
       ) : (
         <RadioCardGroup
           labelledBy={headingId}
-          options={available.map((course) => ({
-            value: course.id,
-            label: course.title,
-            description: courseSubtitle(course),
-            leading: <Chip tone={courseChipTone(course)}>{courseCode(course)}</Chip>,
-          }))}
+          options={available.map((course) => {
+            const purpose = courseLabel(course).purpose;
+            return {
+              value: course.id,
+              label: course.title,
+              ...(purpose ? { description: purpose } : {}),
+              leading: <CourseBadge course={course} />,
+            };
+          })}
           value={selected}
           onChange={onSelect}
-          footer={<p className="text-sm text-fg-muted">{MORE_LANGUAGES_TEXT}</p>}
+          footer={<p className="text-body text-fg-muted">{MORE_LANGUAGES_TEXT}</p>}
         />
       )}
     </StepLayout>

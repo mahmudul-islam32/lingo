@@ -1,12 +1,13 @@
 import type { Ref } from "react";
 import type { CefrLevel } from "@/contracts";
-import { Button, Lumi } from "@/components/ui";
+import { Button } from "@/components/ui";
 import type { StartLevelOption } from "@/features/profile";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
 import { StepLayout } from "./StepLayout";
 
 export const LEVEL_HEADING = "Where do you want to start?";
 export const LEVEL_EYEBROW = "I want to start at";
+export const LEVEL_BUBBLE = "Where shall we start?";
 
 export interface LevelStepProps {
   headingId: string;
@@ -18,6 +19,8 @@ export interface LevelStepProps {
   onSelect: (level: CefrLevel) => void;
   onBack: () => void;
   onContinue: () => void;
+  /** Reached with Continue (its progress segment grows in). */
+  forward?: boolean;
 }
 
 /**
@@ -35,6 +38,7 @@ export function LevelStep({
   onSelect,
   onBack,
   onContinue,
+  forward = false,
 }: LevelStepProps) {
   return (
     <StepLayout
@@ -43,9 +47,10 @@ export function LevelStep({
       title={LEVEL_HEADING}
       step={step}
       total={total}
+      forward={forward}
       onBack={onBack}
+      bubble={LEVEL_BUBBLE}
       eyebrow={LEVEL_EYEBROW}
-      hero={<Lumi pose="idle" size="sm" />}
       footer={
         <Button variant="primary" size="lg" fullWidth onClick={onContinue}>
           Continue

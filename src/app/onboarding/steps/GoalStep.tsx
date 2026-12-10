@@ -2,12 +2,14 @@ import type { Ref } from "react";
 import type { DailyGoalXp } from "@/contracts";
 import { Button } from "@/components/ui";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
-import { GOAL_OPTIONS } from "../goal-options";
+import { GOAL_COPY, GOAL_OPTIONS } from "../goal-options";
+import { ClockIcon } from "../icons";
 import { StepLayout } from "./StepLayout";
 
 export const GOAL_HEADING = "Choose a daily goal";
 export const SAVE_ERROR_TEXT = "We couldn't save your choices. Please try again.";
 export const GOAL_EYEBROW = "My daily goal";
+export const GOAL_BUBBLE = "How much a day?";
 
 export interface GoalStepProps {
   headingId: string;
@@ -20,9 +22,14 @@ export interface GoalStepProps {
   onFinish: () => void;
   saving: boolean;
   saveFailed: boolean;
+  /** Reached with Continue (its progress segment grows in). */
+  forward?: boolean;
 }
 
-/** Last step: the goal options from contracts as OptionCards (PLT-026), none preselected. */
+/**
+ * Last step: the goal options from contracts as OptionCards (PLT-026), none preselected,
+ * and the minutes caption for the chosen goal (DES-006 6.O13, CON-006 4.4).
+ */
 export function GoalStep({
   headingId,
   headingRef,
@@ -33,6 +40,7 @@ export function GoalStep({
   onFinish,
   saving,
   saveFailed,
+  forward = false,
 }: GoalStepProps) {
   return (
     <StepLayout
@@ -41,7 +49,9 @@ export function GoalStep({
       title={GOAL_HEADING}
       step={total}
       total={total}
+      forward={forward}
       onBack={onBack}
+      bubble={GOAL_BUBBLE}
       eyebrow={GOAL_EYEBROW}
       footer={
         <>
@@ -78,6 +88,19 @@ export function GoalStep({
         value={selected}
         onChange={onSelect}
       />
+      {/* DES-006 6.O13: in the DOM from the first render, so every change is announced. */}
+      <p
+        aria-live="polite"
+        data-testid="goal-minutes"
+        className="mt-4 flex items-center gap-2 text-body text-fg-muted"
+      >
+        {selected !== null && (
+          <>
+            <ClockIcon />
+            <span>{GOAL_COPY[selected].minutes}</span>
+          </>
+        )}
+      </p>
     </StepLayout>
   );
 }
