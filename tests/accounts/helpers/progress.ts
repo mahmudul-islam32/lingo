@@ -23,7 +23,9 @@ export async function progressView(page: Page): Promise<ProgressView> {
   await page.goto("/");
   await expect(page.getByTestId("learn")).toBeVisible();
   await expect(page.getByRole("img", { name: /^Total XP: \d+/ })).toBeVisible();
-  const header = (await page.getByTestId("learn-header").innerText()).replace(/\s+/g, " ");
+  // DES-004-FU: the Learn header card is gone; the top bar's level chip carries the level
+  // progress ("A1 · 3 / 60").
+  const header = (await page.getByTestId("level-chip").innerText()).replace(/\s+/g, " ");
   const dailyGoal = (
     await page
       .getByText(/^\d+ \/ \d+ XP$/)
