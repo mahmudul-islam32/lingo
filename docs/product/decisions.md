@@ -2262,3 +2262,48 @@ together._
   change for a problem the existing `title` solves; can come later if titles grow long).
   Rejected.
 - **Reversibility:** High (copy and one accessible name in one lane).
+
+## PD-101: Onboarding and auth copy for DES-006 (CON-006)
+
+- **Date:** 2026-12-10 (CON-006). *(PD-100 is on `docs/pm-017-learn-course-name`; this entry
+  follows it in number.)*
+- **Reason:** DES-006 needs the copy it left to the pm: course purpose lines, step bubbles,
+  the welcome subline, the goal minutes caption, and the names of the new auth controls.
+  PD-092 #4 already fixed the badges ("DE" / "B1" / "LiD") and the minutes captions, and said
+  a course field would need a contract request.
+- **Decision:**
+  1. **The CON-006 tables are the copy source for DES-006.** New strings: the welcome subline
+     "Bite-size lessons, a daily streak, and Lumi to light the way." (replaces "Short lessons,
+     real progress."), the section caption "For English speakers" (replaces the per-card
+     subtitle), the purpose lines "German for everyday life" (amended by #6; was "Everyday
+     German, step by step") / "Build up to the B1 exam" /
+     "All 310 official test questions" / "Spanish basics for beginners", the progress bar's
+     name "Setup progress" with "Step n of total", and the confirm-field eye name "Show password
+     confirmation" (was "Show confirm password"). The step bubbles the designer proposed are
+     accepted ("Which course?", "Where shall we start?", "How much a day?").
+  2. **No contract change:** the purpose lines and badges live in the onboarding copy map
+     (`src/app/onboarding/course-labels.ts`, dev-platform), keyed by course id, with a
+     fallback for unknown courses (title only, language-code badge, indigo). A `tagline` field
+     on `Course` (content-owned) is a Phase 2 option once there are more than four courses.
+  3. **Eye button naming:** one constant name ("Show password") plus `aria-pressed`, never a
+     name that flips between "Show" and "Hide", so the state is announced and voice-control
+     commands keep working.
+  4. **Close on auth screens** returns to the previous in-app page, or to Learn when there is
+     none (e.g. the new-password screen opened from an email link).
+  5. Exam names stay as in today's course titles; PD-084 still governs public launch.
+  6. **Amended 2026-12-10 (designer's measurement):** the German purpose line is **"German for
+     everyday life"** (about 170 px). "Everyday German, step by step" measured about 222 px in
+     the CI font (about 200 px on iOS / Android) against the card's 211 px text column, so it
+     wrapped. From now on the binding limit for purpose lines is that 211 px column, measured
+     in the CI font; 32 characters is only a guide. The telc and Einbürgerungstest lines fit
+     and are unchanged.
+- **Rationale:** each course card must say what the course is *for* in one line at 375 px
+  (within the 211 px text column, #6), and the lines must be honest: "310" is the real question count
+  (PD-095). "Build up to" is used because the telc course starts at A1. The German line names
+  no level range, because en-de's B levels are still sparse. Keeping the strings in code
+  avoids a contract change for four lines.
+- **Alternatives considered:** a `tagline` course field now (contract + content + validator
+  work for four strings); level ranges in the purpose lines ("A1–B1": wrong for en-de today,
+  and it would go stale); "Hide password" as a toggling name (conflicts with `aria-pressed`).
+  Rejected.
+- **Reversibility:** High (copy only).
