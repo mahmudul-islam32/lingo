@@ -78,4 +78,10 @@ describe("<PageHeader /> (DES-005)", () => {
     rerender(<PageHeader title="Practice" sticky />);
     expect(header).toHaveClass("sticky", "top-0", "bg-canvas");
   });
+
+  it("keeps 6 px above and below a wrapped title, still 56 px tall for one line (DES-009 9.10)", () => {
+    render(<PageHeader title="A title long enough to wrap at 200 % zoom" />);
+    const row = screen.getByRole("heading", { level: 1 }).parentElement!;
+    expect(row).toHaveClass("min-h-14", "py-1.5", "items-center");
+  });
 });
