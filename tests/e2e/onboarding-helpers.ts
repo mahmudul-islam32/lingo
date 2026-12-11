@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 import { GERMAN, GERMAN_LESSON_1, lessonUrl } from "./helpers/course";
 import { seedSettingsCourse } from "./helpers/seed";
+import { expectCourseAndLevel } from "./learn-helpers";
 
 /**
  * Completes onboarding (PLT-004) with the default choices, so specs that test the tabs
@@ -43,5 +44,5 @@ export async function completeOnboardingAsSpanishGuest(
   await completeOnboarding(page, goal);
   await seedSettingsCourse(page, "en-es");
   await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
-  await expect(page.getByTestId("course-caption")).toHaveText("Spanish");
+  await expectCourseAndLevel(page, "Spanish", null);
 }

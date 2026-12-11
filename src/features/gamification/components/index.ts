@@ -1,6 +1,7 @@
 export {
   DailyGoalRing,
   DailyGoalRingView,
+  MiniGoalRing,
   type DailyGoalRingProps,
   type DailyGoalRingViewProps,
 } from "./DailyGoalRing";
@@ -15,4 +16,5 @@ export {
   type GamificationTopBarProps,
 } from "./GamificationTopBar";
 export { StreakLumi, type StreakLumiProps } from "./StreakLumi";
+export { TODAY_TITLE, TodayButton, todayButtonName, type TodayButtonProps } from "./TodayPopover";
 export { GoalPlanCard, type GoalPlanCardProps } from "./GoalPlanCard";

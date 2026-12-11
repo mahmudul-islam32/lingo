@@ -75,7 +75,7 @@ export function ResetPasswordScreen({ load }: ResetPasswordScreenProps) {
 
   return (
     <AuthLayout title={AUTH_COPY.resetTitle}>
-      <p className="text-center text-fg-muted">{AUTH_COPY.resetIntro}</p>
+      <p className="text-fg-muted">{AUTH_COPY.resetIntro}</p>
       <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-4">
         {!online && (
           <p
@@ -108,6 +108,7 @@ export function ResetPasswordScreen({ load }: ResetPasswordScreenProps) {
           variant="primary"
           size="lg"
           fullWidth
+          className="mt-2"
           disabled={sending || !online}
           aria-disabled={sending || !online ? true : undefined}
         >

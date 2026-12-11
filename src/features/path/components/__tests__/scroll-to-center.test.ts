@@ -5,6 +5,7 @@ import {
   MAX_SETTLE_FRAMES,
   centredScrollTop,
   findScrollContainer,
+  isFullyVisible,
   scrollToCenter,
   stickyInsets,
   whenScrollSettles,
@@ -106,6 +107,23 @@ describe("scrollToCenter (FIX-002)", () => {
     button.getBoundingClientRect = () => rect(100, 80);
     scrollToCenter(button, "auto");
     expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "auto" });
+  });
+
+  it("onlyIfHidden: leaves a fully visible element alone, still centres a hidden one (DES-004 4.11)", () => {
+    const button = document.createElement("button");
+    document.body.append(button);
+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(800);
+    vi.spyOn(window, "scrollY", "get").mockReturnValue(0);
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    button.getBoundingClientRect = () => rect(300, 80);
+    expect(scrollToCenter(button, "smooth", { onlyIfHidden: true })).toBeNull();
+    expect(scrollTo).not.toHaveBeenCalled();
+    // Partly below the fold: centred as before.
+    button.getBoundingClientRect = () => rect(760, 80);
+    scrollToCenter(button, "smooth", { onlyIfHidden: true });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 400, behavior: "smooth" });
+    expect(isFullyVisible({ top: 10, bottom: 50 }, { top: 0, bottom: 60 })).toBe(true);
+    expect(isFullyVisible({ top: 10, bottom: 70 }, { top: 0, bottom: 60 })).toBe(false);
   });
 
   it("does nothing for an element without layout", () => {

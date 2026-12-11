@@ -5,6 +5,7 @@ import {
   AccountSwitchOverlay,
   AccountSwitchRetry,
   DeviceResetWatcher,
+  InAppHistoryTracker,
   SessionBootstrap,
 } from "@/features/auth";
 import { GuestProfileBootstrap } from "@/features/profile";
@@ -68,6 +69,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <SyncBootstrap />
           <AccountSwitchOverlay />
           <DeviceResetWatcher />
+          {/* DES-006: the auth screens' "Close" goes back only within the app. */}
+          <InAppHistoryTracker />
           {children}
         </Providers>
       </body>

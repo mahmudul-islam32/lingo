@@ -13,6 +13,7 @@ import {
 } from "react";
 import { GAME_CONFIG, type CefrLevel, type Course, type PathNode, type Slug } from "@/contracts";
 import { Button, Card, Dialog, HeartIcon, Lumi, cn } from "@/components/ui";
+import { LEVEL_PICKER_EVENT, type LevelPickerEventDetail } from "@/features/gamification";
 import {
   buildPathSections,
   defaultExpandedLevel,
@@ -23,6 +24,7 @@ import {
   resolvePathActivation,
   startLessonIndex,
   type PathLevelSection,
+  type PathLevelState,
   type PathUnitSection,
 } from "../rules";
 import { ChevronIcon } from "./ChevronIcon";
@@ -33,13 +35,17 @@ import {
   OUT_OF_HEARTS_FALLBACK,
   OUT_OF_HEARTS_TITLE,
   PRACTISE_TO_EARN_TEXT,
-  LEVEL_EYEBROW_PREFIX,
   START_HERE_TEXT,
   lockedToastText,
   startHereName,
   startingAtText,
+  MORE_TEXT,
   unitNumberText,
+  unitProgressShortText,
   unitProgressText,
+  LEVEL_PICKER_TITLE,
+  CLOSE_TEXT,
+  levelPickerRowName,
 } from "./copy";
 import { LockIcon } from "./LockIcon";
 import { PathNodeItem } from "./PathNode";
@@ -95,7 +101,48 @@ interface NodeContext {
   unitNumbers: boolean;
   onBlockedActivate: (lessonId: Slug, element: HTMLElement) => void;
   onNavigate?: (lessonId: Slug) => void;
+  /** The up-next node was unlocked since the path was last shown (DES-004 4.12). */
+  frontierJustUnlocked: boolean;
 }
+
+/** Height of the sticky Learn top bar (two rows, DES-004) plus a little air. */
+const TOP_BAR_OFFSET = 112;
+
+/** Words for a level's state in the picker. */
+const LEVEL_STATE_TEXT: Record<PathLevelState, string> = {
+  current: "current",
+  open: "open",
+  completed: "completed",
+  locked: "locked",
+  coming_soon: COMING_SOON_TEXT.toLowerCase(),
+};
+
+/**
+ * DES-004 4.12: true when the up-next lesson changed since this course's path was last
+ * shown in this tab (a lesson was just finished), so its node pops once. Remembered in
+ * `sessionStorage`; the first visit is not "new".
+ */
+function useJustUnlocked(courseId: Slug, frontierId: Slug | null): boolean {
+  const [justUnlocked] = useState(() => {
+    if (typeof window === "undefined" || frontierId === null) return false;
+    try {
+      const seen = window.sessionStorage.getItem(`${FRONTIER_KEY}:${courseId}`);
+      return seen !== null && seen !== frontierId;
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    if (frontierId === null) return;
+    try {
+      window.sessionStorage.setItem(`${FRONTIER_KEY}:${courseId}`, frontierId);
+    } catch {
+      // Storage unavailable (private mode): no pop, nothing else changes.
+    }
+  }, [courseId, frontierId]);
+  return justUnlocked;
+}
+const FRONTIER_KEY = "polyglow:path-frontier";
 
 function prefersReducedMotion(): boolean {
   return (
@@ -110,18 +157,55 @@ function openSet(level: CefrLevel | null): ReadonlySet<CefrLevel> {
 
 interface UnitBlockProps {
   section: PathUnitSection;
-  /** CEFR code of the unit's level ("A1") for the banner eyebrow; `null` without levels. */
-  levelCode?: CefrLevel | null;
   /** `<h2>` without levels (GAM-008 layout), `<h3>` under a level header (GAM-010 AC4). */
   headingLevel: 2 | 3;
   idPrefix: string;
   ctx: NodeContext;
 }
 
+/**
+ * Unit description, clamped to two lines with a "More" disclosure when it is longer
+ * (DES-004 4.05). Measured after layout; without overflow there is no button. FU-3: "More"
+ * sits at the right end of the eyebrow row (positioned against the banner, which is
+ * `relative`), saving a line; in the DOM it still follows the description it expands.
+ */
+function UnitDescription({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [clamped, setClamped] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || expanded) return;
+    setClamped(el.scrollHeight > el.clientHeight + 1);
+  }, [text, expanded]);
+  return (
+    <div className="mt-1">
+      <p ref={ref} className={cn("text-body text-night-100", !expanded && "line-clamp-2")}>
+        {text}
+      </p>
+      {clamped && !expanded && (
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={() => setExpanded(true)}
+          data-testid="unit-more"
+          className={cn(
+            "absolute top-[0.8125rem] right-5 inline-flex min-h-8 items-center rounded-chip px-1",
+            "text-caption font-bold text-on-primary underline underline-offset-2 focus-visible:focus-ring",
+            // 44 px hit area around the 32 px control.
+            "after:absolute after:-inset-1.5 after:content-['']",
+          )}
+        >
+          {MORE_TEXT}
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** One unit: header card, then its nodes (or the empty state, GAM-008 AC15). */
 const UnitBlock = memo(function UnitBlock({
   section,
-  levelCode = null,
   headingLevel,
   idPrefix,
   ctx,
@@ -130,51 +214,50 @@ const UnitBlock = memo(function UnitBlock({
   const headingId = `${idPrefix}-${unit.id}-title`;
 
   return (
-    <section aria-labelledby={headingId} data-unit={unit.id} className="flex flex-col gap-6">
-      {/* GAM-012 AC2 (screen 2): indigo banner, eyebrow "LEVEL A1 · UNIT 2", white title. */}
-      <Card tone="accent" padding="none" className="flow-root px-5 py-4.5" data-path-header="">
+    <section aria-labelledby={headingId} data-unit={unit.id} className="flex flex-col gap-4">
+      {/*
+        DES-004 4.05: indigo banner, eyebrow "Unit 1" (the level is on the top-bar chip),
+        `text-heading` title, a two-line description with "More", a 4 px bar + "0 of 5".
+      */}
+      <Card
+        tone="accent"
+        padding="none"
+        className="relative flow-root rounded-banner p-5"
+        data-path-header=""
+      >
         {headingLevel === 2 ? (
           <>
-            <p aria-hidden="true" className="eyebrow text-primary-ring">
+            <p aria-hidden="true" className="eyebrow text-night-200">
               {unitNumberText(section.number)}
             </p>
-            <h2
-              id={headingId}
-              className="mt-1 font-display text-[1.3125rem] leading-tight font-bold break-words"
-            >
+            <h2 id={headingId} className="mt-1 font-display text-heading break-words">
               {unit.title}
             </h2>
           </>
         ) : (
-          <>
-            {/*
-              Eyebrow "LEVEL A1 · UNIT 2" (GAM-012 AC2). The level part floats just before
-              the heading, outside it and aria-hidden, so the heading stays "Unit 3: At the
-              Bakery" (the colon is for screen readers only).
-            */}
-            {levelCode && (
-              <span aria-hidden="true" className="float-left me-1 eyebrow text-primary-ring">
-                {LEVEL_EYEBROW_PREFIX} {levelCode} ·
-              </span>
-            )}
-            <h3 id={headingId}>
-              <span className="block eyebrow text-primary-ring">
-                {unitNumberText(section.number)}
-              </span>
-              <span className="sr-only">:</span>{" "}
-              <span className="mt-1 block clear-left font-display text-[1.3125rem] leading-tight font-bold break-words">
-                {unit.title}
-              </span>
-            </h3>
-            {unit.description && (
-              <p className="mt-1.5 text-sm text-primary-tint">{unit.description}</p>
-            )}
-          </>
+          <h3 id={headingId}>
+            <span className="block eyebrow text-night-200">{unitNumberText(section.number)}</span>
+            <span className="sr-only">:</span>{" "}
+            <span className="mt-1 block font-display text-heading break-words">{unit.title}</span>
+          </h3>
         )}
+        {unit.description && <UnitDescription text={unit.description} />}
         {total > 0 && (
-          <p className="mt-2 text-sm font-bold text-primary-ring">
-            {unitProgressText(completed, total)}
-          </p>
+          <div className="mt-3 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-white/25"
+            >
+              <span
+                className="block h-full rounded-full bg-night-300"
+                style={{ width: `${Math.round((completed / total) * 100)}%` }}
+              />
+            </span>
+            <p className="shrink-0 text-caption text-night-100">
+              <span aria-hidden="true">{unitProgressShortText(completed, total)}</span>
+              <span className="sr-only">{unitProgressText(completed, total)}</span>
+            </p>
+          </div>
         )}
       </Card>
 
@@ -185,7 +268,7 @@ const UnitBlock = memo(function UnitBlock({
         </div>
       ) : (
         <div className="relative">
-          <ol aria-labelledby={headingId} className="relative flex flex-col gap-5">
+          <ol aria-labelledby={headingId} className="relative flex flex-col">
             {lessons.map((entry) => {
               const id = entry.node.lessonId;
               return (
@@ -199,6 +282,7 @@ const UnitBlock = memo(function UnitBlock({
                   index={entry.pathIndex}
                   canStartLesson={ctx.canStartLesson}
                   controlRef={id === ctx.frontierId ? ctx.frontierRef : undefined}
+                  justUnlocked={id === ctx.frontierId && ctx.frontierJustUnlocked}
                   onBlockedActivate={ctx.onBlockedActivate}
                   onNavigate={ctx.onNavigate}
                 />
@@ -214,6 +298,11 @@ const UnitBlock = memo(function UnitBlock({
 interface LevelSectionProps {
   section: PathLevelSection;
   expanded: boolean;
+  /**
+   * DES-004 4.03: the open current level shows no header card (the top-bar level chip
+   * names it and opens the level picker); its `<h2>` stays for screen readers.
+   */
+  headerHidden?: boolean;
   onToggle: (level: CefrLevel) => void;
   idPrefix: string;
   ctx: NodeContext;
@@ -227,6 +316,7 @@ interface LevelSectionProps {
 const LevelSection = memo(function LevelSection({
   section,
   expanded,
+  headerHidden = false,
   onToggle,
   idPrefix,
   ctx,
@@ -243,60 +333,67 @@ const LevelSection = memo(function LevelSection({
       aria-labelledby={headingId}
       data-level={level.level}
       data-level-state={section.state}
+      data-expanded={expanded ? "true" : "false"}
       className="flex flex-col gap-6"
     >
-      <div className="flex flex-wrap items-center gap-2" data-path-header="">
-        <h2 id={headingId} className="min-w-0 flex-[1_1_14rem]">
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={panelId}
-            onClick={() => onToggle(level.level)}
-            className={cn(
-              "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-card px-4 py-3",
-              "border-2 border-border bg-surface text-left text-fg shadow-3d-card",
-              "hover:border-primary-ring active:translate-y-0.5 active:shadow-3d-card-pressed",
-              "focus-visible:focus-ring motion-safe:transition-[border-color,box-shadow,transform]",
-            )}
-          >
-            {/*
+      {headerHidden ? (
+        <h2 id={headingId} className="sr-only">
+          {level.title}, {unitProgressText(section.completed, section.total)}
+        </h2>
+      ) : (
+        <div className="flex flex-wrap items-center gap-2" data-path-header="">
+          <h2 id={headingId} className="min-w-0 flex-[1_1_14rem]">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              onClick={() => onToggle(level.level)}
+              className={cn(
+                "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-card px-4 py-3",
+                "border-2 border-border bg-surface text-left text-fg shadow-3d-card",
+                "hover:border-primary-ring active:translate-y-0.5 active:shadow-3d-card-pressed",
+                "focus-visible:focus-ring motion-safe:transition-[border-color,box-shadow,transform]",
+              )}
+            >
+              {/*
               DOM order title, then progress (the name "A1 · Beginner, 1 of 6 lessons
               completed"); shown reversed, the progress as the eyebrow (GAM-012 AC5).
             */}
-            <span className="flex min-w-0 flex-1 flex-col-reverse">
-              <span className="font-display text-xl leading-tight font-extrabold break-words">
-                {level.title}
+              <span className="flex min-w-0 flex-1 flex-col-reverse">
+                <span className="font-display text-xl leading-tight font-extrabold break-words">
+                  {level.title}
+                </span>
+                <span className="sr-only">,</span>{" "}
+                <span className="eyebrow text-primary-fg">
+                  {unitProgressText(section.completed, section.total)}
+                </span>
               </span>
-              <span className="sr-only">,</span>{" "}
-              <span className="eyebrow text-primary-fg">
-                {unitProgressText(section.completed, section.total)}
-              </span>
-            </span>
-            {locked && <LockIcon size={22} className="shrink-0 text-fg-muted" />}
-            <ChevronIcon
-              className={cn(
-                "shrink-0 text-primary motion-safe:transition-transform",
-                expanded && "rotate-180",
-              )}
-            />
-          </button>
-        </h2>
-        {startHere && (
-          // GAM-011 AC8: outside the heading's disclosure button (no nested controls). The
-          // name starts with the visible text (WCAG 2.5.3).
-          <Button
-            variant="secondary"
-            size="lg"
-            aria-label={startHereName(level)}
-            loading={starting}
-            loadingLabel={startHereName(level)}
-            className="shrink-0"
-            onClick={() => startHere(level.level)}
-          >
-            {START_HERE_TEXT}
-          </Button>
-        )}
-      </div>
+              {locked && <LockIcon size={22} className="shrink-0 text-fg-muted" />}
+              <ChevronIcon
+                className={cn(
+                  "shrink-0 text-primary motion-safe:transition-transform",
+                  expanded && "rotate-180",
+                )}
+              />
+            </button>
+          </h2>
+          {startHere && (
+            // GAM-011 AC8: outside the heading's disclosure button (no nested controls). The
+            // name starts with the visible text (WCAG 2.5.3).
+            <Button
+              variant="secondary"
+              size="lg"
+              aria-label={startHereName(level)}
+              loading={starting}
+              loadingLabel={startHereName(level)}
+              className="shrink-0"
+              onClick={() => startHere(level.level)}
+            >
+              {START_HERE_TEXT}
+            </Button>
+          )}
+        </div>
+      )}
       <div id={panelId} className={expanded ? "flex flex-col gap-8" : "hidden"}>
         {expanded && (
           <>
@@ -305,7 +402,6 @@ const LevelSection = memo(function LevelSection({
               <UnitBlock
                 key={unit.unit.id}
                 section={unit}
-                levelCode={level.level}
                 headingLevel={3}
                 idPrefix={idPrefix}
                 ctx={ctx}
@@ -349,7 +445,7 @@ function ComingSoonLevel({ section, idPrefix, withLumi }: ComingSoonLevelProps) 
     >
       {withLumi && <Lumi pose="idle" size="sm" />}
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-        <h2 id={headingId} className="font-display text-lg font-bold break-words text-fg">
+        <h2 id={headingId} className="font-display text-lg font-bold wrap-anywhere text-fg">
           {level.title}
         </h2>
         <p className="eyebrow text-fg-muted">{COMING_SOON_TEXT}</p>
@@ -390,6 +486,7 @@ export function SkillPathView({
   const frontierRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const [outOfHeartsOpen, setOutOfHeartsOpen] = useState(false);
+  const frontierJustUnlocked = useJustUnlocked(course.id, frontierId);
 
   // AC6/AC9: the current level opens. When it changes (the last lesson of a level was
   // finished), the learner's toggles reset: the old level collapses, the new one opens.
@@ -443,7 +540,11 @@ export function SkillPathView({
     // half under it.
     const headers = root ? Array.from(root.querySelectorAll("[data-path-header]")) : [];
     const scroll = target
-      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", { headers })
+      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", {
+          headers,
+          // DES-004 4.11: a node already in view (new learner) keeps the page at the top.
+          onlyIfHidden: true,
+        })
       : null;
     if (!scroll) {
       settle();
@@ -531,8 +632,10 @@ export function SkillPathView({
       unitNumbers,
       onBlockedActivate,
       onNavigate,
+      frontierJustUnlocked,
     }),
     [
+      frontierJustUnlocked,
       canStartLesson,
       frontierId,
       pendingStart,
@@ -542,6 +645,38 @@ export function SkillPathView({
       onBlockedActivate,
       onNavigate,
     ],
+  );
+
+  // DES-004 4.03: the top-bar level chip asks for the level picker (a window event, so
+  // the two features stay decoupled).
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerReturnRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!course.levels) return;
+    function onPicker(event: Event) {
+      const detail = (event as CustomEvent<LevelPickerEventDetail>).detail;
+      if (detail?.courseId && detail.courseId !== course.id) return;
+      pickerReturnRef.current = detail?.trigger ?? null;
+      setPickerOpen(true);
+    }
+    window.addEventListener(LEVEL_PICKER_EVENT, onPicker);
+    return () => window.removeEventListener(LEVEL_PICKER_EVENT, onPicker);
+  }, [course.id, course.levels]);
+
+  const chooseLevel = useCallback(
+    (level: CefrLevel) => {
+      setExpansion({ anchor, open: openSet(level) });
+      setPickerOpen(false);
+      // After the dialog has closed and the level has rendered: bring it to the top,
+      // below the sticky top bar.
+      requestAnimationFrame(() => {
+        const target = rootRef.current?.querySelector<HTMLElement>(`[data-level="${level}"]`);
+        if (!target) return;
+        const top = target.getBoundingClientRect().top + window.scrollY - TOP_BAR_OFFSET;
+        window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
+    },
+    [anchor],
   );
 
   // GAM-011 AC17 (PD-065): the dialog suggests practice only with a completed lesson.
@@ -589,6 +724,7 @@ export function SkillPathView({
             key={section.level.level}
             section={section}
             expanded={open.has(section.level.level)}
+            headerHidden={section.level.level === anchor && open.has(anchor)}
             onToggle={toggleLevel}
             idPrefix={baseId}
             ctx={ctx}
@@ -603,6 +739,71 @@ export function SkillPathView({
         className="sr-only"
         data-testid="path-announcement"
       />
+
+      {course.levels && (
+        <Dialog
+          open={pickerOpen}
+          onClose={() => setPickerOpen(false)}
+          title={LEVEL_PICKER_TITLE}
+          returnFocusRef={pickerReturnRef}
+          actions={
+            // PD-099: a visible Close; keeps the level and returns focus to the chip.
+            <Button
+              variant="secondary"
+              size="sm"
+              fullWidth
+              className="min-h-11"
+              onClick={() => setPickerOpen(false)}
+            >
+              {CLOSE_TEXT}
+            </Button>
+          }
+        >
+          <ul className="flex flex-col gap-2" data-testid="level-picker">
+            {sections.map((section) => {
+              if (!section.level) return null;
+              const lvl = section.level;
+              const comingSoon = section.state === "coming_soon";
+              const stateText = LEVEL_STATE_TEXT[section.state];
+              const isOpen = open.has(lvl.level);
+              return (
+                <li key={lvl.level}>
+                  <button
+                    type="button"
+                    disabled={comingSoon}
+                    aria-current={isOpen ? "true" : undefined}
+                    aria-label={
+                      comingSoon
+                        ? `${lvl.title}, ${stateText}`
+                        : levelPickerRowName(lvl, section.completed, section.total, stateText)
+                    }
+                    onClick={() => chooseLevel(lvl.level)}
+                    className={cn(
+                      "flex min-h-14 w-full items-center gap-3 rounded-card border-2 px-4 py-2.5 text-left",
+                      "focus-visible:focus-ring disabled:cursor-not-allowed",
+                      isOpen
+                        ? "border-primary bg-primary-tint"
+                        : "border-border bg-surface enabled:hover:border-primary-ring",
+                    )}
+                  >
+                    <span aria-hidden="true" className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-body-lg font-bold text-fg">{lvl.title}</span>
+                      <span className="text-caption text-fg-muted">
+                        {comingSoon
+                          ? COMING_SOON_TEXT
+                          : `${unitProgressShortText(section.completed, section.total)} · ${stateText}`}
+                      </span>
+                    </span>
+                    {section.state === "locked" && (
+                      <LockIcon size={20} className="shrink-0 text-fg-muted" />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Dialog>
+      )}
 
       {/* GAM-012 AC12: restyled (heart badge, display title, primary Button); same copy. */}
       <Dialog

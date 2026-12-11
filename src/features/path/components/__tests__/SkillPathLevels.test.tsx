@@ -2,7 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Course } from "@/contracts";
-import { createFullHearts } from "@/features/gamification";
+import { LEVEL_PICKER_EVENT, createFullHearts } from "@/features/gamification";
 import {
   SkillPath,
   SkillPathView,
@@ -94,12 +94,12 @@ function setup(
   return { user, onLockedLesson, rerenderWith, ...view };
 }
 
-/** Node controls (links and buttons named "… Lesson N: …"). */
+/** Node controls (links and buttons named "… Lesson N: …"), in DOM order. */
 function nodeControls(): HTMLElement[] {
   return [
     ...screen.queryAllByRole("link", { name: /Lesson \d+: / }),
     ...screen.queryAllByRole("button", { name: /Lesson \d+: / }),
-  ];
+  ].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 }
 function node(name: string | RegExp): HTMLElement {
   const matches = [
@@ -112,6 +112,17 @@ function node(name: string | RegExp): HTMLElement {
 const levelButton = (title: RegExp) => screen.getByRole("button", { name: title });
 const levelSection = (level: string) =>
   document.querySelector<HTMLElement>(`section[data-level="${level}"]`)!;
+/** "true" / "false": whether a level's panel is open (its header may be hidden, DES-004). */
+const expandedOf = (level: string) => levelSection(level).getAttribute("data-expanded");
+/** DES-004 4.03: what the top-bar level chip does. */
+function openPicker() {
+  act(() => {
+    window.dispatchEvent(
+      new CustomEvent(LEVEL_PICKER_EVENT, { detail: { courseId: undefined, trigger: null } }),
+    );
+  });
+  return screen.getByRole("dialog", { name: pathCopy.LEVEL_PICKER_TITLE });
+}
 
 describe("level and unit headers (GAM-010 AC3, AC4)", () => {
   it("German fixture: A1 header with progress, A2 'Coming soon', in CEFR order", () => {
@@ -122,9 +133,9 @@ describe("level and unit headers (GAM-010 AC3, AC4)", () => {
       "A2 · Elementary",
     ]);
     expect(within(levelSection("A2")).getByText(pathCopy.COMING_SOON_TEXT)).toBeInTheDocument();
-    expect(levelButton(/^A1 · Beginner/)).toHaveAccessibleName(
-      "A1 · Beginner, 1 of 4 lessons completed",
-    );
+    // DES-004 4.03: the open current level has no header card, only a screen-reader h2.
+    expect(h2s[0]).toHaveClass("sr-only");
+    expect(screen.queryByRole("button", { name: /^A1 · Beginner/ })).toBeNull();
   });
 
   it("unit headers are h3s with 'Unit N', title, description and progress from the data", () => {
@@ -136,7 +147,9 @@ describe("level and unit headers (GAM-010 AC3, AC4)", () => {
     const unitOne = h3s[0]!.closest("section")!;
     expect(within(unitOne).getByText("1 of 3 lessons completed")).toBeInTheDocument();
     expect(within(unitOne).getByText("What you learn in A1 unit 1.")).toBeInTheDocument();
-    expect(within(levelSection("A1")).getByText("1 of 6 lessons completed")).toBeInTheDocument();
+    expect(within(levelSection("A1")).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "1 of 6 lessons completed",
+    );
   });
 
   it("shows the level description when expanded", () => {
@@ -183,10 +196,11 @@ describe("lesson numbering, names and toast (GAM-010 AC5)", () => {
     node("Unit 2, Lesson 2: Please, locked");
   });
 
-  it("the visible label starts the name (WCAG 2.5.3): 'Unit 2 · Lesson 1'", () => {
+  it("the visible title is part of the name (WCAG 2.5.3); no numbering shown (DES-004 4.07)", () => {
     setup();
     const control = node(/^Unit 2, Lesson 1: Bread, locked$/);
-    expect(within(control).getByText("Unit 2 · Lesson 1")).toBeInTheDocument();
+    expect(within(control).getByTestId("path-node-title")).toHaveTextContent(/^Bread$/);
+    expect(within(control).queryByText("Unit 2 · Lesson 1")).toBeNull();
     expect(control).not.toHaveAttribute("aria-label");
   });
 
@@ -232,7 +246,7 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
     const course = makeLevelCourse({ A1: 1, A2: 1, B1: 1 });
     setup({ course, completed: lessonIdsOfLevel(course, "A1") });
     expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "false");
-    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "true");
+    expect(expandedOf("A2")).toBe("true");
     expect(levelButton(/^B1 ·/)).toHaveAttribute("aria-expanded", "false");
     expect(levelSection("A1")).toHaveAttribute("data-level-state", "completed");
     expect(levelSection("B1")).toHaveAttribute("data-level-state", "locked");
@@ -244,37 +258,71 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
   });
 
   it("aria-controls points at the panel, present when collapsed too", async () => {
-    const { user } = setup();
-    const button = levelButton(/^A1 ·/);
+    const { user } = setup({ course: TWO_LEVELS });
+    const button = levelButton(/^A2 ·/);
     const panelId = button.getAttribute("aria-controls")!;
-    expect(document.getElementById(panelId)).toContainElement(node(/Hallo!/));
-    await user.click(button);
     expect(document.getElementById(panelId)).toBeEmptyDOMElement();
+    await user.click(button);
+    expect(document.getElementById(panelId)).toContainElement(node(/A2 U1 L1/));
   });
 
-  it("keyboard: Enter collapses and Space expands the focused level", async () => {
-    const { user } = setup();
-    await user.tab();
-    const button = levelButton(/^A1 ·/);
-    expect(button).toHaveFocus();
+  it("keyboard: Enter expands and Space collapses a focused level header", async () => {
+    const { user } = setup({ course: TWO_LEVELS });
+    const button = levelButton(/^A2 ·/);
+    button.focus();
     await user.keyboard("{Enter}");
-    expect(button).toHaveAttribute("aria-expanded", "false");
-    expect(nodeControls()).toHaveLength(0);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(nodeControls()).toHaveLength(8);
     expect(button).toHaveFocus();
     await user.keyboard(" ");
-    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(button).toHaveAttribute("aria-expanded", "false");
     expect(nodeControls()).toHaveLength(4);
-    // Tab then moves from the header into the level's first node.
+  });
+
+  it("the first Tab stop is the first node: no level card above the path (DES-004 4.03)", async () => {
+    const { user } = setup();
     await user.tab();
     expect(node(/^Unit 1, Lesson 1: Hallo!/)).toHaveFocus();
+  });
+
+  it("level picker (top-bar chip): lists the levels and opens the chosen one (DES-004 4.03)", async () => {
+    const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
+    const picker = openPicker();
+    const rows = within(picker).getAllByRole("button", { name: /^[AB][12] · / });
+    expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual([
+      "A1 · Beginner, 4 of 4 lessons completed, completed",
+      "A2 · Elementary, 0 of 4 lessons completed, current",
+      "B1 · Intermediate, coming soon",
+      "B2 · Upper Intermediate, coming soon",
+    ]);
+    expect(rows[1]).toHaveAttribute("aria-current", "true");
+    expect(rows[2]).toBeDisabled();
+    await user.click(rows[0]!);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(expandedOf("A1")).toBe("true");
+    expect(expandedOf("A2")).toBe("false");
+    // The current level, now collapsed, gets its header card back.
+    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("PD-099: a visible 44 px Close keeps the level as it was", async () => {
+    const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
+    const picker = openPicker();
+    const close = within(picker).getByRole("button", { name: "Close" });
+    expect(close).toHaveClass("min-h-11");
+    await user.click(close);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(expandedOf("A2")).toBe("true");
+    expect(expandedOf("A1")).toBe("false");
   });
 
   it("any level with content can be expanded: completed and locked ones too", async () => {
     const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
     await user.click(levelButton(/^A1 ·/));
-    await user.click(levelButton(/^A2 ·/));
     expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "true");
-    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "false");
+    expect(expandedOf("A2")).toBe("true");
+    await user.click(within(openPicker()).getByRole("button", { name: /^A1 · / }));
+    expect(expandedOf("A2")).toBe("false");
     expect(nodeControls().map((c) => c.getAttribute("data-state"))).toEqual(
       Array(4).fill("completed"),
     );
@@ -283,8 +331,10 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
   it("every lesson completed: the last level with content is open", () => {
     setup({ course: TWO_LEVELS, completed: allLessonIds(TWO_LEVELS) });
     expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "false");
-    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "true");
-    expect(within(levelSection("A2")).getByText("4 of 4 lessons completed")).toBeInTheDocument();
+    expect(expandedOf("A2")).toBe("true");
+    expect(within(levelSection("A2")).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "4 of 4 lessons completed",
+    );
   });
 
   it("large course (5 levels × 18 units × 5 lessons): only the current level's nodes render", () => {
@@ -322,19 +372,19 @@ describe("finishing a level without a reload (GAM-010 AC9)", () => {
     expect(levelSection("A1")).toHaveAttribute("data-level-state", "completed");
     expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "false");
     expect(levelButton(/^A1 ·/)).toHaveAccessibleName(/4 of 4 lessons completed/);
-    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "true");
+    expect(expandedOf("A2")).toBe("true");
     expect(node(/^Unit 1, Lesson 1: A2 U1 L1, up next/)).toBeInTheDocument();
     // Toggling still works after the reset.
     await user.click(levelButton(/^A1 ·/));
     expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "true");
-    expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "true");
+    expect(expandedOf("A2")).toBe("true");
   });
 
   it("a finished lesson inside the level keeps the learner's toggles", async () => {
     const { user, rerenderWith } = setup({ course: TWO_LEVELS });
     await user.click(levelButton(/^A2 ·/));
     rerenderWith(A1_IDS.slice(0, 1));
-    expect(levelButton(/^A1 ·/)).toHaveAttribute("aria-expanded", "true");
+    expect(expandedOf("A1")).toBe("true");
     expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "true");
   });
 });
@@ -465,10 +515,11 @@ describe("GAM-008 rules on a course with levels (GAM-010 AC10, AC12, AC13)", () 
     setup({ completed: DE_IDS.slice(0, 1) });
     const [done, next, locked] = nodeControls();
     expect(done!.querySelector("[data-icon='check']")).not.toBeNull();
-    expect(within(done!).getByText(/Completed/)).toBeInTheDocument();
+    // DES-004 4.07: the state is told by the icon (and the name), not by words under it.
+    expect(done).toHaveAccessibleName(/completed/);
     expect(next!.querySelector("[data-icon='star']")).not.toBeNull();
     expect(locked!.querySelector("[data-icon='lock']")).not.toBeNull();
-    expect(within(locked!).getByText("Locked")).toBeInTheDocument();
+    expect(locked).toHaveAccessibleName(/locked$/);
   });
 
   it("results-error fallback: no results gives Unit 1, Lesson 1 up next, the rest locked", () => {
@@ -491,10 +542,10 @@ describe("GAM-008 rules on a course with levels (GAM-010 AC10, AC12, AC13)", () 
       expect(button.className).toContain("w-full");
       expect(button.querySelector(".break-words")).not.toBeNull();
     }
-    for (const c of nodeControls()) expect(c.className).toContain("min-h-12");
+    for (const c of nodeControls()) expect(c.className).toContain("w-40");
     const colour = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i;
     expect(container.innerHTML).not.toMatch(colour);
-    await user.click(levelButton(/^A1 ·/));
+    await user.click(levelButton(/^A2 ·/));
     expect(container.innerHTML).not.toMatch(colour);
   });
 
@@ -546,7 +597,7 @@ describe("SkillPath container with the German fixture course", () => {
     expect(
       await screen.findByRole("link", { name: /^Unit 1, Lesson 2: How Are You\?, up next/ }),
     ).toBeInTheDocument();
-    expect(levelButton(/^A1 · Beginner, 1 of 4/)).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("heading", { level: 2, name: /^A1 · Beginner, 1 of 4/ })).toBeVisible();
     expect(screen.getByRole("heading", { level: 2, name: "A2 · Elementary" })).toBeInTheDocument();
 
     session.progress.listLessonResults.mockResolvedValue(results(...DE_IDS.slice(0, 2)));
@@ -554,7 +605,9 @@ describe("SkillPath container with the German fixture course", () => {
     expect(
       await screen.findByRole("link", { name: /^Unit 2, Lesson 1: Bread, up next/ }),
     ).toBeInTheDocument();
-    expect(levelButton(/^A1 · Beginner, 2 of 4/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /^A1 · Beginner, 2 of 4/ }),
+    ).toBeInTheDocument();
   });
 
   it("a locked node shows the unit-and-lesson toast", async () => {
@@ -568,20 +621,25 @@ describe("SkillPath container with the German fixture course", () => {
 });
 
 describe("redesign v2 headers (GAM-012 AC2, AC5)", () => {
-  it("unit banners show 'Level A1 ·' before the unit, outside the heading name", () => {
+  it("unit banners: 'Unit 1' eyebrow (no level), text-heading title, 4 px bar + '0 of 2' (DES-004 4.05)", () => {
     setup();
     const h3 = screen.getAllByRole("heading", { level: 3 })[0]!;
     expect(h3).toHaveAccessibleName(/^Unit 1: /);
     const banner = h3.parentElement!;
-    expect(banner).toHaveClass("bg-primary");
-    expect(banner).toHaveTextContent(/^Level A1 ·Unit 1/);
+    expect(banner).toHaveClass("bg-primary", "rounded-banner", "p-5");
+    expect(banner).toHaveTextContent(/^Unit 1/);
+    expect(banner).not.toHaveTextContent(/Level A1/);
+    expect(h3.querySelector(".text-heading")).not.toBeNull();
+    const caption = within(banner).getByText(/^0 of 2$/);
+    expect(caption.parentElement).toHaveTextContent("0 of 2 lessons completed");
+    expect(banner.querySelector(".h-1")).not.toBeNull();
   });
 
-  it("level headers: white card button, display-font title, progress as the eyebrow", () => {
-    setup();
-    const button = within(levelSection("A1")).getAllByRole("button")[0]!;
+  it("collapsed level headers: white card button, display-font title, progress as the eyebrow", () => {
+    setup({ course: TWO_LEVELS });
+    const button = within(levelSection("A2")).getAllByRole("button")[0]!;
     expect(button).toHaveClass("bg-surface", "shadow-3d-card", "min-h-12");
-    expect(button).toHaveAccessibleName(/^A1 · Beginner, \d+ of \d+ lessons completed$/);
-    expect(within(button).getByText("A1 · Beginner")).toHaveClass("font-display");
+    expect(button).toHaveAccessibleName(/^A2 · Elementary, \d+ of \d+ lessons completed$/);
+    expect(within(button).getByText("A2 · Elementary")).toHaveClass("font-display");
   });
 });

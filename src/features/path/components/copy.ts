@@ -26,6 +26,9 @@ const STATE_NAME: Record<PathNodeDisplay, string> = {
 /** Extra action text on completed nodes (AC7). */
 export const REPLAY_TEXT = "Start again";
 
+/** Caption in the done-node popover (DES-004; per-lesson XP is not known on the path). */
+export const COMPLETED_CAPTION = "Completed";
+
 /**
  * Visible action text of a node, when it differs from the state word of its name:
  * "Start", "Continue", "Start again". Locked nodes show "Locked", already in the name.
@@ -103,6 +106,30 @@ export function lockedToastText(
   return unlockLessonNumber === null
     ? "Finish the earlier lessons to unlock this one."
     : `Finish ${lessonPrefix(unlockLessonNumber, unlockUnitNumber, ", ")} to unlock this one.`;
+}
+
+/** "0 of 5" under the unit banner's bar (DES-004 4.05); read as `unitProgressText`. */
+export function unitProgressShortText(completed: number, total: number): string {
+  return `${completed} of ${total}`;
+}
+
+/** Disclosure under a clamped unit description (DES-004 4.05). */
+export const MORE_TEXT = "More";
+
+/** Visible close button of the level picker (PD-099). */
+export const CLOSE_TEXT = "Close";
+
+/** Title of the level picker the top-bar level chip opens (DES-004 4.03). */
+export const LEVEL_PICKER_TITLE = "Choose a level";
+
+/** Name of a level row in the picker: "A1 · Beginner, 0 of 60 lessons completed, current". */
+export function levelPickerRowName(
+  level: Pick<CourseLevel, "level" | "title">,
+  completed: number,
+  total: number,
+  state: string,
+): string {
+  return `${level.title}, ${unitProgressText(completed, total)}, ${state}`;
 }
 
 /** "Unit 3" in a unit header (GAM-010 AC4). */

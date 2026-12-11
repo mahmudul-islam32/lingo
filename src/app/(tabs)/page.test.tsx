@@ -34,7 +34,16 @@ vi.mock("@/features/gamification", () => {
     return Block;
   };
   return {
-    GamificationTopBar: block("top-bar"),
+    // DES-004-FU: the bar renders its `today` slot (the Today popover's content) inline here.
+    GamificationTopBar: (props: Record<string, unknown>) => {
+      mocks.calls.push({ name: "top-bar", props });
+      return (
+        <div data-testid="top-bar" className={props.className as string | undefined}>
+          top-bar:{String(props.courseId)}
+          <div data-testid="top-bar-today">{props.today as ReactElement}</div>
+        </div>
+      );
+    },
     StreakLumi: block("streak-lumi"),
     DailyGoalRing: block("daily-goal-ring"),
     // PLT-027: GAM-013's goal-date card and hook (no plan → `null`).
@@ -83,8 +92,14 @@ const renderLearn = () =>
     </ToastProvider>,
   );
 
-describe("LearnPage (PLT-009)", () => {
-  it("shows top bar, streak Lumi + goal ring row, then the skill path, with one h1", async () => {
+const cardProps = () => mocks.calls.filter((c) => c.name === "goal-plan-card").at(-1)!.props;
+
+function expectBefore(a: Element, b: Element) {
+  expect(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+}
+
+describe("LearnPage (PLT-009, layout DES-004-FU FU-1)", () => {
+  it("shows the full-bleed sticky top bar, then the skill path, with one h1", async () => {
     renderLearn();
     expect(metadata.title).toBe("Learn");
 
@@ -93,33 +108,32 @@ describe("LearnPage (PLT-009)", () => {
     expect(h1s[0]).toHaveTextContent("Learn");
     expect(h1s[0]).toHaveClass("sr-only");
 
-    const order = ["top-bar", "streak-lumi", "daily-goal-ring", "skill-path"].map((id) =>
-      screen.getByTestId(id),
+    const learn = screen.getByTestId("learn");
+    expect(learn).toHaveClass("flex", "flex-col", "gap-2");
+    const bar = screen.getByTestId("top-bar");
+    expectBefore(h1s[0]!, bar);
+    expectBefore(bar, screen.getByTestId("skill-path"));
+    // Sticky, full-bleed and flush with the top (cancels main's px-4 pt-6).
+    expect(bar).toHaveClass("sticky", "top-0", "z-10", "-mx-4", "-mt-6");
+    const path = mocks.calls.filter((c) => c.name === "skill-path").at(-1)!;
+    expect(path.props.className).toBe("px-0 pt-0");
+    // PD-098: streak message and ring live in the Today popover, not on the page.
+    expect(screen.queryByTestId("learn-header")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("streak-lumi")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("daily-goal-ring")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("course-caption")).not.toBeInTheDocument();
+  });
+
+  it("passes the goal-plan card into the top bar's Today slot (PLT-027 AC 10 per PD-098)", async () => {
+    renderLearn();
+    expect(screen.getByTestId("top-bar-today")).toContainElement(
+      screen.getByTestId("goal-plan-card"),
     );
-    for (let i = 1; i < order.length; i += 1) {
-      expect(
-        order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-    }
-    // Lumi and the ring share one row.
-    const row = screen.getByTestId("learn-header");
-    expect(row).toContainElement(screen.getByTestId("streak-lumi"));
-    expect(row).toContainElement(screen.getByTestId("daily-goal-ring"));
-    // PLT-027 AC 10: the goal-date card sits under the ring row and above the path.
-    const card = screen.getByTestId("goal-plan-card");
-    expect(row.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(
-      card.compareDocumentPosition(screen.getByTestId("skill-path")) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
     // FIX-014: `undefined` (nothing) until the course is known, then the hook's status
     // (en-de has levels).
-    const cardProps = () => mocks.calls.filter((c) => c.name === "goal-plan-card").at(-1)!.props;
     expect(cardProps().status).toBeUndefined();
     await waitFor(() => expect(cardProps().status).toBeNull());
     expect(typeof cardProps().onUseSuggestedGoal).toBe("function");
-    // The top bar sticks while the path scrolls (AC 9).
-    expect(screen.getByTestId("top-bar")).toHaveClass("sticky", "top-0", "z-10");
   });
 
   it("uses the default course before settings are read; SkillPath gets a course loader", () => {
@@ -141,11 +155,11 @@ describe("LearnPage (PLT-009)", () => {
       expect(screen.getByTestId("skill-path")).toHaveTextContent("skill-path:en-es"),
     );
     expect(screen.getByTestId("top-bar")).toHaveTextContent("top-bar:en-es");
-    expect(screen.getByTestId("streak-lumi")).toHaveTextContent("streak-lumi:en-es");
-    expect(screen.getByTestId("daily-goal-ring")).toHaveTextContent("daily-goal-ring:en-es");
-    // PLT-024 AC 8: the Spanish course has no levels, so the caption is its name only.
-    await waitFor(() => expect(screen.getByTestId("course-caption")).toHaveTextContent("Spanish"));
-    expect(screen.getByTestId("course-caption")).toHaveTextContent(/^Spanish$/);
+    // FIX-014: Spanish has no levels, so the Today slot gets no goal-plan status.
+    await waitFor(() =>
+      expect(mocks.calls.filter((c) => c.name === "top-bar").at(-1)!.props.courseId).toBe("en-es"),
+    );
+    expect(cardProps().status).toBeUndefined();
   });
 
   it("PLT-024 AC 7: an unknown Settings.courseId (course removed) falls back to en-de", async () => {
@@ -156,40 +170,11 @@ describe("LearnPage (PLT-009)", () => {
       speakingExercisesEnabled: true,
     } as Settings;
     renderLearn();
-    expect(await screen.findByText("German · A1")).toBeInTheDocument();
-    expect(screen.getByTestId("skill-path")).toHaveTextContent(`skill-path:${DEFAULT_COURSE_ID}`);
-    expect(mocks.calls.some((c) => c.props.courseId === "xx-removed")).toBe(false);
-  });
-
-  it("PLT-024 AC 9: the caption 'German · A1' sits above the path, as text", async () => {
-    renderLearn();
-    const caption = screen.getByTestId("course-caption");
-    expect(await screen.findByText("German · A1")).toBe(caption);
-    expect(caption.tagName).toBe("P");
-    expect(
-      screen.getByTestId("learn-header").compareDocumentPosition(caption) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      caption.compareDocumentPosition(screen.getByTestId("skill-path")) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-  });
-
-  it("PLT-024 AC 9: the caption waits for progress, then shows the available lesson's level", async () => {
-    mocks.progress = { status: "loading", progress: null };
-    const { rerender } = renderLearn();
-    // Course is bundled (resolves quickly); progress still loading → empty, same height.
+    await waitFor(() => expect(cardProps().status).toBeNull());
     await new Promise((r) => setTimeout(r, 20));
-    expect(screen.getByTestId("course-caption")).toBeEmptyDOMElement();
-    mocks.progress = { status: "error", progress: null };
-    rerender(
-      <ToastProvider>
-        <LearnPage />
-      </ToastProvider>,
-    );
-    // A results read error counts as nothing completed (like the path).
-    expect(await screen.findByText("German · A1")).toBeInTheDocument();
+    expect(screen.getByTestId("skill-path")).toHaveTextContent(`skill-path:${DEFAULT_COURSE_ID}`);
+    expect(screen.getByTestId("top-bar")).toHaveTextContent(`top-bar:${DEFAULT_COURSE_ID}`);
+    expect(mocks.calls.some((c) => c.props.courseId === "xx-removed")).toBe(false);
   });
 
   it("has no temporary lesson list and no page-level spinner (AC 2, AC 11)", () => {
@@ -201,7 +186,7 @@ describe("LearnPage (PLT-009)", () => {
 });
 
 describe("LearnPage install card (PLT-005, kept by PLT-009)", () => {
-  it("sits at the top, above the top bar, when the app can be installed", () => {
+  it("sits under the top bar and above the path when the app can be installed (FU-1)", () => {
     guestProfileStore.setState({ onboardingComplete: true });
     installPromptStore.setState({
       ready: true,
@@ -212,10 +197,8 @@ describe("LearnPage install card (PLT-005, kept by PLT-009)", () => {
     });
     renderLearn();
     const card = screen.getByTestId("install-card");
-    expect(
-      card.compareDocumentPosition(screen.getByTestId("top-bar")) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    expectBefore(screen.getByTestId("top-bar"), card);
+    expectBefore(card, screen.getByTestId("skill-path"));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 });

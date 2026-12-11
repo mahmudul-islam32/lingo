@@ -32,6 +32,12 @@ export {
   type SessionView,
 } from "./session-store";
 export { SessionBootstrap } from "./SessionBootstrap";
+export {
+  InAppHistoryTracker,
+  hasPreviousInAppPage,
+  recordInAppPath,
+  resetInAppHistory,
+} from "./in-app-history";
 export { SignUpScreen, CheckInbox } from "./components/SignUpScreen";
 export { LogInScreen } from "./components/LogInScreen";
 export { AuthCallbackScreen, readCallbackParams } from "./components/AuthCallbackScreen";

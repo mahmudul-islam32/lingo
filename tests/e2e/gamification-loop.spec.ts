@@ -13,12 +13,13 @@ import {
   unitNamePattern,
 } from "./helpers/course";
 import { seedHearts } from "./helpers/seed";
+import { closeToday, expectCourseAndLevel, openToday } from "./learn-helpers";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
  * PLT-009: the v0.3.0 loop on Learn and in the lesson route at the mobile size
- * (375 × 667). Learn = GamificationTopBar, StreakLumi + DailyGoalRing, course caption
- * (PLT-024), SkillPath; lessons run in HeartsLessonPlayer. Since PLT-024 with the German
+ * (375 × 667). Learn = GamificationTopBar (course and level chips, Today popover with
+ * StreakLumi, DailyGoalRing and the goal plan; DES-004-FU / PD-098), SkillPath; lessons run in HeartsLessonPlayer. Since PLT-024 with the German
  * course (en-de); ids, titles and answers come from `content/courses/en-de`.
  */
 test.use({ viewport: { width: 375, height: 667 } });
@@ -28,8 +29,11 @@ const LESSON_1 = GERMAN_LESSON_1;
 const LESSON_2 = GERMAN_LESSONS[1]!;
 const LESSON_3 = GERMAN_LESSONS[2]!;
 const LAST_LESSON = GERMAN_LAST_FIRST_LEVEL_LESSON;
+// DES-004 4.10: a completed node is a button that opens the "Start again" popover.
 const lesson1 = (page: Page, state: "up next" | "completed") =>
-  page.getByRole("link", { name: nodeNamePattern(LESSON_1, state) });
+  page.getByRole(state === "completed" ? "button" : "link", {
+    name: nodeNamePattern(LESSON_1, state),
+  });
 
 const LOCKED_TOAST = "Finish the earlier lessons first.";
 
@@ -55,10 +59,14 @@ async function expectPathScrollSettled(page: Page) {
  * half under the sticky top bar, and the up-next node is fully visible between the bar
  * and the bottom nav.
  */
-async function expectHeaderClearOfTopBar(page: Page, level: RegExp, upNext: Locator) {
+async function expectHeaderClearOfTopBar(page: Page, level: string, upNext: Locator) {
   await expect(page.locator('[data-auto-scroll="settled"]')).toHaveCount(1);
   const bar = (await page.getByRole("region", { name: "Your progress" }).boundingBox())!;
-  const header = (await page.getByRole("button", { name: level }).boundingBox())!;
+  // DES-004: the current level has no header card; its first unit banner is the header.
+  const header = (await page
+    .locator(`section[data-level="${level}"] [data-path-header]`)
+    .first()
+    .boundingBox())!;
   const barBottom = bar.y + bar.height;
   const hidden = header.y + header.height <= barBottom + 1;
   expect(hidden || header.y >= barBottom - 1, "header straddles the top bar").toBe(true);
@@ -130,14 +138,21 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByRole("img", { name: /^Streak: 1 day/ })).toBeVisible();
     await expect(page.getByRole("img", { name: "Total XP: 15" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Hearts: 5 of 5" })).toBeVisible();
-    await expect(page.getByRole("progressbar", { name: "Daily goal" })).toBeVisible();
-    await expect(page.getByText("15 / 20 XP")).toBeVisible();
+    // PD-098: the 80 px daily-goal ring is in the Today popover.
+    const today = await openToday(page);
+    await expect(today.getByRole("progressbar", { name: "Daily goal" })).toBeVisible();
+    await closeToday(page);
+    // DES-004 FU-2: the daily goal is also on the top bar's Today button.
+    await expect(page.getByTestId("today-button")).toHaveAccessibleName(
+      "Daily goal 15 / 20 XP. Open Today",
+    );
     await expect(lesson1(page, "completed")).toBeVisible();
     await expect(
       page.getByRole("link", { name: nodeNamePattern(LESSON_2, "up next") }),
     ).toBeVisible();
     await expect(page.getByText(`1 of ${UNIT_1.lessons.length} lessons completed`)).toBeVisible();
-    await expect(page.getByTestId("course-caption")).toHaveText("German · A1");
+    // PLT-024 AC 9 per PD-098: the course and level chips replace the "German · A1" caption.
+    await expectCourseAndLevel(page, "German", "A1");
     expect(
       await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload),
     ).toBe(true);
@@ -207,16 +222,19 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     await expect(page.getByRole("img", { name: "Streak: 0 days" })).toBeVisible();
     await expect(page.getByRole("img", { name: "Total XP: 0" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Hearts: 5 of 5" })).toBeVisible();
-    await expect(page.getByText("0 / 20 XP")).toBeVisible();
+    // DES-004 FU-2: the daily goal is also on the top bar's Today button.
+    await expect(page.getByTestId("today-button")).toHaveAccessibleName(
+      "Daily goal 0 / 20 XP. Open Today",
+    );
     await expect(lesson1(page, "up next")).toBeVisible();
 
-    // AC 1: one h1; top bar, then Lumi + ring, then the path. (The path scrolls its next
+    // AC 1: one h1; top bar, then the path (DES-004-FU). (The path scrolls its next
     // lesson into view on load; measure from the top.)
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     // FIX-006: wait for that smooth scroll to finish (the path's deterministic signal)
     // so it can't move the page again while the layout is measured.
     await expectPathScrollSettled(page);
-    await expectHeaderClearOfTopBar(page, /^A1 · Beginner/, lesson1(page, "up next"));
+    await expectHeaderClearOfTopBar(page, "A1", lesson1(page, "up next"));
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -228,15 +246,13 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     // And the layout itself holds still across two animation frames before measuring.
     await expectLayoutStable(page);
     const bar = (await topBar(page).boundingBox())!;
-    const lumi = (await page.getByTestId("streak-lumi").boundingBox())!;
-    const ring = (await page.getByRole("progressbar").boundingBox())!;
     const unit = (await page
       .getByRole("heading", { name: unitNamePattern(UNIT_1) })
       .boundingBox())!;
-    expect(bar.y + bar.height).toBeLessThanOrEqual(lumi.y + 1);
-    expect(Math.abs(lumi.y + lumi.height / 2 - (ring.y + ring.height / 2))).toBeLessThan(40);
-    expect(lumi.x).toBeLessThan(ring.x);
-    expect(ring.y + ring.height).toBeLessThanOrEqual(unit.y);
+    // DES-004-FU: the bar is flush with the top, the unit banner follows it directly.
+    expect(Math.abs(bar.y)).toBeLessThan(1);
+    expect(bar.y + bar.height).toBeLessThanOrEqual(unit.y);
+    await expect(page.getByTestId("streak-lumi")).toHaveCount(0);
 
     // AC 9: no horizontal scrolling; the top bar stays while the path scrolls; the last
     // node clears the bottom nav.

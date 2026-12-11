@@ -88,16 +88,28 @@ test.describe("app shell navigation", () => {
     await page.keyboard.press("Tab"); // skip link
     await page.keyboard.press("Tab");
     await expect(hearts).toBeFocused();
+    // DES-004: the top bar's level chip (row 2) follows the hearts.
     await page.keyboard.press("Tab");
-    // PLT-027: without a goal date, the "Set a goal date" link is the next Tab stop.
-    await expect(page.getByRole("link", { name: "Set a goal date" })).toBeFocused();
+    await expect(page.getByTestId("level-chip")).toBeFocused();
     await page.keyboard.press("Tab");
+    // DES-004 FU-2: then the Today button.
+    await expect(page.getByTestId("today-button")).toBeFocused();
+    await page.keyboard.press("Tab");
+    // PD-098: PLT-027's "Set a goal date" link is inside the (closed) Today popover now.
     // GAM-010 puts the current level's expand/collapse button (A1) before the first
     // lesson; Tab past it when it is there.
     const levelToggle = page.getByRole("button", { name: /\bA1\b/ });
     if (
       (await levelToggle.count()) > 0 &&
       (await levelToggle.first().evaluate((el) => el === document.activeElement))
+    ) {
+      await page.keyboard.press("Tab");
+    }
+    // DES-004 4.05: a clamped unit description has a "More" button before the nodes.
+    const more = page.getByRole("button", { name: "More", exact: true });
+    if (
+      (await more.count()) > 0 &&
+      (await more.first().evaluate((el) => el === document.activeElement))
     ) {
       await page.keyboard.press("Tab");
     }
@@ -232,7 +244,7 @@ test.describe("Profile after a lesson at 375 px (PLT-026 AC 19)", () => {
     await page.getByRole("button", { name: "Continue" }).press("Enter");
     await expect(page).toHaveURL(/\/$/);
     await expect(
-      page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }),
+      page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }),
     ).toBeVisible();
     await tab(page, "Profile").focus();
     await page.keyboard.press("Enter");
