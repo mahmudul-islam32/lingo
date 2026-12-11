@@ -22,7 +22,10 @@ async function expectFitsSmallPhone(page: Page) {
   for (const control of await page.locator("main input, main button, main a").all()) {
     if (!(await control.isVisible())) continue;
     const box = await control.boundingBox();
-    expect(box!.height, await control.evaluate((el) => el.outerHTML)).toBeGreaterThanOrEqual(48);
+    // DES-006: the header's "Close" and the field's eye button are 44 × 44 icon buttons.
+    const name = await control.getAttribute("aria-label");
+    const min = name === "Close" || name?.startsWith("Show password") ? 44 : 48;
+    expect(box!.height, await control.evaluate((el) => el.outerHTML)).toBeGreaterThanOrEqual(min);
   }
 }
 

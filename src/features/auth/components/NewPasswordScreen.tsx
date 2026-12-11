@@ -83,9 +83,7 @@ export function NewPasswordScreen({ load, onChanged }: NewPasswordScreenProps) {
   if (ready && status !== "signed-in") {
     return (
       <AuthLayout title={AUTH_COPY.newPasswordTitle}>
-        <p role="alert" className="text-center">
-          {AUTH_ERROR_MESSAGES.link_expired}
-        </p>
+        <p role="alert">{AUTH_ERROR_MESSAGES.link_expired}</p>
         <Link href="/reset-password" className={PRIMARY_LINK_CLASSES}>
           {AUTH_COPY.requestNewLink}
         </Link>
@@ -197,6 +195,7 @@ export function NewPasswordScreen({ load, onChanged }: NewPasswordScreenProps) {
           variant="primary"
           size="lg"
           fullWidth
+          className="mt-2"
           disabled={saving || !online}
           aria-disabled={saving || !online ? true : undefined}
         >
