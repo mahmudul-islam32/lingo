@@ -77,7 +77,10 @@ test.describe("Earning hearts in a lesson (LES-020)", () => {
     await seedHearts(page, 0);
     await expect(topBarHearts(page)).toHaveAccessibleName("Hearts: 0 of 5");
 
-    await page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }).focus();
+    // DES-004 4.10: the done node opens a popover; "Start again" (focused) opens the lesson.
+    await page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("link", { name: "Start again" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(lessonUrl(GERMAN_LESSON_1.id));
     await expect(page.getByTestId("practice-badge")).toContainText("Practice");
