@@ -28,8 +28,11 @@ const LESSON_1 = GERMAN_LESSON_1;
 const LESSON_2 = GERMAN_LESSONS[1]!;
 const LESSON_3 = GERMAN_LESSONS[2]!;
 const LAST_LESSON = GERMAN_LAST_FIRST_LEVEL_LESSON;
+// DES-004 4.10: a completed node is a button that opens the "Start again" popover.
 const lesson1 = (page: Page, state: "up next" | "completed") =>
-  page.getByRole("link", { name: nodeNamePattern(LESSON_1, state) });
+  page.getByRole(state === "completed" ? "button" : "link", {
+    name: nodeNamePattern(LESSON_1, state),
+  });
 
 const LOCKED_TOAST = "Finish the earlier lessons first.";
 
@@ -55,10 +58,14 @@ async function expectPathScrollSettled(page: Page) {
  * half under the sticky top bar, and the up-next node is fully visible between the bar
  * and the bottom nav.
  */
-async function expectHeaderClearOfTopBar(page: Page, level: RegExp, upNext: Locator) {
+async function expectHeaderClearOfTopBar(page: Page, level: string, upNext: Locator) {
   await expect(page.locator('[data-auto-scroll="settled"]')).toHaveCount(1);
   const bar = (await page.getByRole("region", { name: "Your progress" }).boundingBox())!;
-  const header = (await page.getByRole("button", { name: level }).boundingBox())!;
+  // DES-004: the current level has no header card; its first unit banner is the header.
+  const header = (await page
+    .locator(`section[data-level="${level}"] [data-path-header]`)
+    .first()
+    .boundingBox())!;
   const barBottom = bar.y + bar.height;
   const hidden = header.y + header.height <= barBottom + 1;
   expect(hidden || header.y >= barBottom - 1, "header straddles the top bar").toBe(true);
@@ -216,7 +223,7 @@ test.describe("Learn with the gamification loop (PLT-009)", () => {
     // FIX-006: wait for that smooth scroll to finish (the path's deterministic signal)
     // so it can't move the page again while the layout is measured.
     await expectPathScrollSettled(page);
-    await expectHeaderClearOfTopBar(page, /^A1 · Beginner/, lesson1(page, "up next"));
+    await expectHeaderClearOfTopBar(page, "A1", lesson1(page, "up next"));
     await expect
       .poll(() =>
         page.evaluate(() => {

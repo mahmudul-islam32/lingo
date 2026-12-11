@@ -114,7 +114,7 @@ test.describe("German course (PLT-024)", () => {
     // AC 7, 9: Learn shows the German course and the current level; Lesson 1 completed.
     await expect(page.getByTestId("course-caption")).toHaveText("German · A1");
     await expect(
-      page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }),
+      page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }),
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSONS[1]!, "up next") }),
@@ -148,7 +148,7 @@ test.describe("German course (PLT-024)", () => {
     const expectSpanishProgress = async () => {
       await expect(page.getByTestId("course-caption")).toHaveText("Spanish");
       await expect(
-        page.getByRole("link", { name: nodeNamePattern(first, "completed") }),
+        page.getByRole("button", { name: nodeNamePattern(first, "completed") }),
       ).toBeVisible();
       await expect(
         page.getByRole("link", { name: nodeNamePattern(lessons[1]!, "up next") }),

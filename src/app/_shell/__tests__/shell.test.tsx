@@ -52,9 +52,10 @@ describe("app shell", () => {
     // bottom nav in the Tab order.
     // (jsdom has no IndexedDB: progress and hearts come from the in-memory fallback.)
     // The default course (en-de, CTO-008) is pm content: nodes are found by
-    // "Unit N, Lesson M:" (GAM-010); the current level's header button comes first.
+    // "Unit N, Lesson M:" (GAM-010). DES-004: the current level has no header card; the
+    // top bar's level chip (row 2) follows the hearts.
     const hearts = await screen.findByRole("button", { name: "Hearts: 5 of 5" });
-    const level = await screen.findByRole("button", { name: /^A1 · /, expanded: true });
+    const level = await screen.findByRole("button", { name: /^Level A1 · \d+ \/ \d+ lessons/ });
     const first = await screen.findByRole("link", { name: /^Unit 1, Lesson 1: .*, up next/ });
     const nodes = [
       ...screen.queryAllByRole("link", { name: /^Unit \d+, Lesson \d+: / }),
@@ -71,11 +72,11 @@ describe("app shell", () => {
     expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
     await user.tab();
     expect(hearts).toHaveFocus();
+    await user.tab();
+    expect(level).toHaveFocus();
     // PLT-027: without a goal date, GAM-013's "Set a goal date" link sits above the path.
     await user.tab();
     expect(await screen.findByRole("link", { name: "Set a goal date" })).toHaveFocus();
-    await user.tab();
-    expect(level).toHaveFocus();
     await user.tab();
     expect(first).toHaveFocus();
     lastLesson.focus();

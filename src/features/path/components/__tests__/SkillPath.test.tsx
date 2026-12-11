@@ -72,7 +72,7 @@ describe("SkillPath container (GAM-008)", () => {
     const { client, loadCourse } = setup();
 
     expect(
-      await screen.findByRole("link", { name: "Lesson 1: Hello!, completed. Start again" }),
+      await screen.findByRole("button", { name: "Lesson 1: Hello!, completed. Start again" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Lesson 2: Nice to Meet You, up next. Start" }),
@@ -97,7 +97,9 @@ describe("SkillPath container (GAM-008)", () => {
     const onNavigate = vi.fn();
     const { user } = setup({ onNavigate });
     await user.click(await screen.findByRole("link", { name: /Lesson 2: .*up next/ }));
-    await user.click(screen.getByRole("link", { name: /Lesson 1: .*completed/ }));
+    // DES-004 4.10: a done node opens a popover; "Start again" follows the link.
+    await user.click(screen.getByRole("button", { name: /Lesson 1: .*completed/ }));
+    await user.click(screen.getByRole("link", { name: "Start again" }));
     expect(followed).toEqual([`/lesson/${L[1]}`, `/lesson/${L[0]}`]);
     expect(onNavigate).toHaveBeenCalledWith(L[1]);
   });
@@ -126,7 +128,9 @@ describe("SkillPath container (GAM-008)", () => {
     expect(await node("Lesson 1: Hello!, up next. Start")).toBeInTheDocument();
     session.progress.listLessonResults.mockResolvedValue(done(L[0]));
     await act(() => client.invalidateQueries({ queryKey: queryKeys.progress(COURSE) }));
-    expect(await node("Lesson 1: Hello!, completed. Start again")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Lesson 1: Hello!, completed. Start again" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Lesson 2: .*up next/ })).toBeInTheDocument();
   });
 
@@ -169,7 +173,9 @@ describe("SkillPath container (GAM-008)", () => {
     session.progress.listLessonResults.mockResolvedValue(done(L[0]));
     session.progress.getHearts.mockRejectedValue(new Error("corrupt"));
     setup();
-    expect(await node("Lesson 1: Hello!, completed. Start again")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Lesson 1: Hello!, completed. Start again" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Lesson 2: .*up next/ })).toBeInTheDocument();
     expect(screen.getByText("1 of 5 lessons completed")).toBeInTheDocument();
     expect(screen.queryByText("No hearts left")).not.toBeInTheDocument();
