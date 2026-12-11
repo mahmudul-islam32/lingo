@@ -7,7 +7,11 @@ import {
   type WordBankTranslateExercise as WordBankTranslateData,
 } from "@/contracts";
 import type { ExerciseComponentProps } from "../types";
-import { WordBankTranslateExercise } from "./WordBankTranslateExercise";
+import {
+  TRANSLATE_HEADING_FALLBACK,
+  translateHeading,
+  WordBankTranslateExercise,
+} from "./WordBankTranslateExercise";
 
 const toLearning: WordBankTranslateData = WordBankTranslateExerciseSchema.parse({
   id: "ex-hola",
@@ -57,12 +61,31 @@ describe("WordBankTranslateExercise", () => {
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).toHaveAttribute("id", "exercise-heading");
     expect(heading).toHaveAttribute("tabindex", "-1");
-    expect(heading).toHaveTextContent("Translate this sentence");
-    expect(within(heading).getByText("Hello, how are you?")).toBeInTheDocument();
+    // DES-003 mock-up: "Write this in <answer language>"; the eyebrow says "Translate".
+    expect(heading).toHaveTextContent("Write this in Spanish");
+    const bubble = within(heading).getByText("Hello, how are you?");
+    expect(bubble).toHaveClass("rounded-[0.25rem_1.125rem_1.125rem_1.125rem]", "text-body-lg");
+    expect(translateHeading("en")).toBe("Write this in English");
     expect(screen.getByRole("group", { name: "Your answer" })).toBeInTheDocument();
     expect(
       within(screen.getByRole("group", { name: "Word bank" })).getAllByRole("button"),
     ).toHaveLength(6);
+  });
+
+  it("PD-096: falls back to 'Translate this sentence' when only a raw code is known", () => {
+    expect(translateHeading("de")).toBe("Write this in German");
+    expect(translateHeading("es")).toBe("Write this in Spanish");
+    // An unknown (but well-formed) code: no readable name, never "Write this in qq".
+    expect(translateHeading("qq")).toBe(TRANSLATE_HEADING_FALLBACK);
+    expect(TRANSLATE_HEADING_FALLBACK).toBe("Translate this sentence");
+    // Without Intl.DisplayNames at all.
+    const original = Intl.DisplayNames;
+    Object.defineProperty(Intl, "DisplayNames", { value: undefined, configurable: true });
+    try {
+      expect(translateHeading("de")).toBe(TRANSLATE_HEADING_FALLBACK);
+    } finally {
+      Object.defineProperty(Intl, "DisplayNames", { value: original, configurable: true });
+    }
   });
 
   it("shuffles the tiles from the content", () => {

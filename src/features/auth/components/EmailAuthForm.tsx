@@ -29,7 +29,7 @@ export interface EmailAuthFormProps {
   onSignedIn: (session: Session) => Promise<void> | void;
   /** Sign-up only: no session yet, the confirmation mail is on its way (PLT-010 AC 7). */
   onConfirmEmail?: (email: string) => void;
-  /** Rendered between the password field and the error/submit (e.g. "Forgot password?"). */
+  /** Rendered directly under the password field (e.g. "Forgot password?", right-aligned). */
   extra?: ReactNode;
   load?: ClientLoader;
 }
@@ -124,16 +124,19 @@ export function EmailAuthForm({
         inputRef={emailRef}
         error={fieldErrors.email ? FIELD_MESSAGES[fieldErrors.email] : null}
       />
-      <PasswordField
-        name="password"
-        value={password}
-        onChange={setPassword}
-        autoComplete={signUp ? "new-password" : "current-password"}
-        inputRef={passwordRef}
-        hint={signUp ? AUTH_COPY.passwordHint : undefined}
-        error={fieldErrors.password ? FIELD_MESSAGES[fieldErrors.password] : null}
-      />
-      {extra}
+      {/* DES-006: "Forgot password?" sits directly under the password field. */}
+      <div className="flex flex-col gap-1">
+        <PasswordField
+          name="password"
+          value={password}
+          onChange={setPassword}
+          autoComplete={signUp ? "new-password" : "current-password"}
+          inputRef={passwordRef}
+          hint={signUp ? AUTH_COPY.passwordHint : undefined}
+          error={fieldErrors.password ? FIELD_MESSAGES[fieldErrors.password] : null}
+        />
+        {extra}
+      </div>
       {serverError && (
         <div
           role="alert"
@@ -152,6 +155,8 @@ export function EmailAuthForm({
         variant="primary"
         size="lg"
         fullWidth
+        // DES-006: 24 px below the last field (16 px gap + 8 px).
+        className="mt-2"
         disabled={submitting || !online}
         aria-disabled={submitting || !online ? true : undefined}
       >

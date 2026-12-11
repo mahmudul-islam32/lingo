@@ -1,5 +1,10 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { Lumi } from "@/components/ui";
+import { CloseIcon, IconButton, PageHeader } from "@/components/ui";
+import { hasPreviousInAppPage } from "../in-app-history";
+import { AUTH_COPY } from "../messages";
 
 export interface AuthLayoutProps {
   title: string;
@@ -7,20 +12,38 @@ export interface AuthLayoutProps {
   children: ReactNode;
 }
 
+/** "Close": back to the previous in-app page, else Learn (CON-006 5.2, PD-101 #4). */
+export function useCloseAuth(): () => void {
+  const router = useRouter();
+  return () => {
+    if (hasPreviousInAppPage()) router.back();
+    else router.replace("/");
+  };
+}
+
 /**
- * Shared layout of the auth screens (PLT-010 UX notes): Lumi small at the top, the
- * display heading, one column. The page scrolls normally, so the submit button stays
+ * Shared layout of the auth screens (DES-006): a `PageHeader` with the screen's only `h1`
+ * (left-aligned `text-title`) and a 44 × 44 "Close" button in the trailing slot, then one
+ * column with 16 px between blocks. The page scrolls normally, so the submit button stays
  * reachable with the on-screen keyboard open.
  */
 export function AuthLayout({ title, headingId, children }: AuthLayoutProps) {
+  const close = useCloseAuth();
   return (
-    <div className="flex flex-col gap-5 pb-10">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <Lumi pose="happy" size="sm" />
-        <h1 id={headingId} className="font-display text-3xl font-extrabold tracking-[-0.02em]">
-          {title}
-        </h1>
-      </div>
+    <div className="-mt-6 flex flex-col gap-4 pb-10">
+      <PageHeader
+        title={title}
+        size="tab"
+        {...(headingId ? { titleId: headingId } : {})}
+        trailing={
+          <IconButton
+            label={AUTH_COPY.close}
+            icon={<CloseIcon size={24} />}
+            onClick={close}
+            className="-mr-2 text-fg"
+          />
+        }
+      />
       {children}
     </div>
   );

@@ -1,6 +1,13 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-06 (PM-015: team change CHORE-007 recorded, LES-
+**Owner:** pm · **Last updated:** 2026-12-10 (CON-006 written: onboarding and auth copy for
+DES-006; PD-101). Before that 2026-12-09 (PM-017: Learn names the course on the telc B1
+and Einbürgerungstest courses after the caption removal, GAM-017 added to v0.7.0; PD-100).
+Before that 2026-12-07 (PM-016: v0.7.0 review copy / product calls from
+DES-003 and DES-004: translate heading names the answer language, "Streak started!" kept,
+"Today" popover and caption replacement via DES-004-FU with superseded ACs, visible close on
+the level sheet, first-node measure aligned to ≤ 340 px; DES-004-FU and DES-008 added to
+v0.7.0; PD-096 … PD-099). Before that 2026-12-06 (PM-015: team change CHORE-007 recorded, LES-
 tickets now owned by `dev-gamification`, `designer` added; v0.6.0 remaining work = FIX-017,
 FIX-018, CTO-024 close-out and PM-ACC8 on the live app, hosted tables applied; new v0.7.0
 "Polish v3" with DES-002 … DES-007 from the designer's audit; "Habit protection" renumbered
@@ -756,8 +763,12 @@ proposal #2 (PD-071): the public URL stays an owner item (O4).
 
 ## v0.7.0 — Polish v3 (planned 2026-12-06, PM-015, PD-092, PD-093)
 
-**Milestone status: in progress.** DES-002 is being built by the designer now; the other
-tickets wait on it. Specs: `docs/design/tickets/DES-002.md` … `DES-007.md` (designer), from the
+**Milestone status: in progress.** *(2026-12-07, PM-016)* DES-003 and DES-004 are built by
+dev-gamification and in designer review / merge; DES-004's above-the-fold target moved to the
+follow-up DES-004-FU (PD-098, PD-099); DES-008 added (additive `ListRow` / `EmptyState` props,
+cto-approved). Copy decisions from the reviews: PD-096 (translate heading), PD-097 (streak
+line). Statuses of the other rows are as last recorded; the orchestrator's STATUS is
+authoritative for merges. Specs: `docs/design/tickets/DES-002.md` … `DES-007.md` (designer), from the
 designer's market research (`docs/design/research.md`) and the audit of the real app at 375 ×
 812 (`docs/design/audit-2026-12-06.md`, 36 screenshots). Builds on the owner's v2 design
 (ADR-014, v0.5.3) and does not change its direction.
@@ -771,7 +782,9 @@ names (e.g. the audio-unavailable footer, the Practice order for new learners).
 
 **Success measures (checked in PM-ACC9):** one page-title size per page type (no arbitrary
 `text-[…]` sizes left in the screens DES-003 … DES-007 touch); every text input border ≥ 3:1;
-on Learn at 375 × 812 for a new learner the first node's top is at y ≤ 330 px; the Practice
+on Learn at 375 × 812 for a new learner the first node's top is at y ≤ 340 px at `scrollY` 0
+with three node titles above the bottom nav (was ≤ 330 px; aligned with the DES-004 spec by
+PD-098 #6); the Practice
 empty-state CTA is fully visible at 375 × 667; no serious or critical axe violations on any
 screen touched; all existing e2e green.
 
@@ -782,15 +795,20 @@ all are P1 for the milestone):
 |---|---|---|---|---|---|
 | 1 | DES-002 | Type-scale, motion and control-contrast tokens; shared `TextField` and `WordTile`; Lumi `ember` recolour; focus ring on `:focus-visible` only | designer (cto reviews) | — | **in progress** |
 | 2 | FIX-005 | Lumi ember on the lesson error and audio-unavailable states (CTO review: only the AC 4 e2e fix is left). Folded in from v1.0.0 (PD-092) | dev-gamification (was dev-lessons) | GAM-001, LES-002, LES-007 | **open** (changes requested) |
-| 2 | DES-003 | Lesson flow polish: learner-facing eyebrows, audio-unavailable state with Skip in the footer, MC rows for ≤ 3 options, matched tiles, footer never empty, feedback sheet motion, results hierarchy, tip card, prompt bubble; adopts `WordTile` | dev-gamification (designer mock-up `v3/des-003-*` first, designer review) | DES-002, FIX-005 | open |
-| 3 | DES-004 | Learn path: one title line per node, no duplicate Start, level chip in the top bar, stronger zig-zag and visible locked nodes, top-bar stat group, scroll + pop after a lesson | dev-gamification (designer mock-up `v3/des-004-learn` first, designer review) | DES-002 | open |
+| 2 | DES-003 | Lesson flow polish: learner-facing eyebrows, audio-unavailable state with Skip in the footer, MC rows for ≤ 3 options, matched tiles, footer never empty, feedback sheet motion, results hierarchy, tip card, prompt bubble; adopts `WordTile` | dev-gamification (designer mock-up `v3/des-003-*` first, designer review) | DES-002, FIX-005 | **built, in review / merge** (`feature/des-003-*`); heading copy PD-096, streak copy PD-097 |
+| 3 | DES-004 | Learn path: one title line per node, no duplicate Start, level chip in the top bar, stronger zig-zag and visible locked nodes, top-bar stat group, scroll + pop after a lesson | dev-gamification (designer mock-up `v3/des-004-learn` first, designer review) | DES-002 | **built, in review** (`feature/des-004-learn-path`): designer PASS on 12 checks, one fix left (4.01 at 200 % zoom); 4.11 deferred to DES-004-FU |
+| 3 | DES-004-FU (1) | Learn page above the path: top bar first and full-bleed, `StreakLumi` + `DailyGoalRing`, `GoalPlanCard` and `CourseCaption` leave the page flow, goal plan passed into the bar's `today` slot (FU-1). Supersedes PLT-024 AC 9 and PLT-027 AC 10 (PD-098) | dev-platform (designer re-review) | DES-004, DES-004-FU (2) (the `today` prop) | open |
+| 3 | DES-004-FU (2) | "Today" button + popover in the top bar (streak message, daily goal ring, goal plan; label and name per PD-098), `DailyGoalRing` wraps at 188 px (FU-2); unit banner "More" on the eyebrow row (FU-3); visible full-width "Close" button at the bottom of the "Choose a level" sheet (PD-099, placement amended 2026-12-09) | dev-gamification (designer re-review) | DES-004 | open |
+| 3 | GAM-017 | Learn names the course on special courses (telc B1, Einbürgerungstest): unit-banner eyebrow "<course title> · Unit n", course chip named "Course: <course title>"; no new row, ≤ 340 px measure kept (PD-100) | dev-gamification (designer note on the eyebrow) | DES-004, DES-004-FU (2) | open |
 | 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | open |
 | 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Review, Leagues | dev-gamification | DES-005 (1) | open |
 | 4 | DES-005 (3) | Adopt them in `/offline`, not-found and the Profile title | dev-platform | DES-005 (1) | open |
-| 5 | CON-006 (planned) | Onboarding copy for DES-006: one purpose line per course and the goal-step minutes caption (PD-092 #4) | pm | DES-002 | planned |
+| 5 | CON-006 | Onboarding and auth copy for DES-006: welcome subline, step bubbles, progress-bar name, one purpose line + badge per course, goal minutes caption, auth close / eye / "Forgot password?" names (PD-092 #4, PD-101) | pm | DES-002 | **written** (2026-12-10, `docs/product/tickets/CON-006.md`); dev-platform implements it in DES-006 |
 | 5 | DES-006 | Onboarding (hero welcome, step progress bar, Lumi on every step, distinct course badges, goal minutes caption) and auth layout (`PageHeader` with close, shared `TextField`, eye toggle, "Forgot password?" under the field) | dev-platform (designer mock-ups `v3/des-006-*` first, designer review) | DES-002 (`TextField`, tokens), DES-005 (1) (`PageHeader`), CON-006; after FIX-018 (same `src/features/auth` files) | open |
 | 6 | DES-007 (1) | Shared `ListGroup` / `ListRow` | designer | DES-002 | open |
 | 6 | DES-007 (2) | Profile: grouped settings list, one settings entry point, honest empty XP chart, avatar, slimmer "Save your progress" row | dev-platform | DES-007 (1), DES-005 (1); after FIX-017 (same Profile files) | open |
+| 7 | DES-008 (1) | Additive `ListRow` props (`titleAs`, `titleId`, `id`, `below`) and `EmptyState` `headingRef`; props only, nothing renamed (cto-approved 2026-12-07) | designer | DES-005 (1), DES-007 (1) | **built** (`feature/des-008-listrow-emptystate-props`) |
+| 7 | DES-008 (2) | Adoption: `SettingsRow` becomes a thin wrapper around `ListRow` (heading title, row `id` for `?edit=`, inline error in `below`); `ReviewEmpty` focuses via `headingRef`. No behaviour or copy change | dev-platform | DES-008 (1); after DES-007 (2) (same Profile files) | open |
 | — | PM-ACC9 (planned) | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | planned |
 
 **Parallel build plan**
@@ -801,7 +819,11 @@ all are P1 for the milestone):
   then **DES-007 (1)** (small shared components); pm **CON-006**.
 - **Wave 2:** dev-gamification **DES-004**, then **DES-005 (2)**. dev-platform **DES-005 (3)**
   as soon as DES-005 (1) merges, then **DES-006** (needs CON-006 and the mock-ups).
-- **Wave 3:** dev-platform **DES-007 (2)**. pm **PM-ACC9**.
+- **Wave 3:** dev-platform **DES-007 (2)**, then **DES-008 (2)**. dev-gamification
+  **DES-004-FU (2)** right after DES-004 merges; dev-platform **DES-004-FU (1)** once the
+  `today` prop is on `main`. pm **PM-ACC9**. *(Added 2026-12-07, PM-016.)* dev-gamification
+  **GAM-017** right after DES-004-FU (2) (same unit-banner eyebrow row). *(Added 2026-12-09,
+  PM-017, PD-100.)*
 - **Lanes:** dev-gamification FIX-005 → DES-003 → DES-004 → DES-005 (2); dev-platform v0.6.0
   fixes → DES-005 (3) → DES-006 → DES-007 (2); designer DES-002 → mock-ups → DES-005 (1) →
   DES-007 (1) → reviews. The cto reviews every PR and decides on installing Framer Motion

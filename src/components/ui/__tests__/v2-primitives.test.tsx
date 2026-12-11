@@ -111,6 +111,23 @@ describe("OptionCard", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it("keeps text clear of the corner marker under 240 px when there is no leading visual (DES-009 9.11)", () => {
+    render(
+      <div role="radiogroup" aria-label="Level">
+        <OptionCard
+          role="radio"
+          selected
+          title="A1 · Beginner"
+          description="Start from the very beginning"
+        />
+        <OptionCard role="radio" title="German" leading={<span>DE</span>} />
+      </div>,
+    );
+    expect(screen.getByText("A1 · Beginner").parentElement).toHaveClass("max-[239px]:pe-9");
+    // With a leading visual the text sits on its own line under it: no reserve needed.
+    expect(screen.getByText("German").parentElement).not.toHaveClass("max-[239px]:pe-9");
+  });
+
   it("reflows a row card under 240 px and breaks long words (DES-009)", () => {
     render(
       <OptionCard
