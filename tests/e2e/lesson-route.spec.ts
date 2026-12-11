@@ -134,7 +134,7 @@ test.describe("results saved on the device (PLT-008)", () => {
 
     // Criteria 5 and 6: the new state is there without a page reload.
     await expect(page).toHaveURL(/\/$/);
-    const completed = page.getByRole("link", { name: nodeNamePattern(LESSON_1, "completed") });
+    const completed = page.getByRole("button", { name: nodeNamePattern(LESSON_1, "completed") });
     await expect(completed).toBeVisible();
     await expect(
       page.getByRole("link", { name: nodeNamePattern(LESSON_2, "up next") }),
@@ -156,7 +156,7 @@ test.describe("results saved on the device (PLT-008)", () => {
     await expect(page.getByText("We couldn't save this lesson on your device.")).toHaveCount(0);
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(
-      page.getByRole("link", { name: nodeNamePattern(LESSON_1, "completed") }),
+      page.getByRole("button", { name: nodeNamePattern(LESSON_1, "completed") }),
     ).toBeVisible();
     await context.setOffline(false);
   });
