@@ -87,7 +87,13 @@ export function OptionCard({
     >
       {leading}
       <span
-        className={cn("flex min-w-0 flex-col", layout === "row" && "flex-1 max-[239px]:basis-full")}
+        className={cn(
+          "flex min-w-0 flex-col",
+          layout === "row" && "flex-1 max-[239px]:basis-full",
+          // DES-009 9.11: without a leading visual the text is on the marker's line under
+          // 240 px, so it keeps clear of the top-right marker (28 px + 8 px).
+          layout === "row" && !leading && "max-[239px]:pe-9",
+        )}
       >
         <span
           className={cn(
