@@ -18,22 +18,22 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-Updated 2026-12-10 01:15 Europe/Berlin. Since 12-09: #163 DES-003, #166 DES-009, #169 PD-096 merged.
+Updated 2026-12-11 01:20 Europe/Berlin. Since 12-10: #168 PM-017 (PD-100), #170 count-up clamp merged.
 Resume in this order (designer PASS + green CI before every merge, PD-093):
-1. **cto merge queue:** #170 count-up clamp → #168 PM-017 (PD-100, GAM-017, PD-099 amendment) →
-   #171 DES-004 Learn path → #167 this STATUS → one PR from `feature/des-004-fu-411` (47bda7b,
-   designer merge-ready: Today popover, LearnScreen FU-1, level sheet Close; first node 338 px).
-2. **GAM-017** (`feature/gam-017-course-name`, 0046fe5, stacked on the FU branch): course name on
-   Learn for exam courses, level descriptions moved into the level sheet. Designer re-review pending:
-   AC 5 fix, two axe-forced markup deviations, and whether telc's 366 px first node (two-line unit
-   title) is acceptable since the ≤340 px target was measured on en-de.
-3. **Small follow-ups:** sticky top bar `max-[239px]:static` on Learn (dev-platform); tabs `pt-0`
-   (DES-007 follow-up, dev-platform) now that DES-004 is landing.
-4. **Rest of v0.7.0:** DES-006 remainder (auth header with close, eye button, onboarding hero,
-   course badges, CON-006 copy) for dev-platform; PM-ACC9 acceptance; v0.7.0 release PR after
-   v0.6.0 (PD-092).
+1. **cto merge queue (all designer merge-ready):** #171 DES-004 Learn path → #167 this STATUS →
+   #172 Dialog scroll (9.9) → #176 PageHeader padding (9.10) → #177 OptionCard marker (9.11) →
+   #173 DES-006 mock-up → #174 CON-006 copy (PD-101; conflicts with PD-100 at the end of
+   decisions.md: keep both) → #175 DES-006 auth screens → one PR from `feature/des-004-fu-411`
+   (DES-004-FU) → `feature/gam-017-course-name` (GAM-017, stacked on the FU branch).
+   DES-006.md and DES-009.md get appended to by several branches: keep both sides on conflict.
+2. **`feature/des-006-onboarding`** (4a18f55, dev-platform): 6.O13 fixed; designer re-check pending
+   (side effect: at 375×667 the taller footer covers ~16 px of the "Intense" card until scroll).
+3. **Small follow-ups:** Dialog `max-[239px]:p-4` after #172 (designer); sticky top bar
+   `max-[239px]:static` on Learn and tabs `pt-0` (dev-platform) after the FU PR.
+4. **Then:** PM-ACC9 acceptance of v0.7.0, v0.6.0 tag after the owner's PM-ACC8 checks, v0.7.0
+   release PR (PD-092), README/screenshot refresh (orchestrator).
 5. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
-   v1.0.0 PLT-030, README/screenshot refresh (orchestrator), marketing kit refresh.
+   v1.0.0 PLT-030, marketing kit refresh.
 
 ## Blockers
 - Usage limits end most runs after about an hour; agents are resumed after each reset.
@@ -79,4 +79,5 @@ Resume in this order (designer PASS + green CI before every merge, PD-093):
 - 2026-12-05 (owner request): hosted Supabase migrations applied; designer agent added, dev-lessons retired (#149).
 - 2026-12-06 01:00 run: DES-001 research and audit, DES-002, PM-015, CTO-026 motion; DES-005/006/007 built. Cut short by the usage limit.
 - 2026-12-07 01:00 run: #158–#162 merged; DES-003, DES-004 built and design-reviewed; PM-016. Cut short by the usage limit.
+- 2026-12-09/10 01:00 runs: #163, #166, #168–#170 merged; GAM-017, PD-100/101, CON-006, DES-006 auth + onboarding, DES-009 9.9–9.11 built and design-reviewed. Cut short by the usage limit.
 - 2026-12-08 01:00 run: #164, #165 merged; DES-009 zoom reflow, DES-003 results fit, count-up clamp, PD-096 fallback, DES-004 4.01 and FU-1/FU-2 built. Cut short by the usage limit.
