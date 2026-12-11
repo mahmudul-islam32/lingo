@@ -74,7 +74,7 @@ test("log out → onboarding; log in again → the lesson is completed again", a
     timeout: 15_000,
   });
   await expect(
-    page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSONS[0]!, "completed") }),
+    page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSONS[0]!, "completed") }),
   ).toBeVisible();
   expect(await learnTotalXp(page)).toBe(xp);
 });

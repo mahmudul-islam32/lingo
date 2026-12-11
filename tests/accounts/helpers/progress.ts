@@ -31,7 +31,7 @@ export async function progressView(page: Page): Promise<ProgressView> {
       .innerText()
   ).trim();
   const completedNodes = await page
-    .getByRole("link", { name: /, completed(?:\.|$)/ })
+    .getByRole("button", { name: /, completed(?:\.|$)/ })
     .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") ?? el.textContent ?? ""));
   const next = page.getByRole("link", { name: /, up next(?:\.|$)/ });
   const upNext = (await next.count()) > 0 ? await next.first().getAttribute("href") : null;
