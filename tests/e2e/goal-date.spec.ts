@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectNoSeriousA11yViolations } from "./axe";
+import { openToday } from "./learn-helpers";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
@@ -40,7 +41,9 @@ test("set, use and remove a goal date (Profile → Learn)", async ({ page }) => 
   await page.clock.setFixedTime(new Date("2026-11-21T12:00:00"));
   await completeOnboarding(page, "Casual 10 XP");
 
-  // No plan: only the text link on Learn; it opens Profile's dialog (AC 9, 10, 12).
+  // No plan: only the text link in Learn's Today popover (PD-098); it opens Profile's
+  // dialog (AC 9, 10, 12).
+  await openToday(page);
   const setLink = page.getByRole("link", { name: "Set a goal date" });
   await expect(setLink).toBeVisible();
   await press(page, setLink);
@@ -71,8 +74,9 @@ test("set, use and remove a goal date (Profile → Learn)", async ({ page }) => 
   // Suggest only: the daily goal is still 10 XP (PD-071).
   await expect(page.getByTestId("daily-goal-value")).toHaveText("10 XP / day");
 
-  // Learn shows the plan (AC 10, 18).
+  // Learn shows the plan in the Today popover (AC 10, 18; PD-098).
   await press(page, page.getByRole("link", { name: "Learn" }));
+  await openToday(page);
   const card = page.getByRole("region", { name: "Goal date" });
   await expect(card).toContainText("Goal: finish A2 by 12 Mar 2027");
   await expect(card).toContainText("130 lessons left · 111 days to go");
@@ -92,5 +96,6 @@ test("set, use and remove a goal date (Profile → Learn)", async ({ page }) => 
   await expect(page.getByText("Goal date removed.")).toBeVisible();
   await expect(page.getByTestId("goal-date-value")).toHaveText("Not set");
   await press(page, page.getByRole("link", { name: "Learn" }));
+  await openToday(page);
   await expect(page.getByRole("link", { name: "Set a goal date" })).toBeVisible();
 });

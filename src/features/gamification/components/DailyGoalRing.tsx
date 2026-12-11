@@ -26,7 +26,8 @@ const VIEWBOX = 36;
 const RADIUS = 15;
 const STROKE = 4;
 
-const ROW = "flex items-center gap-3";
+/** `flex-wrap`: the text drops under the ring when it doesn't fit (DES-004 FU-2, 200 % zoom). */
+const ROW = "flex flex-wrap items-center gap-3";
 const RING_SIZE = "size-20 shrink-0";
 
 /**
@@ -126,5 +127,41 @@ export function DailyGoalRingView({ goal, className }: DailyGoalRingViewProps) {
         </span>
       </div>
     </div>
+  );
+}
+
+/**
+ * 20 px decorative ring for the top bar's Today button (DES-004 FU-2): 3 px stroke, `track`
+ * track and `xp-gold` fill, full and `success` once the goal is reached. The button's name
+ * carries the numbers.
+ */
+export function MiniGoalRing({ goal }: { goal: Pick<DailyGoalProgress, "earnedXp" | "goalXp"> }) {
+  const reached = isGoalReached(goal);
+  const fraction = Math.min(1, Math.max(0, dailyGoalFraction(goal)));
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 20 20"
+      width={20}
+      height={20}
+      data-testid="mini-goal-ring"
+      data-reached={reached ? "true" : "false"}
+      className="shrink-0 -rotate-90"
+    >
+      <circle cx={10} cy={10} r={8.5} fill="none" strokeWidth={3} className="stroke-track" />
+      <circle
+        cx={10}
+        cy={10}
+        r={8.5}
+        fill="none"
+        strokeWidth={3}
+        strokeLinecap={fraction > 0 && fraction < 1 ? "round" : "butt"}
+        pathLength={100}
+        strokeDasharray="100 100"
+        strokeDashoffset={100 - (reached ? 100 : fraction * 100)}
+        className={reached ? "stroke-success" : "stroke-xp-gold"}
+      />
+    </svg>
   );
 }

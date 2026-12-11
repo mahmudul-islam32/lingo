@@ -3,10 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { VisuallyHidden } from "@/components/ui";
 import {
-  DailyGoalRing,
   GamificationTopBar,
   GoalPlanCard,
-  StreakLumi,
   settingsQuery,
   useGoalPlan,
 } from "@/features/gamification";
@@ -15,30 +13,30 @@ import { startLevelOptions } from "@/features/profile";
 import { useContentRepository, useCourse } from "@/lib/content";
 import { useFlashToast } from "../../_shell/flash-toast";
 import { InstallCard } from "../../_shell/InstallCard";
-import { CourseCaption } from "./CourseCaption";
 import { FirstPullStatus } from "./FirstPullStatus";
 import { learnCourseId } from "./course-caption";
 import { useGoalPlanActions } from "./use-goal-plan-actions";
 import { usePreloadCourseLessons } from "./use-preload-course-lessons";
 
 /**
- * Learn (PLT-009): PLT-005's install card (only when installable), then the v0.3.0
- * gamification loop, top to bottom: the sticky
- * `GamificationTopBar` (GAM-007), a row with `StreakLumi` (GAM-009) and `DailyGoalRing`
- * (GAM-006), then the `SkillPath` (GAM-008). The page adds no spinner or error of its
- * own: each block shows its own skeleton and error state (AC 11).
+ * Learn (PLT-009; layout DES-004-FU FU-1, PD-098), top to bottom: the sticky, full-bleed
+ * `GamificationTopBar` (GAM-007; course chip, stats, level chip and the Today button),
+ * `FirstPullStatus`, PLT-005's install card (only when installable), then the `SkillPath`
+ * (GAM-008). Streak message, daily goal ring and goal plan live in the bar's Today popover;
+ * the course and level are the bar's chips (PLT-024 AC 9 as amended by PD-098). The page
+ * adds no spinner or error of its own: each block shows its own skeleton and error state
+ * (AC 11).
  *
  * The course is `Settings.courseId` from `["settings"]` (ADR-005), falling back to
  * `DEFAULT_COURSE_ID` (`en-de`) before settings are read or when the course isn't
  * registered any more (PLT-024 AC 7). Guests already on `en-es` keep Spanish (AC 8).
- * Above the path, `CourseCaption` names the course and current level, e.g. "German · A1"
- * (AC 9). Everything reads Dexie and the bundled
- * content, so Learn renders progress offline (AC 7); the course's lessons are preloaded
- * so they open offline too (PLT-007 criterion 7). Under the ring, GAM-013's `GoalPlanCard`
- * shows the goal date (or one "Set a goal date" link); "Use <n> XP a day" saves the daily
- * goal through the same settings update as Profile (PLT-027 AC 10–12). On a course without
- * a level with lessons (Einbürgerungstest, en-es) Learn shows no goal-date UI at all, since
- * Profile has no goal-date row there (FIX-014); the saved plan is left untouched.
+ * Everything reads Dexie and the bundled content, so Learn renders progress offline
+ * (AC 7); the course's lessons are preloaded so they open offline too (PLT-007
+ * criterion 7). GAM-013's `GoalPlanCard` goes into the Today popover through the bar's
+ * `today` slot; "Use <n> XP a day" saves the daily goal through the same settings update
+ * as Profile (PLT-027 AC 10–12). On a course without a level with lessons
+ * (Einbürgerungstest, en-es) there is no goal-date UI at all (FIX-014); the saved plan is
+ * left untouched.
  */
 export function LearnScreen() {
   const settings = useQuery(settingsQuery());
@@ -56,22 +54,22 @@ export function LearnScreen() {
   const { onUseSuggestedGoal } = useGoalPlanActions();
 
   return (
-    <div className="flex flex-col gap-4" data-testid="learn">
+    <div className="flex flex-col gap-2" data-testid="learn">
       <VisuallyHidden as="h1">Learn</VisuallyHidden>
+      {/* FU-1: full-bleed and flush with the top (cancels main's px-4 pt-6 for the bar). */}
+      <GamificationTopBar
+        courseId={courseId}
+        className="sticky top-0 z-10 -mx-4 -mt-6"
+        today={
+          <GoalPlanCard
+            status={courseHasLevels ? goalPlan : undefined}
+            onUseSuggestedGoal={onUseSuggestedGoal}
+          />
+        }
+      />
       <FirstPullStatus />
       <InstallCard />
-      <GamificationTopBar courseId={courseId} className="sticky top-0 z-10" />
-      <div className="flex items-center justify-between gap-3" data-testid="learn-header">
-        <StreakLumi courseId={courseId} className="min-w-0 flex-1" />
-        <DailyGoalRing courseId={courseId} className="shrink-0" />
-      </div>
-      {/* PLT-027 AC 10: under the ring, above the path; the edit links go to Profile. */}
-      <GoalPlanCard
-        status={courseHasLevels ? goalPlan : undefined}
-        onUseSuggestedGoal={onUseSuggestedGoal}
-      />
-      <CourseCaption courseId={courseId} />
-      <SkillPath courseId={courseId} loadCourse={getCourse} className="px-0" />
+      <SkillPath courseId={courseId} loadCourse={getCourse} className="px-0 pt-0" />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
   SPANISH,
 } from "./helpers/course";
 import { completeOnboardingAsSpanishGuest } from "./onboarding-helpers";
+import { expectCourseAndLevel } from "./learn-helpers";
 
 /**
  * PLT-024: German (en-de) in onboarding and Learn, at the mobile size. Lesson ids, titles
@@ -111,8 +112,8 @@ test.describe("German course (PLT-024)", () => {
     await done.press("Enter");
     await expect(page).toHaveURL(/\/$/);
 
-    // AC 7, 9: Learn shows the German course and the current level; Lesson 1 completed.
-    await expect(page.getByTestId("course-caption")).toHaveText("German · A1");
+    // AC 7, 9 (PD-098): the course chip and the level chip ("A1"); Lesson 1 completed.
+    await expectCourseAndLevel(page, "German", "A1");
     await expect(
       page.getByRole("button", { name: nodeNamePattern(GERMAN_LESSON_1, "completed") }),
     ).toBeVisible();
@@ -134,8 +135,8 @@ test.describe("German course (PLT-024)", () => {
     const first = lessons[0]!;
     await completeOnboardingAsSpanishGuest(page);
 
-    // AC 7, 9: the caption follows the settings (Spanish has no levels: name only).
-    await expect(page.getByTestId("course-caption")).toHaveText("Spanish");
+    // AC 7, 9: the course chip follows the settings (Spanish has no levels: no level chip).
+    await expectCourseAndLevel(page, "Spanish", null);
     await expect(
       page.getByRole("heading", { level: 2, name: SPANISH.units[0]!.title, exact: true }),
     ).toBeVisible();
@@ -146,7 +147,7 @@ test.describe("German course (PLT-024)", () => {
     await expect(page).toHaveURL(/\/$/);
 
     const expectSpanishProgress = async () => {
-      await expect(page.getByTestId("course-caption")).toHaveText("Spanish");
+      await expectCourseAndLevel(page, "Spanish", null);
       await expect(
         page.getByRole("button", { name: nodeNamePattern(first, "completed") }),
       ).toBeVisible();

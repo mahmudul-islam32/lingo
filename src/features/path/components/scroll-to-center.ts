@@ -145,6 +145,16 @@ function span(element: Element): Span {
 export interface ScrollToCenterOptions {
   /** Header cards that must not end up half under a sticky top bar (FIX-009). */
   headers?: readonly Element[];
+  /**
+   * DES-004 4.11: leave the scroll alone when `element` is already fully visible between
+   * the sticky top bar and the bottom navigation (returns `null`).
+   */
+  onlyIfHidden?: boolean;
+}
+
+/** True when `target` lies fully inside the visible band `view`. */
+export function isFullyVisible(target: Span, view: Span): boolean {
+  return target.top >= view.top && target.bottom <= view.bottom;
 }
 
 /**
@@ -155,7 +165,7 @@ export interface ScrollToCenterOptions {
 export function scrollToCenter(
   element: HTMLElement,
   behavior: ScrollBehavior,
-  { headers = [] }: ScrollToCenterOptions = {},
+  { headers = [], onlyIfHidden = false }: ScrollToCenterOptions = {},
 ): CenterScroll | null {
   const rect = element.getBoundingClientRect();
   // Not laid out (hidden, or jsdom): nothing to centre on.
@@ -166,9 +176,14 @@ export function scrollToCenter(
   const spans = headers.map(span);
   if (container) {
     const box = container.getBoundingClientRect();
+    const view = {
+      top: box.top + insets.top,
+      bottom: box.top + container.clientHeight - insets.bottom,
+    };
+    if (onlyIfHidden && isFullyVisible(target, view)) return null;
     const top = centredScrollTop({
       scroll: container.scrollTop,
-      view: { top: box.top + insets.top, bottom: box.top + container.clientHeight - insets.bottom },
+      view,
       target,
       headers: spans,
     });
@@ -180,9 +195,11 @@ export function scrollToCenter(
     return { container, top };
   }
   if (typeof window.scrollTo !== "function") return null;
+  const view = { top: insets.top, bottom: window.innerHeight - insets.bottom };
+  if (onlyIfHidden && isFullyVisible(target, view)) return null;
   const top = centredScrollTop({
     scroll: window.scrollY,
-    view: { top: insets.top, bottom: window.innerHeight - insets.bottom },
+    view,
     target,
     headers: spans,
   });

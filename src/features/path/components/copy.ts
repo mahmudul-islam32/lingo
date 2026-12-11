@@ -116,6 +116,9 @@ export function unitProgressShortText(completed: number, total: number): string 
 /** Disclosure under a clamped unit description (DES-004 4.05). */
 export const MORE_TEXT = "More";
 
+/** Visible close button of the level picker (PD-099). */
+export const CLOSE_TEXT = "Close";
+
 /** Title of the level picker the top-bar level chip opens (DES-004 4.03). */
 export const LEVEL_PICKER_TITLE = "Choose a level";
 

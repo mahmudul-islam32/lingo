@@ -48,14 +48,16 @@ describe("app shell", () => {
     expect(main).not.toContainElement(nav);
     expect(main.className).toContain("env(safe-area-inset-bottom)");
 
-    // PLT-009: top bar, then (PLT-027) the goal-date link, then the skill path, then the
-    // bottom nav in the Tab order.
+    // PLT-009 / DES-004-FU: top bar (hearts, level chip, Today button), then the skill
+    // path, then the bottom nav in the Tab order. PLT-027's "Set a goal date" link is in
+    // the Today popover (PD-098), not in the page's Tab order.
     // (jsdom has no IndexedDB: progress and hearts come from the in-memory fallback.)
     // The default course (en-de, CTO-008) is pm content: nodes are found by
     // "Unit N, Lesson M:" (GAM-010). DES-004: the current level has no header card; the
     // top bar's level chip (row 2) follows the hearts.
     const hearts = await screen.findByRole("button", { name: "Hearts: 5 of 5" });
     const level = await screen.findByRole("button", { name: /^Level A1 · \d+ \/ \d+ lessons/ });
+    const today = await screen.findByRole("button", { name: /^Daily goal .* XP\. Open Today$/ });
     const first = await screen.findByRole("link", { name: /^Unit 1, Lesson 1: .*, up next/ });
     const nodes = [
       ...screen.queryAllByRole("link", { name: /^Unit \d+, Lesson \d+: / }),
@@ -74,9 +76,9 @@ describe("app shell", () => {
     expect(hearts).toHaveFocus();
     await user.tab();
     expect(level).toHaveFocus();
-    // PLT-027: without a goal date, GAM-013's "Set a goal date" link sits above the path.
     await user.tab();
-    expect(await screen.findByRole("link", { name: "Set a goal date" })).toHaveFocus();
+    expect(today).toHaveFocus();
+    expect(screen.queryByRole("link", { name: "Set a goal date" })).not.toBeInTheDocument();
     await user.tab();
     expect(first).toHaveFocus();
     lastLesson.focus();

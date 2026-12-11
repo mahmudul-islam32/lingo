@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import type { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { goalPlanFor, type GoalPlan, type GoalPlans, type Settings } from "@/contracts";
@@ -65,6 +65,16 @@ async function courseLoaded(client: QueryClient, courseId: string) {
   await screen.findByRole("button", { name: "Hearts: 5 of 5" });
 }
 
+/** DES-004-FU / PD-098: the goal-plan card lives in the top bar's Today popover. */
+async function openToday() {
+  // The bar remounts its Today button while a course switch loads, so retry until open.
+  await waitFor(() => {
+    const button = screen.getByRole("button", { name: /Open Today$/ });
+    if (button.getAttribute("aria-expanded") !== "true") fireEvent.click(button);
+    expect(screen.getByRole("dialog", { name: "Today" })).toBeInTheDocument();
+  });
+}
+
 function expectNoGoalDateUi() {
   expect(screen.queryByRole("link", { name: "Set a goal date" })).not.toBeInTheDocument();
   expect(screen.queryByTestId("goal-plan-empty")).not.toBeInTheDocument();
@@ -84,6 +94,7 @@ describe("Learn goal-date UI on courses without levels (FIX-014)", () => {
     async (courseId) => {
       const { client } = await renderLearn({ courseId });
       await courseLoaded(client, courseId);
+      await openToday();
       expectNoGoalDateUi();
     },
   );
@@ -93,17 +104,20 @@ describe("Learn goal-date UI on courses without levels (FIX-014)", () => {
     async (courseId) => {
       const { client } = await renderLearn({ courseId, goalPlan: PLAN });
       await courseLoaded(client, courseId);
+      await openToday();
       expectNoGoalDateUi();
     },
   );
 
   it("2: en-de still shows the 'Set a goal date' link without a plan", async () => {
     await renderLearn({ courseId: "en-de" });
+    await openToday();
     expect(await screen.findByRole("link", { name: "Set a goal date" })).toBeInTheDocument();
   });
 
   it("2: en-de still shows the goal-date card with a plan", async () => {
     await renderLearn({ courseId: "en-de", goalPlan: PLAN });
+    await openToday();
     expect(await screen.findByTestId("goal-plan-card")).toBeInTheDocument();
   });
 
@@ -113,6 +127,7 @@ describe("Learn goal-date UI on courses without levels (FIX-014)", () => {
       plans: { "en-de": PLAN },
     });
     await courseLoaded(client, "einbuergerung-en-de");
+    await openToday();
     expectNoGoalDateUi();
     expect((await session.profile.getSettings())?.goalPlans).toEqual({ "en-de": PLAN });
 
@@ -120,7 +135,14 @@ describe("Learn goal-date UI on courses without levels (FIX-014)", () => {
     await act(async () => {
       client.setQueryData(queryKeys.settings(), back);
     });
-    expect(await screen.findByTestId("goal-plan-card")).toBeInTheDocument();
+    // The bar reloads for the new course (closing the popover), so reopen until the card shows.
+    await waitFor(
+      async () => {
+        await openToday();
+        expect(screen.getByTestId("goal-plan-card")).toBeInTheDocument();
+      },
+      { timeout: 5000 },
+    );
     await waitFor(async () => {
       const stored = await session.profile.getSettings();
       expect(stored && goalPlanFor(stored, "en-de")).toEqual(PLAN);
@@ -129,6 +151,7 @@ describe("Learn goal-date UI on courses without levels (FIX-014)", () => {
 
   it("PLT-028 AC 6: Learn shows the active course's plan, not another course's", async () => {
     await renderLearn({ courseId: "telc-b1-en-de", plans: { "en-de": PLAN } });
+    await openToday();
     expect(await screen.findByRole("link", { name: "Set a goal date" })).toBeInTheDocument();
     expect(screen.queryByTestId("goal-plan-card")).not.toBeInTheDocument();
   });

@@ -44,6 +44,7 @@ import {
   unitProgressShortText,
   unitProgressText,
   LEVEL_PICKER_TITLE,
+  CLOSE_TEXT,
   levelPickerRowName,
 } from "./copy";
 import { LockIcon } from "./LockIcon";
@@ -164,7 +165,9 @@ interface UnitBlockProps {
 
 /**
  * Unit description, clamped to two lines with a "More" disclosure when it is longer
- * (DES-004 4.05). Measured after layout; without overflow there is no button.
+ * (DES-004 4.05). Measured after layout; without overflow there is no button. FU-3: "More"
+ * sits at the right end of the eyebrow row (positioned against the banner, which is
+ * `relative`), saving a line; in the DOM it still follows the description it expands.
  */
 function UnitDescription({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -185,7 +188,13 @@ function UnitDescription({ text }: { text: string }) {
           type="button"
           aria-expanded={false}
           onClick={() => setExpanded(true)}
-          className="-my-1 min-h-8 rounded-chip text-body font-bold text-on-primary underline underline-offset-2 focus-visible:focus-ring"
+          data-testid="unit-more"
+          className={cn(
+            "absolute top-[0.8125rem] right-5 inline-flex min-h-8 items-center rounded-chip px-1",
+            "text-caption font-bold text-on-primary underline underline-offset-2 focus-visible:focus-ring",
+            // 44 px hit area around the 32 px control.
+            "after:absolute after:-inset-1.5 after:content-['']",
+          )}
         >
           {MORE_TEXT}
         </button>
@@ -213,7 +222,7 @@ const UnitBlock = memo(function UnitBlock({
       <Card
         tone="accent"
         padding="none"
-        className="flow-root rounded-banner p-5"
+        className="relative flow-root rounded-banner p-5"
         data-path-header=""
       >
         {headingLevel === 2 ? (
@@ -531,7 +540,11 @@ export function SkillPathView({
     // half under it.
     const headers = root ? Array.from(root.querySelectorAll("[data-path-header]")) : [];
     const scroll = target
-      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", { headers })
+      ? scrollToCenter(target, prefersReducedMotion() ? "auto" : "smooth", {
+          headers,
+          // DES-004 4.11: a node already in view (new learner) keeps the page at the top.
+          onlyIfHidden: true,
+        })
       : null;
     if (!scroll) {
       settle();
@@ -733,6 +746,18 @@ export function SkillPathView({
           onClose={() => setPickerOpen(false)}
           title={LEVEL_PICKER_TITLE}
           returnFocusRef={pickerReturnRef}
+          actions={
+            // PD-099: a visible Close; keeps the level and returns focus to the chip.
+            <Button
+              variant="secondary"
+              size="sm"
+              fullWidth
+              className="min-h-11"
+              onClick={() => setPickerOpen(false)}
+            >
+              {CLOSE_TEXT}
+            </Button>
+          }
         >
           <ul className="flex flex-col gap-2" data-testid="level-picker">
             {sections.map((section) => {

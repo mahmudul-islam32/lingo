@@ -34,9 +34,6 @@ test.describe("after onboarding at 188 px", () => {
     ["Learn", "/"],
   ] as const) {
     test(`${name} (${path}) has no horizontal overflow at 188 × 406`, async ({ page }) => {
-      // Learn still overflows by ~12 px from dev-gamification's lane (DailyGoalRing labels,
-      // PathNode "Unit n · Lesson n" / titles); re-enable once DES-009 is fixed there.
-      test.fixme(path === "/", "Learn overflow is in features/gamification and features/path");
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const nav = page.getByRole("navigation", { name: "Main" });
