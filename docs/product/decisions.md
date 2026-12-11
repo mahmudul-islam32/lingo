@@ -2076,3 +2076,189 @@ together._
 - **Alternatives considered:** keep the paraphrased texts and fix only wrong answers (learners
   would still practise wording that never appears in the test). Rejected.
 - **Reversibility:** High (regenerate from an earlier `eb.json`).
+
+## PD-096: The translate heading names the answer language ("Write this in <language>")
+
+- **Date:** 2026-12-07 (PM-016, DES-003 check 3.09)
+- **Reason:** DES-003 changed the word-bank translate heading from "Translate this sentence"
+  (LES-005 AC 1, CON-001 UX notes) to "Write this in German", as in the designer's mock-up. The
+  eyebrow above it already says "Translate", so the old heading repeated it; the new one tells
+  the learner which language to answer in, which "Translate this sentence" never did for a
+  two-direction exercise. We have several courses, so "German" can't be fixed text.
+- **Decision:**
+  1. **Accepted.** The heading is **"Write this in <answer language>"**, where the answer
+     language is the language of the tiles: the course's `learningLanguage` for `to_learning`,
+     its `knownLanguage` for `to_known`. The name is the English name of the language (the UI
+     is English): `de` → "German", `en` → "English", `es` → "Spanish".
+  2. It is **never hard-coded**. Today's courses give: `en-de`, `telc-b1-en-de`,
+     `einbuergerung-en-de` → "Write this in German" (to_learning) / "Write this in English"
+     (to_known); `en-es` → "Write this in Spanish" / "Write this in English". The B1, exam and
+     Life in Germany content is German-for-English-speakers, so "in German" is right there for
+     the same reason as in the general course, not because it is special-cased.
+  3. **Fallback:** if no readable language name is available (the name lookup returns only the
+     code), the heading is "Translate this sentence". A raw code ("Write this in de") must never
+     show.
+  4. The accessible name of the prompt heading stays instruction + prompt (as today).
+  5. LES-005 AC 1 and CON-001's "same wording everywhere" line are amended by this decision;
+     content never carries the heading (it stays UI copy).
+- **Rationale:** the instruction should say what to do, not repeat the eyebrow; naming the
+  answer language removes a real "which language do I type?" doubt in `to_known` items.
+- **Alternatives considered:** keep "Translate this sentence" (duplicates the eyebrow, says
+  nothing about direction); "Write this in German" as fixed text (wrong for `to_known` and for
+  `en-es`). Rejected.
+- **Reversibility:** High (one string function).
+
+## PD-097: The results streak line keeps "Streak started!" (with the exclamation mark)
+
+- **Date:** 2026-12-07 (PM-016, DES-003 check 3.18)
+- **Reason:** the DES-003 results mock-up shows the streak row as "1-day streak!" with a muted
+  sub-line "Streak started" (no "!"); the app shows "Streak started!". Copy is the pm's call
+  (PD-093 #3).
+- **Decision:**
+  1. The app keeps **"Streak started!"** and **"Streak extended!"** exactly as today (LES-010,
+     FIX-010, PD-021). The look of the row (muted sub-line, size, colour) follows the mock-up.
+  2. Reason for keeping the mark: the same string is the celebration banner text, the live-
+     region announcement and part of "Streak started and daily goal reached!"; one string for
+     one event keeps screen-reader output and visible text identical, and it matches "Daily
+     goal reached!". The PLT-009 loop and results e2e assert it.
+  3. The mock-up's "Streak started" is not a FAIL for DES-003; the designer may update the
+     mock-up text when convenient (no action needed for acceptance).
+- **Rationale:** no learner gains from dropping one character, and changing it touches four
+  test files and the e2e loop for nothing.
+- **Alternatives considered:** follow the mock-up (two variants of one event string, or churn
+  in banner and announcement copy). Rejected.
+- **Reversibility:** High (one constant, `STREAK_STARTED_TEXT`).
+
+## PD-098: Learn's streak message, daily goal and goal plan move into a "Today" popover; course caption replaced by the top-bar chips (DES-004-FU)
+
+- **Date:** 2026-12-07 (PM-016, DES-004 check 4.11)
+- **Reason:** DES-004's target (first path node above the fold, three titles above the nav)
+  can't be met while Learn stacks `StreakLumi` + `DailyGoalRing`, `GoalPlanCard` and the
+  "German · A1" caption above the path. The designer's DES-004-FU moves them into a popover
+  from the top bar and lets the course chip and level chip carry course and level. The
+  designer flagged the product ACs this touches and left the label "Today" to the pm.
+- **Decision:**
+  1. **Accepted as specified in DES-004-FU** (FU-1 dev-platform `LearnScreen`, FU-2
+     dev-gamification top bar + popover, FU-3 unit banner "More"). Nothing is removed from the
+     product: streak message, daily goal ring and goal plan are one tap away.
+  2. **Final label: "Today".** The popover's `h2` is "Today". The button's visible content is
+     the mini ring + "<earned> / <goal> XP" (e.g. "0 / 10 XP"); its accessible name is
+     **"Daily goal <earned> / <goal> XP. Open Today"** (contains the visible text, WCAG 2.5.3).
+     Goal reached: full ring + check, the text unchanged.
+  3. **Product rules for the popover:** content order is streak message (StreakLumi, GAM-009
+     messages unchanged), daily goal ring (GAM-006), goal plan (GAM-013 / PLT-027, only for
+     courses with levels, exactly as today). "Use suggested goal" and "Set a goal date" work
+     from inside the popover with the same toast and navigation as today. For a course without
+     levels the level chip is absent and the Today button still shows. The popover is never
+     opened automatically (no nag on load).
+  4. **At-risk signal stays visible without the popover:** the top-bar flame is the outline /
+     muted flame when today's streak isn't extended (DES-004 4.02); that is the always-visible
+     cue that used to be StreakLumi's "Do a lesson today…" line. No new badge or dot.
+  5. **Superseded ACs** (keep the ticket history; read these as amended from v0.7.0):
+     - **PLT-024 AC 9** (and its implementation note 9): the "German · A1" text caption above the
+       path is replaced by the course chip (name "Course: German") and the level chip
+       ("A1 · 0 / 60", name "Level A1 · 0 / 60 lessons. Change level"). The level-rule part
+       (current level = level of the available lesson; the last lesson's when all are done)
+       now applies to the level chip. **PLT-024 implementation note 12**
+       (`german-course.spec.ts` checks "German · A1") becomes: the level chip shows "A1".
+     - **PLT-027 AC 10**: `GoalPlanCard` is mounted in the Today popover (via the top bar's
+       `today` slot), not "under the daily-goal ring and above the path". Its status source
+       and `onEditGoalDate` are unchanged.
+     - **GAM-009 AC 8**: "Lumi and the message fit in one row beside or above the daily goal
+       ring" now applies inside the popover at 375 px and at 200 % zoom (188 px wide), no
+       horizontal scroll. ACs 1–7, 9, 10 are unchanged; AC 4 (live update) holds while the
+       popover is open.
+     - **GAM-006** (ring on Learn): the 80 px ring lives in the popover; the 20 px mini ring
+       in the button is its always-visible summary.
+  6. **Success measure aligned:** the v0.7.0 measure "first node top ≤ 330 px" becomes
+     **≤ 340 px at `scrollY` 0, new guest, 375 × 812**, as in DES-004 / DES-004-FU (the 330
+     figure predates the mock-up, which measures 332).
+  7. DES-004 itself merges after the 4.01 zoom fix; 4.11 is accepted through DES-004-FU
+     (designer re-review + pm AC check, PD-093).
+- **Rationale:** the path is the product's main action (G2: start a lesson fast); the status
+  blocks are useful but secondary and already summarised by the top-bar stats and the mini
+  ring. One tap is a small cost; the up-next node visible without scrolling is a large gain.
+- **Alternatives considered:** keep StreakLumi on Learn and only drop the caption (measured:
+  the node still lands below the target); drop GoalPlanCard from Learn entirely (removes the
+  only Learn entry point to goal dates); labels "Your day" / "Daily progress" ("Today" is
+  shorter and matches what's inside). Rejected.
+- **Reversibility:** Medium (layout across two lanes; the components are unchanged, so moving
+  them back is a LearnScreen change).
+
+## PD-099: The "Choose a level" sheet gets a visible close button (DES-004-FU)
+
+- **Date:** 2026-12-07 (PM-016, DES-004 review note)
+- **Reason:** the level picker opened from the level chip is a sheet with no visible close
+  control; Escape and tapping the scrim work. Touch learners may not know about the scrim
+  (and keyboard learners only find Escape by trying), and the v0.7.0 specs give other full
+  screens a visible close (DES-006 `PageHeader` with close).
+- **Decision:** add it in **DES-004-FU** (dev-gamification, same lane, small; the designer's
+  suggested "later pass" is brought forward):
+  1. ~~A 44 × 44 close `IconButton` in the sheet's top-right corner, accessible name
+     "Close".~~ **Amended 2026-12-09 (PM-017, designer's DES-004-FU review; placement
+     only):** a full-width secondary `Button` with the visible text "Close" at the bottom
+     of the sheet, below the level list (in thumb reach, a word rather than an icon, the same
+     pattern as the done-node popover). Its accessible name is its text, "Close", and it is
+     at least 44 px tall. Items 2–4 are unchanged; under item 3 it now comes after the level
+     list in the Tab order.
+  2. Activating it closes the sheet without changing the level and returns focus to the level
+     chip (same as Escape).
+  3. It is in the sheet's Tab order (after the title, before or after the level list as the
+     designer places it); Escape and scrim tap keep working.
+  4. Small anchored popovers (done-node, Today) do **not** need a close button: they are
+     small, anchored to their button and close on outside tap and Escape.
+  It does not block the DES-004 merge.
+- **Rationale:** a visible exit is basic touch usability and costs one existing component.
+- **Alternatives considered:** leave it for a later polish pass (ships a sheet that looks
+  like a trap on phones). Rejected.
+- **Reversibility:** High.
+
+## PD-100: Learn names the course on special courses: unit-banner eyebrow + course chip name (GAM-017)
+
+- **Date:** 2026-12-09 (PM-017, question from dev-platform after building DES-004-FU (1))
+- **Reason:** PD-098 replaced the "German · A1" caption with the top-bar chips. The course
+  chip shows the language code ("DE") and is named "Course: German", which is the same for
+  all three German courses (`en-de`, `telc-b1-en-de`, `einbuergerung-en-de`). So on Learn a
+  learner of "telc B1 Exam Prep" or "Einbürgerungstest" no longer sees, or hears, which
+  course they are on. Unintended: PD-098 meant the chips to carry course **and** level, and
+  for these courses they don't. Learners who switch between German and an exam course (Profile
+  → Course) need to tell them apart at a glance.
+- **Decision:** (ticket **GAM-017**, dev-gamification, v0.7.0, P1)
+  1. **"Special course" rule (data-driven, no hard-coded IDs):** a course is special when its
+     `title` differs from the English name of its `learningLanguage` (the same `languageName`
+     the course chip uses). Today: `en-de` "German" and `en-es` "Spanish" are general;
+     "telc B1 Exam Prep" and "Einbürgerungstest" are special. No contract change (`title`
+     already exists on `Course`).
+  2. **Visible: the unit-banner eyebrow carries the course title on special courses.** Every
+     unit banner's eyebrow reads "<course title> · Unit <n>" (rendered uppercase by the
+     `eyebrow` style, e.g. "TELC B1 EXAM PREP · UNIT 1", "EINBÜRGERUNGSTEST · UNIT 3"). General
+     courses keep "Unit <n>" exactly as DES-004 specifies. It uses the slot the "Level A1 ·"
+     prefix had before DES-004 moved the level to the chip: same row, same style, the course
+     prefix `aria-hidden`; the unit heading's accessible name stays as today ("Unit 1: …").
+     "More" (DES-004-FU FU-3) stays on the same row. If the row is too narrow, only the
+     course-title part truncates with an ellipsis; "Unit <n>" and "More" are never cut.
+     **No new row** on Learn and no change in banner height at 375 px / 100 %.
+  3. **Accessible: the course chip is named by the course title.** Its accessible name becomes
+     "Course: <course title>" ("Course: telc B1 Exam Prep", "Course: Einbürgerungstest";
+     general courses unchanged, "Course: German"). Until the course data is available (first
+     paint, course load error) it falls back to today's "Course: <language>". The chip's
+     visible code ("DE"), size (36 × 36) and tone are unchanged.
+  4. **Not used:** the Today popover (hidden behind a tap; it is about today, not the course)
+     and a course-specific visible chip code. The onboarding badges "B1" / "LiD" (PD-092 #4)
+     stay onboarding-only: on Learn a "B1" chip next to the level chip "A1 · 0 / 60" would
+     read as the learner's level.
+  5. The PD-098 #6 measure is unchanged (first node top ≤ 340 px at `scrollY` 0, new guest,
+     375 × 812); GAM-017 adds the check that the telc and Einbürgerungstest banners have the
+     same height as the `en-de` banner at 375 px.
+- **Rationale:** the eyebrow is the one place on Learn that is visible on first load and
+  repeated for every unit while scrolling, and it already held a prefix before DES-004, so the
+  layout keeps its measured height. The chip is always on screen, so naming the course there
+  fixes it for screen-reader users, who skip the decorative eyebrow prefix. Deriving
+  "special" from the title keeps future exam courses working without code changes.
+- **Alternatives considered:** keep as is (exam learners lose the course name); course chip
+  shows a short name ("telc B1", "Leben in DE") — does not fit the 36 × 36 chip beside three
+  stats at 375 px, breaks at 200 % zoom and invents names to maintain; course name in the
+  Today popover only (not visible without a tap); a new `shortTitle` course field (contract
+  change for a problem the existing `title` solves; can come later if titles grow long).
+  Rejected.
+- **Reversibility:** High (copy and one accessible name in one lane).

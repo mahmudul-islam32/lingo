@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -6,7 +6,7 @@ import { LessonResultSchema, type LessonResult } from "@/contracts";
 import { renderWithQueryClient } from "@/lib/query/testing";
 import { toLessonResult } from "./result";
 import { ResultsScreen, type ResultsScreenProps } from "./ResultsScreen";
-import { MAX_COUNT_UP_MS } from "./use-count-up";
+import { MAX_COUNT_UP_MS, easeSpring } from "./use-count-up";
 import { OTHER_RESULT_ID, oneMistakeSummary, perfectSummary, RESULT_ID } from "./testing/fixtures";
 
 // LES-008 tests: the LES-010 progress read never resolves, so only the three stats show.
@@ -277,9 +277,9 @@ describe("ResultsScreen", () => {
     const visibleXp = () =>
       within(screen.getByRole("list", { name: "Lesson stats" }))
         .getAllByRole("listitem")[0]!
-        .querySelector('[aria-hidden="true"]')!.textContent;
+        .querySelector('[data-testid="xp-count"]')!.textContent;
 
-    it("counts up from 0 to the final value within 800 ms", () => {
+    it("counts up from 0 to the final value within 600 ms (DES-003 3.20)", () => {
       stubMotion(false);
       const frames = stubFrames();
       setup();
@@ -296,6 +296,45 @@ describe("ResultsScreen", () => {
       frames.frame(1000 + MAX_COUNT_UP_MS);
       expect(visibleXp()).toBe("15");
       expect(frames.pending()).toBe(0);
+    });
+
+    it("never shows more XP than earned on any frame (clamped spring)", () => {
+      stubMotion(false);
+      const frames = stubFrames();
+      setup();
+      frames.frame(1000);
+      const seen: number[] = [];
+      for (let ms = 10; ms <= MAX_COUNT_UP_MS; ms += 10) {
+        frames.frame(1000 + ms);
+        seen.push(Number(visibleXp()));
+      }
+      // The unclamped spring overshoots 15 (it showed 16 in the browser).
+      expect(
+        Math.max(...Array.from({ length: 60 }, (_, i) => 15 * easeSpring(i / 60))),
+      ).toBeGreaterThan(15.5);
+      expect(Math.max(...seen)).toBe(15);
+      expect(seen.every((v) => v <= 15)).toBe(true);
+      expect(seen.at(-1)).toBe(15);
+    });
+
+    it("a tap anywhere jumps to the final value (DES-003 3.19)", () => {
+      stubMotion(false);
+      const frames = stubFrames();
+      setup();
+      expect(visibleXp()).toBe("0");
+      frames.frame(1000);
+      fireEvent.pointerDown(screen.getByRole("heading", { level: 1 }));
+      expect(visibleXp()).toBe("15");
+    });
+
+    it("eases with the ease-spring token and stays within 600 ms", () => {
+      expect(MAX_COUNT_UP_MS).toBe(600);
+      expect(easeSpring(0)).toBe(0);
+      expect(easeSpring(1)).toBe(1);
+      // The spring overshoots a little before settling.
+      const peak = Math.max(...Array.from({ length: 99 }, (_, i) => easeSpring((i + 1) / 100)));
+      expect(peak).toBeGreaterThan(1);
+      expect(peak).toBeLessThan(1.15);
     });
 
     it("under prefers-reduced-motion shows the final value with no animation", () => {

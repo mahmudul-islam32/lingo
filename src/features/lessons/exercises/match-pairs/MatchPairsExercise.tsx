@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { CheckIcon, CrossIcon, VisuallyHidden, cn } from "@/components/ui";
-import type { LanguageCode } from "@/contracts";
+import { VisuallyHidden, WordTile } from "@/components/ui";
+import { languageName } from "../language-name";
 import { shuffle } from "../shuffle";
 import type { ExerciseComponentProps } from "../types";
 import {
@@ -15,8 +15,10 @@ import {
   type MatchSide,
 } from "./match-pairs-model";
 
-/** How long a wrong pair stays in the error style before it clears (AC4). */
-export const MISMATCH_FEEDBACK_MS = 600;
+/** How long a wrong pair stays red and shakes before it clears (AC4; DES-003 3.07: 300 ms). */
+export const MISMATCH_FEEDBACK_MS = 300;
+/** How long a just-matched pair flashes green before it turns grey (DES-003 3.07). */
+export const MATCH_FLASH_MS = 150;
 /** Supported pair range; content ships exactly `CONTENT_RULES.matchPairsCount`. */
 export const MATCH_PAIRS_MIN = 3;
 
@@ -26,15 +28,6 @@ export interface MatchPairsExerciseProps extends ExerciseComponentProps<"match_p
 }
 
 type Pair = ExerciseComponentProps<"match_pairs">["exercise"]["pairs"][number];
-
-/** "Spanish" for `es` (UI is English); falls back to the code. */
-function languageName(code: LanguageCode): string {
-  try {
-    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
 
 /**
  * Match-pairs exercise (LES-006): learning-language tiles on the left, known-language
@@ -58,6 +51,8 @@ export function MatchPairsExercise({
   const [model, setModel] = useState<MatchPairsState>(createMatchPairsState);
   const [announcement, setAnnouncement] = useState({ text: "", count: 0 });
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [flashId, setFlashId] = useState<string | null>(null);
+  const flashTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const completedRef = useRef(false);
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
   /** Tile (or heading) to focus after the render that disables the focused matched tile. */
@@ -81,6 +76,7 @@ export function MatchPairsExercise({
   useEffect(
     () => () => {
       if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
+      if (flashTimeoutRef.current !== null) clearTimeout(flashTimeoutRef.current);
     },
     [],
   );
@@ -113,6 +109,12 @@ export function MatchPairsExercise({
         timeoutRef.current = null;
       }
       announce(`Matched: ${pair.learning}, ${pair.known}`);
+      setFlashId(pair.id);
+      if (flashTimeoutRef.current !== null) clearTimeout(flashTimeoutRef.current);
+      flashTimeoutRef.current = setTimeout(() => {
+        flashTimeoutRef.current = null;
+        setFlashId(null);
+      }, MATCH_FLASH_MS);
       const complete = isComplete(result.state, pairIds);
       // The focused tile becomes disabled; keep keyboard users in the exercise.
       const nextTile = columns.learning.find((p) => !result.state.matched.includes(p.id));
@@ -145,17 +147,19 @@ export function MatchPairsExercise({
           const matched = model.matched.includes(pair.id);
           const pressed = model.selected[side] === pair.id;
           const mismatched = model.mismatch !== null && model.mismatch[side] === pair.id;
+          const flashing = matched && flashId === pair.id;
           return (
             <li key={pair.id} className="flex">
-              <button
+              <WordTile
                 ref={(element) => {
                   const key = `${side}:${pair.id}`;
                   if (element) tileRefs.current.set(key, element);
                   else tileRefs.current.delete(key);
                 }}
-                type="button"
                 lang={lang}
-                aria-pressed={pressed}
+                selected={pressed}
+                matched={matched}
+                status={flashing ? "correct" : mismatched ? "incorrect" : undefined}
                 aria-disabled={(disabled && !matched) || undefined}
                 disabled={matched}
                 data-state={
@@ -167,27 +171,13 @@ export function MatchPairsExercise({
                   // Some browsers activate buttons on Space keyup; we already handled keydown.
                   if (event.key === " ") event.preventDefault();
                 }}
-                className={cn(
-                  "flex min-h-14 w-full min-w-0 items-center justify-center gap-1.5 rounded-chip border-2 px-2 py-2",
-                  "text-center text-base leading-tight font-semibold break-words hyphens-auto",
-                  "focus-visible:focus-ring motion-safe:transition-[border-color,background-color,box-shadow,transform] motion-safe:duration-100",
-                  !pressed &&
-                    !mismatched &&
-                    !matched &&
-                    "border-border bg-surface text-fg shadow-3d-card hover:border-primary-ring active:translate-y-0.5 active:shadow-3d-card-pressed",
-                  pressed &&
-                    !mismatched &&
-                    "border-primary bg-primary-tint text-primary-fg shadow-ring-selected",
-                  mismatched &&
-                    "border-danger bg-danger-soft text-danger-fg shadow-3d-danger motion-safe:animate-shake",
-                  matched &&
-                    "cursor-default border-dashed border-success bg-success-soft text-success-fg shadow-none",
-                )}
+                className={
+                  "min-h-14 w-full min-w-0 px-2 py-2 break-words hyphens-auto disabled:cursor-default" +
+                  (mismatched ? " motion-safe:animate-shake" : "")
+                }
               >
-                <span className="min-w-0 break-words">{text}</span>
-                {matched && <CheckIcon size={18} className="shrink-0" />}
-                {mismatched && <CrossIcon size={18} className="shrink-0" />}
-              </button>
+                {text}
+              </WordTile>
             </li>
           );
         })}
@@ -200,7 +190,7 @@ export function MatchPairsExercise({
       <h2
         id={headingId}
         tabIndex={-1}
-        className="font-display text-[1.625rem] leading-tight font-bold text-fg focus:outline-none"
+        className="font-display text-heading text-fg focus:outline-none"
       >
         Match the pairs
       </h2>
