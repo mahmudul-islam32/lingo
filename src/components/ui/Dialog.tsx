@@ -137,6 +137,9 @@ export function Dialog({
         onKeyDown={handleKeyDown}
         className={cn(
           "relative w-full max-w-md rounded-banner border-2 border-border bg-surface p-6 text-fg shadow-3d-card",
+          // DES-009 9.9 (WCAG 1.4.10): never taller than the screen (minus the 16 px frame);
+          // a tall dialog scrolls inside instead of losing its top at 200 % zoom.
+          "max-h-full overflow-y-auto overscroll-contain",
           "focus:outline-none motion-safe:animate-slide-up",
           className,
         )}

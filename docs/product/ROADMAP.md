@@ -1,7 +1,9 @@
 # Polyglow Roadmap
 
 **Owner:** pm · **Last updated:** 2026-12-10 (CON-006 written: onboarding and auth copy for
-DES-006; PD-101). Before that 2026-12-07 (PM-016: v0.7.0 review copy / product calls from
+DES-006; PD-101). Before that 2026-12-09 (PM-017: Learn names the course on the telc B1
+and Einbürgerungstest courses after the caption removal, GAM-017 added to v0.7.0; PD-100).
+Before that 2026-12-07 (PM-016: v0.7.0 review copy / product calls from
 DES-003 and DES-004: translate heading names the answer language, "Streak started!" kept,
 "Today" popover and caption replacement via DES-004-FU with superseded ACs, visible close on
 the level sheet, first-node measure aligned to ≤ 340 px; DES-004-FU and DES-008 added to
@@ -796,7 +798,9 @@ all are P1 for the milestone):
 | 2 | DES-003 | Lesson flow polish: learner-facing eyebrows, audio-unavailable state with Skip in the footer, MC rows for ≤ 3 options, matched tiles, footer never empty, feedback sheet motion, results hierarchy, tip card, prompt bubble; adopts `WordTile` | dev-gamification (designer mock-up `v3/des-003-*` first, designer review) | DES-002, FIX-005 | **built, in review / merge** (`feature/des-003-*`); heading copy PD-096, streak copy PD-097 |
 | 3 | DES-004 | Learn path: one title line per node, no duplicate Start, level chip in the top bar, stronger zig-zag and visible locked nodes, top-bar stat group, scroll + pop after a lesson | dev-gamification (designer mock-up `v3/des-004-learn` first, designer review) | DES-002 | **built, in review** (`feature/des-004-learn-path`): designer PASS on 12 checks, one fix left (4.01 at 200 % zoom); 4.11 deferred to DES-004-FU |
 | 3 | DES-004-FU (1) | Learn page above the path: top bar first and full-bleed, `StreakLumi` + `DailyGoalRing`, `GoalPlanCard` and `CourseCaption` leave the page flow, goal plan passed into the bar's `today` slot (FU-1). Supersedes PLT-024 AC 9 and PLT-027 AC 10 (PD-098) | dev-platform (designer re-review) | DES-004, DES-004-FU (2) (the `today` prop) | open |
-| 3 | DES-004-FU (2) | "Today" button + popover in the top bar (streak message, daily goal ring, goal plan; label and name per PD-098), `DailyGoalRing` wraps at 188 px (FU-2); unit banner "More" on the eyebrow row (FU-3); visible 44 px close on the "Choose a level" sheet (PD-099) | dev-gamification (designer re-review) | DES-004 | open || 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | open |
+| 3 | DES-004-FU (2) | "Today" button + popover in the top bar (streak message, daily goal ring, goal plan; label and name per PD-098), `DailyGoalRing` wraps at 188 px (FU-2); unit banner "More" on the eyebrow row (FU-3); visible full-width "Close" button at the bottom of the "Choose a level" sheet (PD-099, placement amended 2026-12-09) | dev-gamification (designer re-review) | DES-004 | open |
+| 3 | GAM-017 | Learn names the course on special courses (telc B1, Einbürgerungstest): unit-banner eyebrow "<course title> · Unit n", course chip named "Course: <course title>"; no new row, ≤ 340 px measure kept (PD-100) | dev-gamification (designer note on the eyebrow) | DES-004, DES-004-FU (2) | open |
+| 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | open |
 | 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Review, Leagues | dev-gamification | DES-005 (1) | open |
 | 4 | DES-005 (3) | Adopt them in `/offline`, not-found and the Profile title | dev-platform | DES-005 (1) | open |
 | 5 | CON-006 | Onboarding and auth copy for DES-006: welcome subline, step bubbles, progress-bar name, one purpose line + badge per course, goal minutes caption, auth close / eye / "Forgot password?" names (PD-092 #4, PD-101) | pm | DES-002 | **written** (2026-12-10, `docs/product/tickets/CON-006.md`); dev-platform implements it in DES-006 |
@@ -817,7 +821,9 @@ all are P1 for the milestone):
   as soon as DES-005 (1) merges, then **DES-006** (needs CON-006 and the mock-ups).
 - **Wave 3:** dev-platform **DES-007 (2)**, then **DES-008 (2)**. dev-gamification
   **DES-004-FU (2)** right after DES-004 merges; dev-platform **DES-004-FU (1)** once the
-  `today` prop is on `main`. pm **PM-ACC9**. *(Added 2026-12-07, PM-016.)*
+  `today` prop is on `main`. pm **PM-ACC9**. *(Added 2026-12-07, PM-016.)* dev-gamification
+  **GAM-017** right after DES-004-FU (2) (same unit-banner eyebrow row). *(Added 2026-12-09,
+  PM-017, PD-100.)*
 - **Lanes:** dev-gamification FIX-005 → DES-003 → DES-004 → DES-005 (2); dev-platform v0.6.0
   fixes → DES-005 (3) → DES-006 → DES-007 (2); designer DES-002 → mock-ups → DES-005 (1) →
   DES-007 (1) → reviews. The cto reviews every PR and decides on installing Framer Motion
