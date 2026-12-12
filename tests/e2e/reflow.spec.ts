@@ -8,6 +8,32 @@ import { completeOnboarding } from "./onboarding-helpers";
  */
 test.use({ viewport: { width: 188, height: 406 }, locale: "en-US" });
 
+/**
+ * FIX-020: visible text in `main` that ends past main's content box (its padding edge).
+ * Font metrics differ between Chromium builds, so text spilling into the 16 px padding
+ * can turn into horizontal scroll elsewhere; this catches it independent of the font.
+ */
+async function textPastContentBox(page: Page): Promise<string[]> {
+  return page.getByRole("main").evaluate((main) => {
+    const box = main.getBoundingClientRect();
+    const limit = box.right - parseFloat(getComputedStyle(main).paddingRight);
+    const out: string[] = [];
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!node.textContent?.trim() || !parent || parent.closest(".sr-only")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of Array.from(range.getClientRects())) {
+        if (rect.width > 0 && rect.right > limit + 0.5) {
+          out.push(`"${node.textContent.trim()}" ends at ${rect.right.toFixed(1)} > ${limit}`);
+        }
+      }
+    }
+    return out;
+  });
+}
+
 async function horizontalOverflow(page: Page): Promise<number> {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -39,6 +65,12 @@ test.describe("after onboarding at 188 px", () => {
       const nav = page.getByRole("navigation", { name: "Main" });
       await expect(nav).toBeVisible();
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      if (path === "/profile") {
+        // FIX-020: the stats have loaded (the loaded state is the one that spilled).
+        await expect(page.getByTestId("profile-stats")).toBeVisible();
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+        expect(await textPastContentBox(page)).toEqual([]);
+      }
 
       const tabs = nav.getByRole("link");
       await expect(tabs).toHaveCount(4);
