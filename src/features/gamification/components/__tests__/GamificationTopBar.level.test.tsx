@@ -126,3 +126,42 @@ describe("GamificationTopBar v3 (DES-004)", () => {
     expect(chip).toHaveClass("min-h-8", "after:-inset-y-1.5");
   });
 });
+
+describe("course chip name (GAM-017, PD-100)", () => {
+  function renderFor(courseId: string, course?: unknown) {
+    const client = createTestQueryClient();
+    client.setQueryData(queryKeys.progress(courseId), []);
+    client.setQueryData(queryKeys.hearts(), createFullHearts(new Date()));
+    client.setQueryData(queryKeys.settings(), null);
+    if (course) client.setQueryData(queryKeys.content(courseId), course);
+    return renderWithQueryClient(<GamificationTopBar courseId={courseId} timeZone="UTC" />, {
+      client,
+    });
+  }
+
+  it("special course: named by the course title; 'DE', size and tone unchanged", () => {
+    renderFor("telc-b1-en-de", {
+      ...course,
+      id: "telc-b1-en-de",
+      title: "telc B1 Exam Prep",
+      learningLanguage: "de",
+    });
+    const chip = screen.getByRole("img", { name: "Course: telc B1 Exam Prep" });
+    expect(chip).toHaveTextContent(/^DE$/);
+    expect(chip).toHaveClass("size-9", "bg-pink-soft", "text-pink-fg");
+  });
+
+  it("general course keeps 'Course: German'", () => {
+    renderFor(COURSE_ID, { ...course, title: "German", learningLanguage: "de" });
+    expect(screen.getByRole("img", { name: "Course: German" })).toBeInTheDocument();
+  });
+
+  it("before the course is loaded: the language fallback, then the title from the same query", async () => {
+    renderFor("einbuergerung-en-de");
+    // First paint: no course data yet, the chip still renders (GAM-012 AC1).
+    expect(screen.getByRole("img", { name: "Course: German" })).toHaveTextContent("DE");
+    expect(
+      await screen.findByRole("img", { name: "Course: Einbürgerungstest" }),
+    ).toBeInTheDocument();
+  });
+});

@@ -152,9 +152,31 @@ describe("level and unit headers (GAM-010 AC3, AC4)", () => {
     );
   });
 
-  it("shows the level description when expanded", () => {
+  it("the current (headerless) level's description is not on the path but in the level sheet (GAM-017)", () => {
     setup();
-    expect(screen.getByText("Everyday phrases and basic needs.")).toBeInTheDocument();
+    expect(screen.queryByText("Everyday phrases and basic needs.")).toBeNull();
+    const picker = openPicker();
+    const row = within(picker).getByRole("button", { name: /^A1 · Beginner, / });
+    // Third line, linked as the row's description; the row's name is unchanged.
+    expect(row).toHaveAccessibleDescription("Everyday phrases and basic needs.");
+    expect(row).toHaveAccessibleName(/^A1 · Beginner, \d+ of \d+ · current$/);
+    // In the row's card (the <li>), outside the button: its visible text stays the name.
+    const desc = within(row.closest("li")!).getByText("Everyday phrases and basic needs.");
+    expect(desc).toHaveClass("mt-0.5", "line-clamp-2", "text-caption", "text-fg-muted");
+    expect(row).not.toContainElement(desc);
+  });
+
+  it("a level whose header row is shown keeps its description on the path when expanded", async () => {
+    const course = {
+      ...TWO_LEVELS,
+      levels: TWO_LEVELS.levels!.map((l) =>
+        l.level === "A2" ? { ...l, description: "Past tense and plans." } : l,
+      ),
+    };
+    const { user } = setup({ course });
+    expect(screen.queryByText("Past tense and plans.")).toBeNull();
+    await user.click(levelButton(/^A2 ·/));
+    expect(screen.getByText("Past tense and plans.")).toBeInTheDocument();
   });
 
   it("heading hierarchy: every h3 is inside a level section with an h2", () => {
@@ -289,12 +311,14 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
     const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
     const picker = openPicker();
     const rows = within(picker).getAllByRole("button", { name: /^[AB][12] · / });
-    expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual([
-      "A1 · Beginner, 4 of 4 lessons completed, completed",
-      "A2 · Elementary, 0 of 4 lessons completed, current",
-      "B1 · Intermediate, coming soon",
-      "B2 · Upper Intermediate, coming soon",
-    ]);
+    // The name is the visible text (no aria-label; WCAG 2.5.3, axe label-content-name-mismatch).
+    rows.forEach((r) => expect(r).not.toHaveAttribute("aria-label"));
+    [
+      "A1 · Beginner, 4 of 4 · completed",
+      "A2 · Elementary, 0 of 4 · current",
+      "B1 · Intermediate, Coming soon",
+      "B2 · Upper Intermediate, Coming soon",
+    ].forEach((name, i) => expect(rows[i]).toHaveAccessibleName(name));
     expect(rows[1]).toHaveAttribute("aria-current", "true");
     expect(rows[2]).toBeDisabled();
     await user.click(rows[0]!);
@@ -641,5 +665,18 @@ describe("redesign v2 headers (GAM-012 AC2, AC5)", () => {
     expect(button).toHaveClass("bg-surface", "shadow-3d-card", "min-h-12");
     expect(button).toHaveAccessibleName(/^A2 · Elementary, \d+ of \d+ lessons completed$/);
     expect(within(button).getByText("A2 · Elementary")).toHaveClass("font-display");
+  });
+});
+
+describe("course name in the unit eyebrow on a course with levels (GAM-017)", () => {
+  it("h3 name stays 'Unit 1: <title>'; the course part is hidden from it", () => {
+    const course = { ...makeLevelCourse({ A1: 2 }), title: "telc B1 Exam Prep" };
+    setup({ course });
+    const h3s = screen.getAllByRole("heading", { level: 3 });
+    expect(h3s[0]).toHaveAccessibleName("Unit 1: A1 Unit 1");
+    expect(within(h3s[0]!).getByTestId("unit-eyebrow")).toHaveTextContent(
+      "telc B1 Exam Prep · Unit 1",
+      { normalizeWhitespace: true },
+    );
   });
 });

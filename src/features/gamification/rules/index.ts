@@ -52,7 +52,15 @@ export {
   streakMessage,
 } from "./streak-message";
 export { HEARTS_FULL_TEXT, heartsRuleText } from "./hearts-rule-text";
-export { courseChip, courseLanguageOf, languageName, type CourseChip } from "./course-chip";
+export {
+  courseChip,
+  courseEyebrowPrefix,
+  courseLanguageOf,
+  isSpecialCourse,
+  languageName,
+  type CourseChip,
+  type CourseNaming,
+} from "./course-chip";
 export { weekStartOf, weeklyXp } from "./weekly-xp";
 export { computeGoalPlan, levelsWithContent, suggestDailyGoalXp } from "./goal-plan";
 export {

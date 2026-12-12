@@ -122,14 +122,9 @@ export const CLOSE_TEXT = "Close";
 /** Title of the level picker the top-bar level chip opens (DES-004 4.03). */
 export const LEVEL_PICKER_TITLE = "Choose a level";
 
-/** Name of a level row in the picker: "A1 · Beginner, 0 of 60 lessons completed, current". */
-export function levelPickerRowName(
-  level: Pick<CourseLevel, "level" | "title">,
-  completed: number,
-  total: number,
-  state: string,
-): string {
-  return `${level.title}, ${unitProgressText(completed, total)}, ${state}`;
+/** Caption of a level row in the picker, "0 of 60 · current" (its name is title + caption). */
+export function levelPickerCaption(completed: number, total: number, state: string): string {
+  return `${unitProgressShortText(completed, total)} · ${state}`;
 }
 
 /** "Unit 3" in a unit header (GAM-010 AC4). */
