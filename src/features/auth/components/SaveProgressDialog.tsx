@@ -24,7 +24,20 @@ export function SaveProgressDialog() {
     <Dialog
       open={open && online}
       onClose={closeSaveProgressPrompt}
-      title={AUTH_COPY.savePromptTitle}
+      // DES-009 9.15: Lumi in a 64 px tint circle above the title (decorative, so the
+      // dialog's name stays the title text).
+      title={
+        <span className="flex flex-col items-start gap-3">
+          <span
+            aria-hidden="true"
+            data-testid="save-progress-lumi"
+            className="flex size-16 items-center justify-center rounded-full bg-primary-tint"
+          >
+            <Lumi pose="happy" size="sm" />
+          </span>
+          <span>{AUTH_COPY.savePromptTitle}</span>
+        </span>
+      }
       description={AUTH_COPY.savePromptText}
       initialFocusRef={createRef}
       actions={
@@ -43,9 +56,6 @@ export function SaveProgressDialog() {
         </>
       }
     >
-      <div className="flex justify-center">
-        <Lumi pose="happy" size="sm" />
-      </div>
       <IconButton
         label={AUTH_COPY.close}
         icon={<CloseIcon />}

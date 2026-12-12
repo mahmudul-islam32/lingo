@@ -66,3 +66,18 @@ test("empty week: 6 px stubs, goal line label, today not coral (7.07)", async ({
     page.getByText("No XP yet this week. Start a lesson to fill your chart."),
   ).toBeVisible();
 });
+
+test("DES-009 9.14: every stat label fits on one line at 375 px", async ({ page }) => {
+  const stats = page.getByTestId("profile-stats");
+  await expect(stats).toBeVisible();
+  for (const label of ["Day streak", "Total XP", "Lessons done", "Start level"]) {
+    const box = (await stats.getByText(label, { exact: true }).boundingBox())!;
+    // One `text-caption` line (16 px line height).
+    expect(box.height, label).toBeLessThanOrEqual(17);
+  }
+  // The four tiles are the same height (an even grid).
+  const heights = await stats
+    .getByRole("listitem")
+    .evaluateAll((items) => items.map((el) => Math.round(el.getBoundingClientRect().height)));
+  expect(new Set(heights).size).toBe(1);
+});
