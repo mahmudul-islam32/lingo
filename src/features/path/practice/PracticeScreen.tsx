@@ -40,7 +40,11 @@ export type PracticeScreenProps = UseProgressOptions;
 function Header({ hearts }: { hearts: { current: number; max: number } | null }) {
   return (
     <header className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-3">
+      {/* DES-009 9.17: at 200 % zoom the hearts meter drops below the title. */}
+      <div
+        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2"
+        data-testid="practice-header-row"
+      >
         <h1 className="font-display text-[1.75rem] leading-tight font-extrabold text-fg">
           {PRACTICE_TITLE}
         </h1>
@@ -98,13 +102,16 @@ function UnitGroup({ group }: { group: PracticeUnitGroup }) {
         </span>
       </h2>
       <ul className="flex flex-col gap-3">
+        {/* DES-009 9.18: below 240 px (200 % zoom) a row wraps and "Practise" takes its own
+            full-width line instead of pushing past the edge. */}
         {group.lessons.map(({ lesson, lessonNumber }) => (
           <Card
             as="li"
             key={lesson.id}
             padding="none"
             data-lesson={lesson.id}
-            className="flex min-h-16 items-center gap-3.5 px-4 py-3"
+            className="flex min-h-16 items-center gap-3.5 px-4 py-3 max-[239px]:flex-wrap"
+            data-testid="practice-row"
           >
             <Chip tone="indigo" size="sm" label={`Lesson ${lessonNumber}`}>
               {lessonNumber}
@@ -118,7 +125,7 @@ function UnitGroup({ group }: { group: PracticeUnitGroup }) {
             <Link
               href={lessonHref(lesson.id)}
               aria-label={practiseLessonName(lesson.title)}
-              className={SOFT_LINK}
+              className={cn(SOFT_LINK, "max-[239px]:basis-full")}
             >
               {PRACTISE_ACTION_TEXT}
             </Link>
