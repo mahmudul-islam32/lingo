@@ -13,7 +13,11 @@ import {
 } from "react";
 import { GAME_CONFIG, type CefrLevel, type Course, type PathNode, type Slug } from "@/contracts";
 import { Button, Card, Dialog, HeartIcon, Lumi, cn } from "@/components/ui";
-import { LEVEL_PICKER_EVENT, type LevelPickerEventDetail } from "@/features/gamification";
+import {
+  LEVEL_PICKER_EVENT,
+  courseEyebrowPrefix,
+  type LevelPickerEventDetail,
+} from "@/features/gamification";
 import {
   buildPathSections,
   defaultExpandedLevel,
@@ -45,7 +49,7 @@ import {
   unitProgressText,
   LEVEL_PICKER_TITLE,
   CLOSE_TEXT,
-  levelPickerRowName,
+  levelPickerCaption,
 } from "./copy";
 import { LockIcon } from "./LockIcon";
 import { PathNodeItem } from "./PathNode";
@@ -99,6 +103,8 @@ interface NodeContext {
   onStartHere?: (level: CefrLevel) => void;
   /** Number lessons within their unit and name the unit (courses with levels, GAM-010). */
   unitNumbers: boolean;
+  /** GAM-017: the course title before "Unit n" on special courses, else `null`. */
+  coursePrefix: string | null;
   onBlockedActivate: (lessonId: Slug, element: HTMLElement) => void;
   onNavigate?: (lessonId: Slug) => void;
   /** The up-next node was unlocked since the path was last shown (DES-004 4.12). */
@@ -169,7 +175,14 @@ interface UnitBlockProps {
  * sits at the right end of the eyebrow row (positioned against the banner, which is
  * `relative`), saving a line; in the DOM it still follows the description it expands.
  */
-function UnitDescription({ text }: { text: string }) {
+function UnitDescription({
+  text,
+  onMore,
+}: {
+  text: string;
+  /** Tells the banner whether "More" is shown (its eyebrow keeps clear of it). */
+  onMore?: (shown: boolean) => void;
+}) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [clamped, setClamped] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -178,6 +191,9 @@ function UnitDescription({ text }: { text: string }) {
     if (!el || expanded) return;
     setClamped(el.scrollHeight > el.clientHeight + 1);
   }, [text, expanded]);
+  useLayoutEffect(() => {
+    onMore?.(clamped && !expanded);
+  }, [clamped, expanded, onMore]);
   return (
     <div className="mt-1">
       <p ref={ref} className={cn("text-body text-night-100", !expanded && "line-clamp-2")}>
@@ -203,6 +219,43 @@ function UnitDescription({ text }: { text: string }) {
   );
 }
 
+/**
+ * Unit banner eyebrow: "Unit 1", or on special courses (GAM-017, PD-100) "telc B1 Exam
+ * Prep · Unit 1" on the same row. The course part is `aria-hidden` (the heading's name stays
+ * "Unit 1: …") and is the only part that truncates; "Unit n" never shrinks, and the row
+ * keeps clear of the "More" button at its right end (FU-3).
+ */
+function UnitEyebrow({
+  prefix,
+  number,
+  withMore,
+}: {
+  prefix: string | null;
+  number: number;
+  /** A "More" button sits at the row's right end: keep clear of it (`pe-14`). */
+  withMore: boolean;
+}) {
+  if (!prefix) {
+    return <span className="block eyebrow text-night-200">{unitNumberText(number)}</span>;
+  }
+  // DES-004 design note for GAM-017. The " · " is its own aria-hidden span so the heading's
+  // name stays "Unit 1: …" (AC 4); visually it is one label in one style.
+  return (
+    <span
+      className={cn("flex min-w-0 eyebrow text-night-200", withMore && "pe-14")}
+      data-testid="unit-eyebrow"
+    >
+      <span aria-hidden="true" className="min-w-[2ch] truncate" data-testid="unit-eyebrow-course">
+        {prefix}
+      </span>
+      <span aria-hidden="true" className="shrink-0 whitespace-pre">
+        {" · "}
+      </span>
+      <span className="shrink-0 whitespace-pre">{unitNumberText(number)}</span>
+    </span>
+  );
+}
+
 /** One unit: header card, then its nodes (or the empty state, GAM-008 AC15). */
 const UnitBlock = memo(function UnitBlock({
   section,
@@ -212,6 +265,7 @@ const UnitBlock = memo(function UnitBlock({
 }: UnitBlockProps) {
   const { unit, lessons, completed, total } = section;
   const headingId = `${idPrefix}-${unit.id}-title`;
+  const [hasMore, setHasMore] = useState(false);
 
   return (
     <section aria-labelledby={headingId} data-unit={unit.id} className="flex flex-col gap-4">
@@ -227,8 +281,8 @@ const UnitBlock = memo(function UnitBlock({
       >
         {headingLevel === 2 ? (
           <>
-            <p aria-hidden="true" className="eyebrow text-night-200">
-              {unitNumberText(section.number)}
+            <p aria-hidden="true">
+              <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} withMore={hasMore} />
             </p>
             <h2 id={headingId} className="mt-1 font-display text-heading break-words">
               {unit.title}
@@ -236,12 +290,12 @@ const UnitBlock = memo(function UnitBlock({
           </>
         ) : (
           <h3 id={headingId}>
-            <span className="block eyebrow text-night-200">{unitNumberText(section.number)}</span>
+            <UnitEyebrow prefix={ctx.coursePrefix} number={section.number} withMore={hasMore} />
             <span className="sr-only">:</span>{" "}
             <span className="mt-1 block font-display text-heading break-words">{unit.title}</span>
           </h3>
         )}
-        {unit.description && <UnitDescription text={unit.description} />}
+        {unit.description && <UnitDescription text={unit.description} onMore={setHasMore} />}
         {total > 0 && (
           <div className="mt-3 flex items-center gap-3">
             <span
@@ -397,7 +451,11 @@ const LevelSection = memo(function LevelSection({
       <div id={panelId} className={expanded ? "flex flex-col gap-8" : "hidden"}>
         {expanded && (
           <>
-            {level.description && <p className="px-1 text-fg-muted">{level.description}</p>}
+            {/* GAM-017 design decision: a headerless (current) level's description lives in
+                the level sheet, not above its first banner. */}
+            {level.description && !headerHidden && (
+              <p className="px-1 text-fg-muted">{level.description}</p>
+            )}
             {section.units.map((unit) => (
               <UnitBlock
                 key={unit.unit.id}
@@ -481,6 +539,7 @@ export function SkillPathView({
     [course, nodes, startLevel],
   );
   const unitNumbers = course.levels !== undefined;
+  const coursePrefix = courseEyebrowPrefix(course);
   const startIndex = startLessonIndex(course, startLevel);
   const frontierId = findFrontier(nodes, startIndex)?.lessonId ?? null;
   const frontierRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
@@ -630,6 +689,7 @@ export function SkillPathView({
       pendingStart,
       onStartHere: hasStartHere ? startHere : undefined,
       unitNumbers,
+      coursePrefix,
       onBlockedActivate,
       onNavigate,
       frontierJustUnlocked,
@@ -642,6 +702,7 @@ export function SkillPathView({
       hasStartHere,
       startHere,
       unitNumbers,
+      coursePrefix,
       onBlockedActivate,
       onNavigate,
     ],
@@ -767,37 +828,58 @@ export function SkillPathView({
               const stateText = LEVEL_STATE_TEXT[section.state];
               const isOpen = open.has(lvl.level);
               return (
-                <li key={lvl.level}>
+                // The card is the <li>; the button covers it (stretched with `after:`), and
+                // the level description sits under it outside the button, so the button's
+                // name and visible text stay "A1 · Beginner, 0 of 60 …" (WCAG 2.5.3) and the
+                // description is read as its description (GAM-017 design decision).
+                <li
+                  key={lvl.level}
+                  className={cn(
+                    "relative flex min-h-14 flex-col justify-center rounded-card border-2 px-4 py-2.5",
+                    "has-[:focus-visible]:focus-ring",
+                    isOpen
+                      ? "border-primary bg-primary-tint"
+                      : comingSoon
+                        ? "border-border bg-surface"
+                        : "border-border bg-surface hover:border-primary-ring",
+                  )}
+                >
                   <button
                     type="button"
                     disabled={comingSoon}
                     aria-current={isOpen ? "true" : undefined}
-                    aria-label={
-                      comingSoon
-                        ? `${lvl.title}, ${stateText}`
-                        : levelPickerRowName(lvl, section.completed, section.total, stateText)
+                    aria-describedby={
+                      lvl.description ? `${baseId}-picker-${lvl.level}-desc` : undefined
                     }
                     onClick={() => chooseLevel(lvl.level)}
                     className={cn(
-                      "flex min-h-14 w-full items-center gap-3 rounded-card border-2 px-4 py-2.5 text-left",
-                      "focus-visible:focus-ring disabled:cursor-not-allowed",
-                      isOpen
-                        ? "border-primary bg-primary-tint"
-                        : "border-border bg-surface enabled:hover:border-primary-ring",
+                      "flex w-full items-center gap-3 text-left focus-visible:outline-none",
+                      "after:absolute after:inset-0 after:rounded-card after:content-['']",
+                      "disabled:cursor-not-allowed",
                     )}
                   >
-                    <span aria-hidden="true" className="flex min-w-0 flex-1 flex-col">
+                    {/* Name = the visible text (WCAG 2.5.3): "A1 · Beginner, 0 of 60 · current". */}
+                    <span className="flex min-w-0 flex-1 flex-col">
                       <span className="text-body-lg font-bold text-fg">{lvl.title}</span>
+                      <span className="sr-only">,</span>{" "}
                       <span className="text-caption text-fg-muted">
                         {comingSoon
                           ? COMING_SOON_TEXT
-                          : `${unitProgressShortText(section.completed, section.total)} · ${stateText}`}
+                          : levelPickerCaption(section.completed, section.total, stateText)}
                       </span>
                     </span>
                     {section.state === "locked" && (
                       <LockIcon size={20} className="shrink-0 text-fg-muted" />
                     )}
                   </button>
+                  {lvl.description && (
+                    <p
+                      id={`${baseId}-picker-${lvl.level}-desc`}
+                      className="mt-0.5 line-clamp-2 text-caption text-fg-muted"
+                    >
+                      {lvl.description}
+                    </p>
+                  )}
                 </li>
               );
             })}

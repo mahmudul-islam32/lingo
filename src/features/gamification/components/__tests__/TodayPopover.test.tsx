@@ -75,7 +75,10 @@ describe("Today button (DES-004 FU-2, PD-098)", () => {
     const slot = within(dialog).getByRole("link", { name: "Set a goal date" });
     expect(streak.compareDocumentPosition(ring) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(ring.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // Focus on the first control, Tab stays inside, Escape returns to the button.
+    // DES-004 note 1: the dialog itself takes focus (its heading shows at 200 % zoom);
+    // Tab moves to the first control and stays inside; Escape returns to the button.
+    expect(dialog).toHaveFocus();
+    await user.tab();
     expect(slot).toHaveFocus();
     await user.tab();
     expect(slot).toHaveFocus();

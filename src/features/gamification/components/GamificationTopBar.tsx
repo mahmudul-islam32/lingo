@@ -48,7 +48,10 @@ const WIDTH = { streak: "w-10", xp: "w-12", hearts: "w-10" } as const;
 
 /** Course chip (GAM-012 AC1; DES-004: 36 × 36 pink chip). Shows while the stats load too. */
 function CourseChipItem({ courseId }: { courseId: Slug }) {
-  const chip = courseChip(courseId);
+  // GAM-017: named by the course title; the same cached `["content", courseId]` query the
+  // path and the level chip use (no extra request). Falls back to the language meanwhile.
+  const course = useCourse(courseId);
+  const chip = courseChip(courseId, course.data);
   return (
     <li className={cn(ITEM, "me-auto")} data-testid="top-bar-course">
       <span
