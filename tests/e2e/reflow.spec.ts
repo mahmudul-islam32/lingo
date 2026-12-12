@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { GERMAN_LESSON_1, germanLesson1, nodeNamePattern, playLesson } from "./helpers/course";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
@@ -56,4 +57,25 @@ test.describe("after onboarding at 188 px", () => {
       }
     });
   }
+});
+
+test("Practice with a finished lesson has no horizontal overflow at 188 × 406 (9.18)", async ({
+  page,
+}) => {
+  // Play lesson 1 at phone size, then look at Practice at 200 % zoom.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await completeOnboarding(page);
+  await page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSON_1, "up next") }).click();
+  await playLesson(page, germanLesson1());
+  await expect(page.getByText("Lesson saved.")).toBeAttached();
+  await page.setViewportSize({ width: 188, height: 406 });
+  await page.goto("/practice");
+  const practise = page.getByRole("link", { name: /^Practise / }).first();
+  await expect(practise).toBeVisible();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  // The button sits on its own line inside the row and is fully on screen.
+  const box = (await practise.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(188);
+  expect(box.height).toBeGreaterThanOrEqual(44);
 });
