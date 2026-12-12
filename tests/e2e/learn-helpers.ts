@@ -22,6 +22,8 @@ export async function closeToday(page: Page): Promise<void> {
 /**
  * PLT-024 AC 9 as amended by PD-098: the course and level are the top bar's chips. The
  * level chip shows e.g. "A1 · 0 / 60"; `null` = no level chip (a course without levels).
+ * `course` is the chip's name after "Course: ": the course title (GAM-017, PD-100), which
+ * is the language name on general courses ("German", "Spanish").
  */
 export async function expectCourseAndLevel(
   page: Page,
