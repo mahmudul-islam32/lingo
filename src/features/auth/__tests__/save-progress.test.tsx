@@ -93,6 +93,20 @@ describe("SaveProgressDialog (PLT-013 criteria 1, 2, 12)", () => {
     expect(screen.getByRole("button", { name: "Close" })).toBeVisible();
   });
 
+  it("DES-009 9.15: Lumi sits in a 64 px tint circle above the title", () => {
+    openDialog();
+    const heading = screen.getByRole("heading", { level: 2, name: "Save your progress" });
+    const circle = screen.getByTestId("save-progress-lumi");
+    expect(heading).toContainElement(circle);
+    expect(circle).toHaveAttribute("aria-hidden", "true");
+    expect(circle).toHaveClass("size-16", "rounded-full", "bg-primary-tint");
+    expect(circle.querySelector('svg[data-pose="happy"]')).not.toBeNull();
+    // Above the title text, and the only Lumi in the dialog.
+    const title = screen.getByText("Save your progress");
+    expect(circle.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("dialog").querySelectorAll("svg[data-pose]")).toHaveLength(1);
+  });
+
   it.each([
     [
       "Not now",
