@@ -56,4 +56,35 @@ test.describe("after onboarding at 188 px", () => {
       }
     });
   }
+
+  test("Learn: the top bar is static under 240 px and nothing hides under it", async ({ page }) => {
+    await page.goto("/");
+    const bar = page.getByRole("region", { name: "Your progress" });
+    await expect(bar).toBeVisible();
+    // Flush with the top at scroll 0, not pulled above it (main has no top padding here).
+    // The path centres its next lesson on load, so scroll back up until that has settled.
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        return Math.round((await bar.boundingBox())!.y);
+      })
+      .toBe(0);
+    expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe("static");
+    expect(await page.getByRole("main").evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+      "0px",
+    );
+    // Scrolling moves the bar away with the page instead of covering the path.
+    await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+    await expect.poll(async () => (await bar.boundingBox())!.y).toBeLessThan(-100);
+  });
+
+  test("Profile: no top padding under 240 px; the title starts at the top", async ({ page }) => {
+    await page.goto("/profile");
+    const h1 = page.getByRole("heading", { level: 1, name: "Profile" });
+    await expect(h1).toBeVisible();
+    expect(await page.getByRole("main").evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+      "0px",
+    );
+    expect((await h1.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  });
 });
