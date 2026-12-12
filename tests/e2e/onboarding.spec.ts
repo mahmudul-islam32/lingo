@@ -11,6 +11,14 @@ const GOAL = "Choose a daily goal";
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
+/** DES-006 6.O6: the step header's progress bar ("Setup progress", "Step n of total"). */
+async function expectStep(page: Page, step: number, total: number) {
+  const bar = page.getByRole("progressbar", { name: "Setup progress" });
+  await expect(bar).toHaveAttribute("aria-valuenow", String(step));
+  await expect(bar).toHaveAttribute("aria-valuetext", `Step ${step} of ${total}`);
+  await expect(page.getByText(`Step ${step} of ${total}`)).toHaveCount(0);
+}
+
 /** Waits for the step's fade-in (finite animations) to finish, so axe measures final colours. */
 async function axeAfterAnimations(page: Page) {
   await page.evaluate(() =>
@@ -43,7 +51,7 @@ test.describe("onboarding (PLT-004)", () => {
 
     await expect(h1(page)).toHaveText(COURSE);
     await expect(h1(page)).toBeFocused();
-    await expect(page.getByText("Step 2 of 4")).toBeVisible();
+    await expectStep(page, 2, 4);
     const german = page.getByRole("radio", { name: "German" });
     await expect(german).toBeVisible(); // course data loaded
     // PLT-024 AC 1, 2 / TELC-001: German, telc B1 and Einbürgerungstest are offered;
@@ -63,7 +71,7 @@ test.describe("onboarding (PLT-004)", () => {
     // PLT-025: start level, A1 preselected; keep it.
     await expect(h1(page)).toHaveText(LEVEL);
     await expect(h1(page)).toBeFocused();
-    await expect(page.getByText("Step 3 of 4")).toBeVisible();
+    await expectStep(page, 3, 4);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("radio", { name: "A1 · Beginner" })).toBeFocused();
     await expect(page.getByRole("radio", { name: "A1 · Beginner" })).toBeChecked();
@@ -73,13 +81,15 @@ test.describe("onboarding (PLT-004)", () => {
 
     await expect(h1(page)).toHaveText(GOAL);
     await expect(h1(page)).toBeFocused();
-    await expect(page.getByText("Step 4 of 4")).toBeVisible();
+    await expectStep(page, 4, 4);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("radio", { name: "Casual 10 XP" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     const regular = page.getByRole("radio", { name: "Regular 20 XP" });
     await expect(regular).toBeFocused();
     await expect(regular).toHaveAttribute("aria-checked", "true");
+    // DES-006 6.O13: the minutes caption follows the choice.
+    await expect(page.getByTestId("goal-minutes")).toHaveText("About 10 minutes a day");
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Start learning" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -145,6 +155,45 @@ test.describe("onboarding (PLT-004)", () => {
     await page.getByRole("radio", { name: "Intense 50 XP" }).click();
     await axeAfterAnimations(page);
   });
+
+  test("DES-006 6.O8: each course's purpose line fits on one line at 375 px", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/onboarding");
+    await page.getByRole("button", { name: "Get started" }).click();
+    const radios = page.getByRole("radio");
+    await expect(radios).toHaveCount(3);
+    for (const [index, purpose] of [
+      "German for everyday life",
+      "Build up to the B1 exam",
+      "All 310 official test questions",
+    ].entries()) {
+      const radio = radios.nth(index);
+      await expect(radio).toHaveAccessibleDescription(purpose);
+      // One line of `text-body` (22 px line height).
+      const line = (await radio.getByText(purpose, { exact: true }).boundingBox())!;
+      expect(line.height).toBeLessThanOrEqual(23);
+      expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(72);
+    }
+  });
+
+  test("DES-006 6.O2: the welcome hero stops floating, and never floats with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/onboarding");
+    const lumi = page.getByTestId("welcome-hero").locator('svg[data-pose="celebrating"]');
+    await expect(lumi).toBeVisible();
+    expect(await lumi.evaluate((el) => el.getAnimations().length)).toBe(0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.reload();
+    await expect(lumi).toBeVisible();
+    const timing = await lumi.evaluate((el) => {
+      const [animation] = el.getAnimations();
+      const t = animation?.effect?.getTiming();
+      return t ? { iterations: t.iterations, duration: t.duration } : null;
+    });
+    expect(timing).toEqual({ iterations: 2, duration: 2000 });
+  });
 });
 
 test.describe("onboarding at 375 × 667 (criterion 13)", () => {
@@ -186,5 +235,14 @@ test.describe("onboarding at 375 × 667 (criterion 13)", () => {
     await expect(h1(page)).toHaveText(GOAL);
     await expect(page.getByRole("radio")).toHaveCount(4);
     await expectStepFits(page, "Start learning");
+    // DES-006 6.O13: the minutes caption sits above the button, visible without scrolling.
+    await page.getByRole("radio", { name: "Regular 20 XP" }).click();
+    const caption = page.getByTestId("goal-minutes");
+    await expect(caption).toHaveText("About 10 minutes a day");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(caption).toBeInViewport({ ratio: 1 });
+    const button = (await page.getByRole("button", { name: "Start learning" }).boundingBox())!;
+    const line = (await caption.boundingBox())!;
+    expect(line.y + line.height).toBeLessThanOrEqual(button.y);
   });
 });

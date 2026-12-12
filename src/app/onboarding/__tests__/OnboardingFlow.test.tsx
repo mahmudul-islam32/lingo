@@ -92,6 +92,16 @@ async function toLevelContinue(user: ReturnType<typeof userEvent.setup>) {
 const firstGermanLessonOf = (level: string) =>
   lessonPath(courses[0]!.units.find((u) => u.level === level)!.lessons[0]!.id);
 
+/** DES-006 6.O6: the step header's progress bar (no visible "Step n of total" text). */
+function expectStep(step: number, total: number) {
+  const bar = screen.getByRole("progressbar", { name: "Setup progress" });
+  expect(bar).toHaveAttribute("aria-valuenow", String(step));
+  expect(bar).toHaveAttribute("aria-valuemin", "1");
+  expect(bar).toHaveAttribute("aria-valuemax", String(total));
+  expect(bar).toHaveAttribute("aria-valuetext", `Step ${step} of ${total}`);
+  expect(screen.queryByText(`Step ${step} of ${total}`)).not.toBeInTheDocument();
+}
+
 describe("onboarding flow (PLT-004)", () => {
   beforeEach(async () => {
     router.replace.mockReset();
@@ -101,19 +111,30 @@ describe("onboarding flow (PLT-004)", () => {
   it("1, 2: Welcome step with Lumi (happy), heading, one primary button, no log-in link", async () => {
     await renderFlow();
     expect(await screen.findByRole("heading", { level: 1, name: WELCOME_HEADING })).toBeVisible();
-    expect(screen.getByText("Short lessons, real progress.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Bite-size lessons, a daily streak, and Lumi to light the way."),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Get started" })).toBeEnabled();
     const lumi = document.querySelector('svg[data-pose="happy"]');
     expect(lumi).toBeInTheDocument();
     expect(lumi).toHaveAttribute("aria-hidden", "true"); // decorative next to the heading
+    // DES-006 6.O2: the hero (Lumi celebrating on a halo) is decorative and floats only
+    // with motion allowed.
+    const hero = screen.getByTestId("welcome-hero");
+    expect(hero).toHaveAttribute("aria-hidden", "true");
+    const celebrating = hero.querySelector('svg[data-pose="celebrating"]')!;
+    expect(celebrating.getAttribute("class")).toContain(
+      "motion-safe:animate-[onboarding-float_2s_ease-in-out_2]",
+    );
+    expect(h1()).toHaveClass("text-display");
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByText(/already have an account/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Step \d of \d/)).not.toBeInTheDocument();
     expect(metadata.title).toBe("Get started");
   });
 
-  it("PLT-026 1, 2: v2 Welcome has the Polyglow wordmark with Lumi; course cards have a DE chip", async () => {
+  it("PLT-026 1, 2 / DES-006: Welcome wordmark with Lumi; course cards have badges", async () => {
     const { user } = await renderFlow({ load: () => loadCourses() });
     const wordmark = await screen.findByTestId("wordmark");
     expect(wordmark).toHaveTextContent("Polyglow");
@@ -124,23 +145,38 @@ describe("onboarding flow (PLT-004)", () => {
 
     const group = await toCourseStep(user);
     expect(screen.getByText(COURSE_EYEBROW)).toHaveClass("eyebrow");
+    expect(screen.getByText("For English speakers")).toHaveClass("text-body", "text-fg-muted");
+    expect(screen.getAllByText(/for English speakers/i)).toHaveLength(1);
     const german = within(group).getByRole("radio", { name: "German" });
     expect(german).toHaveTextContent(/^DE/);
-    // The chip is decorative: the name stays "German".
+    // The badge is decorative: the name stays "German".
     expect(within(german).getByText("DE").closest('[aria-hidden="true"]')).not.toBeNull();
     expect(german.className).toContain("shadow-ring-selected");
+    // DES-006 6.O9: badges per course type, "LiD" in mixed case.
+    const badges = within(group).getAllByTestId("course-badge");
+    expect(badges.map((b) => b.textContent)).toEqual(["DE", "B1", "LiD"]);
+    expect(badges[0]).toHaveClass("size-10", "bg-glow-100", "text-glow-800", "normal-case");
+    expect(badges[1]).toHaveClass("bg-primary-soft", "text-primary-fg");
+    expect(badges[2]).toHaveClass("bg-pink-soft", "text-pink-fg");
+    // DES-006 6.O7: Lumi and the bubble, decorative.
+    const lumiRow = screen.getByTestId("step-lumi");
+    expect(lumiRow).toHaveAttribute("aria-hidden", "true");
+    expect(lumiRow).toHaveTextContent("Which course?");
+    expect(h1()).toHaveClass("text-title");
   });
 
   it("PLT-024 1, 2 / TELC-001: Course step lists German (preselected) and the exam courses; Spanish isn't named", async () => {
     const { user } = await renderFlow({ load: () => loadCourses() });
     const group = await toCourseStep(user);
-    expect(screen.getByText("Step 2 of 4")).toBeInTheDocument();
+    expectStep(2, 4);
     const radios = within(group).getAllByRole("radio");
     expect(radios).toHaveLength(3);
     expect(radios[1]).toHaveAccessibleName("telc B1 Exam Prep");
     expect(radios[2]).toHaveAccessibleName("Einbürgerungstest");
     expect(radios[0]).toHaveAccessibleName("German");
-    expect(radios[0]).toHaveAccessibleDescription("for English speakers");
+    expect(radios[0]).toHaveAccessibleDescription("German for everyday life");
+    expect(radios[1]).toHaveAccessibleDescription("Build up to the B1 exam");
+    expect(radios[2]).toHaveAccessibleDescription("All 310 official test questions");
     expect(radios[0]).toHaveAttribute("aria-checked", "true");
     expect(within(radios[0]!).getByTestId("check-icon")).toBeInTheDocument();
     expect(screen.queryByText(/Spanish/)).not.toBeInTheDocument();
@@ -248,7 +284,7 @@ describe("onboarding flow (PLT-004)", () => {
   it("4: goal step shows the four options from contracts, none preselected, Start disabled", async () => {
     const { user } = await renderFlow();
     const group = await toGoalStep(user);
-    expect(screen.getByText("Step 4 of 4")).toBeInTheDocument();
+    expectStep(4, 4);
     const radios = within(group).getAllByRole("radio");
     expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual([
       "false",
@@ -305,10 +341,10 @@ describe("onboarding flow (PLT-004)", () => {
     await toGoalStep(user);
     await user.click(screen.getByRole("radio", { name: "Intense 50 XP" }));
     await user.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByText("Step 3 of 4")).toBeInTheDocument();
+    expectStep(3, 4);
     expect(h1()).toHaveTextContent(LEVEL_HEADING);
     await user.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByText("Step 2 of 4")).toBeInTheDocument();
+    expectStep(2, 4);
     expect(screen.getByRole("radio", { name: "German" })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled();
 
@@ -477,7 +513,7 @@ describe("start level step (PLT-025)", () => {
     const group = await toLevelStep(user);
     expect(h1()).toHaveTextContent(LEVEL_HEADING);
     expect(h1()).toHaveFocus();
-    expect(screen.getByText("Step 3 of 4")).toBeInTheDocument();
+    expectStep(3, 4);
     const radios = within(group).getAllByRole("radio");
     // B1+ are declared but have no units yet: not offered.
     expect(radios).toHaveLength(2);
@@ -542,10 +578,10 @@ describe("start level step (PLT-025)", () => {
     const { store, session } = await memoryStore();
     const { user } = await renderFlow({ store, load: async () => [oneLevel] });
     await toCourseStep(user);
-    expect(screen.getByText("Step 2 of 3")).toBeInTheDocument();
+    expectStep(2, 3);
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(h1()).toHaveTextContent("Choose a daily goal");
-    expect(screen.getByText("Step 3 of 3")).toBeInTheDocument();
+    expectStep(3, 3);
     await user.click(screen.getByRole("button", { name: "Back" }));
     expect(h1()).toHaveTextContent("What do you want to learn?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
@@ -578,5 +614,72 @@ describe("onboarding page", () => {
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+  });
+});
+
+describe("DES-006 onboarding v3", () => {
+  beforeEach(async () => {
+    router.replace.mockReset();
+    courses = await loadCourses();
+  });
+
+  it("6.O13: the minutes caption is a polite live region from the first render", async () => {
+    const { user } = await renderFlow({ load: async () => [courses[0]!] });
+    await toGoalStep(user);
+    const caption = screen.getByTestId("goal-minutes");
+    expect(caption.tagName).toBe("P");
+    expect(caption).toHaveAttribute("aria-live", "polite");
+    // No goal yet: empty, no icon; the line is reserved.
+    expect(caption).toBeEmptyDOMElement();
+    expect(caption).toHaveClass("min-h-[1.375rem]", "justify-center");
+    // In the footer, directly above "Start learning" (DES-006 6.O13 fix).
+    const start = screen.getByRole("button", { name: "Start learning" });
+    expect(caption.parentElement).toBe(start.parentElement);
+    expect(caption.nextElementSibling).toBe(start);
+    expect(screen.getByRole("radiogroup", { name: "Choose a daily goal" })).not.toContainElement(
+      caption,
+    );
+    await user.click(screen.getByRole("radio", { name: "Regular 20 XP" }));
+    expect(screen.getByTestId("goal-minutes")).toBe(caption);
+    expect(caption).toHaveTextContent("About 10 minutes a day");
+    expect(caption.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    await user.click(screen.getByRole("radio", { name: "Intense 50 XP" }));
+    expect(caption).toHaveTextContent("About 25 minutes a day");
+  });
+
+  it("6.O7: Lumi bubbles on the level and goal steps; progress 3 and 4 of 4", async () => {
+    const { user } = await renderFlow({ load: async () => [courses[0]!] });
+    await toLevelStep(user);
+    expect(screen.getByTestId("step-lumi")).toHaveTextContent("Where shall we start?");
+    expectStep(3, 4);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByTestId("step-lumi")).toHaveTextContent("How much a day?");
+    expectStep(4, 4);
+    // Four segments, all filled; the last grew in (moved forward).
+    const segments = screen
+      .getByRole("progressbar", { name: "Setup progress" })
+      .querySelectorAll('[aria-hidden="true"]');
+    expect(segments).toHaveLength(4);
+    expect([...segments].every((s) => s.hasAttribute("data-filled"))).toBe(true);
+  });
+
+  it("6.O9: an unknown course shows its language code in indigo and no purpose line", async () => {
+    const french = { ...courses[0]!, id: "en-fr", title: "French", learningLanguage: "fr" };
+    const { user } = await renderFlow({ load: async () => [courses[0]!, french] });
+    const group = await toCourseStep(user);
+    const radio = within(group).getByRole("radio", { name: "French" });
+    expect(radio).not.toHaveAccessibleDescription();
+    const badge = within(radio).getByTestId("course-badge");
+    expect(badge).toHaveTextContent("FR");
+    expect(badge).toHaveClass("bg-primary-soft", "text-primary-fg");
+    expect(radio).not.toHaveTextContent(/undefined/);
+  });
+
+  it("6.O14: Back goes to the previous step and focuses its heading", async () => {
+    const { user } = await renderFlow({ load: async () => [courses[0]!] });
+    await toLevelStep(user);
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(h1()).toHaveTextContent("What do you want to learn?");
+    expect(h1()).toHaveFocus();
   });
 });

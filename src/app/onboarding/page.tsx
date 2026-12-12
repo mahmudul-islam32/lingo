@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Get started" };
  */
 export default function OnboardingPage() {
   return (
-    <Main>
+    <Main className="pt-0">
       <OnboardingGate require="not-onboarded">
         <OnboardingFlow />
       </OnboardingGate>
