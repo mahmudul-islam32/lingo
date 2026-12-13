@@ -59,7 +59,9 @@ export function LearnScreen() {
       {/* FU-1: full-bleed and flush with the top (cancels main's px-4 pt-6 for the bar). */}
       <GamificationTopBar
         courseId={courseId}
-        className="sticky top-0 z-10 -mx-4 -mt-6"
+        // DES-009: at 200 % zoom (under 240 px) the bar scrolls away with the page instead of
+        // covering a third of the 406 px viewport; `main` has no top padding there.
+        className="sticky top-0 z-10 -mx-4 -mt-6 max-[239px]:static max-[239px]:mt-0"
         today={
           <GoalPlanCard
             status={courseHasLevels ? goalPlan : undefined}

@@ -101,7 +101,8 @@ export function StatTile({
           </span>
         )}
         <span className="flex min-w-0 flex-col-reverse">
-          <span className="text-body text-fg-muted">{label}</span>
+          {/* DES-009 9.14: `text-caption`, so "Lessons done" fits one line at 375 px. */}
+          <span className="text-caption text-fg-muted">{label}</span>
           <span className="text-stat text-fg tabular-nums">{value}</span>
         </span>
       </Component>
