@@ -860,7 +860,9 @@ export function SkillPathView({
                   >
                     {/* Name = the visible text (WCAG 2.5.3): "A1 · Beginner, 0 of 60 · current". */}
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-body-lg font-bold text-fg">{lvl.title}</span>
+                      <span className="text-body-lg font-bold wrap-break-word hyphens-auto text-fg">
+                        {lvl.title}
+                      </span>
                       <span className="sr-only">,</span>{" "}
                       <span className="text-caption text-fg-muted">
                         {comingSoon
