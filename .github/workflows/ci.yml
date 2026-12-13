@@ -75,7 +75,17 @@ jobs:
         with:
           version: 3.4.0
       - name: Start the local Supabase stack
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta
+        # CTO-027: on some runners Docker reports a host port (54322/54324) "already in use"
+        # on the first start. Stop cleanly and retry once before failing the job.
+        run: |
+          EXCLUDE=studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta
+          if ! supabase start -x "$EXCLUDE"; then
+            echo "::warning::supabase start failed; stopping and retrying once"
+            supabase stop --no-backup || true
+            docker ps -a --filter "name=supabase_" -q | xargs -r docker rm -f
+            sleep 10
+            supabase start -x "$EXCLUDE"
+          fi
       - name: Export the local stack's URL and keys
         run: |
           supabase status -o json > /tmp/supabase-status.json

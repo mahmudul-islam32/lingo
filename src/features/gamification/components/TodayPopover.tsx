@@ -89,7 +89,9 @@ export function TodayButton({ courseId, goal, today, ...options }: TodayButtonPr
     if (!open || left === null) return;
     const popover = popoverRef.current;
     if (!popover) return;
-    (focusables(popover)[0] ?? popover).focus();
+    // The dialog itself (DES-004 review note 1): at 200 % zoom it opens showing its
+    // "Today" heading; Tab then moves into its controls.
+    popover.focus();
   }, [open, left]);
 
   useEffect(() => {

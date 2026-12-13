@@ -140,6 +140,8 @@ export function Dialog({
           // DES-009 9.9 (WCAG 1.4.10): never taller than the screen (minus the 16 px frame);
           // a tall dialog scrolls inside instead of losing its top at 200 % zoom.
           "max-h-full overflow-y-auto overscroll-contain",
+          // DES-009 9.12: 16 px padding under 240 px (200 % zoom), so content keeps ~40 px more width.
+          "max-[239px]:p-4",
           "focus:outline-none motion-safe:animate-slide-up",
           className,
         )}
