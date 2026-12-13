@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { GERMAN_LESSON_1, germanLesson1, nodeNamePattern, playLesson } from "./helpers/course";
 import { completeOnboarding } from "./onboarding-helpers";
 
 /**
@@ -7,6 +8,32 @@ import { completeOnboarding } from "./onboarding-helpers";
  * completes, and every bottom-nav tab is a ≥ 44 px target that keeps its name.
  */
 test.use({ viewport: { width: 188, height: 406 }, locale: "en-US" });
+
+/**
+ * FIX-020: visible text in `main` that ends past main's content box (its padding edge).
+ * Font metrics differ between Chromium builds, so text spilling into the 16 px padding
+ * can turn into horizontal scroll elsewhere; this catches it independent of the font.
+ */
+async function textPastContentBox(page: Page): Promise<string[]> {
+  return page.getByRole("main").evaluate((main) => {
+    const box = main.getBoundingClientRect();
+    const limit = box.right - parseFloat(getComputedStyle(main).paddingRight);
+    const out: string[] = [];
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!node.textContent?.trim() || !parent || parent.closest(".sr-only")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of Array.from(range.getClientRects())) {
+        if (rect.width > 0 && rect.right > limit + 0.5) {
+          out.push(`"${node.textContent.trim()}" ends at ${rect.right.toFixed(1)} > ${limit}`);
+        }
+      }
+    }
+    return out;
+  });
+}
 
 async function horizontalOverflow(page: Page): Promise<number> {
   return page.evaluate(
@@ -39,6 +66,12 @@ test.describe("after onboarding at 188 px", () => {
       const nav = page.getByRole("navigation", { name: "Main" });
       await expect(nav).toBeVisible();
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      if (path === "/profile") {
+        // FIX-020: the stats have loaded (the loaded state is the one that spilled).
+        await expect(page.getByTestId("profile-stats")).toBeVisible();
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+        expect(await textPastContentBox(page)).toEqual([]);
+      }
 
       const tabs = nav.getByRole("link");
       await expect(tabs).toHaveCount(4);
@@ -56,4 +89,56 @@ test.describe("after onboarding at 188 px", () => {
       }
     });
   }
+
+  test("Learn: the top bar is static under 240 px and nothing hides under it", async ({ page }) => {
+    await page.goto("/");
+    const bar = page.getByRole("region", { name: "Your progress" });
+    await expect(bar).toBeVisible();
+    // Flush with the top at scroll 0, not pulled above it (main has no top padding here).
+    // The path centres its next lesson on load, so scroll back up until that has settled.
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        return Math.round((await bar.boundingBox())!.y);
+      })
+      .toBe(0);
+    expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe("static");
+    expect(await page.getByRole("main").evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+      "0px",
+    );
+    // Scrolling moves the bar away with the page instead of covering the path.
+    await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+    await expect.poll(async () => (await bar.boundingBox())!.y).toBeLessThan(-100);
+  });
+
+  test("Profile: no top padding under 240 px; the title starts at the top", async ({ page }) => {
+    await page.goto("/profile");
+    const h1 = page.getByRole("heading", { level: 1, name: "Profile" });
+    await expect(h1).toBeVisible();
+    expect(await page.getByRole("main").evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+      "0px",
+    );
+    expect((await h1.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  });
+});
+
+test("Practice with a finished lesson has no horizontal overflow at 188 × 406 (9.18)", async ({
+  page,
+}) => {
+  // Play lesson 1 at phone size, then look at Practice at 200 % zoom.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await completeOnboarding(page);
+  await page.getByRole("link", { name: nodeNamePattern(GERMAN_LESSON_1, "up next") }).click();
+  await playLesson(page, germanLesson1());
+  await expect(page.getByText("Lesson saved.")).toBeAttached();
+  await page.setViewportSize({ width: 188, height: 406 });
+  await page.goto("/practice");
+  const practise = page.getByRole("link", { name: /^Practise / }).first();
+  await expect(practise).toBeVisible();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  // The button sits on its own line inside the row and is fully on screen.
+  const box = (await practise.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(188);
+  expect(box.height).toBeGreaterThanOrEqual(44);
 });

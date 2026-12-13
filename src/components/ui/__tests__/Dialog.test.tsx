@@ -126,4 +126,12 @@ describe("Dialog", () => {
     expect(panel).toHaveClass("max-h-full", "overflow-y-auto", "overscroll-contain");
     expect(panel.parentElement).toHaveClass("fixed", "inset-0", "p-4");
   });
+
+  it("uses 16 px padding under 240 px, 24 px otherwise (DES-009 9.12)", () => {
+    render(<Dialog open onClose={() => {}} title="Your goal date" />);
+    expect(screen.getByRole("dialog", { name: "Your goal date" })).toHaveClass(
+      "p-6",
+      "max-[239px]:p-4",
+    );
+  });
 });
