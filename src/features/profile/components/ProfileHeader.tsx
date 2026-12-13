@@ -27,12 +27,13 @@ export function ProfileHeader({ name, initials, subtitle }: ProfileHeaderProps) 
       >
         {initials ?? <Lumi pose="happy" size="sm" />}
       </span>
+      {/* FIX-020: both lines may break inside a long word at 200 % zoom (narrow column). */}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="text-heading break-words text-fg" data-testid="profile-name">
           {name}
         </p>
         {subtitle && (
-          <p className="text-body text-fg-muted" data-testid="profile-subtitle">
+          <p className="text-body break-words text-fg-muted" data-testid="profile-subtitle">
             {subtitle}
           </p>
         )}
