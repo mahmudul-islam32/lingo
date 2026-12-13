@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/components/ui";
 import { SaveProgressDialog } from "@/features/auth";
 import { BottomNav } from "../_shell/BottomNav";
 import { Main } from "../_shell/Main";
@@ -18,7 +19,8 @@ export default function TabsLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <>
       <OfflineBanner />
-      <Main className={BOTTOM_NAV_CLEARANCE_CLASS}>
+      {/* DES-009: no top padding under 240 px (200 % zoom), so no space is lost. */}
+      <Main className={cn(BOTTOM_NAV_CLEARANCE_CLASS, "max-[239px]:pt-0")}>
         <OnboardingGate require="onboarded">{children}</OnboardingGate>
       </Main>
       <BottomNav />
