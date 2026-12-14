@@ -142,3 +142,21 @@ test("Practice with a finished lesson has no horizontal overflow at 188 × 406 (
   expect(box.x + box.width).toBeLessThanOrEqual(188);
   expect(box.height).toBeGreaterThanOrEqual(44);
 });
+
+test.describe("DES-005 (2) screens at 188 px", () => {
+  test.beforeEach(async ({ page }) => {
+    await completeOnboarding(page);
+  });
+
+  for (const [name, path] of [
+    ["Practice (new learner)", "/practice"],
+    ["Topics", "/topics"],
+    ["Leagues", "/leagues"],
+  ] as const) {
+    test(`${name} (${path}) has no horizontal overflow at 188 × 406`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
