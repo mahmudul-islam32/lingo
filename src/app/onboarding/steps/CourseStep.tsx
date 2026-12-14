@@ -11,6 +11,16 @@ export const MORE_LANGUAGES_TEXT = "More languages coming soon";
 export const COURSE_EYEBROW = "I want to learn";
 export const COURSE_BUBBLE = "Which course?";
 
+/*
+ * DES-006 6.O8 (CTO review): the purpose line uses the `text-label` size (13 px; weight and
+ * tracking reset to the body's) with the body's 22 px line height, so the card height is
+ * unchanged. The 211 px text column at 375 px then fits the longest line, "All 310 official
+ * test questions", in Inter (175 px) and in CI's wider DejaVu Sans fallback (188 px), which
+ * wrapped it at 15 px (217 px). Type-scale token only (FIX-022). A wider font still only
+ * wraps the line.
+ */
+const PURPOSE_LINE = "text-label font-normal tracking-normal leading-[1.375rem]";
+
 /** 40 × 40 course badge (DES-006 6.O9): decorative, mixed case kept ("LiD"). */
 function CourseBadge({ course }: { course: Course }) {
   const label = courseLabel(course);
@@ -104,7 +114,7 @@ export function CourseStep({
             return {
               value: course.id,
               label: course.title,
-              ...(purpose ? { description: purpose } : {}),
+              ...(purpose ? { description: purpose, descriptionClassName: PURPOSE_LINE } : {}),
               leading: <CourseBadge course={course} />,
             };
           })}

@@ -156,7 +156,12 @@ test.describe("onboarding (PLT-004)", () => {
     await axeAfterAnimations(page);
   });
 
-  test("DES-006 6.O8: each course's purpose line fits on one line at 375 px", async ({ page }) => {
+  test("DES-006 6.O8: each course's purpose line stays inside its card at 375 px", async ({
+    page,
+  }) => {
+    // Font-independent (CTO review): the line may wrap with a wider fallback font, but it is
+    // never cut, never runs under the badge or the marker, and the card stays 72–96 px tall
+    // (one line of title + at most two of purpose).
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/onboarding");
     await page.getByRole("button", { name: "Get started" }).click();
@@ -169,10 +174,33 @@ test.describe("onboarding (PLT-004)", () => {
     ].entries()) {
       const radio = radios.nth(index);
       await expect(radio).toHaveAccessibleDescription(purpose);
-      // One line of `text-body` (22 px line height).
-      const line = (await radio.getByText(purpose, { exact: true }).boundingBox())!;
-      expect(line.height).toBeLessThanOrEqual(23);
-      expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(72);
+      const line = radio.getByText(purpose, { exact: true });
+      const fit = await line.evaluate((el) => {
+        // The text span is inline; its block line box (OptionCard's description) can scroll.
+        const block = el.parentElement!;
+        const style = getComputedStyle(block);
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const text = range.getBoundingClientRect();
+        const card = el.closest('[role="radio"]')!;
+        const badge = card.querySelector('[data-testid="course-badge"]')!.getBoundingClientRect();
+        const marker = card.querySelector('span[aria-hidden="true"].rounded-full')!;
+        return {
+          overflowing: block.scrollWidth > block.clientWidth,
+          ellipsis: style.textOverflow === "ellipsis",
+          afterBadge: text.left >= badge.right,
+          beforeMarker: text.right <= marker.getBoundingClientRect().left,
+        };
+      });
+      expect(fit, purpose).toEqual({
+        overflowing: false,
+        ellipsis: false,
+        afterBadge: true,
+        beforeMarker: true,
+      });
+      const height = (await radio.boundingBox())!.height;
+      expect(height, purpose).toBeGreaterThanOrEqual(72);
+      expect(height, purpose).toBeLessThanOrEqual(96);
     }
   });
 

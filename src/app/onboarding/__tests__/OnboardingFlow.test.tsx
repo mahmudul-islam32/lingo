@@ -177,6 +177,14 @@ describe("onboarding flow (PLT-004)", () => {
     expect(radios[0]).toHaveAccessibleDescription("German for everyday life");
     expect(radios[1]).toHaveAccessibleDescription("Build up to the B1 exam");
     expect(radios[2]).toHaveAccessibleDescription("All 310 official test questions");
+    // CTO review (6.O8): the purpose line uses the 13 px label size (a token, FIX-022) so it
+    // fits with wider fallback fonts; body weight, tracking and line height.
+    expect(within(radios[2]!).getByText("All 310 official test questions")).toHaveClass(
+      "text-label",
+      "font-normal",
+      "tracking-normal",
+      "leading-[1.375rem]",
+    );
     expect(radios[0]).toHaveAttribute("aria-checked", "true");
     expect(within(radios[0]!).getByTestId("check-icon")).toBeInTheDocument();
     expect(screen.queryByText(/Spanish/)).not.toBeInTheDocument();

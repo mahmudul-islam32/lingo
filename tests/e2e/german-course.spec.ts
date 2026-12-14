@@ -59,13 +59,15 @@ test.describe("German course (PLT-024)", () => {
     await expect(page.getByRole("button", { name: "Get started" })).toBeFocused();
     await page.keyboard.press("Enter");
 
-    // AC 1, 2: one card "German · for English speakers", preselected; Continue enabled.
+    // AC 1, 2: the German card (purpose line "German for everyday life", CON-006 / PD-101;
+    // "For English speakers" is the section caption), preselected; Continue enabled.
     await expect(h1(page)).toHaveText("What do you want to learn?");
     const group = page.getByRole("radiogroup", { name: "What do you want to learn?" });
     const german = group.getByRole("radio", { name: "German" });
     // TELC-001: German plus the two exam courses; German stays preselected.
     await expect(group.getByRole("radio")).toHaveCount(3);
-    await expect(german).toHaveAccessibleDescription("for English speakers");
+    await expect(german).toHaveAccessibleDescription("German for everyday life");
+    await expect(page.getByText("For English speakers", { exact: true })).toBeVisible();
     await expect(german).toHaveAttribute("aria-checked", "true");
     await expect(page.getByText("Spanish")).toHaveCount(0);
     await expect(page.getByText("More languages coming soon")).toBeVisible();

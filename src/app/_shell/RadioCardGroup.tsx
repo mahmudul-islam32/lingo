@@ -11,6 +11,8 @@ export interface RadioCardOption<T extends string | number> {
   trailing?: string;
   /** Secondary line below the label, exposed as the accessible description. */
   description?: string;
+  /** Extra classes for the description line (e.g. a smaller size on one step). */
+  descriptionClassName?: string;
   /** Decorative leading element, e.g. a course code `Chip` ("DE"). Not part of the name. */
   leading?: ReactNode;
 }
@@ -101,7 +103,9 @@ export function RadioCardGroup<T extends string | number>({
               title={<span id={labelId}>{option.label}</span>}
               description={
                 option.description ? (
-                  <span id={descriptionId}>{option.description}</span>
+                  <span id={descriptionId} className={option.descriptionClassName}>
+                    {option.description}
+                  </span>
                 ) : undefined
               }
               trailing={
