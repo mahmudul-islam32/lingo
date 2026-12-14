@@ -203,6 +203,24 @@ describe("TopicsScreen (GAM-016)", () => {
     ).toBeInTheDocument();
   });
 
+  it("DES-005 5.07: PageHeader with a 44 px back link; 4 px bars + 'n of m done'; chevron rotates", async () => {
+    const { user } = setup();
+    const heading = await screen.findByRole("heading", { level: 1, name: "Life in Germany" });
+    const back = screen.getAllByRole("link", { name: "Back" })[0]!;
+    expect(heading.closest("header")).toContainElement(back);
+    expect(back).toHaveClass("size-11");
+    const meeting = await topicButton(/^Meeting people/);
+    const bar = within(meeting).getByTestId("topic-progress");
+    expect(bar).toHaveClass("h-1", "bg-track");
+    expect(bar).toHaveAttribute("aria-hidden", "true");
+    expect(within(meeting).getByText(/^\d+ of \d+ done$/)).toHaveClass("text-caption");
+    const chevron = meeting.querySelector("svg:last-of-type")!;
+    expect(chevron.getAttribute("class")).toMatch(/motion-safe:duration-\(--duration-fast\)/);
+    expect(chevron.getAttribute("class")).not.toMatch(/rotate-180/);
+    await user.click(meeting);
+    expect(meeting.querySelector("svg:last-of-type")!.getAttribute("class")).toMatch(/rotate-180/);
+  });
+
   it("AC18: Tab reaches Back, each topic button and each playable lesson link in order", async () => {
     session.progress.listLessonResults.mockResolvedValue([done("de-a1-u01-l1-hallo", "de-a1-u01")]);
     const { user } = setup();
@@ -215,7 +233,8 @@ describe("TopicsScreen (GAM-016)", () => {
     for (let i = 0; i < 5; i++) {
       await user.tab();
       const el = document.activeElement as HTMLElement;
-      order.push((el.textContent ?? "").replace(/\s*,\s*/g, ", "));
+      // The back link is an icon with a name (DES-005 PageHeader); rows read their text.
+      order.push(el.getAttribute("aria-label") || (el.textContent ?? "").replace(/\s*,\s*/g, ", "));
     }
     expect(order).toEqual([
       "Back",
