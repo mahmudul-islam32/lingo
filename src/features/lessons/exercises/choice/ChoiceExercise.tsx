@@ -52,7 +52,7 @@ export function ChoiceExercise({
         id={headingId}
         tabIndex={-1}
         lang={learningLanguage}
-        className="font-display text-[1.375rem] leading-tight font-bold break-words text-fg focus:outline-none"
+        className="font-display text-heading font-bold break-words text-fg focus:outline-none"
       >
         {exercise.prompt}
       </h2>
