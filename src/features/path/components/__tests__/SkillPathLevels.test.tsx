@@ -329,6 +329,16 @@ describe("expand and collapse (GAM-010 AC6, AC7)", () => {
     expect(levelButton(/^A2 ·/)).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("DES-009 9.13: level titles wrap inside the row at 200 % zoom", () => {
+    setup({ course: TWO_LEVELS, completed: A1_IDS });
+    const picker = openPicker();
+    for (const row of within(picker).getAllByRole("button", { name: /^[AB][12] · / })) {
+      const title = row.querySelector(".text-body-lg")!;
+      expect(title).toHaveClass("wrap-break-word", "hyphens-auto");
+      expect(title.parentElement).toHaveClass("min-w-0", "flex-1");
+    }
+  });
+
   it("PD-099: a visible 44 px Close keeps the level as it was", async () => {
     const { user } = setup({ course: TWO_LEVELS, completed: A1_IDS });
     const picker = openPicker();

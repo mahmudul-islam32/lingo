@@ -73,6 +73,34 @@ function setup() {
 const practiseLinks = () => screen.getAllByRole("link", { name: /^Practise / });
 
 describe("PracticeScreen (GAM-012 AC6–AC9)", () => {
+  it("DES-009 9.17: the header row (title + hearts) wraps instead of overflowing", async () => {
+    setup();
+    const title = await screen.findByRole("heading", { level: 1 });
+    const row = screen.getByTestId("practice-header-row");
+    expect(row).toContainElement(title);
+    expect(row).toHaveClass(
+      "flex",
+      "flex-wrap",
+      "items-center",
+      "justify-between",
+      "gap-x-3",
+      "gap-y-2",
+    );
+  });
+
+  it("DES-009 9.18: below 240 px a row wraps and 'Practise' gets its own line", async () => {
+    session.progress.listLessonResults.mockResolvedValue([
+      played("a1", "u1", "2026-11-10T10:00:00.000Z"),
+    ]);
+    setup();
+    const link = (await screen.findAllByRole("link", { name: /^Practise / }))[0]!;
+    const row = link.closest('[data-testid="practice-row"]')!;
+    expect(row).toHaveClass("flex", "max-[239px]:flex-wrap");
+    expect(link).toHaveClass("max-[239px]:basis-full");
+    // The text column can shrink, so long titles wrap instead of widening the row.
+    expect(row.querySelector(".flex-1")).toHaveClass("min-w-0");
+  });
+
   it("lists only completed lessons, grouped by unit, most recent unit first (AC6, AC8)", async () => {
     session.progress.listLessonResults.mockResolvedValue([
       played("a1", "unit-1", "2026-11-17T10:00:00.000Z"),
