@@ -9,7 +9,7 @@ import { LINK_CLASSES } from "./EmailAuthForm";
 
 export const PRIMARY_LINK_CLASSES =
   "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-control bg-primary px-6 " +
-  "text-[1.0625rem] font-bold text-on-primary shadow-3d-primary select-none hover:bg-primary-hover " +
+  "text-body-lg font-bold text-on-primary shadow-3d-primary select-none hover:bg-primary-hover " +
   "active:translate-y-0.5 active:shadow-3d-primary-pressed focus-visible:focus-ring";
 
 export interface AccountSwitchResultProps {
