@@ -2307,3 +2307,37 @@ together._
   and it would go stale); "Hide password" as a toggling name (conflicts with `aria-pressed`).
   Rejected.
 - **Reversibility:** High (copy only).
+
+## PD-102: v0.7.0 waits for DES-006 onboarding, DES-005 (2) and FIX-022; FIX-021 doesn't block
+
+- **Date:** 2026-12-14 (PM-ACC9, `docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`, `main` at `02d97a5`)
+- **Reason:** the team took v0.7.0 as "everything merged except #179". The acceptance review
+  found that **DES-005 (2)** (Practice, Topics and Leagues on `PageHeader` / `EmptyState` /
+  `ListGroup`, owner dev-gamification) was never built. Its designer rows 5.02–5.08 are
+  empty, and the code on `main` is the old layout. Two milestone measures depend on it: "no
+  arbitrary `text-[…]` sizes" and "Practice empty-state CTA visible at 375 × 667". Some
+  arbitrary sizes are also left in lesson-flow and auth files that DES-003 / DES-006 touched.
+- **Decision:**
+  1. **v0.7.0 is not ready for release** until (a) #179 DES-006 onboarding merges with the
+     designer's 6.O1–6.O16 PASS and the pm re-check, (b) **DES-005 (2)** is built and gets
+     designer PASS on 5.02–5.08, with the full tabs `pt-0` change from DES-007 decision (a)
+     after it, and (c) **FIX-022** (planned) swaps the remaining arbitrary type sizes for the
+     tokens with equal values, with no visual change.
+  2. **DES-005 (2) is next for dev-gamification**, ahead of other v0.7.0 follow-ups. It's
+     the last P1 item in the milestone. The new-learner Practice order (EmptyState first,
+     Review hidden) is a behaviour change the spec names, so PD-093 (c) allows it.
+  3. **FIX-021** (`hyphens-auto` on Practice lesson row titles, P2) doesn't block. It ships in
+     v0.7.0 if it merges before the release PR, otherwise v0.7.1. If DES-005 (2) replaces the
+     row markup first, the class goes on the new title (FIX-021 out of scope note).
+  4. Missing designer records (no closing verdict line in DES-002, an empty 9.10 cell in
+     DES-009) are record-keeping. The code and tests are on `main`, so they don't block. The
+     designer adds them when convenient.
+- **Rationale:** the milestone goal names "empty states with their action above the fold" and
+  "one type scale". Shipping without the Practice part would leave the audit P1 that PD-092
+  cited ("Practice hiding its only action for new learners") unfixed under a release that
+  claims it.
+- **Alternatives considered:** release v0.7.0 now and move DES-005 (2) to v0.7.1 (the release
+  notes would claim a fix that isn't there, and the success measures would fail); hold the
+  release for FIX-021 too (a P2 cosmetic fix at 200 % zoom with no learner impact at 100 %).
+  Rejected.
+- **Reversibility:** High (scheduling).
