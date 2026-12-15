@@ -63,11 +63,10 @@ describe("<PageHeader /> (DES-005)", () => {
         }
       />,
     );
-    expect(screen.getByText("Practise a finished lesson.")).toHaveClass(
-      "text-body",
-      "text-fg-muted",
-      "line-clamp-2",
-    );
+    const description = screen.getByText("Practise a finished lesson.");
+    expect(description).toHaveClass("text-body", "text-fg-muted");
+    // DES-005 review: never clamped (no hidden text at 375 px or 200 % zoom).
+    expect(description.className).not.toMatch(/line-clamp/);
     expect(screen.getByText("hearts")).toBeInTheDocument();
   });
 
