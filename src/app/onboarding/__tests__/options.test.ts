@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CourseSchema, DAILY_GOAL_OPTIONS } from "@/contracts";
 import { listBundledCourses as loadCourses } from "@/lib/content";
-import { courseSubtitle, languageName } from "../course-labels";
+import { COURSE_LABELS, courseLabel, languageName, speakersCaption } from "../course-labels";
 import { GOAL_OPTIONS } from "../goal-options";
 
 describe("goal options", () => {
@@ -13,6 +13,57 @@ describe("goal options", () => {
       "Serious: About 3 lessons a day",
       "Intense: About 5 lessons a day",
     ]);
+  });
+
+  it("each has its CON-006 4.4 minutes caption (≤ 24 characters)", () => {
+    expect(GOAL_OPTIONS.map((o) => o.minutes)).toEqual([
+      "About 5 minutes a day",
+      "About 10 minutes a day",
+      "About 15 minutes a day",
+      "About 25 minutes a day",
+    ]);
+    for (const o of GOAL_OPTIONS) expect(o.minutes.length).toBeLessThanOrEqual(24);
+  });
+});
+
+describe("course labels (CON-006 §3, PD-101)", () => {
+  it("badges, tones and purpose lines per course id", () => {
+    expect(courseLabel({ id: "en-de", learningLanguage: "de" })).toEqual({
+      badge: "DE",
+      tone: "glow",
+      purpose: "German for everyday life",
+    });
+    expect(courseLabel({ id: "telc-b1-en-de", learningLanguage: "de" })).toEqual({
+      badge: "B1",
+      tone: "indigo",
+      purpose: "Build up to the B1 exam",
+    });
+    expect(courseLabel({ id: "einbuergerung-en-de", learningLanguage: "de" })).toEqual({
+      badge: "LiD",
+      tone: "pink",
+      purpose: "All 310 official test questions",
+    });
+    expect(courseLabel({ id: "en-es", learningLanguage: "es" })).toEqual({
+      badge: "ES",
+      tone: "coral",
+      purpose: "Spanish basics for beginners",
+    });
+    for (const label of Object.values(COURSE_LABELS)) {
+      expect(label.badge.length).toBeLessThanOrEqual(3);
+      expect(label.purpose!.length).toBeLessThanOrEqual(32);
+    }
+  });
+
+  it("an unknown course gets its language code in indigo and no purpose line", () => {
+    expect(courseLabel({ id: "en-fr", learningLanguage: "fr" })).toEqual({
+      badge: "FR",
+      tone: "indigo",
+      purpose: null,
+    });
+  });
+
+  it("the speakers caption names the known language once", () => {
+    expect(speakersCaption("en")).toBe("For English speakers");
   });
 });
 
@@ -32,7 +83,6 @@ describe("course loader", () => {
       "Einbürgerungstest",
       "Spanish",
     ]);
-    expect(courseSubtitle(courses[0]!)).toBe("for English speakers");
   });
 
   it("names languages in English and falls back to the code", () => {

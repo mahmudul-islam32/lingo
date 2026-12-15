@@ -78,6 +78,12 @@ export function OnboardingFlow({
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [step, setStep] = useState<OnboardingStep>("welcome");
+  // DES-006 6.O5: the new step's progress segment grows in only when moving forward.
+  const [forward, setForward] = useState(false);
+  const go = (next: OnboardingStep, isForward: boolean) => {
+    setForward(isForward);
+    setStep(next);
+  };
   const [chosenCourseId, setCourseId] = useState<Slug | null>(null);
   const [chosenLevel, setLevel] = useState<CefrLevel | null>(null);
   const [goal, setGoal] = useState<DailyGoalXp | null>(null);
@@ -157,7 +163,7 @@ export function OnboardingFlow({
   const common = { headingId, headingRef };
   switch (step) {
     case "welcome":
-      return <Welcome {...common} courseId={defaultCourseId} onStart={() => setStep("course")} />;
+      return <Welcome {...common} courseId={defaultCourseId} onStart={() => go("course", true)} />;
     case "course":
       return (
         <CourseStep
@@ -166,9 +172,10 @@ export function OnboardingFlow({
           selected={selectedCourseId}
           onSelect={setCourseId}
           onRetry={retryCourses}
-          onBack={() => setStep("welcome")}
-          onContinue={() => setStep(showLevelStep ? "level" : "goal")}
+          onBack={() => go("welcome", false)}
+          onContinue={() => go(showLevelStep ? "level" : "goal", true)}
           total={totalSteps}
+          forward={forward}
         />
       );
     case "level":
@@ -180,8 +187,9 @@ export function OnboardingFlow({
           options={levelOptions}
           selected={startLevel ?? levelOptions[0]!.level}
           onSelect={setLevel}
-          onBack={() => setStep("course")}
-          onContinue={() => setStep("goal")}
+          onBack={() => go("course", false)}
+          onContinue={() => go("goal", true)}
+          forward={forward}
         />
       );
     case "goal":
@@ -193,8 +201,9 @@ export function OnboardingFlow({
             setGoal(value);
             setSaveFailed(false);
           }}
-          onBack={() => setStep(showLevelStep ? "level" : "course")}
+          onBack={() => go(showLevelStep ? "level" : "course", false)}
           total={totalSteps}
+          forward={forward}
           onFinish={() => void finish()}
           saving={saving}
           saveFailed={saveFailed}

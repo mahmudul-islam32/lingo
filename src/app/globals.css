@@ -7,3 +7,27 @@ body {
   /* System font stack, as in the telc B1 app (TELC-002). */
   font-family: var(--font-body);
 }
+
+/*
+ * DES-006 onboarding motion (CSS first, ADR-022). Used only behind `motion-safe:`, so
+ * nothing moves under reduced motion.
+ * - `onboarding-float`: Welcome hero, translateY 0 → −4 px → 0 (2 cycles of 2 s, then still).
+ * - `onboarding-segment-fill`: a progress segment that just filled grows from the left.
+ */
+@keyframes onboarding-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes onboarding-segment-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
