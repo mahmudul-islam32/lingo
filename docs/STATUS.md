@@ -1,6 +1,6 @@
 # Project status
 
-**Last update:** 2026-12-13 ~01:20 Europe/Berlin (scheduled 01:00 run)
+**Last update:** 2026-12-14 ~02:30 Europe/Berlin (scheduled 01:00 run)
 **Version on `main`:** **0.5.6** (#145: Life in Germany topics) · **Course:** German A1 + A2 on `main`;
 B1 Units 1–13 written (unmerged by plan, PD-063) · **Current milestone:** v0.7.0 "Polish v3" (PD-092),
 in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
@@ -18,18 +18,19 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-Updated 2026-12-13 01:20 Europe/Berlin. Since 12-12: #180 GAM-017 course name, #184 level sheet
-wrap merged. Every open PR below has designer PASS (PD-093) in DES-009.md / DES-006.md.
-Resume in this order (green CI before every merge; keep both sides of DES-006/DES-009 conflicts):
-1. **cto merge queue:** #188 CTO-027 Supabase start retry in CI → #179 DES-006 onboarding →
-   #185 FIX-020 Profile overflow at 188 px (fixes the 2 px reflow flake) → #183 Dialog padding +
-   designer reviews → #186 Learn top bar static below 240 px → #187 Profile stat labels and
-   save-progress dialog (changes shared StatTile) → #189 Practice header and rows wrap →
-   #182 FIX-020 ticket → #181 this STATUS.
-2. **Tiny follow-up:** `hyphens-auto` on Practice lesson row titles ("Goodbye" splits without a
-   hyphen at 188 px; dev-gamification, designer note on #189).
-3. **Then:** PM-ACC9 acceptance of v0.7.0 (pm), v0.6.0 tag after the owner's PM-ACC8 checks,
-   v0.7.0 release PR (PD-092), README/screenshot refresh (orchestrator).
+Updated 2026-12-14 02:30 Europe/Berlin. Since 12-13: #185 FIX-020, #188 CTO-027, #183, #186, #187,
+#189 (DES-009 follow-ups), #182, #181 merged. PM-ACC9 (#190) found v0.7.0 **not ready**: DES-005 (2)
+was never built; PD-102 adds FIX-022 (type-scale tokens) to the release scope.
+Resume in this order (designer PASS + green CI before every merge, PD-093):
+1. **cto merge queue:** #190 PM-ACC9 + FIX-021/FIX-022 tickets (docs) → `docs/des-records-2026-12-14`
+   (DES-002 verdict, 9.10 result) → #179 DES-006 onboarding (1771434, designer merge-ready, purpose
+   line kept at 15 px) → `fix/fix-022-type-tokens-platform` (FIX-022 B, designer PASS).
+2. **Designer review in progress:** `feature/des-005-screens-2` (e379b7d, DES-005 (2) + FIX-021;
+   open question: PageHeader clamps descriptions at two lines) and `fix/fix-022-type-tokens-lessons`
+   (3f221db, FIX-022 A). Then the cto opens and merges both.
+3. **Then:** FIX-022 guard test (designer, after #179, DES-005 (2), both FIX-022 parts), pm re-runs
+   PM-ACC9, v0.7.0 release PR (PD-092), README/screenshot refresh (orchestrator); v0.6.0 tag after
+   the owner's PM-ACC8 checks.
 4. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
    v1.0.0 PLT-030, marketing kit refresh.
 
@@ -56,6 +57,9 @@ Resume in this order (green CI before every merge; keep both sides of DES-006/DE
 - Native-speaker review of German content; TTS provider licence (PRD Q7).
 
 ## Run log
+
+- **2026-12-14 01:15** — PM-ACC9 written (#190): v0.7.0 blocked on #179, DES-005 (2), FIX-022.
+  #179 fixed for CI fonts; DES-005 (2) and FIX-022 A/B built; designer reviews in progress.
 
 - **2026-12-13 01:15** — 12-12 run: all DES-009 follow-ups and FIX-020 built and designer-approved
   (#183, #185–#187, #189); #180, #184 merged; cto hit the usage limit mid-queue and resumes tonight.
