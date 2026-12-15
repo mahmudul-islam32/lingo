@@ -221,6 +221,15 @@ describe("TopicsScreen (GAM-016)", () => {
     expect(meeting.querySelector("svg:last-of-type")!.getAttribute("class")).toMatch(/rotate-180/);
   });
 
+  it("DES-009 9.19: at 200 % zoom topic titles and descriptions are not cut; titles hyphenate", async () => {
+    setup();
+    const meeting = await topicButton(/^Meeting people/);
+    const title = within(meeting).getByText("Meeting people");
+    const description = within(meeting).getByText(/^Say hello/);
+    expect(title).toHaveClass("line-clamp-2", "max-[239px]:line-clamp-none", "hyphens-auto");
+    expect(description).toHaveClass("line-clamp-2", "max-[239px]:line-clamp-none");
+  });
+
   it("AC18: Tab reaches Back, each topic button and each playable lesson link in order", async () => {
     session.progress.listLessonResults.mockResolvedValue([done("de-a1-u01-l1-hallo", "de-a1-u01")]);
     const { user } = setup();

@@ -172,10 +172,10 @@ function TopicRow({ view, expanded, onToggle }: TopicRowProps) {
         >
           {/* DES-005 5.07: title, two-line description, then a 4 px bar + "1 of 3 done". */}
           <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="line-clamp-2 text-body-lg font-bold wrap-break-word text-fg">
+            <span className="line-clamp-2 text-body-lg font-bold wrap-break-word hyphens-auto text-fg max-[239px]:line-clamp-none">
               {topic.title}
             </span>
-            <span className="line-clamp-2 text-body wrap-break-word text-fg-muted">
+            <span className="line-clamp-2 text-body wrap-break-word text-fg-muted max-[239px]:line-clamp-none">
               {topic.description}
             </span>
             <span className="mt-1 flex items-center gap-3">
