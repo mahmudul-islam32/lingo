@@ -175,7 +175,14 @@ function TopicRow({ view, expanded, onToggle }: TopicRowProps) {
             <span className="line-clamp-2 text-body-lg font-bold wrap-break-word hyphens-auto text-fg max-[239px]:line-clamp-none">
               {topic.title}
             </span>
-            <span className="line-clamp-2 text-body wrap-break-word text-fg-muted max-[239px]:line-clamp-none">
+            {/* Expanded: the whole description shows (DES-009 9.19, long ones at 375 px). */}
+            <span
+              data-testid="topic-description"
+              className={cn(
+                "line-clamp-2 text-body wrap-break-word text-fg-muted max-[239px]:line-clamp-none",
+                expanded && "line-clamp-none",
+              )}
+            >
               {topic.description}
             </span>
             <span className="mt-1 flex items-center gap-3">
