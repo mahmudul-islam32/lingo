@@ -220,7 +220,13 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
       <Dialog
         open={open}
         onClose={close}
-        title={GOAL_DATE_DIALOG_TITLE}
+        // DES-006: room for the 44 px close button (absolute, top-right), so the title
+        // never runs under it (it wraps instead, e.g. at 200 % zoom).
+        title={
+          <span className="block pr-9" data-testid="goal-date-dialog-title">
+            {GOAL_DATE_DIALOG_TITLE}
+          </span>
+        }
         returnFocusRef={buttonRef}
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
         actions={
