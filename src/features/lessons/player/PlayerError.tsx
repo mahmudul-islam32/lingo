@@ -39,7 +39,7 @@ export function LessonPlayerError({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-[1.375rem] leading-tight font-bold focus:outline-none"
+          className="font-display text-heading font-bold focus:outline-none"
         >
           We couldn&apos;t load this lesson.
         </h1>

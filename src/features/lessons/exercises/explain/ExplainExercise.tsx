@@ -29,7 +29,7 @@ export function ExplainExercise({
       >
         {exercise.title}
       </h2>
-      <RichText text={exercise.body} lang={knownLanguage} className="text-[1.0625rem] text-fg" />
+      <RichText text={exercise.body} lang={knownLanguage} className="text-body-lg text-fg" />
       {exercise.examples && (
         <Card tone="flat" className="flex flex-col gap-3">
           <p className="eyebrow text-eyebrow">Examples</p>
