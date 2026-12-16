@@ -94,15 +94,15 @@ test("finish Lesson 1 with a mistake → review it from Practice (AC 6, 7, 12, 1
   await page.getByRole("link", { name: "Practice" }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/practice$/);
-  const review = page.getByTestId("review-card");
-  await expect(review).toHaveAttribute("data-state", "due");
-  await expect(review).toContainText(/[1-9]\d* exercises? (is|are) ready for review\./);
-  // GAM-015 AC 14: the card fits 375 × 667.
+  // DES-005: the Review row of Practice's shortcut list, "<n> to review".
+  const review = page.getByRole("link", { name: /^Review [1-9]\d* to review$/ });
+  await expect(review).toBeVisible();
+  // GAM-015 AC 14: the row fits 375 × 667.
   const box = (await review.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(375);
   await expectNoHorizontalScroll(page);
-  await review.getByRole("link", { name: "Start review" }).focus();
+  await review.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/review$/);
 

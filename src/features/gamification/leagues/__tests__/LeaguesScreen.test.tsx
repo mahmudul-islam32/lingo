@@ -6,6 +6,7 @@ import type { LessonResult, Settings } from "@/contracts";
 import {
   addDays,
   createFullHearts,
+  LEAGUES_HERO_TITLE,
   LEAGUES_SUBTITLE,
   LEAGUES_TITLE,
   LeaguesScreen,
@@ -50,18 +51,28 @@ function setup() {
   });
 }
 
+/** The weekly XP number, next to its "Your XP this week" label in the StatTile. */
+async function weeklyXp() {
+  const label = await screen.findByText("Your XP this week");
+  return label.nextElementSibling as HTMLElement;
+}
+
 describe("LeaguesScreen (GAM-012 AC10, AC11)", () => {
   it("honest state: heading, explanation and the shield illustration", async () => {
     setup();
-    expect(screen.getByRole("heading", { level: 1, name: LEAGUES_TITLE })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Leagues arrive with accounts",
-    );
+    // DES-005 5.08: a visible "Leagues" h1 (PageHeader), the hero below as an h2.
+    const h1 = screen.getByRole("heading", { level: 1, name: "Leagues" });
+    expect(LEAGUES_TITLE).toBe("Leagues");
+    expect(h1).toHaveClass("text-title");
+    expect(h1).not.toHaveClass("sr-only");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 2, name: LEAGUES_HERO_TITLE })).toBeInTheDocument();
     expect(screen.getByText(LEAGUES_SUBTITLE)).toBeInTheDocument();
-    expect(screen.getByText(/sign-in and sync launch/)).toBeInTheDocument();
     expect(screen.getByTestId("league-shield")).toHaveAttribute("aria-hidden", "true");
-    expect(document.querySelector("svg[data-pose]")).not.toBeNull(); // Lumi
-    await screen.findByText(/XP$/);
+    // The Lumi message card is gone (it repeated the hero).
+    expect(document.querySelector("svg[data-pose]")).toBeNull();
+    expect(screen.queryByText(/sign-in and sync launch/)).toBeNull();
+    await weeklyXp();
   });
 
   it("shows the learner's own XP this week as a single card", async () => {
@@ -73,19 +84,20 @@ describe("LeaguesScreen (GAM-012 AC10, AC11)", () => {
       onDay(today, false), // 10
     ]);
     setup();
-    expect(await screen.findByText("25 XP")).toBeInTheDocument();
+    // Gold StatTile layout="inline", number only.
+    expect(await weeklyXp()).toHaveTextContent(/^25$/);
     expect(screen.getByText("Your XP this week")).toBeInTheDocument();
   });
 
   it("new learner: 0 XP this week", async () => {
     setup();
-    expect(await screen.findByText("0 XP")).toBeInTheDocument();
+    expect(await weeklyXp()).toHaveTextContent(/^0$/);
   });
 
   it("no list items, names, ranks or controls (AC10, AC11)", async () => {
     session.progress.listLessonResults.mockResolvedValue([onDay(toLocalDate(new Date(), TZ))]);
     setup();
-    await screen.findByText("15 XP");
+    expect(await weeklyXp()).toHaveTextContent(/^15$/);
     expect(screen.queryAllByRole("listitem")).toHaveLength(0);
     expect(screen.queryAllByRole("list")).toHaveLength(0);
     expect(screen.queryAllByRole("button")).toHaveLength(0);
@@ -104,7 +116,7 @@ describe("LeaguesScreen (GAM-012 AC10, AC11)", () => {
     setup();
     await vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.queryByText(/XP$/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Your XP this week")).not.toBeInTheDocument();
   });
 
   it("contains no leaderboard data or colour literals in its code path", () => {

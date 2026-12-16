@@ -1,13 +1,14 @@
 "use client";
 
-import { BoltIcon, Card, Lumi, Skeleton, StatTile, VisuallyHidden } from "@/components/ui";
+import { useId } from "react";
+import { BoltIcon, PageHeader, Skeleton, StatTile, VisuallyHidden } from "@/components/ui";
 import { useActiveCourseId } from "../hooks/use-active-course-id";
 import { useProgressInputs, type UseProgressOptions } from "../hooks/use-user-progress";
 import { weeklyXp } from "../rules/weekly-xp";
 import {
+  LEAGUES_HERO_TITLE,
   LEAGUES_SUBTITLE,
   LEAGUES_TITLE,
-  LEAGUES_WHEN_TEXT,
   WEEKLY_XP_LABEL,
   WEEKLY_XP_LOADING_TEXT,
 } from "./copy";
@@ -34,36 +35,36 @@ function WeeklyXpCard(options: UseProgressOptions) {
     <StatTile
       layout="inline"
       tone="gold"
-      icon={<BoltIcon size={28} />}
+      icon={<BoltIcon size={24} />}
       label={WEEKLY_XP_LABEL}
-      value={`${xp} XP`}
-      className="shadow-3d-card"
+      value={xp}
     />
   );
 }
 
 /**
- * Leagues tab (GAM-012 AC10, AC11; PD-066 §6): leagues need accounts (v0.6.0), so this is
- * an honest "coming" state in the screen 7 style. No names, ranks, tiers or leaderboard;
- * only a shield illustration, Lumi, the explanation and the learner's own weekly XP. No
- * interactive element (navigation is the shell's). Self-contained: reads the active
- * course and its results through the gamification hooks.
+ * Leagues tab (GAM-012 AC10, AC11; PD-066 §6; DES-005 5.08): leagues need accounts, so this
+ * is an honest "coming" state: the `PageHeader` "Leagues" (the page h1), the shield hero
+ * and the learner's own weekly XP as a gold `StatTile`. No names, ranks, tiers or
+ * leaderboard; no interactive element (navigation is the shell's). Self-contained: reads
+ * the active course and its results through the gamification hooks.
  */
 export function LeaguesScreen(options: LeaguesScreenProps) {
+  const heroId = useId();
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4 pb-6" data-testid="leagues">
-      <header className="flex flex-col items-center gap-2.5 rounded-banner border-2 border-border bg-surface px-6 pt-8 pb-6 text-center shadow-3d-card">
+      <PageHeader title={LEAGUES_TITLE} />
+      <section
+        aria-labelledby={heroId}
+        className="flex flex-col items-center gap-2.5 rounded-banner border-2 border-border bg-surface px-6 pt-8 pb-6 text-center shadow-3d-card"
+      >
         <LeagueShield />
-        <h1 className="mt-1 font-display text-[1.625rem] leading-tight font-extrabold text-fg">
-          {LEAGUES_TITLE}
-        </h1>
-        <p className="text-sm text-fg-muted">{LEAGUES_SUBTITLE}</p>
-      </header>
+        <h2 id={heroId} className="mt-1 text-heading text-balance text-fg">
+          {LEAGUES_HERO_TITLE}
+        </h2>
+        <p className="text-body text-fg-muted">{LEAGUES_SUBTITLE}</p>
+      </section>
       <WeeklyXpCard {...options} />
-      <Card tone="flat" className="flex items-center gap-3">
-        <Lumi pose="idle" size="sm" />
-        <p className="min-w-0 text-fg">{LEAGUES_WHEN_TEXT}</p>
-      </Card>
     </div>
   );
 }
