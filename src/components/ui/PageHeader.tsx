@@ -8,7 +8,7 @@ export type PageHeaderSize = "tab" | "sub";
 export interface PageHeaderProps {
   /** The page title. Rendered as the page's heading (`h1` by default). */
   title: ReactNode;
-  /** Optional one- or two-line description under the title (`text-body`, `fg-muted`). */
+  /** Optional short description under the title (`text-body`, `fg-muted`); never clamped. */
   description?: ReactNode;
   /** Back link target (e.g. "/practice"). Renders a 44 × 44 `next/link` with a chevron. */
   backHref?: string;
@@ -96,9 +96,9 @@ export function PageHeader({
         {trailing && <div className="flex shrink-0 items-center gap-2">{trailing}</div>}
       </div>
       {description && (
-        <p className={cn("line-clamp-2 text-body text-fg-muted", hasBack && "pl-11")}>
-          {description}
-        </p>
+        // DES-005 review (2026-12-15): never clamped. A cut-off intro can't be expanded and
+        // loses content at 200 % zoom (WCAG 1.4.10); keep descriptions short instead.
+        <p className={cn("text-body text-fg-muted", hasBack && "pl-11")}>{description}</p>
       )}
     </header>
   );
