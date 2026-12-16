@@ -141,6 +141,23 @@ describe("<ListRow /> reflow at 200 % zoom (DES-009)", () => {
   });
 });
 
+describe("<ListRow /> leading tile at 200 % zoom (DES-009 9.20)", () => {
+  it("hides the decorative leading tile in a card narrower than 15rem", () => {
+    render(
+      <ListGroup>
+        <ListRow
+          title="Life in Germany"
+          leading={<span data-testid="tile">B</span>}
+          href="/topics"
+        />
+      </ListGroup>,
+    );
+    const wrapper = screen.getByTestId("tile").parentElement!;
+    expect(wrapper).toHaveAttribute("aria-hidden", "true");
+    expect(wrapper).toHaveClass("inline-flex", "shrink-0", "@max-[15rem]:hidden");
+  });
+});
+
 describe("<ListRow /> heading, ids and below slot (DES-008)", () => {
   it("renders the title as a heading with an id that can label the row's Switch", async () => {
     function Row() {

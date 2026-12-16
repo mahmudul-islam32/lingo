@@ -89,6 +89,8 @@ const NARROW_ROW = "@max-[15rem]:flex-wrap @max-[15rem]:gap-y-1";
 const NARROW_TITLE = "@max-[15rem]:basis-full";
 const NARROW_VALUE = "@max-[15rem]:text-left";
 const NARROW_TRAILING = "@max-[15rem]:basis-full";
+/** DES-009 9.20: the decorative leading tile gives its 52 px to the title in a narrow card. */
+const NARROW_LEADING = "@max-[15rem]:hidden";
 const INTERACTIVE =
   "hover:bg-primary-tint focus-visible:focus-ring focus-visible:-outline-offset-4 " +
   "motion-safe:transition-colors motion-safe:duration-(--duration-fast)";
@@ -119,7 +121,7 @@ export function ListRow({
   const content = (
     <>
       {leading && (
-        <span aria-hidden="true" className="inline-flex shrink-0">
+        <span aria-hidden="true" className={cn("inline-flex shrink-0", NARROW_LEADING)}>
           {leading}
         </span>
       )}
