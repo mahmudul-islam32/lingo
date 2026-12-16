@@ -14,26 +14,23 @@ export function practiseLessonName(title: string): string {
   return `${PRACTISE_ACTION_TEXT} ${title}`;
 }
 
-/** Secondary line of a row: "Unit 2 · Lesson 3". */
-export function practiceLessonMeta(unitNumber: number, lessonNumber: number): string {
-  return `Unit ${unitNumber} · Lesson ${lessonNumber}`;
+/** Label of a unit's list on Practice: "Unit 1 · Hello!" (DES-005). */
+export function practiceUnitLabel(unitNumber: number, title: string): string {
+  return `Unit ${unitNumber} · ${title}`;
 }
 
-/** Smart review card (GAM-015 AC10, AC12; PRD §8.3 tone: "ready for review"). */
+/** Practice "Review" row (GAM-015; DES-005: a `ListRow`, PRD §8.3 tone). */
 export const REVIEW_CARD_TITLE = "Review";
 export const REVIEW_HREF = "/review";
-export const REVIEW_NO_HISTORY_TEXT =
-  "Answer exercises in any lesson and they come back here for review.";
-export const REVIEW_CAUGHT_UP_TEXT = "You're all caught up. Review anyway to keep them fresh.";
-export const REVIEW_START_TEXT = "Start review";
-export const REVIEW_ANYWAY_TEXT = "Review anyway";
+export const REVIEW_CAUGHT_UP_TEXT = "All caught up";
 export const REVIEW_LOADING_TEXT = "Loading your review";
-/** Words the card never uses (AC12), matched as whole words, case insensitive. */
+/** Words the row never uses (AC12), matched as whole words, case insensitive. */
 export const REVIEW_BANNED_WORDS = ["exam", "test", "pass", "failed", "weak", "behind"] as const;
 
-/** "3 exercises are ready for review." / "1 exercise is ready for review." */
+/** "3 to review" (DES-005). */
 export function reviewDueText(dueCount: number): string {
-  return dueCount === 1
-    ? "1 exercise is ready for review."
-    : `${dueCount} exercises are ready for review.`;
+  return `${dueCount} to review`;
 }
+
+/** Empty Practice for a new learner (DES-005 5.03). */
+export const PRACTICE_EMPTY_TITLE = "No lessons to practise yet";

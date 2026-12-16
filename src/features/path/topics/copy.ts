@@ -22,12 +22,9 @@ export function topicCountText(count: number): string {
   return count === 1 ? "1 topic" : `${count} topics`;
 }
 
-/**
- * Accessible name of the Practice card (AC1), from its visible text with sr-only commas:
- * "Life in Germany, Lessons for everyday situations, 7 topics" (WCAG 2.5.3).
- */
-export function topicsCardName(count: number): string {
-  return `${TOPICS_TITLE}, ${TOPICS_CARD_LINE}, ${topicCountText(count)}`;
+/** Practice row line (DES-005): "7 topics for everyday situations". */
+export function topicsRowDescription(count: number): string {
+  return `${topicCountText(count)} for everyday situations`;
 }
 
 /** "3 of 7 done" (AC4). */

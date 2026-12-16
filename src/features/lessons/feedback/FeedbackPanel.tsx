@@ -151,10 +151,7 @@ export function FeedbackPanel({
         </div>
 
         {completed && (
-          <p
-            lang={answerLang}
-            className="text-[1.0625rem] font-bold break-words text-fg hyphens-auto"
-          >
+          <p lang={answerLang} className="text-body-lg font-bold break-words text-fg hyphens-auto">
             {completed}
           </p>
         )}

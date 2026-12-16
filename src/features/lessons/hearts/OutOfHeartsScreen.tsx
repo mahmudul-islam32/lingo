@@ -23,7 +23,7 @@ export interface OutOfHeartsScreenProps {
 
 /** Primary-button look for a link (same tokens as v2 `Button` primary, size lg = 56 px). */
 const primaryLinkClasses =
-  "inline-flex min-h-14 w-full items-center justify-center rounded-control px-6 text-[1.0625rem] font-bold " +
+  "inline-flex min-h-14 w-full items-center justify-center rounded-control px-6 text-body-lg font-bold " +
   "select-none bg-primary text-on-primary shadow-3d-primary hover:bg-primary-hover " +
   "active:translate-y-0.5 active:shadow-3d-primary-pressed focus-visible:focus-ring " +
   "motion-safe:transition-[background-color,box-shadow,transform] motion-safe:duration-100";
@@ -66,13 +66,13 @@ export function OutOfHeartsScreen({
           ref={headingRef}
           id={headingId}
           tabIndex={-1}
-          className="font-display text-[1.75rem] leading-tight font-extrabold text-balance focus:outline-none"
+          className="font-display text-title font-extrabold text-balance focus:outline-none"
         >
           {OUT_OF_HEARTS_HEADING}
         </h1>
         {(refill || full) && (
           <Card tone="default" className="flex w-full flex-col gap-1">
-            {refill && <p className="text-[1.0625rem] font-bold text-heart-fg">{refill}</p>}
+            {refill && <p className="text-body-lg font-bold text-heart-fg">{refill}</p>}
             {full && <p className="text-fg-muted">{full}</p>}
           </Card>
         )}

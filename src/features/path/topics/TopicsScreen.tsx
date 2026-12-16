@@ -3,10 +3,18 @@
 import Link from "next/link";
 import { useCallback, useId, useState } from "react";
 import type { Slug } from "@/contracts";
-import { Button, Card, Lumi, Skeleton, VisuallyHidden, cn } from "@/components/ui";
+import {
+  Button,
+  Card,
+  Lumi,
+  PageHeader,
+  Skeleton,
+  VisuallyHidden,
+  cn,
+  linkButtonClassName,
+} from "@/components/ui";
 import type { UseProgressOptions } from "@/features/gamification";
 import { ChevronIcon } from "../components/ChevronIcon";
-import { PRIMARY_LINK, SOFT_LINK } from "../practice/link-styles";
 import { isTopicLessonPlayable, lessonHref, type TopicLessonView, type TopicView } from "../rules";
 import {
   PRACTICE_HREF,
@@ -30,37 +38,15 @@ export const TOPICS_SKELETON_ROWS = 7;
 
 const ROW_FOCUS = "focus-visible:focus-ring";
 
-function BackIcon() {
-  return (
-    <svg
-      width={20}
-      height={20}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={3}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      focusable="false"
-      aria-hidden="true"
-    >
-      <path d="M15 6l-6 6 6 6" />
-    </svg>
-  );
-}
-
+/** DES-005 5.07: the shared PageHeader with its 44 px back link (replaces the soft pill). */
 function Header() {
   return (
-    <header className="flex flex-col gap-3">
-      <Link href={PRACTICE_HREF} className={cn(SOFT_LINK, "gap-1 self-start pl-3")}>
-        <BackIcon />
-        {TOPICS_BACK_TEXT}
-      </Link>
-      <h1 className="font-display text-[1.75rem] leading-tight font-extrabold text-fg">
-        {TOPICS_TITLE}
-      </h1>
-      <p className="text-fg-muted">{TOPICS_INTRO_TEXT}</p>
-    </header>
+    <PageHeader
+      title={TOPICS_TITLE}
+      backHref={PRACTICE_HREF}
+      backLabel={TOPICS_BACK_TEXT}
+      description={TOPICS_INTRO_TEXT}
+    />
   );
 }
 
@@ -79,13 +65,13 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <Card padding="lg" className="flex flex-col items-center gap-4 text-center">
       <Lumi pose="ember" size="sm" />
-      <p role="alert" className="font-display text-lg font-bold text-fg">
+      <p role="alert" className="text-heading text-fg">
         {TOPICS_ERROR_TEXT}
       </p>
       <Button variant="primary" size="lg" className="w-full" onClick={onRetry}>
         {TOPICS_RETRY_TEXT}
       </Button>
-      <Link href={PRACTICE_HREF} className={cn(SOFT_LINK, "w-full")}>
+      <Link href={PRACTICE_HREF} className={cn(linkButtonClassName("soft", "md"), "w-full")}>
         {TOPICS_BACK_TEXT}
       </Link>
     </Card>
@@ -96,8 +82,8 @@ function EmptyState() {
   return (
     <Card padding="lg" className="flex flex-col items-center gap-4 text-center">
       <Lumi pose="idle" size="sm" />
-      <p className="font-display text-lg font-bold text-fg">{TOPICS_EMPTY_TEXT}</p>
-      <Link href={PRACTICE_HREF} className={cn(PRIMARY_LINK, "w-full")}>
+      <p className="text-heading text-fg">{TOPICS_EMPTY_TEXT}</p>
+      <Link href={PRACTICE_HREF} className={cn(linkButtonClassName("primary", "lg"), "w-full")}>
         {TOPICS_EMPTY_BACK_TEXT}
       </Link>
     </Card>
@@ -117,18 +103,18 @@ function LessonRowContent({ entry }: { entry: TopicLessonView }) {
     <>
       <TopicStateIcon state={state} />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="line-clamp-2 font-bold break-words">
+        <span className="line-clamp-2 font-bold wrap-break-word hyphens-auto">
           {entry.lesson.title}
           {COMMA}
         </span>
-        <span className="text-sm text-fg-muted">
+        <span className="text-body text-fg-muted">
           {topicLessonMeta(entry.level, entry.unitNumber)}
           {COMMA}
         </span>
       </span>
       <span
         className={cn(
-          "shrink-0 text-sm font-bold",
+          "shrink-0 text-body font-bold",
           state === "up_next" ? "text-primary-fg" : "text-fg-muted",
         )}
       >
@@ -180,24 +166,49 @@ function TopicRow({ view, expanded, onToggle }: TopicRowProps) {
           aria-controls={panelId}
           onClick={() => onToggle(topic.id)}
           className={cn(
-            "flex min-h-12 w-full items-start gap-3 rounded-card p-4 text-left",
+            "flex min-h-12 w-full items-start gap-3 rounded-card px-4 py-3.5 text-left",
             ROW_FOCUS,
           )}
         >
-          <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
-            <span className="flex min-w-0 flex-col gap-1">
-              <span className="line-clamp-2 font-display text-lg leading-tight font-bold break-words text-fg">
-                {topic.title}
-              </span>
-              <span className="break-words text-fg-muted">{topic.description}</span>
+          {/* DES-005 5.07: title, two-line description, then a 4 px bar + "1 of 3 done". */}
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="line-clamp-2 text-body-lg font-bold wrap-break-word hyphens-auto text-fg max-[239px]:line-clamp-none">
+              {topic.title}
             </span>
-            <span className="shrink-0 text-sm font-bold text-primary-fg sm:text-right">
-              {topicProgressText(view.done, view.total)}
+            {/* Expanded: the whole description shows (DES-009 9.19, long ones at 375 px). */}
+            <span
+              data-testid="topic-description"
+              className={cn(
+                "line-clamp-2 text-body wrap-break-word text-fg-muted max-[239px]:line-clamp-none",
+                expanded && "line-clamp-none",
+              )}
+            >
+              {topic.description}
+            </span>
+            <span className="mt-1 flex items-center gap-3">
+              {/* Decorative: the caption next to it says the same (no second progressbar
+                  inside the disclosure button). */}
+              <span
+                aria-hidden="true"
+                data-testid="topic-progress"
+                className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-track"
+              >
+                <span
+                  className="block h-full rounded-full bg-primary"
+                  style={{
+                    width: `${view.total ? Math.round((view.done / view.total) * 100) : 0}%`,
+                  }}
+                />
+              </span>
+              <span className="shrink-0 text-caption text-fg-muted tabular-nums">
+                {topicProgressText(view.done, view.total)}
+              </span>
             </span>
           </span>
           <ChevronIcon
+            size={20}
             className={cn(
-              "mt-0.5 shrink-0 text-primary motion-safe:transition-transform",
+              "mt-0.5 shrink-0 text-primary motion-safe:transition-transform motion-safe:duration-(--duration-fast)",
               expanded && "rotate-180",
             )}
           />
@@ -258,7 +269,7 @@ export function TopicsScreenView({ data }: TopicsScreenViewProps) {
 
   return (
     <div
-      className="mx-auto flex w-full max-w-md flex-col gap-6 pb-6"
+      className="mx-auto flex w-full max-w-md flex-col gap-4 pb-6"
       data-testid="topics"
       data-state={data.status}
     >

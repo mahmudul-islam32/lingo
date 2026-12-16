@@ -38,11 +38,15 @@ export async function progressView(page: Page): Promise<ProgressView> {
   const next = page.getByRole("link", { name: /, up next(?:\.|$)/ });
   const upNext = (await next.count()) > 0 ? await next.first().getAttribute("href") : null;
 
+  // DES-005 (2): the Review card is a `ListRow` link to /review, shown only with review
+  // history; while the queue loads it is a `review-row` skeleton.
   await page.goto("/practice");
-  const reviewCard = page.getByTestId("review-card");
-  await expect(reviewCard).toBeVisible();
-  await expect(reviewCard).not.toContainText(/loading/i);
-  const review = (await reviewCard.innerText()).replace(/\s+/g, " ");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByTestId("review-row")).toHaveCount(0);
+  const reviewRow = page.locator('a[href="/review"]');
+  const review =
+    (await reviewRow.count()) > 0 ? (await reviewRow.innerText()).replace(/\s+/g, " ") : "";
 
   await page.goto("/profile");
   await expect(page.getByTestId("profile-stats")).toBeVisible();

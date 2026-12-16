@@ -73,32 +73,31 @@ function setup() {
 const practiseLinks = () => screen.getAllByRole("link", { name: /^Practise / });
 
 describe("PracticeScreen (GAM-012 AC6–AC9)", () => {
-  it("DES-009 9.17: the header row (title + hearts) wraps instead of overflowing", async () => {
+  it("DES-005 5.02: PageHeader 'Practice' (tab size), description, hearts stat without a chip", async () => {
     setup();
-    const title = await screen.findByRole("heading", { level: 1 });
-    const row = screen.getByTestId("practice-header-row");
-    expect(row).toContainElement(title);
-    expect(row).toHaveClass(
-      "flex",
-      "flex-wrap",
-      "items-center",
-      "justify-between",
-      "gap-x-3",
-      "gap-y-2",
-    );
+    const title = await screen.findByRole("heading", { level: 1, name: "Practice" });
+    expect(title).toHaveClass("text-title");
+    expect(title.closest("header")).toHaveTextContent(PRACTICE_INTRO_TEXT);
+    const hearts = await screen.findByTestId("practice-hearts");
+    expect(hearts).toHaveAccessibleName("Hearts: 5 of 5");
+    expect(hearts).toHaveClass("text-body-lg", "font-bold", "tabular-nums", "text-heart-fg");
+    expect(hearts.closest("header")).toContainElement(title);
+    expect(document.querySelector(".bg-danger-tint")).toBeNull();
   });
 
-  it("DES-009 9.18: below 240 px a row wraps and 'Practise' gets its own line", async () => {
+  it("DES-005 5.06 / DES-009 9.18 / FIX-021: lesson rows are static ListRows; titles hyphenate", async () => {
     session.progress.listLessonResults.mockResolvedValue([
       played("a1", "u1", "2026-11-10T10:00:00.000Z"),
     ]);
     setup();
     const link = (await screen.findAllByRole("link", { name: /^Practise / }))[0]!;
-    const row = link.closest('[data-testid="practice-row"]')!;
-    expect(row).toHaveClass("flex", "max-[239px]:flex-wrap");
-    expect(link).toHaveClass("max-[239px]:basis-full");
-    // The text column can shrink, so long titles wrap instead of widening the row.
-    expect(row.querySelector(".flex-1")).toHaveClass("min-w-0");
+    // ListRow's container rule wraps the link onto its own line in narrow cards (200 % zoom).
+    expect(link.parentElement).toHaveClass("@max-[15rem]:basis-full");
+    expect(link).toHaveClass("min-h-11", "px-3.5", "text-body");
+    const row = link.closest("li")!;
+    expect(within(row).getByText("A1")).toHaveClass("wrap-break-word", "hyphens-auto");
+    expect(row).not.toHaveTextContent("Unit 1 · Lesson 1");
+    expect(row.querySelector("[aria-hidden] .size-10")).toHaveTextContent("1");
   });
 
   it("lists only completed lessons, grouped by unit, most recent unit first (AC6, AC8)", async () => {
@@ -110,10 +109,10 @@ describe("PracticeScreen (GAM-012 AC6–AC9)", () => {
     setup();
 
     const headings = await screen.findAllByRole("heading", { level: 2 });
+    // DES-005: one ListGroup per unit, labelled "Unit n · Title".
     expect(headings.map((h) => h.textContent)).toEqual([
-      "Review", // GAM-015: the Review card sits above the list.
-      "Unit 2: Next Steps",
-      "Unit 1: First Steps",
+      "Unit 2 · Next Steps",
+      "Unit 1 · First Steps",
     ]);
     expect(practiseLinks().map((a) => a.getAttribute("href"))).toEqual([
       "/lesson/b1",
@@ -124,7 +123,6 @@ describe("PracticeScreen (GAM-012 AC6–AC9)", () => {
     expect(screen.queryByText("B2")).not.toBeInTheDocument();
     const row = practiseLinks()[0]!.closest("li")!;
     expect(row).toHaveTextContent("B1");
-    expect(row).toHaveTextContent("Unit 2 · Lesson 1");
     expect(within(row).getByRole("link")).toHaveAccessibleName("Practise B1");
     expect(within(row).getByRole("link")).toHaveTextContent(/^Practise$/);
   });
@@ -159,9 +157,13 @@ describe("PracticeScreen (GAM-012 AC6–AC9)", () => {
     expect(followed).toEqual(["/lesson/a1"]);
   });
 
-  it("empty state: Lumi, the hint and 'Go to Learn' (AC9)", async () => {
+  it("empty state: EmptyState with the heading, the hint and 'Go to Learn' (AC9, DES-005 5.03)", async () => {
     setup();
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "No lessons to practise yet" }),
+    ).toBeInTheDocument();
     expect(await screen.findByText(PRACTICE_EMPTY_TEXT)).toBeInTheDocument();
+    expect(document.querySelector('svg[data-pose="happy"]')).not.toBeNull();
     expect(screen.getByText("Finish your first lesson to practise it here.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go to Learn" })).toHaveAttribute("href", "/");
     expect(document.querySelector("svg[data-pose]")).not.toBeNull();
