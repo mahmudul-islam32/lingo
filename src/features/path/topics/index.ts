@@ -5,12 +5,7 @@ export {
   type TopicsScreenProps,
   type TopicsScreenViewProps,
 } from "./TopicsScreen";
-export {
-  TopicsCard,
-  TopicsCardView,
-  type TopicsCardProps,
-  type TopicsCardViewProps,
-} from "./TopicsCard";
+export { TopicsRow, type TopicsRowProps } from "./TopicsCard";
 export { TopicStateIcon, type TopicStateIconProps } from "./TopicStateIcon";
 export { useCourseTopics, useTopicsScreen, type TopicsScreenData } from "./use-topics";
 export * as topicsCopy from "./copy";

@@ -136,10 +136,9 @@ test.describe("Life in Germany topics (GAM-016)", () => {
 
     // Practice → Life in Germany (AC1), keyboard only.
     await page.goto("/practice");
+    // DES-005: a ListRow named by its visible text.
     const card = page.getByRole("link", {
-      name: new RegExp(
-        `^Life in Germany\\s*,\\s*Lessons for everyday situations\\s*,\\s*${TOPICS.length} topics$`,
-      ),
+      name: `Life in Germany ${TOPICS.length} topics for everyday situations`,
     });
     await expect(card).toBeVisible();
     await tabTo(page, card);
@@ -239,7 +238,8 @@ test.describe("Life in Germany topics (GAM-016)", () => {
     await seedSettingsCourse(page, "en-es");
     await page.goto("/practice");
     await expect(page.getByRole("heading", { level: 1, name: "Practice" })).toBeVisible();
-    await expect(page.getByTestId("review-card")).toBeVisible();
+    // DES-005 5.03: a new learner sees the empty state; no Review row, no topics row.
+    await expect(page.getByText("Finish your first lesson to practise it here.")).toBeVisible();
     await expect(page.getByRole("link", { name: /^Life in Germany/ })).toHaveCount(0);
 
     await page.goto("/topics");
