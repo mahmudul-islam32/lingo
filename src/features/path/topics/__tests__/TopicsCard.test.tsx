@@ -3,7 +3,8 @@ import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Settings } from "@/contracts";
 import { createFullHearts } from "@/features/gamification";
-import { PracticeScreen, TopicsCardView } from "@/features/path";
+import { ListGroup } from "@/components/ui";
+import { PracticeScreen, TopicsRow } from "@/features/path";
 import { createGermanTopicsFixtureRepository } from "@/lib/content/__fixtures__/german-topics-fixture";
 import { ContentRepositoryProvider, type BundledContentRepository } from "@/lib/content";
 import { createTestQueryClient, renderWithQueryClient } from "@/lib/query/testing";
@@ -38,27 +39,26 @@ function renderPractice(repository: BundledContentRepository) {
   );
 }
 
-/** Accessible name from visible parts joined by sr-only commas (browsers vary the spaces). */
-function nameOf(...parts: string[]): RegExp {
-  const escape = (part: string) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`^${parts.map(escape).join("\\s*,\\s*")}$`);
-}
+const renderRow = (count: number) =>
+  render(
+    <ListGroup>
+      <TopicsRow count={count} />
+    </ListGroup>,
+  );
+const TOPICS_LINK = /^Life in Germany \d+ topics? for everyday situations$/;
 
-describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
-  it("one link to /topics named by its visible text: title, line and count", () => {
-    render(<TopicsCardView count={7} />);
+describe("TopicsRow (GAM-016 AC1, AC2; DES-005 5.05)", () => {
+  it("one link row to /topics named by its visible text", () => {
+    renderRow(7);
     const link = screen.getByRole("link", {
-      name: nameOf("Life in Germany", "Lessons for everyday situations", "7 topics"),
+      name: "Life in Germany 7 topics for everyday situations",
     });
     expect(link).toHaveAttribute("href", "/topics");
-    expect(link).toHaveTextContent("Life in Germany");
-    expect(link).toHaveTextContent("Lessons for everyday situations");
-    expect(link).toHaveTextContent("7 topics");
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
   it("has no overriding aria-label, so axe label-content-name-mismatch passes", async () => {
-    render(<TopicsCardView count={7} />);
+    renderRow(7);
     expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
     const results = await axe.run(document.body, {
       runOnly: ["label-content-name-mismatch"],
@@ -67,44 +67,37 @@ describe("TopicsCardView (GAM-016 AC1, AC2)", () => {
   });
 
   it("singular count", () => {
-    render(<TopicsCardView count={1} />);
+    renderRow(1);
     expect(
-      screen.getByRole("link", {
-        name: nameOf("Life in Germany", "Lessons for everyday situations", "1 topic"),
-      }),
+      screen.getByRole("link", { name: "Life in Germany 1 topic for everyday situations" }),
     ).toBeInTheDocument();
   });
 
   it("renders nothing without topics", () => {
-    const { container } = render(<TopicsCardView count={0} />);
-    expect(container).toBeEmptyDOMElement();
+    renderRow(0);
+    expect(screen.queryByRole("listitem")).toBeNull();
   });
 });
 
-describe("Practice with topics (GAM-016 AC1, AC2)", () => {
-  it("shows the card below the Review card and above the finished lessons", async () => {
+describe("Practice with topics (GAM-016 AC1, AC2; DES-005 5.03)", () => {
+  it("a new learner: the empty state first, then the topics row", async () => {
     renderPractice(createGermanTopicsFixtureRepository());
-    const card = await screen.findByRole("link", {
-      name: nameOf("Life in Germany", "Lessons for everyday situations", "2 topics"),
-    });
-    const review = await screen.findByTestId("review-card");
-    expect(review.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const row = await screen.findByRole("link", { name: TOPICS_LINK });
     const empty = await screen.findByText("Finish your first lesson to practise it here.");
-    expect(card.compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(empty.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("hides the card for a course without topics", async () => {
+  it("hides the row for a course without topics", async () => {
     renderPractice(createGermanTopicsFixtureRepository(null));
     await screen.findByText("Finish your first lesson to practise it here.");
-    expect(screen.queryByTestId("topics-card")).toBeNull();
     expect(screen.queryByRole("link", { name: /Life in Germany/ })).toBeNull();
   });
 
-  it("hides the card when the topics can't be read", async () => {
+  it("hides the row when the topics can't be read", async () => {
     const repository = createGermanTopicsFixtureRepository();
     vi.spyOn(repository, "getTopics").mockRejectedValue(new Error("chunk failed"));
     renderPractice(repository);
     await screen.findByText("Finish your first lesson to practise it here.");
-    expect(screen.queryByTestId("topics-card")).toBeNull();
+    expect(screen.queryByRole("link", { name: /Life in Germany/ })).toBeNull();
   });
 });
