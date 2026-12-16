@@ -1,6 +1,6 @@
 # Project status
 
-**Last update:** 2026-12-14 ~02:30 Europe/Berlin (scheduled 01:00 run)
+**Last update:** 2026-12-16 ~01:20 Europe/Berlin (scheduled 01:00 run)
 **Version on `main`:** **0.5.6** (#145: Life in Germany topics) · **Course:** German A1 + A2 on `main`;
 B1 Units 1–13 written (unmerged by plan, PD-063) · **Current milestone:** v0.7.0 "Polish v3" (PD-092),
 in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
@@ -18,20 +18,16 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-Updated 2026-12-14 02:30 Europe/Berlin. Since 12-13: #185 FIX-020, #188 CTO-027, #183, #186, #187,
-#189 (DES-009 follow-ups), #182, #181 merged. PM-ACC9 (#190) found v0.7.0 **not ready**: DES-005 (2)
-was never built; PD-102 adds FIX-022 (type-scale tokens) to the release scope.
+Updated 2026-12-16 01:20 Europe/Berlin. Since 12-14: #190 PM-ACC9, #191 designer records, #192
+FIX-022 B, #179 DES-006 onboarding, #193 STATUS, #194 PageHeader descriptions never clamped merged.
 Resume in this order (designer PASS + green CI before every merge, PD-093):
-1. **cto merge queue:** #190 PM-ACC9 + FIX-021/FIX-022 tickets (docs) → `docs/des-records-2026-12-14`
-   (DES-002 verdict, 9.10 result) → #179 DES-006 onboarding (1771434, designer merge-ready, purpose
-   line kept at 15 px) → `fix/fix-022-type-tokens-platform` (FIX-022 B, designer PASS).
-2. **Designer review in progress:** `feature/des-005-screens-2` (e379b7d, DES-005 (2) + FIX-021;
-   open question: PageHeader clamps descriptions at two lines) and `fix/fix-022-type-tokens-lessons`
-   (3f221db, FIX-022 A). Then the cto opens and merges both.
-3. **Then:** FIX-022 guard test (designer, after #179, DES-005 (2), both FIX-022 parts), pm re-runs
-   PM-ACC9, v0.7.0 release PR (PD-092), README/screenshot refresh (orchestrator); v0.6.0 tag after
-   the owner's PM-ACC8 checks.
-4. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
+1. **cto merge queue (all designer-approved):** #195 DES-005 (2) Practice/Topics/Leagues + FIX-021 →
+   #196 FIX-022 A lesson type tokens → #197 ListRow tile hidden below 15rem (9.20) →
+   `fix/des-009-topics-clamp` (de57168, 9.19 + full description when expanded; stacked on #195).
+2. **Then:** FIX-022 type-scale guard test (designer, once #195 and #196 are on main) → pm re-runs
+   PM-ACC9 → v0.7.0 release PR (PD-092; cto) → README/screenshot refresh (orchestrator).
+   v0.6.0 is tagged only after the owner's PM-ACC8 checks (PD-094).
+3. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
    v1.0.0 PLT-030, marketing kit refresh.
 
 ## Blockers
@@ -57,6 +53,9 @@ Resume in this order (designer PASS + green CI before every merge, PD-093):
 - Native-speaker review of German content; TTS provider licence (PRD Q7).
 
 ## Run log
+
+- **2026-12-15 01:15** — designer approved DES-005 (2), FIX-022 A, 9.19, 9.20; #179 onboarding and
+  #194 merged; cto hit the usage limit mid-queue.
 
 - **2026-12-14 01:15** — PM-ACC9 written (#190): v0.7.0 blocked on #179, DES-005 (2), FIX-022.
   #179 fixed for CI fonts; DES-005 (2) and FIX-022 A/B built; designer reviews in progress.
