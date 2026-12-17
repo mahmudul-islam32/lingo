@@ -200,6 +200,32 @@ describe("Profile goal date row and dialog (PLT-027)", () => {
     expect(await storedPlan()).toBeNull();
   });
 
+  it("FIX-023: the date field has TextField's ≥ 3:1 border, default and invalid", async () => {
+    const { user } = await renderProfile();
+    await user.click(await rowButton(SET_GOAL_DATE));
+    const input = dateInput();
+    // Default: `border-input` (3.98:1 on white), hover and focus as `TextField`.
+    expect(input).toHaveClass(
+      "border-2",
+      "border-border-input",
+      "hover:border-fg-muted",
+      "focus-visible:border-primary",
+      "focus-visible:ring-3",
+      "focus-visible:ring-primary-ring",
+    );
+    expect(input).not.toHaveClass("border-border", "border-danger-border-strong");
+    // Invalid: `danger-border-strong`, `danger-soft` focus ring.
+    typeDate("");
+    await user.click(within(dialog()).getByRole("button", { name: "Save" }));
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveClass("border-danger-border-strong", "focus-visible:ring-danger-soft");
+    expect(input).not.toHaveClass("border-border-input", "border-danger-border");
+    // Fixing the value clears the error and restores the default border.
+    typeDate(addDays(today(), 30));
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).toHaveClass("border-border-input");
+  });
+
   it("5: Save stores the plan, closes, toasts, returns focus and keeps the daily goal", async () => {
     const { user, client } = await renderProfile();
     const set = await rowButton(SET_GOAL_DATE);
