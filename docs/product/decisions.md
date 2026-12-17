@@ -2341,3 +2341,38 @@ together._
   release for FIX-021 too (a P2 cosmetic fix at 200 % zoom with no learner impact at 100 %).
   Rejected.
 - **Reversibility:** High (scheduling).
+
+## PD-103: v0.7.0 release gate after the PM-ACC9 re-run: the guard test and FIX-023; tabs `pt-0` moves to v0.7.1
+
+- **Date:** 2026-12-16 (PM-ACC9 re-run, `main` at `5681a21`)
+- **Reason:** everything PD-102 waited for has merged: DES-005 (2) (#195, with FIX-021), DES-006
+  onboarding (#179), FIX-022 parts A and B (#196, #192). M1 and M4 are now met. The re-run
+  checked every text-entry field for M2, not only the auth fields as the first run did. Two
+  fail WCAG 1.4.11: the goal-date `<input type="date">` (`GoalDateRow.tsx:288`) and the exam
+  writing-task `<textarea>` (`TaskExercise.tsx:87`) still use `border-border` (#e3e5ee, about
+  1.26:1). PD-102 (b) had also tied DES-007 decision (a), tabs `pt-0` at 375 px, to the
+  release.
+- **Decision:**
+  1. **FIX-023** (P1; part A dev-platform, part B dev-gamification) gives both fields
+     `TextField`'s border states (`border-input` default, `danger-border-strong` invalid). It
+     **blocks v0.7.0**, together with the merge of the FIX-022 guard test (`2540a44`).
+     Nothing else blocks.
+  2. **PD-102 (b) amended:** the tabs `pt-0` at 375 px (DES-007 decision (a)) no longer gates
+     v0.7.0. It is a 24 px look alignment with no accessibility or product effect, and Practice
+     and Leagues now share `PageHeader`, so the designer should first confirm it's still
+     wanted. If so, dev-platform does it in v0.7.1.
+  3. The first run's M2 "accepted" is withdrawn. From now on the pm checks success measures
+     against **every** element they name (here: every `<input>` / `<textarea>` in `src/`), not
+     against the components a ticket touched.
+  4. Product calls from the DES-005 (2) review are accepted (PD-093 (c), (d)): Practice hides
+     the Review row until there is review history; "3 to review" / "All caught up" copy; the
+     Leagues "when" line is removed with the Lumi card, because the hero still says leagues
+     come with accounts.
+- **Rationale:** "text inputs at ≥ 3:1" is the first item in the v0.7.0 goal and a breach of
+  our own DoD. The fix is a few classes, so holding the release for it costs about one session
+  and keeps the release notes true. The `pt-0` item is cosmetic, so holding the release for it
+  would trade a real release for 24 px.
+- **Alternatives considered:** ship v0.7.0 now and fix the two fields in v0.7.1 (the release
+  would claim a contrast fix that two fields don't have; the task textarea is on exam
+  courses, the date field on Profile); keep `pt-0` as a gate (no learner impact). Rejected.
+- **Reversibility:** High (scheduling; two class changes).
