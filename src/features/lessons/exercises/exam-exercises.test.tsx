@@ -178,6 +178,29 @@ describe("TaskExercise (TELC-001)", () => {
     expect(screen.getByText("2 words")).toBeInTheDocument();
   });
 
+  it("FIX-023 B: the textarea has TextField's border states (no error state)", () => {
+    const { rerender } = render(<TaskExercise {...props(exercise)} />);
+    const area = screen.getByLabelText("Your text");
+    // Default ≥ 3:1 border, hover, focus-visible ring, disabled border on the raised fill.
+    expect(area).toHaveClass(
+      "border-2",
+      "border-border-input",
+      "hover:border-fg-muted",
+      "focus-visible:border-primary",
+      "focus-visible:ring-3",
+      "focus-visible:ring-primary-ring",
+      "disabled:border-border",
+      "disabled:bg-surface-raised",
+    );
+    expect(area.className).not.toMatch(/(^|\s)border-border(\s|$)/);
+    expect(area.className).not.toMatch(/danger/);
+    expect(area).toHaveAttribute("rows", "8");
+    expect(area).toHaveAttribute("maxlength", "20000");
+    expect(area).toHaveAttribute("lang", "de");
+    rerender(<TaskExercise {...props(exercise)} disabled />);
+    expect(screen.getByLabelText("Your text")).toBeDisabled();
+  });
+
   it("FIX-023 follow-up: 'Cover these points' uses the v3 eyebrow colour", () => {
     render(<TaskExercise {...props(exercise)} />);
     const label = screen.getByText("Cover these points");
