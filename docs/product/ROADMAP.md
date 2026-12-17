@@ -1,6 +1,9 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-14 (PM-ACC9: v0.7.0 acceptance on `main` at
+**Owner:** pm · **Last updated:** 2026-12-16 (PM-ACC9 re-run on `main` at `5681a21`: DES-005
+(2), DES-006 onboarding, FIX-021 and FIX-022 accepted, M1 and M4 met; M2 not met → FIX-023;
+v0.7.0 gate = guard test + FIX-023; tabs `pt-0` to v0.7.1; PD-103). Before that 2026-12-14
+(PM-ACC9: v0.7.0 acceptance on `main` at
 `02d97a5`; all merged rows accepted, DES-006 onboarding open pending #179, DES-005 (2) not
 built, FIX-020 done (#185), FIX-021 added, FIX-022 planned; v0.7.0 not ready yet; PD-102).
 Before that 2026-12-10 (CON-006 written: onboarding and auth copy for
@@ -766,13 +769,15 @@ proposal #2 (PD-071): the public URL stays an owner item (O4).
 
 ## v0.7.0 — Polish v3 (planned 2026-12-06, PM-015, PD-092, PD-093)
 
-**Milestone status: in progress, not ready for release.** *(2026-12-14, PM-ACC9, PD-102)*
-Every row merged on `main` (`02d97a5`) is **accepted** in
-`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`. Three things are left before the release: **#179
-DES-006 onboarding** (open, being fixed), **DES-005 (2)** (Practice / Topics / Leagues, never
-built; next for dev-gamification) and **FIX-022** (planned: remaining arbitrary type sizes).
-FIX-021 (P2) doesn't block. Success measures M1 (type sizes) and M4 (Practice CTA at
-375 × 667) are not met until DES-005 (2) and FIX-022 land; M2, M3, M5 and M6 are met.
+**Milestone status: almost ready; two items left.** *(2026-12-16, PM-ACC9 re-run on
+`5681a21`, PD-103)* Every row is **accepted** in
+`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md` except the new **FIX-023**. Release gate:
+(1) the FIX-022 guard test (`fix/fix-022-type-scale-guard`, `2540a44`) merged green, and
+(2) **FIX-023** (goal-date input and exam task textarea borders ≥ 3:1) merged with designer
+PASS. Success measures M1, M3, M4, M5 and M6 are met. **M2 is not met** until FIX-023 lands; the
+first run's M2 "accepted" was withdrawn.
+*(2026-12-14, PM-ACC9 first run, PD-102: not ready; #179, DES-005 (2) and FIX-022 were
+missing. All three are now merged and accepted.)*
 
 *(2026-12-07, PM-016)* DES-003 and DES-004 are built by
 dev-gamification and in designer review / merge; DES-004's above-the-fold target moved to the
@@ -812,22 +817,29 @@ all are P1 for the milestone):
 | 3 | DES-004-FU (2) | "Today" button + popover in the top bar (streak message, daily goal ring, goal plan; label and name per PD-098), `DailyGoalRing` wraps at 188 px (FU-2); unit banner "More" on the eyebrow row (FU-3); visible full-width "Close" button at the bottom of the "Choose a level" sheet (PD-099, placement amended 2026-12-09) | dev-gamification (designer re-review) | DES-004 | **accepted** (#178, PM-ACC9) |
 | 3 | GAM-017 | Learn names the course on special courses (telc B1, Einbürgerungstest): unit-banner eyebrow "<course title> · Unit n", course chip named "Course: <course title>"; no new row, ≤ 340 px measure kept (PD-100) | dev-gamification (designer note on the eyebrow) | DES-004, DES-004-FU (2) | **accepted** (#180, PM-ACC9) |
 | 4 | DES-005 (1) | Shared `PageHeader` and `EmptyState` in `src/components/ui/` | designer | DES-002 | **accepted** (#158, #161, PM-ACC9) |
-| 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Leagues (Review moved to part 3) | dev-gamification | DES-005 (1) | **open: not built** (PM-ACC9 NOT MET; rows 5.02–5.08 empty, `main` has the old layout). **Next for dev-gamification**, blocks the release (PD-102) |
+| 4 | DES-005 (2) | Adopt them in Practice (new-learner order, row cards), Topics, Leagues (Review moved to part 3) | dev-gamification | DES-005 (1) | **accepted** (#195, PM-ACC9 re-run; 5.02–5.08 PASS) |
 | 4 | DES-005 (3) | Adopt them in Review, `/offline`, not-found and the Profile title | dev-platform | DES-005 (1) | **accepted** (PM-ACC9) |
-| 5 | CON-006 | Onboarding and auth copy for DES-006: welcome subline, step bubbles, progress-bar name, one purpose line + badge per course, goal minutes caption, auth close / eye / "Forgot password?" names (PD-092 #4, PD-101) | pm | DES-002 | **accepted** (#174, PM-ACC9; auth copy checked on `main`, onboarding copy re-checked with #179) |
-| 5 | DES-006 | Onboarding (hero welcome, step progress bar, Lumi on every step, distinct course badges, goal minutes caption) and auth layout (`PageHeader` with close, shared `TextField`, eye toggle, "Forgot password?" under the field) | dev-platform (designer mock-ups `v3/des-006-*` first, designer review) | DES-002 (`TextField`, tokens), DES-005 (1) (`PageHeader`), CON-006; after FIX-018 (same `src/features/auth` files) | auth fields (#159) and auth screens **accepted** (PM-ACC9); onboarding **open**, pending #179 (6.O1–6.O16 not yet recorded) |
+| 5 | CON-006 | Onboarding and auth copy for DES-006: welcome subline, step bubbles, progress-bar name, one purpose line + badge per course, goal minutes caption, auth close / eye / "Forgot password?" names (PD-092 #4, PD-101) | pm | DES-002 | **accepted** (#174, PM-ACC9; onboarding copy confirmed with #179) |
+| 5 | DES-006 | Onboarding (hero welcome, step progress bar, Lumi on every step, distinct course badges, goal minutes caption) and auth layout (`PageHeader` with close, shared `TextField`, eye toggle, "Forgot password?" under the field) | dev-platform (designer mock-ups `v3/des-006-*` first, designer review) | DES-002 (`TextField`, tokens), DES-005 (1) (`PageHeader`), CON-006; after FIX-018 (same `src/features/auth` files) | **accepted**: auth fields (#159), auth screens and onboarding (#179, 6.O1–6.O16 PASS) (PM-ACC9) |
 | 6 | DES-007 (1) | Shared `ListGroup` / `ListRow` | designer | DES-002 | **accepted** (PM-ACC9) |
-| 6 | DES-007 (2) | Profile: grouped settings list, one settings entry point, honest empty XP chart, avatar, slimmer "Save your progress" row | dev-platform | DES-007 (1), DES-005 (1); after FIX-017 (same Profile files) | **accepted** (#160, PM-ACC9); tabs `pt-0` at 375 px follows DES-005 (2) |
+| 6 | DES-007 (2) | Profile: grouped settings list, one settings entry point, honest empty XP chart, avatar, slimmer "Save your progress" row | dev-platform | DES-007 (1), DES-005 (1); after FIX-017 (same Profile files) | **accepted** (#160, PM-ACC9); tabs `pt-0` at 375 px moved to v0.7.1, non-blocking (PD-103) |
 | 7 | DES-008 (1) | Additive `ListRow` props (`titleAs`, `titleId`, `id`, `below`) and `EmptyState` `headingRef`; props only, nothing renamed (cto-approved 2026-12-07) | designer | DES-005 (1), DES-007 (1) | **accepted** (#162, PM-ACC9) |
 | 7 | DES-008 (2) | Adoption: `SettingsRow` becomes a thin wrapper around `ListRow` (heading title, row `id` for `?edit=`, inline error in `below`); `ReviewEmpty` focuses via `headingRef`. No behaviour or copy change | dev-platform | DES-008 (1); after DES-007 (2) (same Profile files) | **accepted** (#165, PM-ACC9) |
-| 8 | DES-009 | 200 % zoom reflow (9.1 … 9.18): `ListRow`, weekly XP table, bottom nav, `OptionCard`, welcome wordmark, Learn, `Dialog` scroll and padding, `PageHeader` padding, level-sheet wrap, Profile stats and save dialog, Practice header and rows | designer, dev-platform, dev-gamification | DES-004, DES-007, DES-008 | **accepted** (incl. #183, #184, #186, #187, #189; PM-ACC9); 9.10 result cell to be recorded by the designer; 9.16 closes with #179 |
+| 8 | DES-009 | 200 % zoom reflow (9.1 … 9.20): `ListRow`, weekly XP table, bottom nav, `OptionCard`, welcome wordmark, Learn, `Dialog` scroll and padding, `PageHeader` padding, level-sheet wrap, Profile stats and save dialog, Practice header and rows | designer, dev-platform, dev-gamification | DES-004, DES-007, DES-008 | **accepted** (incl. #183, #184, #186, #187, #189, #197, #199; PM-ACC9); 9.10 recorded, 9.16 closed by #179; 9.19 / 9.20 summary cells still empty (record only) |
 | 8 | FIX-020 | Intermittent 2 px Profile overflow at 188 px (reflow e2e flake) | dev-platform | DES-009 | **accepted** (#185, PM-ACC9) |
-| 8 | FIX-021 | Practice lesson row titles `hyphens-auto` ("Goodbye" breaks with no hyphen at 188 px; designer note on #189). P2 | dev-gamification | DES-009 9.18 | **open** (`docs/product/tickets/FIX-021.md`); does not block (PD-102) |
-| 8 | FIX-022 (planned) | Remaining arbitrary `text-[…]` sizes in the lesson flow (`FeedbackPanel`, `PlayerError`, `OutOfHeartsScreen`, `ExplainExercise`, exam exercise headings) and `AccountSwitchResult` → the tokens with equal values, no visual change (M1) | dev-gamification, dev-platform | — | planned; blocks the release (PD-102) |
-| — | PM-ACC9 | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | **written** (`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`, 2026-12-14); re-check after #179, DES-005 (2), FIX-022 |
+| 8 | FIX-021 | Practice lesson row titles `hyphens-auto` ("Goodbye" breaks with no hyphen at 188 px; designer note on #189). P2 | dev-gamification | DES-009 9.18 | **accepted**, done (#195, PM-ACC9 re-run) |
+| 8 | FIX-022 | Remaining arbitrary `text-[…]` sizes → the tokens with equal values (M1); guard test | dev-gamification, dev-platform, designer | DES-005 (2), #179 | **accepted**, done (A #196, B #192, designer AC 6 PASS); guard test `2540a44` being merged (release gate, PD-103) |
+| 8 | FIX-023 | Goal-date `<input type="date">` and exam task `<textarea>` borders at ≥ 3:1 with `TextField`'s states (M2, WCAG 1.4.11) | dev-platform (A), dev-gamification (B) | DES-002 | **open** (`docs/product/tickets/FIX-023.md`); **blocks the release** (PD-103) |
+| — | PM-ACC9 | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | **re-run 2026-12-16** (`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`); closes after the guard test and FIX-023 |
 
 **Parallel build plan**
-- **Status 2026-12-14 (PM-ACC9, PD-102):** before the release, in this order: cto merges
+- **Status 2026-12-16 (PM-ACC9 re-run, PD-103):** to release, (1) the cto merges the
+  FIX-022 guard test (`2540a44`); (2) **dev-platform** does FIX-023 part A (goal-date input)
+  and **dev-gamification** does part B (task textarea), and the designer reviews both; (3) the
+  pm closes PM-ACC9; (4) the cto cuts `v0.7.0` after `v0.6.0`. v0.7.1 (non-blocking): tabs
+  `pt-0` at 375 px if the designer still wants it (dev-platform), and the 9.19 / 9.20 result
+  cells (designer).
+- *(Done.)* **Status 2026-12-14 (PM-ACC9, PD-102):** before the release, in this order: cto merges
   **#179** (DES-006 onboarding), then the designer records 6.O1–6.O16 and the pm re-checks.
   **dev-gamification:** **DES-005 (2)** next, then **FIX-021** (small, any time), then its
   part of **FIX-022**. **dev-platform:** the tabs `pt-0` change at 375 px (DES-007 decision
