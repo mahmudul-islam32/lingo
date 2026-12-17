@@ -47,7 +47,7 @@ export function TaskExercise({
         <RichText text={exercise.task} lang={learningLanguage} className="text-fg" />
         {exercise.points && (
           <div className="flex flex-col gap-1">
-            <p className="eyebrow text-eyebrow">Cover these points</p>
+            <p className="eyebrow text-primary-fg">Cover these points</p>
             <ul lang={learningLanguage} className="flex list-disc flex-col gap-1 pl-5 text-fg">
               {exercise.points.map((point, i) => (
                 <li key={i}>{point}</li>
