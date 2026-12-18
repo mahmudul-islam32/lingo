@@ -1,6 +1,8 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-16 (PM-ACC9 re-run on `main` at `5681a21`: DES-005
+**Owner:** pm · **Last updated:** 2026-12-18 (PM-ACC9 closed on `main` `956a24e`: guard test
+#200 and FIX-023 #203 / #204 accepted, M2 met; **v0.7.0 ready for release**, tagged after
+v0.6.0). Before that 2026-12-16 (PM-ACC9 re-run on `main` at `5681a21`: DES-005
 (2), DES-006 onboarding, FIX-021 and FIX-022 accepted, M1 and M4 met; M2 not met → FIX-023;
 v0.7.0 gate = guard test + FIX-023; tabs `pt-0` to v0.7.1; PD-103). Before that 2026-12-14
 (PM-ACC9: v0.7.0 acceptance on `main` at
@@ -769,13 +771,13 @@ proposal #2 (PD-071): the public URL stays an owner item (O4).
 
 ## v0.7.0 — Polish v3 (planned 2026-12-06, PM-015, PD-092, PD-093)
 
-**Milestone status: almost ready; two items left.** *(2026-12-16, PM-ACC9 re-run on
-`5681a21`, PD-103)* Every row is **accepted** in
-`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md` except the new **FIX-023**. Release gate:
-(1) the FIX-022 guard test (`fix/fix-022-type-scale-guard`, `2540a44`) merged green, and
-(2) **FIX-023** (goal-date input and exam task textarea borders ≥ 3:1) merged with designer
-PASS. Success measures M1, M3, M4, M5 and M6 are met. **M2 is not met** until FIX-023 lands; the
-first run's M2 "accepted" was withdrawn.
+**Milestone status: ready for release.** *(2026-12-18, PM-ACC9 final gate check on
+`956a24e`, PD-103)* Every row is **accepted** in
+`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`, and success measures M1–M6 are all met.
+Both gate items are on `main`: the FIX-022 guard test (#200) and FIX-023 (#203, #204; designer
+PASS on #205). The cto tags `v0.7.0` **after `v0.6.0`** (PD-092 #1). v0.7.1 follow-ups: tabs
+`pt-0` at 375 px (PD-103 #2) and #206 (exam task label colour).
+*(2026-12-16, PM-ACC9 re-run: M2 found not met → FIX-023; gate = guard test + FIX-023.)*
 *(2026-12-14, PM-ACC9 first run, PD-102: not ready; #179, DES-005 (2) and FIX-022 were
 missing. All three are now merged and accepted.)*
 
@@ -828,12 +830,16 @@ all are P1 for the milestone):
 | 8 | DES-009 | 200 % zoom reflow (9.1 … 9.20): `ListRow`, weekly XP table, bottom nav, `OptionCard`, welcome wordmark, Learn, `Dialog` scroll and padding, `PageHeader` padding, level-sheet wrap, Profile stats and save dialog, Practice header and rows | designer, dev-platform, dev-gamification | DES-004, DES-007, DES-008 | **accepted** (incl. #183, #184, #186, #187, #189, #197, #199; PM-ACC9); 9.10 recorded, 9.16 closed by #179; 9.19 / 9.20 summary cells still empty (record only) |
 | 8 | FIX-020 | Intermittent 2 px Profile overflow at 188 px (reflow e2e flake) | dev-platform | DES-009 | **accepted** (#185, PM-ACC9) |
 | 8 | FIX-021 | Practice lesson row titles `hyphens-auto` ("Goodbye" breaks with no hyphen at 188 px; designer note on #189). P2 | dev-gamification | DES-009 9.18 | **accepted**, done (#195, PM-ACC9 re-run) |
-| 8 | FIX-022 | Remaining arbitrary `text-[…]` sizes → the tokens with equal values (M1); guard test | dev-gamification, dev-platform, designer | DES-005 (2), #179 | **accepted**, done (A #196, B #192, designer AC 6 PASS); guard test `2540a44` being merged (release gate, PD-103) |
-| 8 | FIX-023 | Goal-date `<input type="date">` and exam task `<textarea>` borders at ≥ 3:1 with `TextField`'s states (M2, WCAG 1.4.11) | dev-platform (A), dev-gamification (B) | DES-002 | **open** (`docs/product/tickets/FIX-023.md`); **blocks the release** (PD-103) |
-| — | PM-ACC9 | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | **re-run 2026-12-16** (`docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`); closes after the guard test and FIX-023 |
+| 8 | FIX-022 | Remaining arbitrary `text-[…]` sizes → the tokens with equal values (M1); guard test | dev-gamification, dev-platform, designer | DES-005 (2), #179 | **accepted**, done (A #196, B #192, guard #200; designer verdict merge-ready) |
+| 8 | FIX-023 | Goal-date `<input type="date">` and exam task `<textarea>` borders at ≥ 3:1 with `TextField`'s states (M2, WCAG 1.4.11) | dev-platform (A), dev-gamification (B) | DES-002 | **accepted**, done (A #203, B #204; designer F23.1–F23.9 PASS, #205) |
+| — | PM-ACC9 | v0.7.0 acceptance: designer PASS per DES ticket + pm AC check (PD-093) | pm | all of the above | **done** (2026-12-18, `docs/product/tickets/PM-ACC9-v0.7.0-acceptance.md`): v0.7.0 ready for release |
 
 **Parallel build plan**
-- **Status 2026-12-16 (PM-ACC9 re-run, PD-103):** to release, (1) the cto merges the
+- **Status 2026-12-18 (PM-ACC9 closed):** v0.7.0 is ready for release. Next: the cto tags
+  `v0.6.0` once the owner's PM-ACC8 checks pass, then cuts `chore/release-v0.7.0`. The pm
+  checks #205's FIX-023 quote after it merges. v0.7.1: tabs `pt-0` at 375 px (dev-platform, if
+  the designer confirms), #206, and the DES-009 9.19 / 9.20 result cells (designer).
+- *(Done.)* **Status 2026-12-16 (PM-ACC9 re-run, PD-103):** to release, (1) the cto merges the
   FIX-022 guard test (`2540a44`); (2) **dev-platform** does FIX-023 part A (goal-date input)
   and **dev-gamification** does part B (task textarea), and the designer reviews both; (3) the
   pm closes PM-ACC9; (4) the cto cuts `v0.7.0` after `v0.6.0`. v0.7.1 (non-blocking): tabs
