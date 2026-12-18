@@ -9,7 +9,7 @@ import {
   type ComputeGoalPlan,
   type GoalPlan,
 } from "@/contracts";
-import { Button, CloseIcon, Dialog, IconButton } from "@/components/ui";
+import { Button, CloseIcon, Dialog, IconButton, cn } from "@/components/ui";
 import {
   computeGoalPlan,
   settingsQuery,
@@ -285,7 +285,15 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
               }}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
-              className="min-h-12 w-full min-w-0 rounded-control border-2 border-border bg-surface px-3 text-base text-fg focus-visible:focus-ring aria-invalid:border-danger-border"
+              // FIX-023 (WCAG 1.4.11): the same outline states as the shared `TextField`.
+              className={cn(
+                "min-h-12 w-full min-w-0 rounded-control border-2 bg-surface px-3 text-base text-fg",
+                "focus-visible:ring-3 focus-visible:outline-hidden",
+                "motion-safe:transition-[border-color,box-shadow] motion-safe:duration-(--duration-fast)",
+                error
+                  ? "border-danger-border-strong focus-visible:ring-danger-soft"
+                  : "border-border-input hover:border-fg-muted focus-visible:border-primary focus-visible:ring-primary-ring",
+              )}
             />
             {error && (
               <p id={errorId} className="font-medium text-danger-fg">
