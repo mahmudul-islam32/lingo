@@ -16,6 +16,42 @@ the release where it becomes user-facing.
 
 ## [Unreleased]
 
+## [0.6.0] - TBD (after the owner's PM-ACC8 live checks, PD-094)
+
+Accounts and sync: create an account with your email to keep your progress safe. Everything
+you did as a guest moves into the account, your progress syncs between devices, and you can
+log out and back in or reset your password. Learning without an account works exactly as
+before. Google sign-in follows in v0.6.1.
+
+### Added
+
+- Email accounts, switched on: sign up with a confirmation email, log in, log out with a final
+  sync, and reset your password by email; "Save your progress" after lessons 1 and 5 moves your
+  guest progress into the new account with nothing lost [CTO-025] (#131) [PLT-010] (#134)
+  [PLT-013] (#135) [PLT-012] (#139) [PLT-017] (#138)
+- Sync between devices: results and settings upload in the background, a second device picks
+  up where the first left off, and Profile shows whether everything is saved [PLT-014] (#136)
+  [PLT-015] (#137) [PLT-016] (#140)
+- The hosted database with row-level security, a runbook for the owner's Supabase project and
+  a manual migrations workflow [CTO-024] (#146, #156)
+
+### Fixed
+
+- Profile's sync line no longer says "0 results" offline, and the log-out warning uses the
+  singular for one result [FIX-017] (#147)
+- While "Saving / Loading your progress…" shows, the app behind it can't be reached with Tab
+  or a screen reader [FIX-018] (#150)
+
+### Content
+
+- Einbürgerungstest questions use the official BAMF wording; the Niedersachsen catalogue import
+  is fixed [TELC-006] (#157) [TELC-004] (#148)
+
+### Internal
+
+- Release acceptance PM-ACC8 and decisions PD-092 to PD-094 [PM-015] (#153); the designer
+  agent joins the team and the lessons lane merges into dev-gamification [CHORE-007] (#149)
+
 ## [0.5.6] - 2026-12-03
 
 Life in Germany topics: Practice has a new card with 7 everyday situations, each listing the
