@@ -16,6 +16,58 @@ the release where it becomes user-facing.
 
 ## [Unreleased]
 
+## [0.7.0] - TBD (cut after v0.6.0, PD-092 #1)
+
+Polish v3: every main screen gets one type scale, accessible controls and a cleaner layout.
+Lessons, the Learn path, Practice, Topics, Leagues, onboarding, log in and Profile are
+redesigned, every text field has a clearly visible border, and the app reflows at 200 % zoom.
+Progress, XP and content are unchanged.
+
+### Added
+
+- One type scale and motion tokens for the whole app, and a shared text field whose border is
+  clearly visible (at least 3:1) [DES-002] (#155)
+- Shared page header, empty state, grouped list rows and switch, used across the app
+  [DES-005] (#158) [DES-007] (#160) [DES-008] (#162, #165)
+- Learn shows the course name on the telc B1 and Einbürgerungstest courses [GAM-017] (#180)
+- A check in the test suite that fails on any font size outside the type scale [FIX-022] (#200)
+
+### Changed
+
+- Lessons: exercise labels say what to do ("Write this in German"), the audio-unavailable
+  state has Skip in the footer, matched tiles and word tiles look the same everywhere, the
+  feedback sheet and results screen are calmer, and the results fit without scrolling
+  [DES-003] (#163, #169, #170)
+- Learn: quieter path nodes with one title each, a level chip and a "Today" popover (streak,
+  daily goal, goal plan) in the top bar, a stronger zig-zag, and the next lesson above the fold
+  [DES-004] (#171, #178)
+- Practice, Topics and Leagues use the new page header, list rows and empty states; new
+  learners see the action first [DES-005] (#195, #194)
+- Review, offline and "page not found" use the new header and empty state [DES-005] (#161)
+- Onboarding: a welcome hero, a step progress bar, course badges and purpose lines, and goal
+  minutes [DES-006] (#179) [CON-006] (#174)
+- Log in and sign up: a close button, a "Show password" eye button, "Forgot password?" under
+  the field, shared text fields [DES-006] (#159, #175)
+- Profile: a visible title, one grouped settings list with a switch for sound effects, and an
+  honest weekly XP chart [DES-007] (#160)
+
+### Fixed
+
+- Every screen reflows at 200 % zoom without sideways scrolling: list rows, bottom navigation,
+  option cards, dialogs, page headers, the level sheet, Profile, Practice and Topics
+  [DES-009] (#166, #172, #176, #177, #183, #184, #186, #187, #189, #197, #199) [FIX-020] (#185)
+  [FIX-021] (#195)
+- Remaining fixed font sizes use the type scale [FIX-022] (#192, #196)
+- The goal-date field and the exam writing box have clearly visible borders [FIX-023] (#203,
+  #204, #206)
+
+### Internal
+
+- Motion library with a LazyMotion-only import guard [CTO-026] (#152)
+- CI retries the local Supabase start once after a port clash [CTO-027] (#188)
+- Release acceptance PM-ACC9 and decisions PD-092, PD-096 to PD-103 [PM-016] (#164) [PM-017]
+  (#168) [PM-ACC9] (#190, #201, #207)
+
 ## [0.5.6] - 2026-12-03
 
 Life in Germany topics: Practice has a new card with 7 everyday situations, each listing the
