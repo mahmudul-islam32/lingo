@@ -201,6 +201,13 @@ describe("TaskExercise (TELC-001)", () => {
     expect(screen.getByLabelText("Your text")).toBeDisabled();
   });
 
+  it("FIX-023 follow-up: 'Cover these points' uses the v3 eyebrow colour", () => {
+    render(<TaskExercise {...props(exercise)} />);
+    const label = screen.getByText("Cover these points");
+    expect(label).toHaveClass("eyebrow", "text-primary-fg");
+    expect(label).not.toHaveClass("text-eyebrow");
+  });
+
   it("counts words", () => {
     expect(countWords("  ")).toBe(0);
     expect(countWords("ein  zwei\ndrei")).toBe(3);
