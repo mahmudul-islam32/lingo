@@ -1,6 +1,6 @@
 # Project status
 
-**Last update:** 2026-12-17 ~01:15 Europe/Berlin (scheduled 01:00 run)
+**Last update:** 2026-12-18 ~01:20 Europe/Berlin (scheduled 01:00 run)
 **Version on `main`:** **0.5.6** (#145: Life in Germany topics) · **Course:** German A1 + A2 on `main`;
 B1 Units 1–13 written (unmerged by plan, PD-063) · **Current milestone:** v0.7.0 "Polish v3" (PD-092),
 in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
@@ -18,18 +18,14 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-Updated 2026-12-17 01:15 Europe/Berlin. Since 12-16: #195 DES-005 (2) + FIX-021, #196 FIX-022 A,
-#199 Topics 9.19, #197 ListRow 9.20, #198 STATUS merged (main 5681a21). PM-ACC9 re-run: v0.7.0 still
-NOT ready; gate is the FIX-022 guard + FIX-023 field borders (PD-103). Resume in this order
-(designer PASS + green CI before every merge, PD-093):
-1. **cto merge queue:** #200 FIX-022 type-scale guard (2540a44, designer merge-ready) → #201 PM-ACC9
-   re-run, FIX-023 ticket, PD-103 (docs).
-2. **FIX-023 (P1, blocks v0.7.0):** part A goal-date input border (dev-platform,
-   `fix/fix-023-a-goal-date-border`) and part B exam task textarea border (dev-gamification,
-   `fix/fix-023-b-task-textarea-border`) → designer PASS with screenshots → cto merges.
-3. **Then:** pm confirms FIX-023 in PM-ACC9 → v0.7.0 release PR (PD-092; cto) → README/screenshot
-   refresh (orchestrator). Tabs `pt-0` at 375 px moves to v0.7.1 (PD-103). v0.6.0 is tagged only
-   after the owner's PM-ACC8 checks (PD-094).
+Updated 2026-12-18 01:20 Europe/Berlin. Since 12-17: #200 FIX-022 guard, #201 PM-ACC9 re-run,
+#203 FIX-023 A, #204 FIX-023 B merged (main 956a24e). **PM-ACC9 final: v0.7.0 READY** (all 20 items,
+M1–M6). Resume in this order (designer PASS + green CI before every merge, PD-093):
+1. **cto merge queue:** #205 designer FIX-023 review (F23.1–F23.9 PASS) → #206 task eyebrow colour
+   (follow-up verdict merge-ready) → #202 STATUS 12-17 → #207 PM-ACC9 final → this STATUS PR.
+2. **v0.7.0 release PR** (`chore/release-v0.7.0`, cto, PD-092): version and CHANGELOG ordering
+   relative to the unreleased v0.6.0 (PD-094, waits on the owner's PM-ACC8 checks). No tags by agents.
+3. **Then:** README/screenshot refresh (orchestrator); v0.7.1 tabs `pt-0` at 375 px (PD-103).
 4. Older items: per-course lesson precache (dev-platform), B1 Wave 4 (after v1.0.0, PD-063),
    v1.0.0 PLT-030, marketing kit refresh.
 
@@ -56,6 +52,9 @@ NOT ready; gate is the FIX-022 guard + FIX-023 field borders (PD-103). Resume in
 - Native-speaker review of German content; TTS provider licence (PRD Q7).
 
 ## Run log
+
+- **2026-12-17 01:15** — FIX-023 A/B built and designer-approved (3.98:1, 6.47:1); #200, #201,
+  #203, #204 merged; task eyebrow follow-up built and approved; cto hit the usage limit.
 
 - **2026-12-16 01:15** — cto merged #195, #196, #197, #199, #198; designer shipped the FIX-022
   guard (#200); pm re-ran PM-ACC9: NOT ready, new P1 FIX-023 (#201). Agents hit the usage limit.
