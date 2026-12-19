@@ -217,6 +217,10 @@ const FLOWS = {
       await page.getByRole("heading", { level: 1, name: "Profile" }).waitFor();
       await pause(900);
       await shot("profile");
+      await page.getByRole("link", { name: "Leagues" }).click();
+      await page.getByRole("heading", { level: 1, name: "Leagues" }).waitFor();
+      await pause(900);
+      await shot("leagues");
       await page.getByRole("link", { name: "Learn" }).click();
       await page.getByRole("heading", { level: 1, name: "Learn" }).waitFor();
       await pause(900);
@@ -315,6 +319,11 @@ const FLOWS = {
       await page.getByRole("heading", { level: 1, name: "Learn" }).waitFor();
       await pause(1200);
       await shot("learn-lessons");
+      // Practice after Lesson 1: the finished lesson is listed for replay.
+      await page.getByRole("link", { name: "Practice" }).click();
+      await page.getByRole("heading", { level: 1, name: "Practice" }).waitFor();
+      await pause(900);
+      await shot("practice");
     },
   },
   notFound: {
