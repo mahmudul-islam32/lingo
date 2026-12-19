@@ -278,6 +278,59 @@ test.describe("Profile after a lesson at 375 px (PLT-026 AC 19)", () => {
   });
 });
 
+test.describe("tabs top spacing at 375 × 812 (DES-007 (a))", () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+  test.beforeEach(async ({ page }) => completeOnboarding(page));
+
+  /** Top of the tab's 56 px header row at scroll 0 (Learn's top bar, else `PageHeader`). */
+  async function headerRowTop(page: Page): Promise<number> {
+    return page.evaluate(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const main = document.querySelector("main")!;
+      const row =
+        main.querySelector<HTMLElement>('section[aria-label="Your progress"]') ??
+        main.querySelector<HTMLElement>("header");
+      return row ? Math.round(row.getBoundingClientRect().top) : -1;
+    });
+  }
+
+  for (const path of ["/", "/practice", "/topics", "/leagues", "/profile"]) {
+    test(`${path}: no top padding; the header row starts at y = 0`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+      expect(await page.getByRole("main").evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+        "0px",
+      );
+      // Learn centres its next lesson on load; re-scroll until that has settled.
+      await expect.poll(() => headerRowTop(page)).toBe(0);
+      const h1 = page.getByRole("heading", { level: 1 });
+      await expect(h1).toHaveCount(1);
+      if (path !== "/") {
+        // The visible title sits inside the 56 px row, never above the viewport.
+        const box = (await h1.boundingBox())!;
+        expect(box.y).toBeGreaterThan(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(56);
+      }
+    });
+  }
+
+  test("offline: the banner still sits above <main>, the header row right under it", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/profile");
+    await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
+    await context.setOffline(true);
+    const banner = page.getByTestId("offline-banner");
+    await expect(banner).toBeVisible();
+    const bannerBox = (await banner.boundingBox())!;
+    const mainTop = (await page.getByRole("main").boundingBox())!.y;
+    expect(bannerBox.y + bannerBox.height).toBeLessThanOrEqual(mainTop + 0.5);
+    expect(await headerRowTop(page)).toBe(Math.round(mainTop));
+    await context.setOffline(false);
+  });
+});
+
 test.describe("accessibility (axe)", () => {
   test.beforeEach(async ({ page }) => completeOnboarding(page));
   for (const path of ["/", "/practice", "/leagues", "/profile", "/this-page-does-not-exist"]) {
