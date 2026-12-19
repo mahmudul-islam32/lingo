@@ -7,6 +7,7 @@ import { cn } from "../cn";
 import { NavTab } from "../NavTab";
 import { OptionCard } from "../OptionCard";
 import { ProgressBar } from "../ProgressBar";
+import { RichText } from "../RichText";
 import { StatTile } from "../StatTile";
 import { XpBadge } from "../XpBadge";
 import { BoltIcon } from "../icons";
@@ -144,6 +145,22 @@ describe("OptionCard", () => {
     expect(title).toHaveClass("wrap-break-word", "hyphens-auto");
     expect(title.parentElement).toHaveClass("max-[239px]:basis-full");
     expect(screen.getByTestId("check-icon")).toHaveClass("max-[239px]:absolute");
+  });
+});
+
+describe("Type-scale tokens in OptionCard and RichText (DES-010 part C)", () => {
+  it("renders the tile title in the heading step", () => {
+    render(<OptionCard layout="tile" title="Wasser" />);
+    const title = screen.getByText("Wasser");
+    expect(title).toHaveClass("font-display", "text-heading");
+    expect(title.className).not.toMatch(/text-xl/);
+  });
+
+  it("renders a RichText sub-heading in the body-lg step without a leading override", () => {
+    render(<RichText text={"## Auf Deutsch\n\nText."} />);
+    const heading = screen.getByRole("heading", { level: 3, name: "Auf Deutsch" });
+    expect(heading).toHaveClass("font-display", "text-body-lg", "font-bold");
+    expect(heading.className).not.toMatch(/text-lg|leading-/);
   });
 });
 
