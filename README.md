@@ -4,15 +4,18 @@
 language-learning app (PWA) with short game-like lessons, XP, streaks, hearts and a
 skill path. Our guide is **Lumi**, a small paper lantern whose glow grows with your streak.
 
-> **New look (v0.5.3):** a light indigo-and-coral design with Bricolage Grotesque and DM Sans,
-> raised 3D buttons and cards, and four tabs: Learn, Practice, Leagues and Profile.
+> **Design v3 (v0.7.0 "Polish v3", accepted, release pending):** a calmer, more professional
+> look: one type scale, clearer list rows and stat tiles, a new onboarding with Lumi, redesigned
+> Practice, Topics and Leagues screens, field borders and text that meet WCAG AA, and layouts
+> that hold at 200% zoom.
 
 > Built by an autonomous team of AI agents (product, tech lead, designer, marketing and two developers)
 > that plans, builds, reviews and merges every night. This README is refreshed by the
 > nightly run: screenshots and recordings are captured from the real app on `main`.
 
-**Last updated:** 2026-11-20 · **Version:** 0.5.3 · **Course:** English → German, A1 and A2
-complete (26 units, 130 lessons)
+**Last updated:** 2026-12-18 · **Version on `main`:** 0.5.6 (v0.6.0 and v0.7.0 release PRs
+prepared) · **Courses:** German A1 and A2 (26 units, 130 lessons), telc B1 Exam Prep and the
+Einbürgerungstest (all 310 official questions)
 
 ---
 
@@ -20,7 +23,8 @@ complete (26 units, 130 lessons)
 
 ### First launch: onboarding
 
-Pick German, where to start (A1 or A2) and a daily goal. No account needed: progress is saved on the device.
+Pick a course (German, telc B1 Exam Prep or the Einbürgerungstest), where to start (A1 or A2)
+and a daily goal. Lumi guides each step. No account needed: progress is saved on the device.
 
 <p>
   <img src="docs/media/onboarding.gif" width="270" alt="Recording: onboarding from the welcome screen to the skill path" />
@@ -58,20 +62,25 @@ audio is added (waiting on a text-to-speech licence decision); skipping costs no
 ### Skill path, top bar and navigation
 
 The bottom nav has four tabs. **Learn** is the skill path grouped by CEFR level and unit:
-the next lesson is a big coral star, finished lessons are indigo checks. **Practice** lists
-finished lessons to replay for hearts. **Leagues** arrive with accounts (it shows your own weekly
-XP for now). **Profile** shows your streak, XP, lessons done, starting level, an "XP this week"
+the next lesson is a big coral star, finished lessons are indigo checks. **Practice** has smart review (the exercises
+you got wrong or haven't seen for a while), the "Life in Germany" topics and every finished
+lesson to replay for hearts. **Leagues** arrive with accounts (it shows your own weekly XP for
+now). **Profile** shows your streak, XP, lessons done, starting level, an "XP this week"
 chart and settings.
 
 The top bar shows your streak, XP and hearts. The app is an installable PWA that works
 offline.
 
-| Skill path                                                                  | After Lesson 1                                                                                  | Profile                                                                        | Offline                                                                      | Page not found                                                    |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| <img src="docs/media/learn.png" width="170" alt="Skill path with Unit 1" /> | <img src="docs/media/learn-lessons.png" width="170" alt="Skill path with Lesson 1 completed" /> | <img src="docs/media/profile.png" width="170" alt="Profile tab placeholder" /> | <img src="docs/media/offline-banner.png" width="170" alt="Offline banner" /> | <img src="docs/media/not-found.png" width="170" alt="404 page" /> |
+| Skill path                                                                  | After Lesson 1                                                                                  | Practice                                                                                                                      | Leagues                                                                                                      |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| <img src="docs/media/learn.png" width="200" alt="Skill path with Unit 1" /> | <img src="docs/media/learn-lessons.png" width="200" alt="Skill path with Lesson 1 completed" /> | <img src="docs/media/practice.png" width="200" alt="Practice with Review, Life in Germany topics and Lesson 1 to practise" /> | <img src="docs/media/leagues.png" width="200" alt="Leagues: arrive with accounts, with your XP this week" /> |
+
+| Profile                                                                                                                              | Offline                                                                      | Page not found                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| <img src="docs/media/profile.png" width="200" alt="Profile with streak, XP, lessons done, start level and the XP this week chart" /> | <img src="docs/media/offline-banner.png" width="200" alt="Offline banner" /> | <img src="docs/media/not-found.png" width="200" alt="404 page" /> |
 
 <p>
-  <img src="docs/media/tabs.gif" width="220" alt="Recording: switching between Learn and Profile" />
+  <img src="docs/media/tabs.gif" width="220" alt="Recording: switching between Learn, Profile and Leagues" />
   &nbsp;&nbsp;
   <img src="docs/media/offline.gif" width="220" alt="Recording: going offline and back online" />
 </p>
@@ -107,23 +116,27 @@ offline.
   cloze content lands.
 - **German B1** (v1.1.0): planned in full: 16 units, about 80 lessons (polite requests, life
   stories, work, renting, the doctor, complaints, authorities, news, opinions). Writing has started.
-- **Accounts and sync** (v0.6.0): resumes once a hosted database is set up.
+- **Accounts and sync** (v0.6.0): built, and the hosted database is ready; switched on in
+  production after the owner's live checks.
+- **Polish v3** (v0.7.0): accepted; released right after v0.6.0.
 
 ---
 
 ## Roadmap
 
-| Version | Goal                                                   | Status                   |
-| ------- | ------------------------------------------------------ | ------------------------ |
-| v0.1.0  | MVP foundation: app shell, PWA, guest mode, onboarding | released                 |
-| v0.2.0  | First playable lesson: lesson engine, 4 exercise types | released                 |
-| v0.3.x  | German A1: 60 lessons, CEFR skill path, tip cards      | released in v0.5.0       |
-| v0.5.0  | German A2: 70 lessons, A2 checkpoint, German voice     | released                 |
-| v0.5.1  | Fill-the-gap (cloze) exercise                          | built, awaiting content  |
-| v0.5.2  | Start level choice, hearts earned by correct answers   | merged                   |
-| v0.6.0  | Accounts and sync (Supabase), profile and settings     | paused (needs hosting)   |
-| v1.0.0  | Launch polish: audio, speaking, native review          | planned                  |
-| v1.1.0  | German B1 (then B2, C1)                                | planned, writing started |
+| Version  | Goal                                                   | Status                     |
+| -------- | ------------------------------------------------------ | -------------------------- |
+| v0.1.0   | MVP foundation: app shell, PWA, guest mode, onboarding | released                   |
+| v0.2.0   | First playable lesson: lesson engine, 4 exercise types | released                   |
+| v0.3.x   | German A1: 60 lessons, CEFR skill path, tip cards      | released in v0.5.0         |
+| v0.5.0   | German A2: 70 lessons, A2 checkpoint, German voice     | released                   |
+| v0.5.1   | Fill-the-gap (cloze) exercise                          | built, awaiting content    |
+| v0.5.2   | Start level choice, hearts earned by correct answers   | merged                     |
+| v0.5.4–6 | telc B1 and Einbürgerungstest, smart review, topics    | merged (tags pending)      |
+| v0.6.0   | Accounts and sync (Supabase), profile and settings     | release PR ready           |
+| v0.7.0   | Polish v3: design system v3, WCAG AA, 200% zoom        | accepted, release PR ready |
+| v1.0.0   | Launch polish: audio, speaking, native review          | planned                    |
+| v1.1.0   | German B1 (then B2, C1)                                | planned, writing started   |
 
 Details: [`docs/product/ROADMAP.md`](docs/product/ROADMAP.md) · Live status:
 [`docs/STATUS.md`](docs/STATUS.md)
