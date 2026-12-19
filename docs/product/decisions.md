@@ -2376,3 +2376,88 @@ together._
   would claim a contrast fix that two fields don't have; the task textarea is on exam
   courses, the date field on Profile); keep `pt-0` as a gate (no learner impact). Rejected.
 - **Reversibility:** High (scheduling; two class changes).
+
+## PD-104: Next build work: v0.7.1 "Polish follow-ups" and v1.0.0 wave 1 / 2 (owner-independent first)
+
+- **Date:** 2026-12-19 (PM-018)
+- **Reason:** v0.7.0 is accepted (PM-ACC9). The v0.6.0 and v0.7.0 release PRs are drafts
+  waiting on the owner's PM-ACC8 checks, and v0.8.0 waits for accounts to be live. The team has
+  capacity. Much of v1.0.0 depends on the owner (TTS licence, native-speaker review, legal
+  text, exam licences, hosted changes), so the plan has to separate what can be built now from
+  what can't.
+- **Decision:**
+  1. **v0.7.1 "Polish follow-ups"** (small; released after v0.7.0): **FIX-024** (tabs `pt-0`
+     at every width, DES-007 decision (a); dev-platform is building it), **DES-010** (planned;
+     the designer writes it: map the remaining Tailwind default text sizes, 37 uses in 25
+     files on `b7b7379`, and arbitrary `leading-[…]` values to the type-scale tokens, and extend
+     the FIX-022 guard; the lanes implement), the task-label colour follow-up **#206** if it
+     doesn't ship in v0.7.0, and the designer's two empty DES-009 9.19 / 9.20 result cells.
+     Nothing else from v0.7.0 is open. The DES-004 popover "Completed · 15 XP" needs per-lesson
+     XP on the path (a contract change) and moves to Phase 2 with no ticket.
+  2. **v1.0.0 is planned in waves.** Wave 1 has no owner dependency and starts now: PLT-030
+     (course hiding switch), CTO-028 → PLT-033 (per-course lesson caching), CTO-029 (Lighthouse
+     in CI and baseline), PLT-023 (key-flow e2e map), CTO-030 (analytics ADR), CON-003 (microcopy
+     review), CON-004 (narrowed). Wave 2 follows from wave 1's measurements: PLT-022
+     (performance), PLT-021 (accessibility audit) and the `fix/` tickets they and CON-003
+     produce.
+  3. **Blocked, with what unblocks them:** PLT-019 analytics (CTO-030, the privacy page and a
+     hosted migration); PLT-020 terms / privacy (owner legal text); PLT-032 delete account
+     (hosted migration and PLT-020); PLT-031 offline audio, LES-016 prompt audio and the cto
+     TTS pipeline (TTS licence, PRD Q7); CON-DE-NR (native reviewer); exam course rename
+     (A7 / A8, PD-084); shareable card and topic landing pages (public URL). Each is marked
+     "blocked" in the ROADMAP with its unblocking item. No agent works on a blocked item until
+     the owner resolves it.
+  4. **Speak exercises move to Phase 2:** LES-011 and CON-DE-SPK leave v1.0.0. **This changes
+     the MVP scope:** PRD §6.1 lists "Speak (optional)" as exercise type 5, and the PRD now
+     points to this entry. Reasons: it is a new exercise type (the v0.7.0 out-of-scope list
+     already kept new types out of polish); its content needs final audio references (blocked
+     on TTS); and Chrome's speech recognition sends audio to a server, which the privacy page
+     would have to cover. The type was always optional, skippable and heart-free, so no MVP
+     metric depends on it.
+  5. **CON-004 is narrowed** to the Spanish `u1-l2-ex07` wording fix. Spanish QA stays deferred
+     (PD-030).
+  6. **Launch checklist:** `docs/product/LAUNCH-CHECKLIST.md` (pm) lists every public-launch
+     gate with its owner and status. It replaces the loose "launch gate" notes in the v1.0.0
+     table.
+- **Rationale:** the quality bars (PRD §5: Lighthouse, accessibility, offline) and the launch
+  switch can all be built and tested without the owner, so they come first. That way the
+  owner's items are the only thing between `main` and a launch. Speak would take a lane for
+  several sessions on an optional, skippable type that no MVP metric needs.
+- **Alternatives considered:** start v0.8.0 now behind the accounts flag (its tickets need
+  synced data, and the owner's checks could still change v0.6.0); build PLT-020 with placeholder
+  legal text (we must not publish invented legal text); keep LES-011 in v1.0.0 as P2 (it would
+  compete with the quality work for the same lane). Rejected.
+- **Reversibility:** High (scheduling; LES-011 can come back from Phase 2 any time).
+
+## PD-105: Offline means "your current course"; courses are hidden for launch by a build setting
+
+- **Date:** 2026-12-19 (PM-018)
+- **Reason:** the service worker precaches every lesson page of every bundled course
+  (`LESSON_ROUTES` in `src/app/_pwa/pwa-config.ts`). With the exam courses that is several
+  hundred pages on the first visit, whatever the learner chose. That works against G1 (first
+  lesson fast) and Lighthouse performance, and spends mobile data. Separately, PD-084 needs the
+  exam courses hidden at public launch, but the owner's current test deployment uses them
+  (PD-073), so hiding them in code now would take them away early.
+- **Decision:**
+  1. **Offline promise (PRD G3, made precise):** after one online visit, **every lesson of the
+     learner's current course** plays offline. Other courses are downloaded when the learner
+     switches to them, which needs a connection once. The app shell (tabs, onboarding, offline
+     page) is always available offline. CTO-028 (ADR-023) designs it, PLT-033 builds it.
+  2. **Switching course offline** is allowed (the setting changes as today), and the path shows
+     from bundled data. A lesson that isn't downloaded yet shows the existing offline state
+     with a way back to Learn, never a blank page. No new download UI for now; the pm decides
+     on one only if CTO-028's measurement shows the warm-up takes long enough to notice.
+  3. **Hiding courses for launch is a build setting**, `NEXT_PUBLIC_HIDDEN_COURSES` (PLT-030):
+     unset = today's behaviour, so merging changes nothing. The launch deployment sets it to the
+     two exam courses unless the owner clears them (LAUNCH-CHECKLIST L-3). The default course
+     can't be hidden. A device already on a hidden course keeps it, as with Spanish (PD-030).
+- **Rationale:** a promise per course is easy to explain ("your course works offline") and
+  testable, and it keeps first-visit cost proportional to what the learner uses. A build
+  setting is the same pattern as the accounts flag (PD-087), reversible in a deploy, and
+  doesn't surprise the owner on the test deployment.
+- **Alternatives considered:** keep precaching everything (cost grows with every course and B1
+  unit); precache only Unit 1 of each course (breaks the "my course works offline" promise
+  after Unit 1); hide the exam courses in the registry now (removes owner-requested courses
+  from the test deployment before launch); a runtime remote flag (needs a server or hosted
+  config, against the "no hosted changes" constraint). Rejected.
+- **Reversibility:** High (cache rules and a build variable).
