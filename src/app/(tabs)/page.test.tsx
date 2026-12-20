@@ -113,10 +113,11 @@ describe("LearnPage (PLT-009, layout DES-004-FU FU-1)", () => {
     const bar = screen.getByTestId("top-bar");
     expectBefore(h1s[0]!, bar);
     expectBefore(bar, screen.getByTestId("skill-path"));
-    // Sticky, full-bleed and flush with the top (cancels main's px-4 pt-6).
-    expect(bar).toHaveClass("sticky", "top-0", "z-10", "-mx-4", "-mt-6");
-    // DES-009: static, flush with main's (zero) top padding at 200 % zoom.
-    expect(bar).toHaveClass("max-[239px]:static", "max-[239px]:mt-0");
+    // Sticky and full-bleed (cancels main's px-4); main has no top padding (DES-007 (a)).
+    expect(bar).toHaveClass("sticky", "top-0", "z-10", "-mx-4");
+    expect(bar).not.toHaveClass("-mt-6");
+    // DES-009: static at 200 % zoom.
+    expect(bar).toHaveClass("max-[239px]:static");
     const path = mocks.calls.filter((c) => c.name === "skill-path").at(-1)!;
     expect(path.props.className).toBe("px-0 pt-0");
     // PD-098: streak message and ring live in the Today popover, not on the page.

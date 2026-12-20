@@ -47,6 +47,9 @@ describe("app shell", () => {
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(main).not.toContainElement(nav);
     expect(main.className).toContain("env(safe-area-inset-bottom)");
+    // DES-007 (a): no top padding on the tabs, so the header row starts at y = 0.
+    expect(main).toHaveClass("pt-0");
+    expect(main).not.toHaveClass("pt-6");
 
     // PLT-009 / DES-004-FU: top bar (hearts, level chip, Today button), then the skill
     // path, then the bottom nav in the Tab order. PLT-027's "Set a goal date" link is in

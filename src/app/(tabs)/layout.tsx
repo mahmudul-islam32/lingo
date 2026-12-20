@@ -19,8 +19,9 @@ export default function TabsLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <>
       <OfflineBanner />
-      {/* DES-009: no top padding under 240 px (200 % zoom), so no space is lost. */}
-      <Main className={cn(BOTTOM_NAV_CLEARANCE_CLASS, "max-[239px]:pt-0")}>
+      {/* DES-007 (a): no top padding, so every tab's 56 px header row (Learn's top bar,
+          the `PageHeader` of the others) starts at y = 0 as in the v3 mock-ups. */}
+      <Main className={cn("pt-0", BOTTOM_NAV_CLEARANCE_CLASS)}>
         <OnboardingGate require="onboarded">{children}</OnboardingGate>
       </Main>
       <BottomNav />
