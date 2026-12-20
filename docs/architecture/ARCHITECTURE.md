@@ -331,7 +331,12 @@ split words; speech (`foldDiacritics`) folds umlauts and ß → ss. Speech local
 ## 10. PWA and service worker
 
 - **Serwist** (`@serwist/next`) generates the service worker at build time.
-  - Precache: app shell, route chunks, course + lesson chunks, icons, `manifest.webmanifest`.
+  - Precache (build time): **shell only** (ADR-023): shell routes, `/offline`, app JS/CSS
+    chunks, icons, `manifest.webmanifest`. No `/lesson/*` page, lesson chunk or course image.
+  - Lessons: one runtime cache per course and version, `lessons-<courseId>-v<version>`,
+    warmed by the service worker from a build-emitted course cache manifest after
+    onboarding, after a course switch and on app start when missing (ADR-023 §2–§4). The
+    active course works fully offline after one online visit (PD-105).
   - Runtime: audio `/audio/**` CacheFirst (cache `audio-v<course.version>`, max 300
     entries); Supabase requests NetworkOnly (sync handles retries, not the SW).
   - Navigation fallback: `/offline` page for routes not precached.
@@ -380,20 +385,22 @@ with a fake. Time is injected (`now`) instead of using fake timers where possibl
 
 ## 13. Performance budget
 
-Measured on a mobile profile (Lighthouse, Moto G-class, slow 4G). CI enforcement comes
+Measured on a mobile profile (Lighthouse, Moto G-class, slow 4G). Precache sizes:
+`node scripts/measure-precache.mjs` after `npm run build` (CTO-028). CI enforcement comes
 with the PWA ticket; until then the cto checks it in review.
 
-| Metric                                       | Budget                          |
-| -------------------------------------------- | ------------------------------- |
-| Lighthouse Performance / Accessibility / PWA | ≥ 90 / ≥ 95 / installable       |
-| LCP                                          | ≤ 2.5 s                         |
-| INP                                          | ≤ 200 ms                        |
-| CLS                                          | ≤ 0.1                           |
-| First-load JS per route (gzip)               | ≤ 170 KB                        |
-| One lesson JSON chunk (gzip)                 | ≤ 15 KB                         |
-| One audio clip                               | ≤ 50 KB                         |
-| Total precache (shell + Unit 1 content)      | ≤ 3 MB, audio cached at runtime |
-| Time from "Check" to feedback                | < 100 ms (pure, synchronous)    |
+| Metric                                       | Budget                                           |
+| -------------------------------------------- | ------------------------------------------------ |
+| Lighthouse Performance / Accessibility / PWA | ≥ 90 / ≥ 95 / installable                        |
+| LCP                                          | ≤ 2.5 s                                          |
+| INP                                          | ≤ 200 ms                                         |
+| CLS                                          | ≤ 0.1                                            |
+| First-load JS per route (gzip)               | ≤ 170 KB                                         |
+| One lesson JSON chunk (gzip)                 | ≤ 15 KB                                          |
+| One audio clip                               | ≤ 50 KB                                          |
+| Build-time precache (shell only, ADR-023)    | ≤ 1.0 MB gzip (measured 0.63 MB at `3e6892c`)    |
+| One course's runtime lesson cache (ADR-023)  | ≤ 4.0 MB gzip (largest: `telc-b1-en-de` 3.50 MB) |
+| Time from "Check" to feedback                | < 100 ms (pure, synchronous)                     |
 
 Rules of thumb: CSS motion tokens first; Framer Motion (`motion` package, ADR-022) only via
 `LazyMotion` + `m` components; respect
