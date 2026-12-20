@@ -893,6 +893,7 @@ all are P1 for the milestone):
 | FIX-024 | Tab pages start their header row at y = 0 at every width (DES-007 decision (a), PD-103 #2); Learn bar loses `-mt-6`, first disc stays 338 px | dev-platform | DES-005 (2), DES-004-FU | **in progress** (ticket written 2026-12-19) |
 | DES-010 (planned) | Type scale, pass 2: map the remaining Tailwind default sizes (`text-xs` … `text-3xl`, 37 uses in 25 files on `b7b7379`) and arbitrary `leading-[…]` values to tokens; extend the FIX-022 guard; parts per lane like FIX-022 | designer writes the spec and the guard; dev-gamification / dev-platform implement | FIX-022 | **planned**: the designer writes `docs/design/tickets/DES-010.md` |
 | #206 | Exam task "Cover these points" label colour (designer follow-up of FIX-023) | dev-gamification | FIX-023 | ships in v0.7.0 if it merges before the release PR, else here |
+| FIX-025 | Flaky e2e: `exam-courses.spec.ts` Einbürgerungstest onboarding test lands on Learn after Kompass (3 of 6 on desktop-chrome, `main`); wait for the result save before navigating, and fix the app if it can redirect before the save. P2 | dev-gamification (dev-platform if `LessonScreen` changes) | — | **open** (ticket written 2026-12-20) |
 | — | DES-009 9.19 / 9.20 summary-table result cells (both sections say PASS) | designer | — | record only |
 
 ---
