@@ -99,7 +99,7 @@ export function OptionCard({
           className={cn(
             // Long single words ("Einbürgerungstest") break instead of overflowing.
             "font-bold wrap-break-word hyphens-auto",
-            layout === "tile" ? "mt-auto font-display text-xl" : "text-body-lg",
+            layout === "tile" ? "mt-auto font-display text-heading" : "text-body-lg",
           )}
         >
           {title}

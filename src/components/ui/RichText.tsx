@@ -35,7 +35,7 @@ export function RichText({ text, lang, className }: RichTextProps) {
       {blocks.map((block, i) => {
         if (block.kind === "heading") {
           return (
-            <h3 key={i} className="font-display text-lg leading-snug font-bold">
+            <h3 key={i} className="font-display text-body-lg font-bold">
               {inline(block.inline)}
             </h3>
           );
