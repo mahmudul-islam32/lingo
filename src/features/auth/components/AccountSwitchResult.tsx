@@ -43,11 +43,7 @@ export function AccountSwitchResult({
     <div className="flex flex-col items-center gap-5 pb-10 text-center">
       <Lumi pose={saved ? "celebrating" : "idle"} size="md" />
       <div role={saved ? "status" : "alert"}>
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="font-display text-2xl font-extrabold tracking-[-0.02em] outline-none"
-        >
+        <h1 ref={headingRef} tabIndex={-1} className="font-display text-title outline-none">
           {text}
         </h1>
       </div>

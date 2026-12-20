@@ -61,7 +61,7 @@ export function ResetPasswordScreen({ load }: ResetPasswordScreenProps) {
           <h2
             ref={sentRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold outline-none [overflow-wrap:anywhere]"
+            className="font-display text-heading outline-none [overflow-wrap:anywhere]"
           >
             {resetSentText(sentTo)}
           </h2>

@@ -287,7 +287,7 @@ export function GoalDateRow({ computePlan }: GoalDateRowProps) {
               aria-describedby={error ? errorId : undefined}
               // FIX-023 (WCAG 1.4.11): the same outline states as the shared `TextField`.
               className={cn(
-                "min-h-12 w-full min-w-0 rounded-control border-2 bg-surface px-3 text-base text-fg",
+                "min-h-12 w-full min-w-0 rounded-control border-2 bg-surface px-3 text-body-lg text-fg",
                 "focus-visible:ring-3 focus-visible:outline-hidden",
                 "motion-safe:transition-[border-color,box-shadow] motion-safe:duration-(--duration-fast)",
                 error

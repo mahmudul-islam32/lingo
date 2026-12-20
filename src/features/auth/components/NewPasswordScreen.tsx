@@ -74,7 +74,7 @@ export function NewPasswordScreen({ load, onChanged }: NewPasswordScreenProps) {
     return (
       <div className="flex flex-col items-center gap-4 pb-10 text-center">
         <Lumi pose="happy" size="md" />
-        <p role="status" className="font-display text-2xl font-bold">
+        <p role="status" className="font-display text-heading">
           {AUTH_COPY.passwordChanged}
         </p>
       </div>

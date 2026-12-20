@@ -83,7 +83,7 @@ export function AccountSwitchOverlay() {
       className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-canvas px-6 text-center outline-none"
     >
       <Lumi pose="happy" size="md" />
-      <p role="status" className="font-display text-2xl font-bold">
+      <p role="status" className="font-display text-heading">
         {phase === "saving" ? AUTH_COPY.savingProgress : AUTH_COPY.loadingProgress}
       </p>
     </div>,

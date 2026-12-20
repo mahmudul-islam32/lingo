@@ -65,11 +65,7 @@ export function CheckInbox({ email }: { email: string }) {
   return (
     <div className="flex flex-col items-center gap-4 pb-10 text-center">
       <Lumi pose="happy" size="md" />
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="font-display text-3xl font-extrabold tracking-[-0.02em] outline-none"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="font-display text-title outline-none">
         {AUTH_COPY.checkInboxTitle}
       </h1>
       <p role="status" className="break-words text-fg-muted [overflow-wrap:anywhere]">

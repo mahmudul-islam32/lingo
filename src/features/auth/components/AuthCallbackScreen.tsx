@@ -109,7 +109,7 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
     return (
       <div className="flex flex-col items-center gap-4 pb-10 text-center">
         <Lumi pose="ember" size="md" />
-        <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em]">
+        <h1 className="font-display text-title">
           {failure === "network" ? "No connection" : "Link expired"}
         </h1>
         <p role="alert">{AUTH_ERROR_MESSAGES[failure]}</p>
@@ -132,7 +132,7 @@ export function AuthCallbackScreen({ load }: AuthCallbackScreenProps) {
   return (
     <div className="flex flex-col items-center gap-4 pb-10 text-center">
       <Lumi pose="happy" size="md" />
-      <p role="status" className="font-display text-2xl font-bold">
+      <p role="status" className="font-display text-heading">
         {AUTH_COPY.signingIn}
       </p>
     </div>

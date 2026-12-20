@@ -96,10 +96,10 @@ export function InstallCard({
     >
       <Lumi pose="happy" size="sm" />
       <div className="min-w-0 flex-1">
-        <h2 id={titleId} className="font-display text-lg leading-tight font-extrabold">
+        <h2 id={titleId} className="font-display text-body-lg font-extrabold">
           {INSTALL_TITLE}
         </h2>
-        <p id={bodyId} className="mt-1 text-sm text-fg-muted">
+        <p id={bodyId} className="mt-1 text-body text-fg-muted">
           {mode === "prompt" ? INSTALL_BODY : `${IOS_STEPS}.`}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">

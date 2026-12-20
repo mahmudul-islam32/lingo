@@ -52,7 +52,7 @@ export function OfflineBanner() {
         <div className="mx-auto w-full max-w-md px-4 pt-3 motion-safe:animate-fade-in">
           <p
             className={cn(
-              "flex items-center gap-2 rounded-control border-2 px-3.5 py-2 text-sm font-bold",
+              "flex items-center gap-2 rounded-control border-2 px-3.5 py-2 text-body font-bold",
               mode === "offline"
                 ? "border-accent-soft bg-accent-tint text-accent-fg shadow-[0_3px_0_var(--color-accent-soft)]"
                 : "border-success-border bg-success-soft text-success-fg shadow-[0_3px_0_var(--color-success-border)]",
