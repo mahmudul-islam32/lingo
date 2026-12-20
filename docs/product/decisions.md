@@ -2461,3 +2461,21 @@ together._
   from the test deployment before launch); a runtime remote flag (needs a server or hosted
   config, against the "no hosted changes" constraint). Rejected.
 - **Reversibility:** High (cache rules and a build variable).
+
+## PD-106: Topics' header follows the tabs layout (FIX-024 AC 4 amended)
+
+- **Date:** 2026-12-20
+- **Reason:** FIX-024 AC 4 said `/topics` and `/review` stay unchanged, on the assumption that
+  neither is a `(tabs)` route. `/topics` is in `src/app/(tabs)/topics`, so removing the tabs'
+  top padding also moved its header to y = 0 (title top 38 → about 14 px). The designer reviewed
+  FIX-024 as merge-ready (DES-007 F24.1–F24.6) and accepted this as the look: Topics now
+  matches Review, which already starts at the top.
+- **Decision:** FIX-024 AC 4 reads "Review unchanged; Topics follows the tabs" (header row at
+  y = 0 at 375 × 812, no horizontal scroll at 188 × 406). This is a design call (PD-093: the
+  designer decides how it looks). No behaviour or copy changes. PD-103 #2 and PD-104 are
+  otherwise unchanged.
+- **Rationale:** the AC was wrong about where the route lives, and the result is more
+  consistent: both sub-pages now start their header at the top like every tab.
+- **Alternatives considered:** keep the 24 px padding on Topics only (a one-off exception that
+  makes Topics the only page with a gap above its title). Rejected.
+- **Reversibility:** High (one layout class).
