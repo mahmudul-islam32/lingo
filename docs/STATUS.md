@@ -1,6 +1,6 @@
 # Project status
 
-**Last update:** 2026-12-19 ~01:20 Europe/Berlin (scheduled 01:00 run)
+**Last update:** 2026-12-20 ~01:15 Europe/Berlin (scheduled 01:00 run)
 **Version on `main`:** **0.5.6** (#145: Life in Germany topics) · **Course:** German A1 + A2 on `main`;
 B1 Units 1–13 written (unmerged by plan, PD-063) · **Current milestone:** v0.7.0 "Polish v3" (PD-092),
 in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
@@ -18,16 +18,21 @@ in parallel with v0.6.0 "Accounts on" (PD-089, PD-091, PD-094)
   SettingsRow on ListRow (#162, #165), PM-015 and PM-016 decisions PD-092…PD-099 (#153, #164) merged.
 
 ## Handoff
-Updated 2026-12-19 01:20 Europe/Berlin. Since 12-18: #205, #206, #202, #207, #208 merged (main
-b7b7379). **v0.7.0 accepted** (PM-ACC9 final). Release PRs are drafts: #210 v0.6.0 merges first
-after the owner's PM-ACC8 checks, then #209 v0.7.0 is updated and merged (PD-092 #1). No tags by
-agents. Resume in this order (designer PASS + green CI before every merge, PD-093):
-1. **cto:** #211 README/screenshot refresh for design v3 (orchestrator) → this STATUS PR.
-2. **v0.7.1:** DES-007 tabs `pt-0` at 375 px (dev-platform, `feature/des-007-tabs-pt0`) →
-   designer PASS → cto merges.
-3. **pm:** v0.7.1 scope and v1.0.0 groundwork tickets that don't depend on the owner.
-4. Older items: B1 Wave 4 (after v1.0.0, PD-063), marketing kit refresh for design v3,
-   v0.8.0 tickets once accounts are live.
+Updated 2026-12-20 01:15 Europe/Berlin. Since 12-19: #211 README/screenshots for design v3, #212
+STATUS merged (main 51bf72f). v0.7.0 accepted; release PRs stay drafts: #210 v0.6.0 first after
+the owner's PM-ACC8 checks, then #209 v0.7.0 (PD-092 #1). No tags by agents. The pm planned
+v0.7.1 and v1.0.0 wave 1 (PM-018, PD-104, PD-105, `LAUNCH-CHECKLIST.md`). Resume in this order
+(designer PASS + green CI before every merge, PD-093):
+1. **cto merge queue:** #213 PM-018 plan → #214 DES-010 spec → this STATUS PR.
+2. **v0.7.1:** FIX-024 tabs header at y = 0 (`feature/des-007-tabs-pt0` 4647dda, designer review
+   pending) · DES-010 type scale pass 2: part A dev-gamification (`fix/des-010-a-type-tokens`),
+   part B dev-platform (`fix/des-010-b-type-tokens`), part C designer (`fix/des-010-c-ui-tokens`),
+   part D guard extension (designer, after A and B are on `main`).
+3. **v1.0.0 wave 1:** CTO-028 precache measurement + ADR-023, CTO-029 Lighthouse CI, CTO-030
+   analytics ADR (cto); PLT-030 hidden courses, then PLT-023 launch-flow e2e map, PLT-033 per-course
+   precache after CTO-028 (dev-platform); CON-003 and CON-004 (pm).
+4. Blocked on the owner: PM-ACC8 live checks, legal text (PLT-020), TTS licence, native reviewer,
+   exam course names (A7/A8), public URL. Speak moved to Phase 2 (PD-104; owner may reverse).
 
 ## Blockers
 - Usage limits end most runs after about an hour; agents are resumed after each reset.
@@ -52,6 +57,9 @@ agents. Resume in this order (designer PASS + green CI before every merge, PD-09
 - Native-speaker review of German content; TTS provider licence (PRD Q7).
 
 ## Run log
+
+- **2026-12-19 01:15** — #211, #212 merged; pm planned v0.7.1 and v1.0.0 wave 1 (#213); designer wrote
+  DES-010 (#214); FIX-024 built; DES-010 parts started; all agents hit the usage limit.
 
 - **2026-12-18 01:15** — #205–#208 merged; pm: v0.7.0 READY; cto prepared draft release PRs #210
   (v0.6.0) and #209 (v0.7.0); README and screenshots refreshed (#211); agents hit the usage limit.
