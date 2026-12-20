@@ -1,6 +1,10 @@
 # Polyglow Roadmap
 
-**Owner:** pm · **Last updated:** 2026-12-18 (PM-ACC9 closed on `main` `956a24e`: guard test
+**Owner:** pm · **Last updated:** 2026-12-19 (PM-018: v0.7.1 "Polish follow-ups" planned
+(FIX-024, DES-010 planned, #206); v1.0.0 split into wave 1 (PLT-030, CTO-028, CTO-029,
+PLT-023, CTO-030, CON-003, CON-004, PLT-033), wave 2 (PLT-022, PLT-021) and a blocked list
+with what unblocks each; speak exercises to Phase 2; `LAUNCH-CHECKLIST.md` added; PD-104,
+PD-105). Before that 2026-12-18 (PM-ACC9 closed on `main` `956a24e`: guard test
 #200 and FIX-023 #203 / #204 accepted, M2 met; **v0.7.0 ready for release**, tagged after
 v0.6.0). Before that 2026-12-16 (PM-ACC9 re-run on `main` at `5681a21`: DES-005
 (2), DES-006 onboarding, FIX-021 and FIX-022 accepted, M1 and M4 met; M2 not met → FIX-023;
@@ -879,6 +883,20 @@ all are P1 for the milestone):
 
 ---
 
+## v0.7.1 — Polish follow-ups (planned 2026-12-19, PM-018, PD-104)
+
+**Goal:** close the small items v0.7.0 deferred, with no behaviour change. Released after
+`v0.7.0`. Accepted under PD-093 (designer PASS + pm AC check); a short PM-ACC10 covers it.
+
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| FIX-024 | Tab pages start their header row at y = 0 at every width (DES-007 decision (a), PD-103 #2); Learn bar loses `-mt-6`, first disc stays 338 px | dev-platform | DES-005 (2), DES-004-FU | **in progress** (ticket written 2026-12-19) |
+| DES-010 (planned) | Type scale, pass 2: map the remaining Tailwind default sizes (`text-xs` … `text-3xl`, 37 uses in 25 files on `b7b7379`) and arbitrary `leading-[…]` values to tokens; extend the FIX-022 guard; parts per lane like FIX-022 | designer writes the spec and the guard; dev-gamification / dev-platform implement | FIX-022 | **planned**: the designer writes `docs/design/tickets/DES-010.md` |
+| #206 | Exam task "Cover these points" label colour (designer follow-up of FIX-023) | dev-gamification | FIX-023 | ships in v0.7.0 if it merges before the release PR, else here |
+| — | DES-009 9.19 / 9.20 summary-table result cells (both sections say PASS) | designer | — | record only |
+
+---
+
 ## v0.8.0 — Habit protection (planned, PD-071; renumbered from v0.7.0 by PD-092)
 
 **Goal:** fewer broken streaks. Optional daily reminder (Web Push, opt-in, learner-chosen
@@ -889,35 +907,63 @@ written when v0.6.0 is released (accounts live), so the freeze inventory syncs f
 
 ---
 
-## v1.0.0 — MVP launch polish (planned)
+## v1.0.0 — MVP launch polish (planned; wave 1 tickets written 2026-12-19, PM-018, PD-104, PD-105)
 
 **Goal:** meet the PRD quality bars (Lighthouse PWA pass, Performance ≥ 90, Accessibility
-≥ 95), measure the success metrics, and cover the key flows with e2e tests.
+≥ 95), measure the success metrics, and cover the key flows with e2e tests. The public-launch
+gates, including the owner's items, are tracked in `docs/product/LAUNCH-CHECKLIST.md`.
+
+**Status (2026-12-19):** wave 1 is ready to build and has no owner dependency. Wave 2 starts from
+wave 1's measurements. Items marked **blocked** wait on the owner or a hosted change (PD-104
+#3); no agent works on them.
+
+**Wave 1: ready to build now (no owner dependency)**
+
+| Order | ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | PLT-030 | Launch switch `NEXT_PUBLIC_HIDDEN_COURSES` (unset = today; set at launch for the exam courses, PD-084, PD-105 #3) | dev-platform (cto reviews the registry) | — | **ready** |
+| 1 | CTO-028 | Measure the precache; ADR-023 per-course lesson caching; §10 / §13 budgets | cto | — | **ready** |
+| 1 | CTO-029 | Lighthouse in CI (mobile, 5 routes), baseline recorded, warnings until wave 2 passes | cto | — | **ready** |
+| 2 | PLT-023 | Key-flow e2e coverage map + the missing launch flows | dev-platform | — | **ready** |
+| 2 | CTO-030 | Analytics ADR-024: cookieless, consent-based, first-party; events per PRD metric (unblocks PLT-019's design, not its build) | cto | — | **ready** |
+| 2 | CON-003 | UI microcopy review (empty, error, offline, feedback); produces `fix/` tickets per lane | pm | — | **ready** |
+| 2 | CON-004 | Spanish `u1-l2-ex07` prompt wording (narrowed, PD-104 #5) | pm | — | **ready** |
+| 3 | PLT-033 | Cache only the active course's lessons; every lesson of it offline (PD-105 #1, #2) | dev-platform | CTO-028; after PLT-030 | **ready** (after CTO-028) |
+
+**Wave 2: after wave 1's measurements**
+
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| PLT-022 | Performance budget: Lighthouse mobile ≥ 90 on the CTO-029 routes; findings in other lanes → `fix/` | dev-platform (+ `fix/` per lane) | CTO-029, PLT-033 | **ready** (after its deps) |
+| PLT-021 | Accessibility audit: Lighthouse ≥ 95, axe on every route, keyboard-only flows, screen-reader checks, 1.4.12 text spacing; storage notice fixed | dev-platform (+ designer, `fix/` per lane) | CTO-029 | **ready** (after CTO-029) |
+| (fix/ tickets) | From CON-003, PLT-021 and PLT-022, written by the pm as findings arrive | per lane | — | planned |
+
+**Blocked (owner or hosted change; PD-104 #3)**
+
+| ID | Title | Owner | Unblocked by |
+|---|---|---|---|
+| PLT-019 | Analytics events for the PRD success metrics, with consent | dev-platform | CTO-030 (ADR) **and** PLT-020 privacy text **and** a hosted migration (LAUNCH-CHECKLIST L-12) |
+| PLT-020 | Terms and privacy pages, 13+ notice, Impressum | dev-platform | owner's legal text (marketing A2, L-4) |
+| PLT-032 | Delete my account (server data and device data) | dev-platform (RPC / policy with the cto) | hosted migration + PLT-020 (L-5) |
+| PLT-031 | Offline caching of German audio (moved from PLT-015, PD-087; lesson-page caching is now PLT-033) | dev-platform | TTS licence (PRD Q7) |
+| LES-016 (planned) | Play prompt audio on MC and `to_known` word banks (PD-055) | dev-gamification | TTS licence |
+| CTO-(tbd) | TTS audio pipeline; recorded `de-DE` audio (marketing proposal #3, PD-071) | cto | TTS licence |
+| CON-DE-NR | Native-speaker review of A1 + A2 fixed (blocking for launch, PD-038). Prep scripts (lexical token scan, word-bank permutation check, PM-ACC3) may run before the reviewer starts | pm | owner's reviewer (L-7) |
+| CON-(tbd) (conditional) | Rename the exam-prep courses + "not affiliated" line, only if A7 is cleared and A8 doesn't allow the names (PD-084) | pm | owner A7 / A8 |
+| (planned) | Shareable level and streak card (Web Share API; "finished the A1 path", never "certified") (PD-071) | tbd | public URL (L-2) |
+| (planned) | Public "Life in Germany" topic landing pages from marketing copy (PD-071) | dev-platform | public URL and domain (L-2) |
+
+**Earlier rows of this milestone (history; superseded or moved)**
 
 | ID | Title | Owner |
 |---|---|---|
-| LES-011 | Speak exercise (optional, skippable, never costs a heart; P2) | dev-gamification |
+| ~~LES-011~~ | Speak exercise (optional, skippable, never costs a heart): **moved to Phase 2** (PD-104 #4) | dev-gamification |
 | ~~LES-012~~ | Sound effects: **pulled forward at the owner's request** (PD-074) | dev-lessons |
 | ~~LES-013~~ | Lesson tip card: **moved to v0.5.0 as P1** (PD-050) | dev-lessons |
-| LES-016 (planned) | Play prompt audio on multiple choice and `to_known` word banks (PD-055, with the TTS pipeline) | dev-gamification |
 | ~~FIX-005~~ | Lumi ember on the lesson error and audio-unavailable states: **moved to v0.7.0** (PD-092) | dev-gamification |
-| PLT-019 | Analytics events for the PRD success metrics | dev-platform |
-| PLT-020 | Draft terms and privacy pages, 13+ notice | dev-platform |
-| PLT-021 | Accessibility audit (findings become `fix/` tickets per owner). Inputs from the v0.2.0 review: is "Exercise 1 of N" announced on the first exercise (LES-002 AC13 note)? The storage notice uses non-token colours and a text "Dismiss" button (PLT-003 note) | dev-platform |
-| PLT-022 | Performance budget and Lighthouse mobile ≥ 90 | dev-platform |
-| PLT-023 | E2E suite: guest first lesson, offline → sync, sign-up migration, out of hearts. Input from PM-ACC6: assert the first Practice lesson card starts above the fold with the Review card "due" (GAM-015 AC 14) | dev-platform |
-| PLT-031 (planned) | Offline caching of all A1 + A2 German lessons and their audio (moved from PLT-015, PD-087); with the TTS pipeline, since German audio files don't exist yet | dev-platform |
-| PLT-032 (planned) | **Launch gate:** delete my account (Profile → Account, confirms, removes server data and the device data), with the privacy page PLT-020 (PD-087) | dev-platform (RPC / policy with the cto) |
-| PLT-030 (planned) | **Launch gate:** set `telc-b1-en-de` and `einbuergerung-en-de` to `hidden` in the course registry before the public URL goes live, unless the owner has cleared licence (A7) and names (A8) for that course; devices already on them keep them (as en-es, PD-030). Trigger: public URL scheduled (PD-084) | dev-platform (registry with the cto) |
-| CON-(tbd) (planned, conditional) | Rename the exam-prep courses ("German B1 Intensive", "Life in Germany: Citizenship Questions") and add the "not affiliated" line, only if A7 is cleared and A8 doesn't allow the exam names (PD-084) | pm |
-| CON-004 | Spanish Unit 1 QA, speak exercises, final audio references. **Deferred** while Spanish is hidden (PD-030); only the `u1-l2-ex07` wording fix stays, as a small content fix | pm |
-| CON-DE-SPK | German A1–A2 speak exercises and final `de-DE` audio references (with LES-011) | pm |
-| CON-DE-NR | Native-speaker review of A1 + A2 fixed (blocking for launch, PD-038). Prep: the A2 QA's scripted follow-ups (lexical token scan, word-bank permutation check) run before the reviewer starts (PM-ACC3) | pm |
-| CON-003 | UI microcopy review (kind feedback, empty/error states) | pm |
-| CTO-(tbd) | E2E in CI, TTS audio pipeline (waits on owner for the TTS licence, PRD Q7), release. Recorded `de-DE` audio for every listen exercise is marketing proposal #3 (PD-071) | cto |
-| (planned) | Shareable level and streak card (Web Share API, Lumi, level, streak, app URL; "finished the A1 path", never "certified"). Trigger: public URL (PD-071) | tbd when written |
-| (planned) | Public "Life in Germany" topic landing pages from marketing copy. Trigger: public URL and domain (PD-071) | dev-platform |
-| (note) | Cookieless, consent-based analytics: cto technical note before PLT-019 (PD-071) | cto |
+| ~~CON-DE-SPK~~ | German A1–A2 speak exercises and final `de-DE` audio references: **moved to Phase 2** with LES-011 (PD-104 #4) | pm |
+| ~~CON-004 (old scope)~~ | Spanish Unit 1 QA, speak exercises, final audio: **narrowed** to the `u1-l2-ex07` wording fix (PD-104 #5); the rest stays deferred (PD-030) | pm |
+| (note) | PLT-019 … PLT-023, PLT-030 … PLT-032, CON-003, CON-DE-NR, the exam rename, the TTS pipeline, the shareable card and the landing pages moved into the wave and "Blocked" tables above (PD-104). The cto's "cookieless analytics note" is CTO-030. "E2E in CI" is done (ARCHITECTURE §12) | — |
 
 ---
 
@@ -938,6 +984,10 @@ Ordered by expected impact on the PRD goals (G2 retention first):
    English options; needs a contract `direction` field, PD-019), typed translation with
    diacritic tolerance, tap-to-hear word tiles
 9. Mascot animations and reactions across the lesson flow
+9a. **Speak exercise** (LES-011) with German speak content (CON-DE-SPK) and final audio
+    references: moved from v1.0.0 by PD-104 #4. Trigger: TTS licence (PRD Q7) and the privacy
+    page covering speech recognition. Also here: the done-node popover "Completed · 15 XP",
+    which needs per-lesson XP on the path (contract change; DES-004 decision 4)
 10. Apple sign-in
 11. Mock level checkpoint (timed, can-do report). **Deferred** (PD-071); trigger: B1 merged
     and a go decision on paid plans
