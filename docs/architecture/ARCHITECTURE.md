@@ -375,13 +375,26 @@ lcov reports to `/coverage`; thresholds are not enforced yet. CI runs two jobs o
 builds the app, installs Chromium with `npx playwright install --with-deps chromium` and runs
 `npm run test:e2e` against `next start`.
 
+A third job, **"Lighthouse (warn-only)"** (CTO-029), builds the app and runs `npm run lighthouse`
+(`playwright.lighthouse.config.ts`, `tests/lighthouse/`): Lighthouse 12, mobile preset, median
+of 3 runs on `/onboarding` (fresh), and on `/`, `/lesson/<first en-de lesson>`, `/practice` and
+`/profile` for a guest seeded with the e2e onboarding helper. It reports Performance,
+Accessibility and Best Practices, installability (Chromium's `Page.getInstallabilityErrors`,
+since Lighthouse 12 has no PWA category), LCP, CLS, TBT and script transfer bytes in the job
+summary and the `lighthouse-results` artifact. It never calls a third party and needs no LHCI
+server. Scores below the PRD bars are warnings; they become errors when PLT-022 and PLT-021
+are accepted (the JS budget too, via `LH_JS_BUDGET_ENFORCED=1`).
+
 Supabase is never called in unit tests; repositories take a client that tests replace
 with a fake. Time is injected (`now`) instead of using fake timers where possible.
 
 ## 13. Performance budget
 
-Measured on a mobile profile (Lighthouse, Moto G-class, slow 4G). CI enforcement comes
-with the PWA ticket; until then the cto checks it in review.
+Measured on a mobile profile (Lighthouse, Moto G-class, slow 4G) by the CI job "Lighthouse
+(warn-only)" (CTO-029, §12). Baseline: recorded in CTO-029's review from the first run on
+`main`. In a local smoke run (container CPU, not comparable) every route was above the JS
+budget (344–594 KB gzip script transfer); that is a PLT-022 finding, so the JS budget
+starts as a warning.
 
 | Metric                                       | Budget                          |
 | -------------------------------------------- | ------------------------------- |
