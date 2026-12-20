@@ -414,7 +414,7 @@ const LevelSection = memo(function LevelSection({
               completed"); shown reversed, the progress as the eyebrow (GAM-012 AC5).
             */}
               <span className="flex min-w-0 flex-1 flex-col-reverse">
-                <span className="font-display text-xl leading-tight font-extrabold break-words">
+                <span className="font-display text-heading font-extrabold break-words">
                   {level.title}
                 </span>
                 <span className="sr-only">,</span>{" "}
@@ -503,7 +503,7 @@ function ComingSoonLevel({ section, idPrefix, withLumi }: ComingSoonLevelProps) 
     >
       {withLumi && <Lumi pose="idle" size="sm" />}
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-        <h2 id={headingId} className="font-display text-lg font-bold wrap-anywhere text-fg">
+        <h2 id={headingId} className="font-display text-body-lg font-bold wrap-anywhere text-fg">
           {level.title}
         </h2>
         <p className="eyebrow text-fg-muted">{COMING_SOON_TEXT}</p>

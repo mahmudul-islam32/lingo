@@ -12,7 +12,7 @@ export function SkillPathError({ onRetry }: SkillPathErrorProps) {
       {/* GAM-012 UX notes: the error state as a Card with "Try again". */}
       <Card padding="lg" className="flex flex-col items-center gap-4 text-center">
         <Lumi pose="ember" size="sm" />
-        <p role="alert" className="font-display text-lg font-bold text-fg">
+        <p role="alert" className="font-display text-heading text-fg">
           {COURSE_ERROR_TEXT}
         </p>
         <Button variant="primary" size="lg" onClick={onRetry}>

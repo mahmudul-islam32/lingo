@@ -36,7 +36,7 @@ export function ChoiceExercise({
           tabIndex={0}
         >
           {exercise.title && (
-            <p lang={learningLanguage} className="font-display text-lg font-bold text-fg">
+            <p lang={learningLanguage} className="font-display text-body-lg font-bold text-fg">
               {exercise.title}
             </p>
           )}

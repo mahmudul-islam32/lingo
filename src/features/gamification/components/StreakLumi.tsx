@@ -12,7 +12,7 @@ export interface StreakLumiProps extends UseProgressOptions {
   className?: string;
 }
 
-/** Same box for the message and its skeleton: two lines of `text-base` (AC6, AC8). */
+/** Same box for the message and its skeleton: two lines of `text-body` (AC6, AC8). */
 /** `basis-32` + the row's `flex-wrap`: under 200 % zoom the text drops below Lumi. */
 const MESSAGE_BOX = "min-w-0 flex-1 basis-32 min-h-12";
 
@@ -31,7 +31,7 @@ export function StreakLumi({ courseId, className, ...options }: StreakLumiProps)
     <div className={cn("flex flex-wrap items-center gap-3", className)} data-testid="streak-lumi">
       <Lumi pose={pose} size="md" />
       {ready && (
-        <p className={cn(MESSAGE_BOX, "text-base text-fg line-clamp-2")}>
+        <p className={cn(MESSAGE_BOX, "text-body text-fg line-clamp-2")}>
           {streakMessage(streakStatus, streak.current)}
         </p>
       )}

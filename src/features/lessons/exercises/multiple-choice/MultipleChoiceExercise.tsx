@@ -176,7 +176,7 @@ export function MultipleChoiceExercise({
                   // Grid: a wrapped second line stays below the corner badge and marker
                   // (10 px inset + 28 px); one line still centres in the 112 px tile.
                   grid
-                    ? "px-1 py-[1.625rem] font-display text-xl font-bold"
+                    ? "px-1 py-[1.625rem] font-display text-heading font-bold"
                     : "flex-1 text-body-lg font-semibold",
                 )}
               >

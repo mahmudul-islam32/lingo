@@ -23,7 +23,7 @@ describe("HeartsMeter", () => {
     render(<HeartsMeter current={2} max={3} size="sm" />);
     const meter = screen.getByRole("img", { name: "Hearts: 2 of 3" });
     const number = meter.querySelector("span");
-    expect(number).toHaveClass("text-fg", "font-bold", "text-sm");
+    expect(number).toHaveClass("text-fg", "font-bold", "text-body");
     expect(meter.querySelector("svg")).toHaveAttribute("width", "16");
   });
 

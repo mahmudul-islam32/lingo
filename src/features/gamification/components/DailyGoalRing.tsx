@@ -38,7 +38,7 @@ export function DailyGoalRing({ courseId, className, ...options }: DailyGoalRing
   const { status, progress } = useUserProgress(courseId, options);
 
   if (status === "error") {
-    return <p className={cn("text-sm text-fg-muted", className)}>{DAILY_GOAL_ERROR_TEXT}</p>;
+    return <p className={cn("text-body text-fg-muted", className)}>{DAILY_GOAL_ERROR_TEXT}</p>;
   }
   if (!progress) {
     return (
@@ -118,11 +118,11 @@ export function DailyGoalRingView({ goal, className }: DailyGoalRingViewProps) {
         )}
       </div>
       <div className="flex min-w-0 flex-col">
-        <span id={labelId} className="text-sm font-semibold text-fg-muted">
+        <span id={labelId} className="text-body font-semibold text-fg-muted">
           {DAILY_GOAL_LABEL}
         </span>
-        <span className="text-lg font-bold text-fg">{goalValueText(goal)}</span>
-        <span className={cn("text-sm", reached ? "font-semibold text-fg" : "text-fg-muted")}>
+        <span className="text-body-lg font-bold text-fg">{goalValueText(goal)}</span>
+        <span className={cn("text-body", reached ? "font-semibold text-fg" : "text-fg-muted")}>
           {goalHint(goal)}
         </span>
       </div>

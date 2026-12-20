@@ -34,14 +34,19 @@ export function ExerciseFigure({ figure, learningLanguage }: ExerciseFigureProps
               className={cn("w-auto object-contain", single ? "max-h-[38dvh]" : "h-28 sm:h-32")}
             />
             {image.label && (
-              <span lang={learningLanguage} className="text-sm font-bold text-neutral-800">
+              <span
+                lang={learningLanguage}
+                className="text-label font-bold tracking-normal text-fg"
+              >
                 {image.label}
               </span>
             )}
           </li>
         ))}
       </ul>
-      {figure.credit && <figcaption className="text-xs text-fg-muted">{figure.credit}</figcaption>}
+      {figure.credit && (
+        <figcaption className="text-caption text-fg-muted">{figure.credit}</figcaption>
+      )}
     </figure>
   );
 }

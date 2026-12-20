@@ -14,7 +14,11 @@ export interface HeartsMeterProps {
   className?: string;
 }
 
-const TEXT: Record<GameIconSize, string> = { sm: "text-sm", md: "text-base", lg: "text-lg" };
+const TEXT: Record<GameIconSize, string> = {
+  sm: "text-body",
+  md: "text-body-lg",
+  lg: "text-heading",
+};
 
 /**
  * Heart icon + count, e.g. "♥ 4" (GAM-005 AC 11, 12). Presentational only: no hooks and no

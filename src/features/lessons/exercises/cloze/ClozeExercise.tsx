@@ -145,7 +145,7 @@ export function ClozeExercise({
         <p
           lang={learningLanguage}
           data-testid="cloze-sentence"
-          className="min-w-0 text-xl leading-[3rem] font-medium break-words text-fg hyphens-auto"
+          className="min-w-0 text-heading leading-12 font-medium break-words text-fg hyphens-auto"
         >
           {segments.map((segment, index) =>
             segment.kind === "text" ? (

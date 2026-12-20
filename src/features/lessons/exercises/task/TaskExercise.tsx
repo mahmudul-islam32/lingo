@@ -96,7 +96,7 @@ export function TaskExercise({
             // `border` on `surface-raised`. No error state.
             className={TASK_TEXTAREA_CLASS}
           />
-          <p className="text-sm text-fg-muted" aria-live="polite">
+          <p className="text-label font-medium tracking-normal text-fg-muted" aria-live="polite">
             {countWords(text)} words
           </p>
         </div>

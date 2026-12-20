@@ -98,7 +98,7 @@ export function GoalPlanCard({
 
   if (status === null) {
     return (
-      <p className={cn("text-base text-fg-muted", className)} data-testid="goal-plan-empty">
+      <p className={cn("text-body text-fg-muted", className)} data-testid="goal-plan-empty">
         {GOAL_PLAN_EMPTY_PROMPT}{" "}
         <EditLink href={editHref} onEdit={onEditGoalDate}>
           {GOAL_PLAN_EMPTY_LINK}
@@ -123,12 +123,12 @@ export function GoalPlanCard({
         <TargetIcon size={16} className="shrink-0" />
         {GOAL_PLAN_SECTION_LABEL}
       </p>
-      <h2 className="font-display text-lg font-bold text-fg text-balance break-words">
+      <h2 className="font-display text-body-lg font-bold text-fg text-balance break-words">
         {copy.title}
       </h2>
-      {copy.counts && <p className="text-sm font-medium text-fg-muted">{copy.counts}</p>}
+      {copy.counts && <p className="text-body font-medium text-fg-muted">{copy.counts}</p>}
       <div aria-live="polite" aria-atomic="true">
-        <p className="text-base text-fg break-words" data-testid="goal-plan-message">
+        <p className="text-body text-fg break-words" data-testid="goal-plan-message">
           {copy.message}
         </p>
       </div>
