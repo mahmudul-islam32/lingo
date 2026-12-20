@@ -18,13 +18,9 @@ import {
   type Unit,
 } from "@/contracts";
 import type { z } from "zod";
-import {
-  BUNDLED_CONTENT,
-  COURSE_REGISTRY,
-  type ContentLoaders,
-  type CourseRegistryEntry,
-} from "./bundled-content";
+import { BUNDLED_CONTENT, type ContentLoaders, type CourseRegistryEntry } from "./bundled-content";
 import { lessonPath } from "./constants";
+import { VISIBLE_COURSE_REGISTRY } from "./course-visibility";
 import { ContentNotFoundError, ContentValidationError } from "./errors";
 
 export interface BundledContentRepository extends ContentRepository {
@@ -187,13 +183,32 @@ export async function listBundledCourses(
 
 /**
  * The `available` courses of the registry, in registry order, validated: what onboarding
- * offers (PD-030, PLT-024). Hidden courses (en-es) still load with `getCourse`.
+ * offers (PD-030, PLT-024). By default the registry as this build shows it, with the
+ * courses from `NEXT_PUBLIC_HIDDEN_COURSES` hidden too (PLT-030). Hidden courses (en-es)
+ * still load with `getCourse`.
  */
 export async function listAvailableCourses(
   repository: ContentRepository = contentRepository,
-  registry: readonly CourseRegistryEntry[] = COURSE_REGISTRY,
+  registry: readonly CourseRegistryEntry[] = VISIBLE_COURSE_REGISTRY,
 ): Promise<Course[]> {
   return Promise.all(
     registry.filter((c) => c.visibility === "available").map((c) => repository.getCourse(c.id)),
+  );
+}
+
+/**
+ * Profile → Course (PLT-030 AC 5, PD-030 #3): the available courses plus the learner's
+ * current course when it is hidden, in registry order, so the current course is always
+ * listed and selected. Other hidden courses are not offered.
+ */
+export async function listCourseChoices(
+  currentCourseId: string,
+  repository: ContentRepository = contentRepository,
+  registry: readonly CourseRegistryEntry[] = VISIBLE_COURSE_REGISTRY,
+): Promise<Course[]> {
+  return Promise.all(
+    registry
+      .filter((c) => c.visibility === "available" || c.id === currentCourseId)
+      .map((c) => repository.getCourse(c.id)),
   );
 }

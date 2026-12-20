@@ -13,6 +13,14 @@ export {
   type JsonLoader,
 } from "./bundled-content";
 export { DEFAULT_COURSE_ID, lessonPath } from "./constants";
+export { HIDDEN_COURSES, VISIBLE_COURSE_REGISTRY } from "./course-visibility";
+export {
+  describeIgnoredHiddenCourses,
+  parseHiddenCourses,
+  withHiddenCourses,
+  type HiddenCoursesConfig,
+  type IgnoredHiddenCourseReason,
+} from "./hidden-courses";
 export {
   contentRepository,
   createContentRepository,
@@ -22,6 +30,7 @@ export {
   getFirstLessonPath,
   listAvailableCourses,
   listBundledCourses,
+  listCourseChoices,
   parseCourse,
   type BundledContentRepository,
   type LessonLocation,

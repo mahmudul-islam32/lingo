@@ -11,7 +11,7 @@ import {
   SettingsRowSkeleton,
   useSetCourse,
 } from "@/features/profile";
-import { listAvailableCourses } from "@/lib/content";
+import { listCourseChoices } from "@/lib/content";
 import { RadioCardGroup } from "../../_shell/RadioCardGroup";
 import { learnCourseId } from "../_learn/course-caption";
 
@@ -21,15 +21,20 @@ export const COURSE_SAVE_ERROR = "We couldn't switch your course. Try again.";
 
 /**
  * Profile row "Course" (TELC-001): the current course and "Change", which opens a dialog
- * with every available course (German, telc B1 Exam Prep, Einbürgerungstest). Progress
- * stays per course. Hidden when only one course is offered.
+ * with every available course (German, telc B1 Exam Prep, Einbürgerungstest) plus the
+ * current course when this build hides it (PLT-030, PD-030 #3): it stays listed and
+ * selected, other hidden courses are not offered. Progress stays per course. Hidden when
+ * there is only one course to choose.
  */
 export function CourseRow() {
   const settings = useQuery(settingsQuery());
+  const current = learnCourseId(settings.data?.courseId);
+  // PLT-030 AC 5: the available courses plus the current one, even if this build hides it.
   const courses = useQuery({
-    queryKey: ["content", "available-courses"],
-    queryFn: () => listAvailableCourses(),
+    queryKey: ["content", "course-choices", current],
+    queryFn: () => listCourseChoices(current),
     staleTime: Infinity,
+    enabled: !settings.isPending,
   });
   const setCourse = useSetCourse();
   const labelId = useId();
@@ -45,7 +50,6 @@ export function CourseRow() {
   const list = courses.data ?? [];
   if (list.length < 2) return null;
 
-  const current = learnCourseId(settings.data?.courseId);
   const currentTitle = list.find((c) => c.id === current)?.title ?? current;
   const chosen = draft ?? current;
 
