@@ -108,7 +108,7 @@ Measured from MVP launch, on a rolling 28-day window. MVP needs basic event trac
 | 2 | Translate (word bank) | Build the translation by tapping word tiles | Both directions (es→en and en→es). |
 | 3 | Match pairs | Match 5 Spanish words to English translations | Keyboard-operable. |
 | 4 | Listen | Play audio, then build what you heard with word tiles | Normal and slow playback. Pre-generated audio. |
-| 5 | Speak (optional) | Read a short phrase aloud. Web Speech API checks it | Only shown where speech recognition is supported and the mic is allowed. Always skippable ("Can't speak now"). Never costs a heart. Hidden in unsupported browsers. |
+| 5 | Speak (optional) | Read a short phrase aloud. Web Speech API checks it | Only shown where speech recognition is supported and the mic is allowed. Always skippable ("Can't speak now"). Never costs a heart. Hidden in unsupported browsers. **Moved to Phase 2 on 2026-12-19 (PD-104 #4): not part of the v1.0.0 launch.** |
 
 **Lesson flow**
 - Progress bar, "Check" button, correct/incorrect feedback panel showing the right
